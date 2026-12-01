@@ -1,5 +1,6 @@
 import dmSansLatin from '@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2?url';
 import appCss from '../../styles.css?url';
+import { searchNoindexGet } from './searchNoindexGet';
 import { DEFAULT_SHARE_IMAGE, DEFAULT_SHARE_IMAGE_DIMENSIONS, SITE_NAME } from './seoConstants';
 import { webPageUrlGet } from './webPageUrlGet';
 
@@ -14,12 +15,14 @@ const VIEWPORT = 'width=device-width, initial-scale=1, maximum-scale=1, viewport
 
 export function rootHead() {
     const shareImageAbsolute = `${webPageUrlGet()}${DEFAULT_SHARE_IMAGE}`;
+    const searchNoindex = searchNoindexGet();
 
     return {
         meta: [
             { charSet: 'utf-8' },
             { name: 'viewport', content: VIEWPORT },
             { name: 'theme-color', content: '#fffdf9' },
+            ...(searchNoindex ? [{ name: 'robots', content: 'noindex,nofollow' }] : []),
             { name: 'description', content: FALLBACK_DESCRIPTION },
             { property: 'og:site_name', content: SITE_NAME },
             { property: 'og:type', content: 'website' },

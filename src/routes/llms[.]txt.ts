@@ -10,6 +10,7 @@ import {
 } from '../server/utils/contentPageFind';
 import { contentLocaleText } from '../shared/contentSection';
 import { llmsTxtBuild } from '../web/seo/llmsTxtBuild';
+import { searchIndexingResponseHeaders } from '../web/seo/searchIndexingHeaders';
 
 // Dynamic /llms.txt — markdown index for LLM crawlers (https://llmstxt.org).
 // English URLs; linked pages cover the other locale via hreflang.
@@ -57,13 +58,20 @@ export const Route = createFileRoute('/llms.txt')({
     server: {
         handlers: {
             GET: async () => {
+                const headers = searchIndexingResponseHeaders(
+                    'text/plain; charset=utf-8',
+                    'public, max-age=3600, stale-while-revalidate=86400',
+                );
+                if (environmentVariables.searchNoindex) {
+                    return new Response('Non-production environment. Not for search indexing.\n', {
+                        status: 200,
+                        headers,
+                    });
+                }
                 const body = await llmsTxtBodyGet();
                 return new Response(body, {
                     status: 200,
-                    headers: {
-                        'Content-Type': 'text/plain; charset=utf-8',
-                        'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
-                    },
+                    headers,
                 });
             },
         },

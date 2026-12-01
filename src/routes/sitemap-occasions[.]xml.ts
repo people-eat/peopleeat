@@ -4,11 +4,19 @@ import { db } from '../server/db';
 import { environmentVariables } from '../server/env/environmentVariablesCreate';
 import { publicPublishedOccasionsFindMany } from '../server/utils/contentPageFind';
 import { contentSitemapXmlBuild } from '../web/seo/contentSitemapXmlBuild';
+import { searchIndexingResponseHeaders } from '../web/seo/searchIndexingHeaders';
 
 export const Route = createFileRoute('/sitemap-occasions.xml')({
     server: {
         handlers: {
             GET: async () => {
+                const xmlHeaders = searchIndexingResponseHeaders('application/xml; charset=utf-8');
+                if (environmentVariables.searchNoindex) {
+                    return new Response(contentSitemapXmlBuild(environmentVariables.webPageUrl, []), {
+                        status: 200,
+                        headers: xmlHeaders,
+                    });
+                }
                 const rows = await publicPublishedOccasionsFindMany(db);
                 const body = contentSitemapXmlBuild(
                     environmentVariables.webPageUrl,
@@ -19,10 +27,7 @@ export const Route = createFileRoute('/sitemap-occasions.xml')({
                 );
                 return new Response(body, {
                     status: 200,
-                    headers: {
-                        'Content-Type': 'application/xml; charset=utf-8',
-                        'Cache-Control': 'public, max-age=3600',
-                    },
+                    headers: xmlHeaders,
                 });
             },
         },

@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import { environmentVariables } from '../server/env/environmentVariablesCreate';
+import { searchIndexingResponseHeaders } from '../web/seo/searchIndexingHeaders';
 import { SITEMAP_PATHS } from '../web/seo/sitemapRoutes';
 import { sitemapUrlsetBuild } from '../web/seo/sitemapXmlBuild';
 
@@ -12,6 +13,13 @@ export const Route = createFileRoute('/sitemap-pages.xml')({
     server: {
         handlers: {
             GET: () => {
+                const xmlHeaders = searchIndexingResponseHeaders('application/xml; charset=utf-8');
+                if (environmentVariables.searchNoindex) {
+                    return new Response(sitemapUrlsetBuild(environmentVariables.webPageUrl, []), {
+                        status: 200,
+                        headers: xmlHeaders,
+                    });
+                }
                 const lastmod = __SITE_LAST_MODIFIED__;
                 const body = sitemapUrlsetBuild(
                     environmentVariables.webPageUrl,
@@ -19,10 +27,7 @@ export const Route = createFileRoute('/sitemap-pages.xml')({
                 );
                 return new Response(body, {
                     status: 200,
-                    headers: {
-                        'Content-Type': 'application/xml; charset=utf-8',
-                        'Cache-Control': 'public, max-age=3600',
-                    },
+                    headers: xmlHeaders,
                 });
             },
         },

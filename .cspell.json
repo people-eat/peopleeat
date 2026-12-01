@@ -17,6 +17,7 @@
         ".husky/_",
         ".env*",
         ".claude",
+        "people-eat.com-Performance-on-Search-*",
         "scripts/demo-landing-video-manifest.json",
         ".cspell.json"
     ],

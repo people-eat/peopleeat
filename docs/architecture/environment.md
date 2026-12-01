@@ -32,7 +32,8 @@ peppers, reCAPTCHA, `SERVER_TOKEN_SECRET`, …). Two transports are the only esc
 | `WHATSAPP_TRANSPORT` | `meta` (default) / `console`   | When `meta`, also require `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_BUSINESS_ACCOUNT_ID`, `WHATSAPP_APP_SECRET`, `WHATSAPP_WEBHOOK_VERIFY_TOKEN`. When `console`, those are omitted and WhatsApp sends print to the terminal. |
 
 True defaults (not credentials) stay optional: `sessionCookieSecure`, `sessionCookieDomainScope`, `BUILD_SHA`, `LIVEKIT_ROOM_PREFIX`,
-`OBJECT_STORAGE_S3_FORCE_PATH_STYLE`, `CHAT_DEBUG_ENABLED`, `OBSERVABILITY_ENVIRONMENT`, `LANGFUSE_BASE_URL`, `OTEL_EXPORTER_OTLP_HEADERS`.
+`OBJECT_STORAGE_S3_FORCE_PATH_STYLE`, `CHAT_DEBUG_ENABLED`, `SEARCH_NOINDEX`, `OBSERVABILITY_ENVIRONMENT`, `LANGFUSE_BASE_URL`,
+`OTEL_EXPORTER_OTLP_HEADERS`.
 
 Observability vendors follow the same transport pattern as email/Slack/WhatsApp: `LANGFUSE_TRANSPORT=off|cloud` (default `off`) and
 `OTEL_TRANSPORT=off|otlp|console` (default `off`). Provider keys are required only when the matching transport is on — see

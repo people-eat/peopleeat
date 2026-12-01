@@ -119,6 +119,11 @@ function trueFalseParse(raw: string | undefined, name: string): boolean {
     throw new Error(`Invalid ${name} "${raw ?? ''}". Expected true or false`);
 }
 
+function optionalTrueFalseParse(raw: string | undefined, name: string): boolean {
+    if (raw === undefined || raw.trim() === '') return false;
+    return trueFalseParse(raw, name);
+}
+
 function observabilityEnvironmentParse(raw: string | undefined, nodeEnv: string | undefined): string {
     if (raw?.trim()) {
         return raw.trim();
@@ -177,6 +182,7 @@ export function environmentVariablesCreate(source: NodeJS.ProcessEnv = process.e
         },
         buildSha: source.BUILD_SHA ?? 'unknown',
         webPageUrl: source.WEB_PAGE_URL!.replace(/\/$/, ''),
+        searchNoindex: optionalTrueFalseParse(source.SEARCH_NOINDEX, 'SEARCH_NOINDEX'),
         googleGenerativeAiApiKey: source.GOOGLE_GENERATIVE_AI_API_KEY!,
         googlePlacesApiKey: source.GOOGLE_PLACES_API_KEY!,
         googleOauthClientId: source.GOOGLE_OAUTH_CLIENT_ID!,

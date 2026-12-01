@@ -6,6 +6,7 @@ import { Provider as GraphQLClientProvider } from 'urql';
 import { urqlClient } from '../graphql/client';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
+import { searchNoindexGet } from '../seo/searchNoindexGet';
 import { cn } from '../utils/cn';
 import { isWorkspaceNoDocumentScrollPath, pathWithoutLocale } from '../utils/locale';
 import type { Locale } from '../utils/locale';
@@ -57,9 +58,15 @@ export function RootDocument({ children }: PropsWithChildren) {
     const browserCapture = isBrowserCapturePath(pathname);
     const locale = useDocumentLocale();
     const workspaceNoDocumentScroll = isWorkspaceNoDocumentScrollPath(pathWithoutLocale(pathname));
+    const searchNoindex = searchNoindexGet();
 
     return (
-        <html lang={locale} className={cn(workspaceNoDocumentScroll && 'workspace-no-document-scroll')} suppressHydrationWarning>
+        <html
+            lang={locale}
+            className={cn(workspaceNoDocumentScroll && 'workspace-no-document-scroll')}
+            data-search-noindex={searchNoindex ? 'true' : undefined}
+            suppressHydrationWarning
+        >
             <head>
                 <script dangerouslySetInnerHTML={{ __html: LIGHT_THEME_INIT_SCRIPT }} />
                 <HeadContent />

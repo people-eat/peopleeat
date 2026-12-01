@@ -67,6 +67,9 @@ Disallow private / API / capture paths uniformly (`/api/`, `/server/`), plus leg
 paths should add those to the same `Disallow` block. Adding a new AI agent is a one-line edit in `AI_USER_AGENTS` (see
 `src/web/seo/robotsTxtBuild.ts`). Emit a single `Sitemap:` line pointing at the `/sitemap.xml` index.
 
+When `SEARCH_NOINDEX=true` (test/demo), `robotsTxtBuild` instead emits `Disallow: /` for `*` and every AI agent, omits `Sitemap:`, and
+`/llms.txt` returns a one-line stub. See [discovery-seo.md](./discovery-seo.md#non-production-indexing-search_noindex).
+
 To switch to "block training, allow citation" later, split into inference vs training arrays and emit `Disallow: /` for the training group.
 
 ## llms.txt

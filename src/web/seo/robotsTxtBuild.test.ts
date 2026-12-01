@@ -21,4 +21,14 @@ describe('robotsTxtBuild', () => {
         expect(body).not.toContain('Sitemap: https://example.com/sitemap-cities.xml');
         expect(body).not.toContain('Sitemap: https://example.com/sitemap-pages.xml');
     });
+
+    it('disallows every agent and omits the sitemap when noindex is on', () => {
+        const body = robotsTxtBuild('https://example.com', { noindex: true });
+
+        expect(body).toContain('User-agent: *\nDisallow: /');
+        expect(body).toContain('User-agent: GPTBot\nDisallow: /');
+        expect(body).toContain('User-agent: OAI-SearchBot\nDisallow: /');
+        expect(body).not.toContain('Allow: /');
+        expect(body).not.toContain('Sitemap:');
+    });
 });

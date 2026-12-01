@@ -187,6 +187,28 @@ Live per-row sitemaps today: `/sitemap-cities.xml`, `/sitemap-venues.xml`, `/sit
 - Optional build-time `__SITE_LAST_MODIFIED__` (from `git log -1 --format=%cI` in `vite.config.ts`) feeds JSON-LD `dateModified` and static
   sitemap `lastmod`.
 
+## Non-production indexing (`SEARCH_NOINDEX`)
+
+Test (`peopleeat-test.people-eat.com`) and demo (`demo.people-eat.com`) are public HTTPS hosts on the same domain as production. A Search
+Console **domain** property therefore sees them. They must never be indexed.
+
+`SEARCH_NOINDEX=true` is a **runtime** Coolify env var on those apps (and any future non-prod host). It is not a Docker build arg and must
+not be set from “push to main”: the same image is deployed to test, demo, and production. Production leaves the var unset (`false`).
+
+When the flag is on:
+
+| Surface                | Effect                                                                                                                                                |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/robots.txt`          | `Disallow: /` for `*` and every listed AI crawler. No `Sitemap:` line.                                                                                |
+| HTML                   | `X-Robots-Tag: noindex, nofollow` on every document response, plus `<meta name="robots" content="noindex,nofollow">` from `seoMeta()` / `rootHead()`. |
+| Sitemaps / `/llms.txt` | Empty urlset/index (no DB work), stub llms body, `X-Robots-Tag: noindex, nofollow`.                                                                   |
+
+`seoMeta({ noindex: true })` on individual production pages (profile, admin, checkout) is unchanged. The env flag ORs on top.
+
+Already-indexed staging URLs still need a Search Console **prefix removal** (`https://peopleeat-test.people-eat.com/` and
+`https://demo.people-eat.com/`). `robots.txt` `Disallow: /` stops further crawling; Google may not fetch those URLs again to see `noindex`,
+so the Removals tool is what drops what is already in the index (temporary, about 6 months; the flag keeps them from returning).
+
 ## AI-search (GEO)
 
 Classical SEO covers crawlers that rank pages. AI-search systems that extract and cite benefit from an adjacent layer (`robots.txt` AI bot

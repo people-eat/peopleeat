@@ -9,6 +9,7 @@ import {
     publicPublishedPartnerVenuesFindMany,
 } from '../server/utils/contentPageFind';
 import { publicVisibleCookIdsFindMany } from '../server/utils/publicVisibleCookIdsFindMany';
+import { searchIndexingResponseHeaders } from '../web/seo/searchIndexingHeaders';
 import { maxLastModified, sitemapIndexBuild } from '../web/seo/sitemapXmlBuild';
 
 // Sitemap index — points crawlers at child urlsets (static pages + DB-backed
@@ -19,6 +20,10 @@ export const Route = createFileRoute('/sitemap.xml')({
         handlers: {
             GET: async () => {
                 const webPageUrl = environmentVariables.webPageUrl;
+                const xmlHeaders = searchIndexingResponseHeaders('application/xml; charset=utf-8');
+                if (environmentVariables.searchNoindex) {
+                    return new Response(sitemapIndexBuild(webPageUrl, []), { status: 200, headers: xmlHeaders });
+                }
                 const siteLastModified = __SITE_LAST_MODIFIED__;
                 const [cities, venues, occasions, blogPosts, cooks] = await Promise.all([
                     publicPublishedCitiesFindMany(db),
@@ -67,10 +72,7 @@ export const Route = createFileRoute('/sitemap.xml')({
                 ]);
                 return new Response(body, {
                     status: 200,
-                    headers: {
-                        'Content-Type': 'application/xml; charset=utf-8',
-                        'Cache-Control': 'public, max-age=3600',
-                    },
+                    headers: xmlHeaders,
                 });
             },
         },

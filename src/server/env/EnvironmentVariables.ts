@@ -13,6 +13,12 @@ export interface EnvironmentVariables {
     // canonical URLs, hreflang alternates, the dynamic sitemap.xml, and the
     // dynamic robots.txt all derive from this. See `docs/architecture/discovery-seo.md`.
     webPageUrl: string;
+    // When true, the whole origin is kept out of search indexes: robots.txt
+    // `Disallow: /`, `X-Robots-Tag: noindex, nofollow`, and every page meta
+    // robots tag. Set on Coolify for test/demo. Runtime, not a build arg —
+    // the same image is deployed to every environment. Unset/`false` on
+    // production. See docs/architecture/discovery-seo.md.
+    searchNoindex: boolean;
     googleGenerativeAiApiKey: string;
     googlePlacesApiKey: string;
     // Google OAuth client for social log-on. Redirect URI is

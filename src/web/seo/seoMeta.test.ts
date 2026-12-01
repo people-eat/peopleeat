@@ -1,6 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { seoMeta } from './seoMeta';
+
+const searchNoindexGetMock = vi.hoisted(() => vi.fn(() => false));
+
+vi.mock('./searchNoindexGet', () => ({
+    searchNoindexGet: searchNoindexGetMock,
+}));
 
 const baseInput = {
     title: 'Welcome',
@@ -9,6 +15,10 @@ const baseInput = {
 } as const;
 
 describe('seoMeta', () => {
+    afterEach(() => {
+        searchNoindexGetMock.mockReturnValue(false);
+    });
+
     it('appends the site name to the title', () => {
         // Arrange — nothing
         // Act
@@ -70,6 +80,14 @@ describe('seoMeta', () => {
         // Assert
         expect(indexable.meta).toContainEqual({ name: 'robots', content: 'index,follow' });
         expect(hidden.meta).toContainEqual({ name: 'robots', content: 'noindex,nofollow' });
+    });
+
+    it('forces noindex,nofollow when SEARCH_NOINDEX is on even if the page is public', () => {
+        searchNoindexGetMock.mockReturnValue(true);
+
+        const output = seoMeta({ ...baseInput, path: '/', locale: 'de' });
+
+        expect(output.meta).toContainEqual({ name: 'robots', content: 'noindex,nofollow' });
     });
 
     it('emits og:image:width and og:image:height for the default share image', () => {

@@ -26,6 +26,7 @@ describe('environmentVariablesCreate', () => {
             },
             buildSha: 'abc123',
             webPageUrl: 'https://example.com',
+            searchNoindex: false,
             googleGenerativeAiApiKey: 'test-google-ai',
             googleOauthClientId: 'test-google-oauth-client-id',
             googleOauthClientSecret: 'test-google-oauth-client-secret',
@@ -237,6 +238,15 @@ describe('environmentVariablesCreate', () => {
     it('defaults buildSha to "unknown" when BUILD_SHA is not set', () => {
         const environmentVariables = environmentVariablesCreate(environmentVariablesTestSource());
         expect(environmentVariables.buildSha).toBe('unknown');
+    });
+
+    it('parses SEARCH_NOINDEX and defaults to false when unset', () => {
+        expect(environmentVariablesCreate(environmentVariablesTestSource()).searchNoindex).toBe(false);
+        expect(environmentVariablesCreate(environmentVariablesTestSource({ SEARCH_NOINDEX: 'true' })).searchNoindex).toBe(true);
+        expect(environmentVariablesCreate(environmentVariablesTestSource({ SEARCH_NOINDEX: 'false' })).searchNoindex).toBe(false);
+        expect(() => environmentVariablesCreate(environmentVariablesTestSource({ SEARCH_NOINDEX: 'yes' }))).toThrow(
+            /Invalid SEARCH_NOINDEX/,
+        );
     });
 
     it('strips a trailing slash from WEB_PAGE_URL', () => {

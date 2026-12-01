@@ -11,6 +11,7 @@ export const Route = createFileRoute('/sitemap-partners.xml')({
                     status: 301,
                     headers: {
                         Location: `${environmentVariables.webPageUrl}/sitemap-venues.xml`,
+                        ...(environmentVariables.searchNoindex ? { 'X-Robots-Tag': 'noindex, nofollow' } : {}),
                     },
                 });
             },

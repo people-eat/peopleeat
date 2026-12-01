@@ -1,5 +1,6 @@
 import { CATALOG_LOCALES, DEFAULT_LOCALE } from '../utils/locale';
 import type { Locale } from '../utils/locale';
+import { searchNoindexGet } from './searchNoindexGet';
 import { DEFAULT_SHARE_IMAGE, DEFAULT_SHARE_IMAGE_DIMENSIONS, OG_LOCALE, SITE_NAME } from './seoConstants';
 
 export interface SeoInput {
@@ -33,6 +34,7 @@ export interface SeoInput {
     type?: 'website' | 'article';
     // When true, emits `<meta name="robots" content="noindex,nofollow">`.
     // Otherwise emits `index,follow` so indexability is always explicit.
+    // `SEARCH_NOINDEX` (via `searchNoindexGet()`) always wins over this flag.
     noindex?: boolean;
 }
 
@@ -52,11 +54,12 @@ export function seoMeta(input: SeoInput): SeoOutput {
     const imageWidth = input.imageWidth ?? (usingDefaultImage ? DEFAULT_SHARE_IMAGE_DIMENSIONS.width : undefined);
     const imageHeight = input.imageHeight ?? (usingDefaultImage ? DEFAULT_SHARE_IMAGE_DIMENSIONS.height : undefined);
     const ogType = input.type ?? 'website';
+    const noindex = input.noindex === true || searchNoindexGet();
 
     const meta: MetaTag[] = [
         { title: fullTitle },
         { name: 'description', content: input.description },
-        { name: 'robots', content: input.noindex ? 'noindex,nofollow' : 'index,follow' },
+        { name: 'robots', content: noindex ? 'noindex,nofollow' : 'index,follow' },
         { property: 'og:title', content: fullTitle },
         { property: 'og:description', content: input.description },
         { property: 'og:url', content: canonical },
