@@ -73,7 +73,8 @@ The upload and download routes are likewise consumer-agnostic:
      id (see [`content-sections.md`](./content-sections.md)), or
   9. the session user is an **admin** and any customer or cook testimonial (including `PENDING_REVIEW`) lists the URL in `imageUrls`, or
   10. the session user is an **admin** and the id is a gift-card `invoiceFileUploadId`, a booking-offer `customerReceiptFileUploadId` /
-      `cookStatementFileUploadId`, an `OutboundEmailAttachments` row, or a `WhatsAppMessageAttachments` row (Concierge inbound media), or
+      `cookStatementFileUploadId` / `cookInvoiceFileUploadId` / `customerInvoiceFileUploadId`, an `OutboundEmailAttachments` row, or a
+      `WhatsAppMessageAttachments` row (Concierge inbound media), or
   11. the cookie session’s unconsumed `AuthOauthTickets.profilePictureFileUploadId` matches (registration preview; private cache).
       Unauthenticated public pages rely on (2), (3), (4), (5), and (6).
 

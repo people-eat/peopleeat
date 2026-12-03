@@ -48,7 +48,8 @@ const log = loggerCreate(db);
 //      reference the meal image (draft meals included)
 //   8. signed-in admin + referenced by any draft/published content page or any meal
 //   9. signed-in admin + referenced by any customer/cook testimonial `imageUrls`
-//  10. signed-in admin + gift-card receipt/voucher PDF or outbound-email attachment
+//  10. signed-in admin + gift-card receipt/voucher PDF, booking-offer receipt /
+//      statement / invoice PDF, outbound-email attachment, or WhatsApp attachment
 //  11. this session's unconsumed OAuth registration ticket picture (private)
 //
 // Same-origin only — `FileUpload.url` resolves to a server-rooted path,

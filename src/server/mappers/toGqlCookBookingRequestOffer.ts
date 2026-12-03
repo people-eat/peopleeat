@@ -26,6 +26,7 @@ export function toGqlCookBookingRequestOffer(input: ToGqlCookBookingRequestOffer
         addons,
         bookingRequest: bookingRequestContext,
         cookStatementFileUpload: null,
+        cookInvoiceFileUpload: null,
         messages: [],
         // Field resolvers populate the cook's own platform testimonial and its eligibility flag.
         cookTestimonial: null,

@@ -252,6 +252,8 @@
         "acceptBody": "By accepting the offer, your selected menu and dish choices will be saved and you will be redirected to payment.",
         "receipt": "Payment receipt",
         "receiptHint": "Receipt for the amount you paid. Not an invoice. The cook invoices you directly for the catering.",
+        "peopleeatInvoice": "peopleeat invoice",
+        "peopleeatInvoiceBody": "Invoice from peopleeat for our fee. Download it here when it is ready.",
         "receiptFailed": "The payment receipt could not be created.",
         "menu": "Menu",
         "suggestedMenus": "Suggested menus",

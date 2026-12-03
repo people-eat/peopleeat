@@ -252,6 +252,8 @@
         "acceptBody": "Indem du das Angebot akzeptierst, werden das ausgewählte Menü sowie die Auswahl der Gerichte gespeichert und du wirst zur Zahlung weitergeleitet.",
         "receipt": "Zahlungsbeleg",
         "receiptHint": "Beleg über den gezahlten Betrag. Keine Rechnung. Die Bewirtung rechnet der Koch direkt mit dir ab.",
+        "peopleeatInvoice": "peopleeat-Rechnung",
+        "peopleeatInvoiceBody": "Rechnung von peopleeat über unsere Gebühr. Du kannst sie hier herunterladen, sobald sie bereit ist.",
         "receiptFailed": "Der Zahlungsbeleg konnte nicht erstellt werden.",
         "menu": "Menü",
         "suggestedMenus": "Menüvorschläge",

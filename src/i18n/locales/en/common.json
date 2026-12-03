@@ -1122,7 +1122,16 @@
     "paymentDocument": {
         "regeneratePdf": "Regenerate PDF",
         "generatePdf": "Generate PDF",
-        "generating": "Generating…"
+        "generating": "Generating…",
+        "uploadPdf": "Upload PDF",
+        "replacePdf": "Replace PDF",
+        "uploading": "Uploading…",
+        "pending": "Not available yet.",
+        "requestInvoice": "Request invoice",
+        "requestingInvoice": "Requesting…",
+        "invoiceRequested": "Requested. We'll upload it here.",
+        "invoiceRequestFailed": "Could not request the invoice.",
+        "downloadInvoice": "Download invoice"
     },
     "testimonial": {
         "starsOutOf5": "{average} out of 5 stars",

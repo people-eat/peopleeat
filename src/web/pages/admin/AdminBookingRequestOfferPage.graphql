@@ -38,6 +38,18 @@ fragment AdminBookingRequestOfferPageOffer on AdminBookingRequestOffer {
         filename
         url
     }
+    cookInvoiceFileUpload {
+        fileUploadId
+        filename
+        url
+    }
+    customerInvoiceFileUpload {
+        fileUploadId
+        filename
+        url
+    }
+    cookInvoiceRequestedAt
+    customerInvoiceRequestedAt
     cookPayoutReady
     cookPayoutBlockedReason
     stripePaymentIntentUrl
@@ -389,6 +401,23 @@ mutation AdminBookingRequestOfferPreparationsClear($bookingRequestOfferId: ID!) 
 mutation AdminBookingRequestOfferPaymentDocumentsRegenerate($bookingRequestOfferId: ID!) {
     admin {
         bookingRequestOfferPaymentDocumentsRegenerate(bookingRequestOfferId: $bookingRequestOfferId) {
+            success
+            referenceId
+        }
+    }
+}
+
+mutation AdminBookingRequestOfferInvoiceFileUploadUpdate(
+    $bookingRequestOfferId: ID!
+    $kind: AdminBookingRequestOfferInvoiceKind!
+    $fileUploadId: ID
+) {
+    admin {
+        bookingRequestOfferInvoiceFileUploadUpdate(
+            bookingRequestOfferId: $bookingRequestOfferId
+            kind: $kind
+            fileUploadId: $fileUploadId
+        ) {
             success
             referenceId
         }

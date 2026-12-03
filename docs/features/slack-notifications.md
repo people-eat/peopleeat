@@ -9,16 +9,18 @@ Ops receives structured Slack messages (German copy — internal surface):
 - **Booking timeline** — one root message per booking request (channel by party size), then thread-only replies for lifecycle events (no
   `reply_broadcast` into the main channel), including offer **Gesprächstermin** lifecycle (request / confirm / decline / cancel), **live
   Gespräch** room events (started / joined / left), **Gesprächszusammenfassung** after a call recording AI summary is saved (deep link to
-  `/admin/calls/…`), and **Bewertung erstellt/aktualisiert** when a customer, cook, or admin creates or updates an offer-linked testimonial
-  (who, rating, body, photo count; no booking summary fields)
+  `/admin/calls/…`), **Bewertung erstellt/aktualisiert** when a customer, cook, or admin creates or updates an offer-linked testimonial
+  (who, rating, body, photo count; no booking summary fields), and **Rechnung angefordert** when a cook or guest asks ops to upload the
+  peopleeat invoice (deep link to the offer costs tab)
 - **Sign-ups** — customer and cook registration (and account-deletion lifecycle on the same channel)
 - **Support** — one root message per ticket, then thread replies for customer/admin messages and resolve
 - **Gift cards** — successful purchases
 - **Digests / alerts** — weekday booking report; 24h / 48h no-offer aging as a thread reply on the booking request; payment failures /
   payouts as booking-thread replies only (not channel-broadcast); **daily admin action-item report** (08:00 Europe/Berlin, mirrors `/admin`
-  queues) on the ops-alerts channel; **email quota at-risk alert** (00:00 and 19:00 Europe/Berlin, only when monthly or free-tier daily
-  quota is at risk) on the same channel; **observability ops alert** (hourly, GraphQL/job error rate or p95, elevated error logs, or slow
-  queries) on the same channel — see [observability.md](../architecture/observability.md)
+  queues, including invoice requests then missing invoices) on the ops-alerts channel; **email quota at-risk alert** (00:00 and 19:00
+  Europe/Berlin, only when monthly or free-tier daily quota is at risk) on the same channel; **observability ops alert** (hourly,
+  GraphQL/job error rate or p95, elevated error logs, or slow queries) on the same channel — see
+  [observability.md](../architecture/observability.md)
 - **WhatsApp Concierge** — inbound customer messages on `SLACK_CHANNEL_WHATSAPP_MESSAGES`; known reaction quick-replies also reply on the
   booking-request Slack thread
 

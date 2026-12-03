@@ -418,7 +418,11 @@ Multi-field edit / create forms use [`@tanstack/react-form`](https://tanstack.co
   `void form.handleSubmit()`.
 - Bind controls with `form.Field` (`field.state.value`, `field.handleChange`, `field.handleBlur`). Prefer base primitives inside the render
   prop.
-- Read cross-field / submit UI state with `useSelector(form.store, selector)` (e.g. `isSubmitting`, values needed outside a `Field`).
+- Validate on the field (`validators` `onChange` / `onBlur` / `onSubmit`). Put `noValidate` on `<form>` so native HTML validation does not
+  intercept. Show the first string error after blur or `submissionAttempts > 0` (`aria-invalid`, `role="alert"`). Do not replace field
+  errors with a toast.
+- Read cross-field / submit UI state with `useSelector(form.store, selector)` (e.g. `isSubmitting`, `submissionAttempts`, values needed
+  outside a `Field`).
 - Resync from server/subscription updates with `form.reset(nextValues)`; patch a single value (uploads, combobox picks) with
   `form.setFieldValue`.
 - Keep `defaultValues` referentially stable (module-level const or `useState(() => …)`). `useForm` calls `update(opts)` every render; a

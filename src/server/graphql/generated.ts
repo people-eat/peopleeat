@@ -900,6 +900,9 @@ export interface GqlSAdminBookingRequestOffer {
     cookAccepted?: Maybe<Scalars['Boolean']['output']>;
     cookDeclinationReason?: Maybe<Scalars['String']['output']>;
     cookId: Scalars['ID']['output'];
+    cookInvoiceFileUpload?: Maybe<GqlSFileUpload>;
+    cookInvoiceFileUploadId?: Maybe<Scalars['ID']['output']>;
+    cookInvoiceRequestedAt?: Maybe<Scalars['DateTime']['output']>;
     cookPayoutBlockedReason?: Maybe<GqlSAdminCookPayoutBlockedReason>;
     cookPayoutReady: Scalars['Boolean']['output'];
     cookStatementFileUpload?: Maybe<GqlSFileUpload>;
@@ -908,6 +911,9 @@ export interface GqlSAdminBookingRequestOffer {
     cookUnreadNotificationCount: Scalars['Int']['output'];
     costBreakdown: GqlSCostBreakdown;
     createdAt: Scalars['DateTime']['output'];
+    customerInvoiceFileUpload?: Maybe<GqlSFileUpload>;
+    customerInvoiceFileUploadId?: Maybe<Scalars['ID']['output']>;
+    customerInvoiceRequestedAt?: Maybe<Scalars['DateTime']['output']>;
     customerReceiptFileUpload?: Maybe<GqlSFileUpload>;
     customerReceiptFileUploadId?: Maybe<Scalars['ID']['output']>;
     customerTestimonial?: Maybe<GqlSAdminCustomerTestimonial>;
@@ -980,6 +986,8 @@ export type GqlSAdminBookingRequestOfferCreate = {
 export type GqlSAdminBookingRequestOfferCriterion = {
     cookIds?: InputMaybe<Array<Scalars['ID']['input']>>;
     hasAdminChatReviewPending?: InputMaybe<Scalars['Boolean']['input']>;
+    hasInvoiceRequestPending?: InputMaybe<Scalars['Boolean']['input']>;
+    hasMissingInvoice?: InputMaybe<Scalars['Boolean']['input']>;
     paymentStatuses?: InputMaybe<Array<GqlSBookingRequestOfferPaymentStatus>>;
     plannedPayoutDateTimeTo?: InputMaybe<Scalars['DateTime']['input']>;
     searchText?: InputMaybe<Scalars['String']['input']>;
@@ -1014,6 +1022,8 @@ export type GqlSAdminBookingRequestOfferHandover = {
     travelDistanceKm?: InputMaybe<Scalars['Float']['input']>;
     travelExpensesCents?: InputMaybe<Scalars['Int']['input']>;
 };
+
+export type GqlSAdminBookingRequestOfferInvoiceKind = 'COOK' | 'CUSTOMER';
 
 export type GqlSAdminBookingRequestOfferUpdate = {
     cookAccepted?: InputMaybe<Scalars['Boolean']['input']>;
@@ -1641,6 +1651,7 @@ export interface GqlSAdminMutation {
     bookingRequestOfferConfiguredMenuUpdate: GqlSMutationResult;
     bookingRequestOfferCreate: GqlSMutationResult;
     bookingRequestOfferHandover: GqlSMutationResult;
+    bookingRequestOfferInvoiceFileUploadUpdate: GqlSMutationResult;
     bookingRequestOfferPaymentDocumentsRegenerate: GqlSMutationResult;
     bookingRequestOfferPayoutAlreadyTookPlaceCheck: GqlSMutationResult;
     bookingRequestOfferPayoutMarkOutOfSystem: GqlSMutationResult;
@@ -1818,6 +1829,12 @@ export type GqlSAdminMutationBookingRequestOfferCreateArgs = {
 
 export type GqlSAdminMutationBookingRequestOfferHandoverArgs = {
     input: GqlSAdminBookingRequestOfferHandover;
+};
+
+export type GqlSAdminMutationBookingRequestOfferInvoiceFileUploadUpdateArgs = {
+    bookingRequestOfferId: Scalars['ID']['input'];
+    fileUploadId?: InputMaybe<Scalars['ID']['input']>;
+    kind: GqlSAdminBookingRequestOfferInvoiceKind;
 };
 
 export type GqlSAdminMutationBookingRequestOfferPaymentDocumentsRegenerateArgs = {
@@ -3943,6 +3960,9 @@ export interface GqlSCookBookingRequestOffer {
     cookAccepted?: Maybe<Scalars['Boolean']['output']>;
     cookDeclinationReason?: Maybe<Scalars['String']['output']>;
     cookId: Scalars['ID']['output'];
+    cookInvoiceFileUpload?: Maybe<GqlSFileUpload>;
+    cookInvoiceFileUploadId?: Maybe<Scalars['ID']['output']>;
+    cookInvoiceRequestedAt?: Maybe<Scalars['DateTime']['output']>;
     cookStatementFileUpload?: Maybe<GqlSFileUpload>;
     cookStatementFileUploadId?: Maybe<Scalars['ID']['output']>;
     cookTestimonial?: Maybe<GqlSCookTestimonial>;
@@ -4009,6 +4029,7 @@ export interface GqlSCookBookingRequestOfferContext {
 
 export type GqlSCookBookingRequestOfferFindManyCriterion = {
     bucket?: InputMaybe<GqlSCookBookingRequestOfferListBucket>;
+    paid?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type GqlSCookBookingRequestOfferListBucket = 'ACTIVE' | 'ARCHIVED' | 'COMPLETED';
@@ -4300,6 +4321,7 @@ export interface GqlSCookMutation {
     bookingRequestOfferCookStatementRegenerate: GqlSMutationResult;
     bookingRequestOfferCreate: GqlSMutationResult;
     bookingRequestOfferDecline: GqlSMutationResult;
+    bookingRequestOfferInvoiceRequest: GqlSMutationResult;
     bookingRequestOfferParticipantAmendmentAccept: GqlSMutationResult;
     bookingRequestOfferParticipantAmendmentDecline: GqlSMutationResult;
     bookingRequestOfferPreparationsComplete: GqlSMutationResult;
@@ -4415,6 +4437,10 @@ export type GqlSCookMutationBookingRequestOfferCreateArgs = {
 export type GqlSCookMutationBookingRequestOfferDeclineArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
     reason: Scalars['String']['input'];
+};
+
+export type GqlSCookMutationBookingRequestOfferInvoiceRequestArgs = {
+    bookingRequestOfferId: Scalars['ID']['input'];
 };
 
 export type GqlSCookMutationBookingRequestOfferParticipantAmendmentAcceptArgs = {
@@ -5765,6 +5791,9 @@ export interface GqlSUserBookingRequestOffer {
     cookTimeZone: Scalars['TimeZone']['output'];
     costBreakdown: GqlSCostBreakdown;
     createdAt: Scalars['DateTime']['output'];
+    customerInvoiceFileUpload?: Maybe<GqlSFileUpload>;
+    customerInvoiceFileUploadId?: Maybe<Scalars['ID']['output']>;
+    customerInvoiceRequestedAt?: Maybe<Scalars['DateTime']['output']>;
     customerReceiptFileUpload?: Maybe<GqlSFileUpload>;
     customerReceiptFileUploadId?: Maybe<Scalars['ID']['output']>;
     customerTestimonial?: Maybe<GqlSCustomerTestimonial>;
@@ -5911,6 +5940,7 @@ export interface GqlSUserMutation {
     bookingRequestOfferConfiguredMenuCreate: GqlSMutationResult;
     bookingRequestOfferCustomerReceiptRegenerate: GqlSMutationResult;
     bookingRequestOfferDecline: GqlSMutationResult;
+    bookingRequestOfferInvoiceRequest: GqlSMutationResult;
     bookingRequestOfferParticipantAmendmentCancel: GqlSMutationResult;
     bookingRequestOfferParticipantAmendmentCreate: GqlSMutationResult;
     bookingRequestOfferPaymentStatusUpdate: GqlSMutationResult;
@@ -6052,6 +6082,10 @@ export type GqlSUserMutationBookingRequestOfferCustomerReceiptRegenerateArgs = {
 export type GqlSUserMutationBookingRequestOfferDeclineArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
     reason: Scalars['String']['input'];
+};
+
+export type GqlSUserMutationBookingRequestOfferInvoiceRequestArgs = {
+    bookingRequestOfferId: Scalars['ID']['input'];
 };
 
 export type GqlSUserMutationBookingRequestOfferParticipantAmendmentCancelArgs = {
@@ -6504,6 +6538,7 @@ export type GqlSResolversTypes = ResolversObject<{
     AdminBookingRequestOfferCriterion: GqlSAdminBookingRequestOfferCriterion;
     AdminBookingRequestOfferEconomics: ResolverTypeWrapper<GqlSAdminBookingRequestOfferEconomics>;
     AdminBookingRequestOfferHandover: GqlSAdminBookingRequestOfferHandover;
+    AdminBookingRequestOfferInvoiceKind: GqlSAdminBookingRequestOfferInvoiceKind;
     AdminBookingRequestOfferUpdate: GqlSAdminBookingRequestOfferUpdate;
     AdminBookingRequestSortField: GqlSAdminBookingRequestSortField;
     AdminBookingRequestUpdate: GqlSAdminBookingRequestUpdate;
@@ -8483,6 +8518,9 @@ export type GqlSAdminBookingRequestOfferResolvers<
     cookAccepted?: Resolver<Maybe<GqlSResolversTypes['Boolean']>, ParentType, ContextType>;
     cookDeclinationReason?: Resolver<Maybe<GqlSResolversTypes['String']>, ParentType, ContextType>;
     cookId?: Resolver<GqlSResolversTypes['ID'], ParentType, ContextType>;
+    cookInvoiceFileUpload?: Resolver<Maybe<GqlSResolversTypes['FileUpload']>, ParentType, ContextType>;
+    cookInvoiceFileUploadId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
+    cookInvoiceRequestedAt?: Resolver<Maybe<GqlSResolversTypes['DateTime']>, ParentType, ContextType>;
     cookPayoutBlockedReason?: Resolver<Maybe<GqlSResolversTypes['AdminCookPayoutBlockedReason']>, ParentType, ContextType>;
     cookPayoutReady?: Resolver<GqlSResolversTypes['Boolean'], ParentType, ContextType>;
     cookStatementFileUpload?: Resolver<Maybe<GqlSResolversTypes['FileUpload']>, ParentType, ContextType>;
@@ -8491,6 +8529,9 @@ export type GqlSAdminBookingRequestOfferResolvers<
     cookUnreadNotificationCount?: Resolver<GqlSResolversTypes['Int'], ParentType, ContextType>;
     costBreakdown?: Resolver<GqlSResolversTypes['CostBreakdown'], ParentType, ContextType>;
     createdAt?: Resolver<GqlSResolversTypes['DateTime'], ParentType, ContextType>;
+    customerInvoiceFileUpload?: Resolver<Maybe<GqlSResolversTypes['FileUpload']>, ParentType, ContextType>;
+    customerInvoiceFileUploadId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
+    customerInvoiceRequestedAt?: Resolver<Maybe<GqlSResolversTypes['DateTime']>, ParentType, ContextType>;
     customerReceiptFileUpload?: Resolver<Maybe<GqlSResolversTypes['FileUpload']>, ParentType, ContextType>;
     customerReceiptFileUploadId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
     customerTestimonial?: Resolver<Maybe<GqlSResolversTypes['AdminCustomerTestimonial']>, ParentType, ContextType>;
@@ -9188,6 +9229,12 @@ export type GqlSAdminMutationResolvers<
         ParentType,
         ContextType,
         RequireFields<GqlSAdminMutationBookingRequestOfferHandoverArgs, 'input'>
+    >;
+    bookingRequestOfferInvoiceFileUploadUpdate?: Resolver<
+        GqlSResolversTypes['MutationResult'],
+        ParentType,
+        ContextType,
+        RequireFields<GqlSAdminMutationBookingRequestOfferInvoiceFileUploadUpdateArgs, 'bookingRequestOfferId' | 'kind'>
     >;
     bookingRequestOfferPaymentDocumentsRegenerate?: Resolver<
         GqlSResolversTypes['MutationResult'],
@@ -11207,6 +11254,9 @@ export type GqlSCookBookingRequestOfferResolvers<
     cookAccepted?: Resolver<Maybe<GqlSResolversTypes['Boolean']>, ParentType, ContextType>;
     cookDeclinationReason?: Resolver<Maybe<GqlSResolversTypes['String']>, ParentType, ContextType>;
     cookId?: Resolver<GqlSResolversTypes['ID'], ParentType, ContextType>;
+    cookInvoiceFileUpload?: Resolver<Maybe<GqlSResolversTypes['FileUpload']>, ParentType, ContextType>;
+    cookInvoiceFileUploadId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
+    cookInvoiceRequestedAt?: Resolver<Maybe<GqlSResolversTypes['DateTime']>, ParentType, ContextType>;
     cookStatementFileUpload?: Resolver<Maybe<GqlSResolversTypes['FileUpload']>, ParentType, ContextType>;
     cookStatementFileUploadId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
     cookTestimonial?: Resolver<Maybe<GqlSResolversTypes['CookTestimonial']>, ParentType, ContextType>;
@@ -11611,6 +11661,12 @@ export type GqlSCookMutationResolvers<
         ParentType,
         ContextType,
         RequireFields<GqlSCookMutationBookingRequestOfferDeclineArgs, 'bookingRequestOfferId' | 'reason'>
+    >;
+    bookingRequestOfferInvoiceRequest?: Resolver<
+        GqlSResolversTypes['MutationResult'],
+        ParentType,
+        ContextType,
+        RequireFields<GqlSCookMutationBookingRequestOfferInvoiceRequestArgs, 'bookingRequestOfferId'>
     >;
     bookingRequestOfferParticipantAmendmentAccept?: Resolver<
         GqlSResolversTypes['MutationResult'],
@@ -12858,6 +12914,9 @@ export type GqlSUserBookingRequestOfferResolvers<
     cookTimeZone?: Resolver<GqlSResolversTypes['TimeZone'], ParentType, ContextType>;
     costBreakdown?: Resolver<GqlSResolversTypes['CostBreakdown'], ParentType, ContextType>;
     createdAt?: Resolver<GqlSResolversTypes['DateTime'], ParentType, ContextType>;
+    customerInvoiceFileUpload?: Resolver<Maybe<GqlSResolversTypes['FileUpload']>, ParentType, ContextType>;
+    customerInvoiceFileUploadId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
+    customerInvoiceRequestedAt?: Resolver<Maybe<GqlSResolversTypes['DateTime']>, ParentType, ContextType>;
     customerReceiptFileUpload?: Resolver<Maybe<GqlSResolversTypes['FileUpload']>, ParentType, ContextType>;
     customerReceiptFileUploadId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
     customerTestimonial?: Resolver<Maybe<GqlSResolversTypes['CustomerTestimonial']>, ParentType, ContextType>;
@@ -13113,6 +13172,12 @@ export type GqlSUserMutationResolvers<
         ParentType,
         ContextType,
         RequireFields<GqlSUserMutationBookingRequestOfferDeclineArgs, 'bookingRequestOfferId' | 'reason'>
+    >;
+    bookingRequestOfferInvoiceRequest?: Resolver<
+        GqlSResolversTypes['MutationResult'],
+        ParentType,
+        ContextType,
+        RequireFields<GqlSUserMutationBookingRequestOfferInvoiceRequestArgs, 'bookingRequestOfferId'>
     >;
     bookingRequestOfferParticipantAmendmentCancel?: Resolver<
         GqlSResolversTypes['MutationResult'],
@@ -13678,6 +13743,11 @@ export const GqlSAdminBookingRequestCookOfferStatSortFieldSchema: z.ZodType<
 export const GqlSAdminBookingRequestDateBasisSchema: z.ZodType<'createdAt' | 'dateTime', 'createdAt' | 'dateTime'> = z.enum([
     'createdAt',
     'dateTime',
+]);
+
+export const GqlSAdminBookingRequestOfferInvoiceKindSchema: z.ZodType<'COOK' | 'CUSTOMER', 'COOK' | 'CUSTOMER'> = z.enum([
+    'COOK',
+    'CUSTOMER',
 ]);
 
 export const GqlSAdminBookingRequestSortFieldSchema: z.ZodType<
@@ -14786,6 +14856,8 @@ export function GqlSAdminBookingRequestOfferCriterionSchema(): z.ZodType<GqlSAdm
     return z.object({
         cookIds: z.array(z.string()).nullish(),
         hasAdminChatReviewPending: z.boolean().nullish(),
+        hasInvoiceRequestPending: z.boolean().nullish(),
+        hasMissingInvoice: z.boolean().nullish(),
         paymentStatuses: z.array(GqlSBookingRequestOfferPaymentStatusSchema).nullish(),
         plannedPayoutDateTimeTo: z.date().nullish(),
         searchText: z.string().nullish(),
@@ -15339,6 +15411,7 @@ export function GqlSCookBookingRequestOfferFindManyCriterionSchema(): z.ZodObjec
 > {
     return z.object({
         bucket: GqlSCookBookingRequestOfferListBucketSchema.nullish(),
+        paid: z.boolean().nullish(),
     });
 }
 

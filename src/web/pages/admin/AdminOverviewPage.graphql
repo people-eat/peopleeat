@@ -1,6 +1,7 @@
 # Admin landing overview — action queues for cooks awaiting approval,
 # booking requests blocked for admin publication review, due cook payouts,
-# open support requests, and pending offer-chat reviews. See
+# open support requests, pending offer-chat reviews, pending invoice requests,
+# and paid offers still missing a peopleeat invoice PDF. See
 # docs/features/admin-shell.md and docs/features/admin-offer-chat-review.md.
 
 fragment AdminOverviewPageAdmin on Admin {
@@ -88,6 +89,57 @@ fragment AdminOverviewPageAdmin on Admin {
         }
     }
     pendingOfferChatReviewsCounts: bookingRequestOffersCounts(criteria: [$pendingOfferChatReviews])
+    pendingInvoiceRequests: bookingRequestOffers(criterion: $pendingInvoiceRequests) {
+        bookingRequestOfferId
+        bookingRequestId
+        cookInvoiceFileUploadId
+        customerInvoiceFileUploadId
+        cookInvoiceRequestedAt
+        customerInvoiceRequestedAt
+        cook {
+            cookId
+            user {
+                userId
+                firstName
+                lastName
+            }
+        }
+        bookingRequest {
+            bookingRequestId
+            occasion
+            customer {
+                userId
+                firstName
+                lastName
+            }
+        }
+    }
+    pendingInvoiceRequestsCounts: bookingRequestOffersCounts(criteria: [$pendingInvoiceRequests])
+    missingInvoices: bookingRequestOffers(criterion: $missingInvoices) {
+        bookingRequestOfferId
+        bookingRequestId
+        cookInvoiceFileUploadId
+        customerInvoiceFileUploadId
+        cook {
+            cookId
+            user {
+                userId
+                firstName
+                lastName
+            }
+        }
+        bookingRequest {
+            bookingRequestId
+            occasion
+            dateTime
+            customer {
+                userId
+                firstName
+                lastName
+            }
+        }
+    }
+    missingInvoicesCounts: bookingRequestOffersCounts(criteria: [$missingInvoices])
 }
 
 query AdminOverviewPage(
@@ -96,6 +148,8 @@ query AdminOverviewPage(
     $duePayoutOffers: AdminBookingRequestOfferCriterion!
     $openSupportRequests: AdminSupportRequestCriterion!
     $pendingOfferChatReviews: AdminBookingRequestOfferCriterion!
+    $pendingInvoiceRequests: AdminBookingRequestOfferCriterion!
+    $missingInvoices: AdminBookingRequestOfferCriterion!
 ) {
     currentSession {
         sessionId
@@ -115,6 +169,8 @@ subscription AdminOverviewPageUpdates(
     $duePayoutOffers: AdminBookingRequestOfferCriterion!
     $openSupportRequests: AdminSupportRequestCriterion!
     $pendingOfferChatReviews: AdminBookingRequestOfferCriterion!
+    $pendingInvoiceRequests: AdminBookingRequestOfferCriterion!
+    $missingInvoices: AdminBookingRequestOfferCriterion!
 ) {
     adminUpdates {
         ...AdminOverviewPageAdmin

@@ -109,16 +109,19 @@ take menu price, travel, and sticky platform fee **percentages** (cook / custome
 estimate, and customer total (including `totalWithoutDiscountsCentsCustomer` and, when already set, `totalCentsCustomer` with any gift/promo
 discount cents preserved) are always recalculated on write via `bookingRequestOfferPriceCalculate`. Create and edit-price show a live € fee
 preview (`AdminBookingRequestOfferFeePreview`) as the sole breakdown on those forms (edit-price also shows deltas vs the stored snapshot);
-they do not embed the collapsible cook/customer cost overview (that panel stays on the Costs tab cook view and on cook surfaces). Edit-price
-CTA (`.../edit-price`) lives on this tab’s footer only. On dual-accepted offers (`EMPTY` / `SETUP` / `PAYED`), menu/travel/fee-% edits use
-`bookingRequestOfferAmendmentCreate` (cook must accept) or `bookingRequestOfferAmendmentApply` (bypass cook approval). Both reuse amendment
-Stripe rules (`EMPTY` cancel and re-prepare, `SETUP` columns only, `PAYED` refund/top-up). UI: on save, a confirm dialog shows price/payment
-consequences and two explicit actions (**Propose to chef** / **Apply now (skip cook approval)**). No feature toggle. Same path applies from
-request edit for venue/participants. Blocked for `TRANSFERRED` / `PAYED_OUT_OF_SYSTEM` / `FAILED` and when preparations are locked (clear
-prep first). Pre-accept price edits still use `bookingRequestOfferUpdate`. Fee percents stay sticky on later cook price updates, customer
-accept, and amendments. Offer update writes admin-only timeline milestones when money, acceptance flags, or payment schedule fields change
-(`ADMIN_CHANGED_PRICE` / `ADMIN_ACCEPTANCE_UPDATED` / `ADMIN_PAYMENT_SCHEDULE_UPDATED` — visible in admin chat only). Request date/time
-edits emit the same `USER_DATE_UPDATED` / `USER_TIME_UPDATED` milestones as the customer path (and reset cook acceptance).
+they do not embed the collapsible cook/customer cost overview (that panel stays on the Costs tab cook view and on cook surfaces). On paid
+offers the tab also has courtesy receipt/statement regenerate plus **manual peopleeat invoice PDF upload** (guest and cook). When a cook or
+guest has requested a still-missing invoice, that notice shows on the matching card; those items appear first on `/admin`. Paid offers that
+still lack a cook or guest PDF without a request sit in a second **Missing invoices** queue so ops can work through historical bookings.
+Edit-price CTA (`.../edit-price`) lives on this tab’s footer only. On dual-accepted offers (`EMPTY` / `SETUP` / `PAYED`), menu/travel/fee-%
+edits use `bookingRequestOfferAmendmentCreate` (cook must accept) or `bookingRequestOfferAmendmentApply` (bypass cook approval). Both reuse
+amendment Stripe rules (`EMPTY` cancel and re-prepare, `SETUP` columns only, `PAYED` refund/top-up). UI: on save, a confirm dialog shows
+price/payment consequences and two explicit actions (**Propose to chef** / **Apply now (skip cook approval)**). No feature toggle. Same path
+applies from request edit for venue/participants. Blocked for `TRANSFERRED` / `PAYED_OUT_OF_SYSTEM` / `FAILED` and when preparations are
+locked (clear prep first). Pre-accept price edits still use `bookingRequestOfferUpdate`. Fee percents stay sticky on later cook price
+updates, customer accept, and amendments. Offer update writes admin-only timeline milestones when money, acceptance flags, or payment
+schedule fields change (`ADMIN_CHANGED_PRICE` / `ADMIN_ACCEPTANCE_UPDATED` / `ADMIN_PAYMENT_SCHEDULE_UPDATED` — visible in admin chat only).
+Request date/time edits emit the same `USER_DATE_UPDATED` / `USER_TIME_UPDATED` milestones as the customer path (and reset cook acceptance).
 
 **Menu** holds only configured / suggested menus (`OfferMenuConfigured` or `CookMenuCard` grid to `/admin/menus/$menuId`) — no cook/customer
 header. When a customer has frozen a configured menu, admins can open `.../edit-configured-menu` to replace title, description, and

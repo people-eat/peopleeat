@@ -111,7 +111,11 @@ Only statuses that exist in peopleeat’s derived booking enums are mapped.
 - Offer menu picker (`CookMenuSelectPanel`) incomplete inventory menus → separate grid below selectable menus; labeled `StatusBadge`
   (`warning`); Select button disabled
 - Finances page + admin cook finances Stripe / approval states → `StatusAlert` (`info` / `warning` / `success`), tones and copy from
-  `src/shared/cookStripe.ts` (audience `cook` / `admin`)
+  `src/shared/cookStripe.ts` (audience `cook` / `admin`). Cooks do not see a success `StatusAlert` when Connect is complete: a green
+  `BadgeCheckIcon` with a tooltip sits on the payout-account banner instead. The cook onboarding CTA is that branded banner
+  (`CookStripeBanner`), not a status alert. When complete, the banner’s primary action is **See traffic** (Stripe ledger in a dialog with a
+  sticky Express-dashboard footer). The booking-request-pool info banner is the first block on the page (same placement as travel). Paid
+  events (invoices / payouts) are the main table below the alerts, not the Stripe movement list.
 - Booking request / offer lifecycle → `BookingStatusPill` (customer, cook, admin list/detail/cards)
 - Offer Call tab schedule section + cook `/profile/calls` appointment rows → labeled `StatusBadge` (pending warning/info, confirmed success,
   declined/canceled error), from `src/shared/cookCallSlotBookingStatus.ts` — warning only for the party that has to respond

@@ -1122,7 +1122,16 @@
     "paymentDocument": {
         "regeneratePdf": "Pdf opnieuw maken",
         "generatePdf": "Pdf maken",
-        "generating": "Maken…"
+        "generating": "Maken…",
+        "uploadPdf": "Pdf uploaden",
+        "replacePdf": "Pdf vervangen",
+        "uploading": "Uploaden…",
+        "pending": "Nog niet beschikbaar.",
+        "requestInvoice": "Factuur aanvragen",
+        "requestingInvoice": "Aanvragen…",
+        "invoiceRequested": "Aangevraagd. We uploaden hem hier.",
+        "invoiceRequestFailed": "De factuur kon niet worden aangevraagd.",
+        "downloadInvoice": "Factuur downloaden"
     },
     "testimonial": {
         "starsOutOf5": "{average} van de 5 sterren",

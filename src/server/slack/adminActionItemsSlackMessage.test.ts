@@ -10,6 +10,8 @@ function emptySnapshot(): AdminActionItemsSnapshot {
         duePayoutOffers: { count: 0, items: [] },
         openSupportRequests: { count: 0, items: [] },
         pendingOfferChatReviews: { count: 0, items: [] },
+        pendingInvoiceRequests: { count: 0, items: [] },
+        missingInvoices: { count: 0, items: [] },
     };
 }
 

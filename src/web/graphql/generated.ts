@@ -899,6 +899,9 @@ export interface GqlCAdminBookingRequestOffer {
     cookAccepted?: Maybe<Scalars['Boolean']['output']>;
     cookDeclinationReason?: Maybe<Scalars['String']['output']>;
     cookId: Scalars['ID']['output'];
+    cookInvoiceFileUpload?: Maybe<GqlCFileUpload>;
+    cookInvoiceFileUploadId?: Maybe<Scalars['ID']['output']>;
+    cookInvoiceRequestedAt?: Maybe<Scalars['DateTime']['output']>;
     cookPayoutBlockedReason?: Maybe<GqlCAdminCookPayoutBlockedReason>;
     cookPayoutReady: Scalars['Boolean']['output'];
     cookStatementFileUpload?: Maybe<GqlCFileUpload>;
@@ -907,6 +910,9 @@ export interface GqlCAdminBookingRequestOffer {
     cookUnreadNotificationCount: Scalars['Int']['output'];
     costBreakdown: GqlCCostBreakdown;
     createdAt: Scalars['DateTime']['output'];
+    customerInvoiceFileUpload?: Maybe<GqlCFileUpload>;
+    customerInvoiceFileUploadId?: Maybe<Scalars['ID']['output']>;
+    customerInvoiceRequestedAt?: Maybe<Scalars['DateTime']['output']>;
     customerReceiptFileUpload?: Maybe<GqlCFileUpload>;
     customerReceiptFileUploadId?: Maybe<Scalars['ID']['output']>;
     customerTestimonial?: Maybe<GqlCAdminCustomerTestimonial>;
@@ -979,6 +985,8 @@ export type GqlCAdminBookingRequestOfferCreate = {
 export type GqlCAdminBookingRequestOfferCriterion = {
     cookIds?: InputMaybe<Array<Scalars['ID']['input']>>;
     hasAdminChatReviewPending?: InputMaybe<Scalars['Boolean']['input']>;
+    hasInvoiceRequestPending?: InputMaybe<Scalars['Boolean']['input']>;
+    hasMissingInvoice?: InputMaybe<Scalars['Boolean']['input']>;
     paymentStatuses?: InputMaybe<Array<GqlCBookingRequestOfferPaymentStatus>>;
     plannedPayoutDateTimeTo?: InputMaybe<Scalars['DateTime']['input']>;
     searchText?: InputMaybe<Scalars['String']['input']>;
@@ -1013,6 +1021,8 @@ export type GqlCAdminBookingRequestOfferHandover = {
     travelDistanceKm?: InputMaybe<Scalars['Float']['input']>;
     travelExpensesCents?: InputMaybe<Scalars['Int']['input']>;
 };
+
+export type GqlCAdminBookingRequestOfferInvoiceKind = 'COOK' | 'CUSTOMER';
 
 export type GqlCAdminBookingRequestOfferUpdate = {
     cookAccepted?: InputMaybe<Scalars['Boolean']['input']>;
@@ -1640,6 +1650,7 @@ export interface GqlCAdminMutation {
     bookingRequestOfferConfiguredMenuUpdate: GqlCMutationResult;
     bookingRequestOfferCreate: GqlCMutationResult;
     bookingRequestOfferHandover: GqlCMutationResult;
+    bookingRequestOfferInvoiceFileUploadUpdate: GqlCMutationResult;
     bookingRequestOfferPaymentDocumentsRegenerate: GqlCMutationResult;
     bookingRequestOfferPayoutAlreadyTookPlaceCheck: GqlCMutationResult;
     bookingRequestOfferPayoutMarkOutOfSystem: GqlCMutationResult;
@@ -1817,6 +1828,12 @@ export type GqlCAdminMutationBookingRequestOfferCreateArgs = {
 
 export type GqlCAdminMutationBookingRequestOfferHandoverArgs = {
     input: GqlCAdminBookingRequestOfferHandover;
+};
+
+export type GqlCAdminMutationBookingRequestOfferInvoiceFileUploadUpdateArgs = {
+    bookingRequestOfferId: Scalars['ID']['input'];
+    fileUploadId?: InputMaybe<Scalars['ID']['input']>;
+    kind: GqlCAdminBookingRequestOfferInvoiceKind;
 };
 
 export type GqlCAdminMutationBookingRequestOfferPaymentDocumentsRegenerateArgs = {
@@ -3942,6 +3959,9 @@ export interface GqlCCookBookingRequestOffer {
     cookAccepted?: Maybe<Scalars['Boolean']['output']>;
     cookDeclinationReason?: Maybe<Scalars['String']['output']>;
     cookId: Scalars['ID']['output'];
+    cookInvoiceFileUpload?: Maybe<GqlCFileUpload>;
+    cookInvoiceFileUploadId?: Maybe<Scalars['ID']['output']>;
+    cookInvoiceRequestedAt?: Maybe<Scalars['DateTime']['output']>;
     cookStatementFileUpload?: Maybe<GqlCFileUpload>;
     cookStatementFileUploadId?: Maybe<Scalars['ID']['output']>;
     cookTestimonial?: Maybe<GqlCCookTestimonial>;
@@ -4008,6 +4028,7 @@ export interface GqlCCookBookingRequestOfferContext {
 
 export type GqlCCookBookingRequestOfferFindManyCriterion = {
     bucket?: InputMaybe<GqlCCookBookingRequestOfferListBucket>;
+    paid?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type GqlCCookBookingRequestOfferListBucket = 'ACTIVE' | 'ARCHIVED' | 'COMPLETED';
@@ -4299,6 +4320,7 @@ export interface GqlCCookMutation {
     bookingRequestOfferCookStatementRegenerate: GqlCMutationResult;
     bookingRequestOfferCreate: GqlCMutationResult;
     bookingRequestOfferDecline: GqlCMutationResult;
+    bookingRequestOfferInvoiceRequest: GqlCMutationResult;
     bookingRequestOfferParticipantAmendmentAccept: GqlCMutationResult;
     bookingRequestOfferParticipantAmendmentDecline: GqlCMutationResult;
     bookingRequestOfferPreparationsComplete: GqlCMutationResult;
@@ -4414,6 +4436,10 @@ export type GqlCCookMutationBookingRequestOfferCreateArgs = {
 export type GqlCCookMutationBookingRequestOfferDeclineArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
     reason: Scalars['String']['input'];
+};
+
+export type GqlCCookMutationBookingRequestOfferInvoiceRequestArgs = {
+    bookingRequestOfferId: Scalars['ID']['input'];
 };
 
 export type GqlCCookMutationBookingRequestOfferParticipantAmendmentAcceptArgs = {
@@ -5764,6 +5790,9 @@ export interface GqlCUserBookingRequestOffer {
     cookTimeZone: Scalars['TimeZone']['output'];
     costBreakdown: GqlCCostBreakdown;
     createdAt: Scalars['DateTime']['output'];
+    customerInvoiceFileUpload?: Maybe<GqlCFileUpload>;
+    customerInvoiceFileUploadId?: Maybe<Scalars['ID']['output']>;
+    customerInvoiceRequestedAt?: Maybe<Scalars['DateTime']['output']>;
     customerReceiptFileUpload?: Maybe<GqlCFileUpload>;
     customerReceiptFileUploadId?: Maybe<Scalars['ID']['output']>;
     customerTestimonial?: Maybe<GqlCCustomerTestimonial>;
@@ -5910,6 +5939,7 @@ export interface GqlCUserMutation {
     bookingRequestOfferConfiguredMenuCreate: GqlCMutationResult;
     bookingRequestOfferCustomerReceiptRegenerate: GqlCMutationResult;
     bookingRequestOfferDecline: GqlCMutationResult;
+    bookingRequestOfferInvoiceRequest: GqlCMutationResult;
     bookingRequestOfferParticipantAmendmentCancel: GqlCMutationResult;
     bookingRequestOfferParticipantAmendmentCreate: GqlCMutationResult;
     bookingRequestOfferPaymentStatusUpdate: GqlCMutationResult;
@@ -6051,6 +6081,10 @@ export type GqlCUserMutationBookingRequestOfferCustomerReceiptRegenerateArgs = {
 export type GqlCUserMutationBookingRequestOfferDeclineArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
     reason: Scalars['String']['input'];
+};
+
+export type GqlCUserMutationBookingRequestOfferInvoiceRequestArgs = {
+    bookingRequestOfferId: Scalars['ID']['input'];
 };
 
 export type GqlCUserMutationBookingRequestOfferParticipantAmendmentCancelArgs = {
@@ -11882,6 +11916,8 @@ export type GqlCAdminBookingRequestOfferPageOfferFragment = {
     paymentDateTime: string | null;
     plannedPayoutDateTime: string | null;
     payoutDateTime: string | null;
+    cookInvoiceRequestedAt: string | null;
+    customerInvoiceRequestedAt: string | null;
     cookPayoutReady: boolean;
     cookPayoutBlockedReason: Schema.GqlCAdminCookPayoutBlockedReason | null;
     stripePaymentIntentUrl: string | null;
@@ -11892,6 +11928,8 @@ export type GqlCAdminBookingRequestOfferPageOfferFragment = {
     createdAt: string;
     customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
     cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+    cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+    customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
     participantAmendment: {
         requestedAt: string;
         claimedAt: string | null;
@@ -12140,6 +12178,8 @@ export type GqlCAdminBookingRequestOfferPageQuery = {
                     paymentDateTime: string | null;
                     plannedPayoutDateTime: string | null;
                     payoutDateTime: string | null;
+                    cookInvoiceRequestedAt: string | null;
+                    customerInvoiceRequestedAt: string | null;
                     cookPayoutReady: boolean;
                     cookPayoutBlockedReason: Schema.GqlCAdminCookPayoutBlockedReason | null;
                     stripePaymentIntentUrl: string | null;
@@ -12150,6 +12190,8 @@ export type GqlCAdminBookingRequestOfferPageQuery = {
                     createdAt: string;
                     customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+                    cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+                    customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     participantAmendment: {
                         requestedAt: string;
                         claimedAt: string | null;
@@ -12397,6 +12439,8 @@ export type GqlCAdminBookingRequestOfferPageUpdatesSubscription = {
             paymentDateTime: string | null;
             plannedPayoutDateTime: string | null;
             payoutDateTime: string | null;
+            cookInvoiceRequestedAt: string | null;
+            customerInvoiceRequestedAt: string | null;
             cookPayoutReady: boolean;
             cookPayoutBlockedReason: Schema.GqlCAdminCookPayoutBlockedReason | null;
             stripePaymentIntentUrl: string | null;
@@ -12407,6 +12451,8 @@ export type GqlCAdminBookingRequestOfferPageUpdatesSubscription = {
             createdAt: string;
             customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+            cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+            customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             participantAmendment: {
                 requestedAt: string;
                 claimedAt: string | null;
@@ -12673,6 +12719,16 @@ export type GqlCAdminBookingRequestOfferPaymentDocumentsRegenerateMutationVariab
 
 export type GqlCAdminBookingRequestOfferPaymentDocumentsRegenerateMutation = {
     admin: { bookingRequestOfferPaymentDocumentsRegenerate: { success: boolean; referenceId: string | null } };
+};
+
+export type GqlCAdminBookingRequestOfferInvoiceFileUploadUpdateMutationVariables = Exact<{
+    bookingRequestOfferId: string;
+    kind: Schema.GqlCAdminBookingRequestOfferInvoiceKind;
+    fileUploadId?: string | null | undefined;
+}>;
+
+export type GqlCAdminBookingRequestOfferInvoiceFileUploadUpdateMutation = {
+    admin: { bookingRequestOfferInvoiceFileUploadUpdate: { success: boolean; referenceId: string | null } };
 };
 
 export type GqlCAdminBookingRequestOfferPayoutReleaseMutationVariables = Exact<{
@@ -16617,6 +16673,8 @@ export type GqlCAdminOverviewPageAdminFragment = {
     duePayoutOffersCounts: Array<number>;
     openSupportRequestsCounts: Array<number>;
     pendingOfferChatReviewsCounts: Array<number>;
+    pendingInvoiceRequestsCounts: Array<number>;
+    missingInvoicesCounts: Array<number>;
     pendingCooks: Array<{ userId: string; firstName: string; lastName: string; emailAddress: string | null; createdAt: string }>;
     blockedBookingRequests: Array<{
         bookingRequestId: string;
@@ -16652,6 +16710,29 @@ export type GqlCAdminOverviewPageAdminFragment = {
         cook: { cookId: string; user: { userId: string; firstName: string; lastName: string } };
         bookingRequest: { bookingRequestId: string; occasion: string; customer: { userId: string; firstName: string; lastName: string } };
     }>;
+    pendingInvoiceRequests: Array<{
+        bookingRequestOfferId: string;
+        bookingRequestId: string;
+        cookInvoiceFileUploadId: string | null;
+        customerInvoiceFileUploadId: string | null;
+        cookInvoiceRequestedAt: string | null;
+        customerInvoiceRequestedAt: string | null;
+        cook: { cookId: string; user: { userId: string; firstName: string; lastName: string } };
+        bookingRequest: { bookingRequestId: string; occasion: string; customer: { userId: string; firstName: string; lastName: string } };
+    }>;
+    missingInvoices: Array<{
+        bookingRequestOfferId: string;
+        bookingRequestId: string;
+        cookInvoiceFileUploadId: string | null;
+        customerInvoiceFileUploadId: string | null;
+        cook: { cookId: string; user: { userId: string; firstName: string; lastName: string } };
+        bookingRequest: {
+            bookingRequestId: string;
+            occasion: string;
+            dateTime: string;
+            customer: { userId: string; firstName: string; lastName: string };
+        };
+    }>;
 };
 
 export type GqlCAdminOverviewPageQueryVariables = Exact<{
@@ -16660,6 +16741,8 @@ export type GqlCAdminOverviewPageQueryVariables = Exact<{
     duePayoutOffers: Schema.GqlCAdminBookingRequestOfferCriterion;
     openSupportRequests: Schema.GqlCAdminSupportRequestCriterion;
     pendingOfferChatReviews: Schema.GqlCAdminBookingRequestOfferCriterion;
+    pendingInvoiceRequests: Schema.GqlCAdminBookingRequestOfferCriterion;
+    missingInvoices: Schema.GqlCAdminBookingRequestOfferCriterion;
 }>;
 
 export type GqlCAdminOverviewPageQuery = {
@@ -16675,6 +16758,8 @@ export type GqlCAdminOverviewPageQuery = {
                 duePayoutOffersCounts: Array<number>;
                 openSupportRequestsCounts: Array<number>;
                 pendingOfferChatReviewsCounts: Array<number>;
+                pendingInvoiceRequestsCounts: Array<number>;
+                missingInvoicesCounts: Array<number>;
                 pendingCooks: Array<{
                     userId: string;
                     firstName: string;
@@ -16720,6 +16805,33 @@ export type GqlCAdminOverviewPageQuery = {
                         customer: { userId: string; firstName: string; lastName: string };
                     };
                 }>;
+                pendingInvoiceRequests: Array<{
+                    bookingRequestOfferId: string;
+                    bookingRequestId: string;
+                    cookInvoiceFileUploadId: string | null;
+                    customerInvoiceFileUploadId: string | null;
+                    cookInvoiceRequestedAt: string | null;
+                    customerInvoiceRequestedAt: string | null;
+                    cook: { cookId: string; user: { userId: string; firstName: string; lastName: string } };
+                    bookingRequest: {
+                        bookingRequestId: string;
+                        occasion: string;
+                        customer: { userId: string; firstName: string; lastName: string };
+                    };
+                }>;
+                missingInvoices: Array<{
+                    bookingRequestOfferId: string;
+                    bookingRequestId: string;
+                    cookInvoiceFileUploadId: string | null;
+                    customerInvoiceFileUploadId: string | null;
+                    cook: { cookId: string; user: { userId: string; firstName: string; lastName: string } };
+                    bookingRequest: {
+                        bookingRequestId: string;
+                        occasion: string;
+                        dateTime: string;
+                        customer: { userId: string; firstName: string; lastName: string };
+                    };
+                }>;
             } | null;
         } | null;
     };
@@ -16731,6 +16843,8 @@ export type GqlCAdminOverviewPageUpdatesSubscriptionVariables = Exact<{
     duePayoutOffers: Schema.GqlCAdminBookingRequestOfferCriterion;
     openSupportRequests: Schema.GqlCAdminSupportRequestCriterion;
     pendingOfferChatReviews: Schema.GqlCAdminBookingRequestOfferCriterion;
+    pendingInvoiceRequests: Schema.GqlCAdminBookingRequestOfferCriterion;
+    missingInvoices: Schema.GqlCAdminBookingRequestOfferCriterion;
 }>;
 
 export type GqlCAdminOverviewPageUpdatesSubscription = {
@@ -16741,6 +16855,8 @@ export type GqlCAdminOverviewPageUpdatesSubscription = {
         duePayoutOffersCounts: Array<number>;
         openSupportRequestsCounts: Array<number>;
         pendingOfferChatReviewsCounts: Array<number>;
+        pendingInvoiceRequestsCounts: Array<number>;
+        missingInvoicesCounts: Array<number>;
         pendingCooks: Array<{ userId: string; firstName: string; lastName: string; emailAddress: string | null; createdAt: string }>;
         blockedBookingRequests: Array<{
             bookingRequestId: string;
@@ -16777,6 +16893,33 @@ export type GqlCAdminOverviewPageUpdatesSubscription = {
             bookingRequest: {
                 bookingRequestId: string;
                 occasion: string;
+                customer: { userId: string; firstName: string; lastName: string };
+            };
+        }>;
+        pendingInvoiceRequests: Array<{
+            bookingRequestOfferId: string;
+            bookingRequestId: string;
+            cookInvoiceFileUploadId: string | null;
+            customerInvoiceFileUploadId: string | null;
+            cookInvoiceRequestedAt: string | null;
+            customerInvoiceRequestedAt: string | null;
+            cook: { cookId: string; user: { userId: string; firstName: string; lastName: string } };
+            bookingRequest: {
+                bookingRequestId: string;
+                occasion: string;
+                customer: { userId: string; firstName: string; lastName: string };
+            };
+        }>;
+        missingInvoices: Array<{
+            bookingRequestOfferId: string;
+            bookingRequestId: string;
+            cookInvoiceFileUploadId: string | null;
+            customerInvoiceFileUploadId: string | null;
+            cook: { cookId: string; user: { userId: string; firstName: string; lastName: string } };
+            bookingRequest: {
+                bookingRequestId: string;
+                occasion: string;
+                dateTime: string;
                 customer: { userId: string; firstName: string; lastName: string };
             };
         }>;
@@ -19845,6 +19988,17 @@ export type GqlCProfileCookBookingRequestOfferPageUserFragment = {
         cookId: string;
         callSchedulingEnabled: boolean;
         callDurationMinutes: number;
+        invoiceAddress: {
+            companyName: string | null;
+            firstName: string;
+            lastName: string;
+            country: string;
+            city: string;
+            postalCode: string;
+            line1: string;
+            line2: string;
+        } | null;
+        exactTravelOriginAddress: { addressLine1: string; addressLine2: string; city: string; postCode: string; country: string } | null;
         meals: Array<{ mealId: string; title: string; description: string; imageUrl: string | null }>;
         menus: Array<{ menuId: string; title: string; description: string; courses: Array<{ courseId: string }> }>;
         bookingRequestOffer: {
@@ -19861,12 +20015,14 @@ export type GqlCProfileCookBookingRequestOfferPageUserFragment = {
             totalWithoutDiscountsCentsCustomer: number;
             payoutCentsCook: number;
             paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+            cookInvoiceRequestedAt: string | null;
             priceAutoAdjustReason: Schema.GqlCBookingRequestOfferPriceAutoAdjustReason | null;
             addonPriceCents: number;
             testimonialMissing: boolean;
             preparationsCompletedAt: string | null;
             canCompletePreparations: boolean;
             cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+            cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             configuredMenu: {
                 title: string;
                 description: string;
@@ -20047,6 +20203,23 @@ export type GqlCProfileCookBookingRequestOfferPageQuery = {
                 cookId: string;
                 callSchedulingEnabled: boolean;
                 callDurationMinutes: number;
+                invoiceAddress: {
+                    companyName: string | null;
+                    firstName: string;
+                    lastName: string;
+                    country: string;
+                    city: string;
+                    postalCode: string;
+                    line1: string;
+                    line2: string;
+                } | null;
+                exactTravelOriginAddress: {
+                    addressLine1: string;
+                    addressLine2: string;
+                    city: string;
+                    postCode: string;
+                    country: string;
+                } | null;
                 meals: Array<{ mealId: string; title: string; description: string; imageUrl: string | null }>;
                 menus: Array<{ menuId: string; title: string; description: string; courses: Array<{ courseId: string }> }>;
                 bookingRequestOffer: {
@@ -20063,12 +20236,14 @@ export type GqlCProfileCookBookingRequestOfferPageQuery = {
                     totalWithoutDiscountsCentsCustomer: number;
                     payoutCentsCook: number;
                     paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+                    cookInvoiceRequestedAt: string | null;
                     priceAutoAdjustReason: Schema.GqlCBookingRequestOfferPriceAutoAdjustReason | null;
                     addonPriceCents: number;
                     testimonialMissing: boolean;
                     preparationsCompletedAt: string | null;
                     canCompletePreparations: boolean;
                     cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+                    cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     configuredMenu: {
                         title: string;
                         description: string;
@@ -20260,6 +20435,23 @@ export type GqlCProfileCookBookingRequestOfferPageUpdatesSubscription = {
             cookId: string;
             callSchedulingEnabled: boolean;
             callDurationMinutes: number;
+            invoiceAddress: {
+                companyName: string | null;
+                firstName: string;
+                lastName: string;
+                country: string;
+                city: string;
+                postalCode: string;
+                line1: string;
+                line2: string;
+            } | null;
+            exactTravelOriginAddress: {
+                addressLine1: string;
+                addressLine2: string;
+                city: string;
+                postCode: string;
+                country: string;
+            } | null;
             meals: Array<{ mealId: string; title: string; description: string; imageUrl: string | null }>;
             menus: Array<{ menuId: string; title: string; description: string; courses: Array<{ courseId: string }> }>;
             bookingRequestOffer: {
@@ -20276,12 +20468,14 @@ export type GqlCProfileCookBookingRequestOfferPageUpdatesSubscription = {
                 totalWithoutDiscountsCentsCustomer: number;
                 payoutCentsCook: number;
                 paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+                cookInvoiceRequestedAt: string | null;
                 priceAutoAdjustReason: Schema.GqlCBookingRequestOfferPriceAutoAdjustReason | null;
                 addonPriceCents: number;
                 testimonialMissing: boolean;
                 preparationsCompletedAt: string | null;
                 canCompletePreparations: boolean;
                 cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+                cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 configuredMenu: {
                     title: string;
                     description: string;
@@ -20464,6 +20658,14 @@ export type GqlCProfileCookBookingRequestOfferCookStatementRegenerateMutationVar
 
 export type GqlCProfileCookBookingRequestOfferCookStatementRegenerateMutation = {
     user: { cook: { bookingRequestOfferCookStatementRegenerate: { success: boolean; referenceId: string | null } } };
+};
+
+export type GqlCProfileCookBookingRequestOfferInvoiceRequestMutationVariables = Exact<{
+    bookingRequestOfferId: string;
+}>;
+
+export type GqlCProfileCookBookingRequestOfferInvoiceRequestMutation = {
+    user: { cook: { bookingRequestOfferInvoiceRequest: { success: boolean; referenceId: string | null } } };
 };
 
 export type GqlCProfileCookBookingRequestOfferAcceptMutationVariables = Exact<{
@@ -21837,6 +22039,16 @@ export type GqlCProfileFinancesTravelOriginFragment = {
     country: string;
 };
 
+export type GqlCProfileFinancesPaidOfferFragment = {
+    bookingRequestOfferId: string;
+    paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+    payoutCentsCook: number;
+    payoutDateTime: string | null;
+    cookInvoiceRequestedAt: string | null;
+    cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+    bookingRequest: { occasion: string; dateTime: string; exactEventAddress: { city: string }; user: { display: string } };
+};
+
 export type GqlCProfileFinancesCookFragment = {
     cookId: string;
     isApprovedByAdmin: boolean;
@@ -21860,6 +22072,15 @@ export type GqlCProfileFinancesCookFragment = {
         line1: string;
         line2: string;
     } | null;
+    bookingRequestOffers: Array<{
+        bookingRequestOfferId: string;
+        paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+        payoutCentsCook: number;
+        payoutDateTime: string | null;
+        cookInvoiceRequestedAt: string | null;
+        cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+        bookingRequest: { occasion: string; dateTime: string; exactEventAddress: { city: string }; user: { display: string } };
+    }>;
 };
 
 export type GqlCProfileFinancesStripeAccountDetailsFragment = {
@@ -21913,6 +22134,15 @@ export type GqlCProfileFinancesUserFragment = {
             line1: string;
             line2: string;
         } | null;
+        bookingRequestOffers: Array<{
+            bookingRequestOfferId: string;
+            paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+            payoutCentsCook: number;
+            payoutDateTime: string | null;
+            cookInvoiceRequestedAt: string | null;
+            cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+            bookingRequest: { occasion: string; dateTime: string; exactEventAddress: { city: string }; user: { display: string } };
+        }>;
     } | null;
 };
 
@@ -21970,6 +22200,15 @@ export type GqlCProfileCookFinancesPageQuery = {
                     line1: string;
                     line2: string;
                 } | null;
+                bookingRequestOffers: Array<{
+                    bookingRequestOfferId: string;
+                    paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+                    payoutCentsCook: number;
+                    payoutDateTime: string | null;
+                    cookInvoiceRequestedAt: string | null;
+                    cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+                    bookingRequest: { occasion: string; dateTime: string; exactEventAddress: { city: string }; user: { display: string } };
+                }>;
             } | null;
         } | null;
     };
@@ -22038,6 +22277,15 @@ export type GqlCProfileCookFinancesPageUpdatesSubscription = {
                 line1: string;
                 line2: string;
             } | null;
+            bookingRequestOffers: Array<{
+                bookingRequestOfferId: string;
+                paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+                payoutCentsCook: number;
+                payoutDateTime: string | null;
+                cookInvoiceRequestedAt: string | null;
+                cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+                bookingRequest: { occasion: string; dateTime: string; exactEventAddress: { city: string }; user: { display: string } };
+            }>;
         } | null;
     };
 };
@@ -22093,6 +22341,14 @@ export type GqlCProfileCookFinancesInvoiceAddressUpdateMutationVariables = Exact
 
 export type GqlCProfileCookFinancesInvoiceAddressUpdateMutation = {
     user: { cook: { update: { success: boolean; referenceId: string | null } } };
+};
+
+export type GqlCProfileCookFinancesInvoiceRequestMutationVariables = Exact<{
+    bookingRequestOfferId: string;
+}>;
+
+export type GqlCProfileCookFinancesInvoiceRequestMutation = {
+    user: { cook: { bookingRequestOfferInvoiceRequest: { success: boolean; referenceId: string | null } } };
 };
 
 export type GqlCProfileCookInviteInviteeFragment = {
@@ -23344,6 +23600,7 @@ export type GqlCProfileCustomerBookingRequestOfferPageUserFragment = {
             testimonialMissing: boolean;
             addonPriceCents: number;
             paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+            customerInvoiceRequestedAt: string | null;
             plannedPaymentPullDateTime: string | null;
             preparationsCompletedAt: string | null;
             canRequestParticipantAmendment: boolean;
@@ -23438,6 +23695,7 @@ export type GqlCProfileCustomerBookingRequestOfferPageUserFragment = {
                 totalPerPerson: { title: string; amountCents: number } | null;
             };
             customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+            customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             payment: { clientSecret: string; publishableKey: string; type: Schema.GqlCBookingRequestOfferPaymentDataType } | null;
             participantAmendment: {
                 requestedAt: string;
@@ -23548,6 +23806,7 @@ export type GqlCProfileCustomerBookingRequestOfferPageQuery = {
                     testimonialMissing: boolean;
                     addonPriceCents: number;
                     paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+                    customerInvoiceRequestedAt: string | null;
                     plannedPaymentPullDateTime: string | null;
                     preparationsCompletedAt: string | null;
                     canRequestParticipantAmendment: boolean;
@@ -23642,6 +23901,7 @@ export type GqlCProfileCustomerBookingRequestOfferPageQuery = {
                         totalPerPerson: { title: string; amountCents: number } | null;
                     };
                     customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+                    customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     payment: { clientSecret: string; publishableKey: string; type: Schema.GqlCBookingRequestOfferPaymentDataType } | null;
                     participantAmendment: {
                         requestedAt: string;
@@ -23763,6 +24023,7 @@ export type GqlCProfileCustomerBookingRequestOfferPageUpdatesSubscription = {
                 testimonialMissing: boolean;
                 addonPriceCents: number;
                 paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+                customerInvoiceRequestedAt: string | null;
                 plannedPaymentPullDateTime: string | null;
                 preparationsCompletedAt: string | null;
                 canRequestParticipantAmendment: boolean;
@@ -23857,6 +24118,7 @@ export type GqlCProfileCustomerBookingRequestOfferPageUpdatesSubscription = {
                     totalPerPerson: { title: string; amountCents: number } | null;
                 };
                 customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+                customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 payment: { clientSecret: string; publishableKey: string; type: Schema.GqlCBookingRequestOfferPaymentDataType } | null;
                 participantAmendment: {
                     requestedAt: string;
@@ -23926,6 +24188,14 @@ export type GqlCProfileCustomerBookingRequestOfferCustomerReceiptRegenerateMutat
 
 export type GqlCProfileCustomerBookingRequestOfferCustomerReceiptRegenerateMutation = {
     user: { bookingRequestOfferCustomerReceiptRegenerate: { success: boolean; referenceId: string | null } };
+};
+
+export type GqlCProfileCustomerBookingRequestOfferInvoiceRequestMutationVariables = Exact<{
+    bookingRequestOfferId: string;
+}>;
+
+export type GqlCProfileCustomerBookingRequestOfferInvoiceRequestMutation = {
+    user: { bookingRequestOfferInvoiceRequest: { success: boolean; referenceId: string | null } };
 };
 
 export type GqlCProfileCustomerBookingRequestOfferAddonSelectionUpdateMutationVariables = Exact<{
@@ -30005,6 +30275,32 @@ export const AdminBookingRequestOfferPageOfferFragmentDoc = {
                             ],
                         },
                     },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                            ],
+                        },
+                    },
+                    { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'cookPayoutReady' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'cookPayoutBlockedReason' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'stripePaymentIntentUrl' } },
@@ -32681,6 +32977,171 @@ export const AdminOverviewPageAdminFragmentDoc = {
                             },
                         ],
                     },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'pendingInvoiceRequests' },
+                        name: { kind: 'Name', value: 'bookingRequestOffers' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criterion' },
+                                value: { kind: 'Variable', name: { kind: 'Name', value: 'pendingInvoiceRequests' } },
+                            },
+                        ],
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceFileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceFileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'cook' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'cookId' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'user' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'bookingRequest' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customer' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'pendingInvoiceRequestsCounts' },
+                        name: { kind: 'Name', value: 'bookingRequestOffersCounts' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criteria' },
+                                value: {
+                                    kind: 'ListValue',
+                                    values: [{ kind: 'Variable', name: { kind: 'Name', value: 'pendingInvoiceRequests' } }],
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'missingInvoices' },
+                        name: { kind: 'Name', value: 'bookingRequestOffers' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criterion' },
+                                value: { kind: 'Variable', name: { kind: 'Name', value: 'missingInvoices' } },
+                            },
+                        ],
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceFileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceFileUploadId' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'cook' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'cookId' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'user' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'bookingRequest' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'dateTime' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customer' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'missingInvoicesCounts' },
+                        name: { kind: 'Name', value: 'bookingRequestOffersCounts' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criteria' },
+                                value: {
+                                    kind: 'ListValue',
+                                    values: [{ kind: 'Variable', name: { kind: 'Name', value: 'missingInvoices' } }],
+                                },
+                            },
+                        ],
+                    },
                 ],
             },
         },
@@ -34684,6 +35145,37 @@ export const ProfileCookBookingRequestOfferPageUserFragmentDoc = {
                                 { kind: 'Field', name: { kind: 'Name', value: 'callDurationMinutes' } },
                                 {
                                     kind: 'Field',
+                                    name: { kind: 'Name', value: 'invoiceAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'city' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'postalCode' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'line1' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'line2' } },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'exactTravelOriginAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'addressLine1' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'addressLine2' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'city' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'postCode' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
                                     name: { kind: 'Name', value: 'meals' },
                                     selectionSet: {
                                         kind: 'SelectionSet',
@@ -34744,6 +35236,19 @@ export const ProfileCookBookingRequestOfferPageUserFragmentDoc = {
                                             {
                                                 kind: 'Field',
                                                 name: { kind: 'Name', value: 'cookStatementFileUpload' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                                    ],
+                                                },
+                                            },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
                                                 selectionSet: {
                                                     kind: 'SelectionSet',
                                                     selections: [
@@ -36728,6 +37233,65 @@ export const ProfileFinancesInvoiceAddressFragmentDoc = {
         },
     ],
 } as unknown as DocumentNode<GqlCProfileFinancesInvoiceAddressFragment, unknown>;
+export const ProfileFinancesPaidOfferFragmentDoc = {
+    kind: 'Document',
+    definitions: [
+        {
+            kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'ProfileFinancesPaidOffer' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'CookBookingRequestOffer' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'payoutCentsCook' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'payoutDateTime' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequest' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'dateTime' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'exactEventAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'city' } }],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'user' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'display' } }],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+    ],
+} as unknown as DocumentNode<GqlCProfileFinancesPaidOfferFragment, unknown>;
 export const ProfileFinancesCookFragmentDoc = {
     kind: 'Document',
     definitions: [
@@ -36756,6 +37320,30 @@ export const ProfileFinancesCookFragmentDoc = {
                         selectionSet: {
                             kind: 'SelectionSet',
                             selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'ProfileFinancesInvoiceAddress' } }],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequestOffers' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criterion' },
+                                value: {
+                                    kind: 'ObjectValue',
+                                    fields: [
+                                        {
+                                            kind: 'ObjectField',
+                                            name: { kind: 'Name', value: 'paid' },
+                                            value: { kind: 'BooleanValue', value: true },
+                                        },
+                                    ],
+                                },
+                            },
+                        ],
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'ProfileFinancesPaidOffer' } }],
                         },
                     },
                 ],
@@ -36792,6 +37380,60 @@ export const ProfileFinancesCookFragmentDoc = {
                     { kind: 'Field', name: { kind: 'Name', value: 'postalCode' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'line1' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'line2' } },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'ProfileFinancesPaidOffer' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'CookBookingRequestOffer' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'payoutCentsCook' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'payoutDateTime' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequest' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'dateTime' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'exactEventAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'city' } }],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'user' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'display' } }],
+                                    },
+                                },
+                            ],
+                        },
+                    },
                 ],
             },
         },
@@ -36857,6 +37499,60 @@ export const ProfileFinancesUserFragmentDoc = {
         },
         {
             kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'ProfileFinancesPaidOffer' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'CookBookingRequestOffer' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'payoutCentsCook' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'payoutDateTime' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequest' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'dateTime' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'exactEventAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'city' } }],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'user' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'display' } }],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
             name: { kind: 'Name', value: 'ProfileFinancesCook' },
             typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Cook' } },
             selectionSet: {
@@ -36880,6 +37576,30 @@ export const ProfileFinancesUserFragmentDoc = {
                         selectionSet: {
                             kind: 'SelectionSet',
                             selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'ProfileFinancesInvoiceAddress' } }],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequestOffers' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criterion' },
+                                value: {
+                                    kind: 'ObjectValue',
+                                    fields: [
+                                        {
+                                            kind: 'ObjectField',
+                                            name: { kind: 'Name', value: 'paid' },
+                                            value: { kind: 'BooleanValue', value: true },
+                                        },
+                                    ],
+                                },
+                            },
+                        ],
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'ProfileFinancesPaidOffer' } }],
                         },
                     },
                 ],
@@ -38287,6 +39007,19 @@ export const ProfileCustomerBookingRequestOfferPageUserFragmentDoc = {
                                             {
                                                 kind: 'Field',
                                                 name: { kind: 'Name', value: 'customerReceiptFileUpload' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                                    ],
+                                                },
+                                            },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
                                                 selectionSet: {
                                                     kind: 'SelectionSet',
                                                     selections: [
@@ -55072,6 +55805,32 @@ export const AdminBookingRequestOfferPageDocument = {
                             ],
                         },
                     },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                            ],
+                        },
+                    },
+                    { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'cookPayoutReady' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'cookPayoutBlockedReason' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'stripePaymentIntentUrl' } },
@@ -55749,6 +56508,32 @@ export const AdminBookingRequestOfferPageUpdatesDocument = {
                             ],
                         },
                     },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                            ],
+                        },
+                    },
+                    { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'cookPayoutReady' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'cookPayoutBlockedReason' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'stripePaymentIntentUrl' } },
@@ -56753,6 +57538,81 @@ export const AdminBookingRequestOfferPaymentDocumentsRegenerateDocument = {
 } as unknown as DocumentNode<
     GqlCAdminBookingRequestOfferPaymentDocumentsRegenerateMutation,
     GqlCAdminBookingRequestOfferPaymentDocumentsRegenerateMutationVariables
+>;
+export const AdminBookingRequestOfferInvoiceFileUploadUpdateDocument = {
+    kind: 'Document',
+    definitions: [
+        {
+            kind: 'OperationDefinition',
+            operation: 'mutation',
+            name: { kind: 'Name', value: 'AdminBookingRequestOfferInvoiceFileUploadUpdate' },
+            variableDefinitions: [
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'ID' } } },
+                },
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'kind' } },
+                    type: {
+                        kind: 'NonNullType',
+                        type: { kind: 'NamedType', name: { kind: 'Name', value: 'AdminBookingRequestOfferInvoiceKind' } },
+                    },
+                },
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'fileUploadId' } },
+                    type: { kind: 'NamedType', name: { kind: 'Name', value: 'ID' } },
+                },
+            ],
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'admin' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'bookingRequestOfferInvoiceFileUploadUpdate' },
+                                    arguments: [
+                                        {
+                                            kind: 'Argument',
+                                            name: { kind: 'Name', value: 'bookingRequestOfferId' },
+                                            value: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                        },
+                                        {
+                                            kind: 'Argument',
+                                            name: { kind: 'Name', value: 'kind' },
+                                            value: { kind: 'Variable', name: { kind: 'Name', value: 'kind' } },
+                                        },
+                                        {
+                                            kind: 'Argument',
+                                            name: { kind: 'Name', value: 'fileUploadId' },
+                                            value: { kind: 'Variable', name: { kind: 'Name', value: 'fileUploadId' } },
+                                        },
+                                    ],
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'success' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'referenceId' } },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+    ],
+} as unknown as DocumentNode<
+    GqlCAdminBookingRequestOfferInvoiceFileUploadUpdateMutation,
+    GqlCAdminBookingRequestOfferInvoiceFileUploadUpdateMutationVariables
 >;
 export const AdminBookingRequestOfferPayoutReleaseDocument = {
     kind: 'Document',
@@ -69544,6 +70404,22 @@ export const AdminOverviewPageDocument = {
                         type: { kind: 'NamedType', name: { kind: 'Name', value: 'AdminBookingRequestOfferCriterion' } },
                     },
                 },
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'pendingInvoiceRequests' } },
+                    type: {
+                        kind: 'NonNullType',
+                        type: { kind: 'NamedType', name: { kind: 'Name', value: 'AdminBookingRequestOfferCriterion' } },
+                    },
+                },
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'missingInvoices' } },
+                    type: {
+                        kind: 'NonNullType',
+                        type: { kind: 'NamedType', name: { kind: 'Name', value: 'AdminBookingRequestOfferCriterion' } },
+                    },
+                },
             ],
             selectionSet: {
                 kind: 'SelectionSet',
@@ -69883,6 +70759,171 @@ export const AdminOverviewPageDocument = {
                             },
                         ],
                     },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'pendingInvoiceRequests' },
+                        name: { kind: 'Name', value: 'bookingRequestOffers' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criterion' },
+                                value: { kind: 'Variable', name: { kind: 'Name', value: 'pendingInvoiceRequests' } },
+                            },
+                        ],
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceFileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceFileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'cook' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'cookId' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'user' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'bookingRequest' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customer' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'pendingInvoiceRequestsCounts' },
+                        name: { kind: 'Name', value: 'bookingRequestOffersCounts' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criteria' },
+                                value: {
+                                    kind: 'ListValue',
+                                    values: [{ kind: 'Variable', name: { kind: 'Name', value: 'pendingInvoiceRequests' } }],
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'missingInvoices' },
+                        name: { kind: 'Name', value: 'bookingRequestOffers' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criterion' },
+                                value: { kind: 'Variable', name: { kind: 'Name', value: 'missingInvoices' } },
+                            },
+                        ],
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceFileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceFileUploadId' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'cook' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'cookId' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'user' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'bookingRequest' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'dateTime' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customer' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'missingInvoicesCounts' },
+                        name: { kind: 'Name', value: 'bookingRequestOffersCounts' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criteria' },
+                                value: {
+                                    kind: 'ListValue',
+                                    values: [{ kind: 'Variable', name: { kind: 'Name', value: 'missingInvoices' } }],
+                                },
+                            },
+                        ],
+                    },
                 ],
             },
         },
@@ -69928,6 +70969,22 @@ export const AdminOverviewPageUpdatesDocument = {
                 {
                     kind: 'VariableDefinition',
                     variable: { kind: 'Variable', name: { kind: 'Name', value: 'pendingOfferChatReviews' } },
+                    type: {
+                        kind: 'NonNullType',
+                        type: { kind: 'NamedType', name: { kind: 'Name', value: 'AdminBookingRequestOfferCriterion' } },
+                    },
+                },
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'pendingInvoiceRequests' } },
+                    type: {
+                        kind: 'NonNullType',
+                        type: { kind: 'NamedType', name: { kind: 'Name', value: 'AdminBookingRequestOfferCriterion' } },
+                    },
+                },
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'missingInvoices' } },
                     type: {
                         kind: 'NonNullType',
                         type: { kind: 'NamedType', name: { kind: 'Name', value: 'AdminBookingRequestOfferCriterion' } },
@@ -70245,6 +71302,171 @@ export const AdminOverviewPageUpdatesDocument = {
                                 value: {
                                     kind: 'ListValue',
                                     values: [{ kind: 'Variable', name: { kind: 'Name', value: 'pendingOfferChatReviews' } }],
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'pendingInvoiceRequests' },
+                        name: { kind: 'Name', value: 'bookingRequestOffers' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criterion' },
+                                value: { kind: 'Variable', name: { kind: 'Name', value: 'pendingInvoiceRequests' } },
+                            },
+                        ],
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceFileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceFileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'cook' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'cookId' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'user' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'bookingRequest' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customer' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'pendingInvoiceRequestsCounts' },
+                        name: { kind: 'Name', value: 'bookingRequestOffersCounts' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criteria' },
+                                value: {
+                                    kind: 'ListValue',
+                                    values: [{ kind: 'Variable', name: { kind: 'Name', value: 'pendingInvoiceRequests' } }],
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'missingInvoices' },
+                        name: { kind: 'Name', value: 'bookingRequestOffers' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criterion' },
+                                value: { kind: 'Variable', name: { kind: 'Name', value: 'missingInvoices' } },
+                            },
+                        ],
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceFileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceFileUploadId' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'cook' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'cookId' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'user' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'bookingRequest' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'dateTime' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customer' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        alias: { kind: 'Name', value: 'missingInvoicesCounts' },
+                        name: { kind: 'Name', value: 'bookingRequestOffersCounts' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criteria' },
+                                value: {
+                                    kind: 'ListValue',
+                                    values: [{ kind: 'Variable', name: { kind: 'Name', value: 'missingInvoices' } }],
                                 },
                             },
                         ],
@@ -82073,6 +83295,37 @@ export const ProfileCookBookingRequestOfferPageDocument = {
                                 { kind: 'Field', name: { kind: 'Name', value: 'callDurationMinutes' } },
                                 {
                                     kind: 'Field',
+                                    name: { kind: 'Name', value: 'invoiceAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'city' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'postalCode' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'line1' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'line2' } },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'exactTravelOriginAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'addressLine1' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'addressLine2' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'city' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'postCode' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
                                     name: { kind: 'Name', value: 'meals' },
                                     selectionSet: {
                                         kind: 'SelectionSet',
@@ -82133,6 +83386,19 @@ export const ProfileCookBookingRequestOfferPageDocument = {
                                             {
                                                 kind: 'Field',
                                                 name: { kind: 'Name', value: 'cookStatementFileUpload' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                                    ],
+                                                },
+                                            },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
                                                 selectionSet: {
                                                     kind: 'SelectionSet',
                                                     selections: [
@@ -82660,6 +83926,37 @@ export const ProfileCookBookingRequestOfferPageUpdatesDocument = {
                                 { kind: 'Field', name: { kind: 'Name', value: 'callDurationMinutes' } },
                                 {
                                     kind: 'Field',
+                                    name: { kind: 'Name', value: 'invoiceAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'city' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'postalCode' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'line1' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'line2' } },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'exactTravelOriginAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'addressLine1' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'addressLine2' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'city' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'postCode' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+                                        ],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
                                     name: { kind: 'Name', value: 'meals' },
                                     selectionSet: {
                                         kind: 'SelectionSet',
@@ -82720,6 +84017,19 @@ export const ProfileCookBookingRequestOfferPageUpdatesDocument = {
                                             {
                                                 kind: 'Field',
                                                 name: { kind: 'Name', value: 'cookStatementFileUpload' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                                    ],
+                                                },
+                                            },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
                                                 selectionSet: {
                                                     kind: 'SelectionSet',
                                                     selections: [
@@ -83134,6 +84444,67 @@ export const ProfileCookBookingRequestOfferCookStatementRegenerateDocument = {
 } as unknown as DocumentNode<
     GqlCProfileCookBookingRequestOfferCookStatementRegenerateMutation,
     GqlCProfileCookBookingRequestOfferCookStatementRegenerateMutationVariables
+>;
+export const ProfileCookBookingRequestOfferInvoiceRequestDocument = {
+    kind: 'Document',
+    definitions: [
+        {
+            kind: 'OperationDefinition',
+            operation: 'mutation',
+            name: { kind: 'Name', value: 'ProfileCookBookingRequestOfferInvoiceRequest' },
+            variableDefinitions: [
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'ID' } } },
+                },
+            ],
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'user' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'cook' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'bookingRequestOfferInvoiceRequest' },
+                                                arguments: [
+                                                    {
+                                                        kind: 'Argument',
+                                                        name: { kind: 'Name', value: 'bookingRequestOfferId' },
+                                                        value: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                                    },
+                                                ],
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'success' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'referenceId' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+    ],
+} as unknown as DocumentNode<
+    GqlCProfileCookBookingRequestOfferInvoiceRequestMutation,
+    GqlCProfileCookBookingRequestOfferInvoiceRequestMutationVariables
 >;
 export const ProfileCookBookingRequestOfferAcceptDocument = {
     kind: 'Document',
@@ -87654,6 +89025,60 @@ export const ProfileCookFinancesPageDocument = {
         },
         {
             kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'ProfileFinancesPaidOffer' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'CookBookingRequestOffer' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'payoutCentsCook' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'payoutDateTime' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequest' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'dateTime' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'exactEventAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'city' } }],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'user' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'display' } }],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
             name: { kind: 'Name', value: 'ProfileFinancesCook' },
             typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Cook' } },
             selectionSet: {
@@ -87677,6 +89102,30 @@ export const ProfileCookFinancesPageDocument = {
                         selectionSet: {
                             kind: 'SelectionSet',
                             selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'ProfileFinancesInvoiceAddress' } }],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequestOffers' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criterion' },
+                                value: {
+                                    kind: 'ObjectValue',
+                                    fields: [
+                                        {
+                                            kind: 'ObjectField',
+                                            name: { kind: 'Name', value: 'paid' },
+                                            value: { kind: 'BooleanValue', value: true },
+                                        },
+                                    ],
+                                },
+                            },
+                        ],
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'ProfileFinancesPaidOffer' } }],
                         },
                     },
                 ],
@@ -87923,6 +89372,60 @@ export const ProfileCookFinancesPageUpdatesDocument = {
         },
         {
             kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'ProfileFinancesPaidOffer' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'CookBookingRequestOffer' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'payoutCentsCook' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'payoutDateTime' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequest' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'dateTime' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'exactEventAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'city' } }],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'user' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'display' } }],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
             name: { kind: 'Name', value: 'ProfileFinancesCook' },
             typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Cook' } },
             selectionSet: {
@@ -87946,6 +89449,30 @@ export const ProfileCookFinancesPageUpdatesDocument = {
                         selectionSet: {
                             kind: 'SelectionSet',
                             selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'ProfileFinancesInvoiceAddress' } }],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequestOffers' },
+                        arguments: [
+                            {
+                                kind: 'Argument',
+                                name: { kind: 'Name', value: 'criterion' },
+                                value: {
+                                    kind: 'ObjectValue',
+                                    fields: [
+                                        {
+                                            kind: 'ObjectField',
+                                            name: { kind: 'Name', value: 'paid' },
+                                            value: { kind: 'BooleanValue', value: true },
+                                        },
+                                    ],
+                                },
+                            },
+                        ],
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'ProfileFinancesPaidOffer' } }],
                         },
                     },
                 ],
@@ -88281,6 +89808,64 @@ export const ProfileCookFinancesInvoiceAddressUpdateDocument = {
     GqlCProfileCookFinancesInvoiceAddressUpdateMutation,
     GqlCProfileCookFinancesInvoiceAddressUpdateMutationVariables
 >;
+export const ProfileCookFinancesInvoiceRequestDocument = {
+    kind: 'Document',
+    definitions: [
+        {
+            kind: 'OperationDefinition',
+            operation: 'mutation',
+            name: { kind: 'Name', value: 'ProfileCookFinancesInvoiceRequest' },
+            variableDefinitions: [
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'ID' } } },
+                },
+            ],
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'user' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'cook' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'bookingRequestOfferInvoiceRequest' },
+                                                arguments: [
+                                                    {
+                                                        kind: 'Argument',
+                                                        name: { kind: 'Name', value: 'bookingRequestOfferId' },
+                                                        value: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                                    },
+                                                ],
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'success' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'referenceId' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+    ],
+} as unknown as DocumentNode<GqlCProfileCookFinancesInvoiceRequestMutation, GqlCProfileCookFinancesInvoiceRequestMutationVariables>;
 export const ProfileCookInvitePageDocument = {
     kind: 'Document',
     definitions: [
@@ -92123,6 +93708,19 @@ export const ProfileCustomerBookingRequestOfferPageDocument = {
                                                     ],
                                                 },
                                             },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                                    ],
+                                                },
+                                            },
                                             {
                                                 kind: 'Field',
                                                 name: { kind: 'Name', value: 'payment' },
@@ -92773,6 +94371,19 @@ export const ProfileCustomerBookingRequestOfferPageUpdatesDocument = {
                                                     ],
                                                 },
                                             },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                                    ],
+                                                },
+                                            },
                                             {
                                                 kind: 'Field',
                                                 name: { kind: 'Name', value: 'payment' },
@@ -92906,6 +94517,58 @@ export const ProfileCustomerBookingRequestOfferCustomerReceiptRegenerateDocument
 } as unknown as DocumentNode<
     GqlCProfileCustomerBookingRequestOfferCustomerReceiptRegenerateMutation,
     GqlCProfileCustomerBookingRequestOfferCustomerReceiptRegenerateMutationVariables
+>;
+export const ProfileCustomerBookingRequestOfferInvoiceRequestDocument = {
+    kind: 'Document',
+    definitions: [
+        {
+            kind: 'OperationDefinition',
+            operation: 'mutation',
+            name: { kind: 'Name', value: 'ProfileCustomerBookingRequestOfferInvoiceRequest' },
+            variableDefinitions: [
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'ID' } } },
+                },
+            ],
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'user' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'bookingRequestOfferInvoiceRequest' },
+                                    arguments: [
+                                        {
+                                            kind: 'Argument',
+                                            name: { kind: 'Name', value: 'bookingRequestOfferId' },
+                                            value: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                        },
+                                    ],
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'success' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'referenceId' } },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+    ],
+} as unknown as DocumentNode<
+    GqlCProfileCustomerBookingRequestOfferInvoiceRequestMutation,
+    GqlCProfileCustomerBookingRequestOfferInvoiceRequestMutationVariables
 >;
 export const ProfileCustomerBookingRequestOfferAddonSelectionUpdateDocument = {
     kind: 'Document',

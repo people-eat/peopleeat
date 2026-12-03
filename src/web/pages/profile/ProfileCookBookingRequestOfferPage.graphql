@@ -11,6 +11,23 @@ fragment ProfileCookBookingRequestOfferPageUser on User {
         cookId
         callSchedulingEnabled
         callDurationMinutes
+        invoiceAddress {
+            companyName
+            firstName
+            lastName
+            country
+            city
+            postalCode
+            line1
+            line2
+        }
+        exactTravelOriginAddress {
+            addressLine1
+            addressLine2
+            city
+            postCode
+            country
+        }
         meals {
             mealId
             title
@@ -40,6 +57,12 @@ fragment ProfileCookBookingRequestOfferPageUser on User {
             payoutCentsCook
             paymentStatus
             cookStatementFileUpload {
+                fileUploadId
+                filename
+                url
+            }
+            cookInvoiceRequestedAt
+            cookInvoiceFileUpload {
                 fileUploadId
                 filename
                 url
@@ -220,6 +243,17 @@ mutation ProfileCookBookingRequestOfferCookStatementRegenerate($bookingRequestOf
     user {
         cook {
             bookingRequestOfferCookStatementRegenerate(bookingRequestOfferId: $bookingRequestOfferId) {
+                success
+                referenceId
+            }
+        }
+    }
+}
+
+mutation ProfileCookBookingRequestOfferInvoiceRequest($bookingRequestOfferId: ID!) {
+    user {
+        cook {
+            bookingRequestOfferInvoiceRequest(bookingRequestOfferId: $bookingRequestOfferId) {
                 success
                 referenceId
             }

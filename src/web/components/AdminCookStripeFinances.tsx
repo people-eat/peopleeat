@@ -125,7 +125,7 @@ export function AdminCookStripeFinances({
                                 </TableHeader>
                                 <TableBody>
                                     {stripeWallet.transactions.map((txn) => (
-                                        <TableRow key={txn.balanceTransactionId}>
+                                        <TableRow key={txn.balanceTransactionId} className="[&>td]:align-top">
                                             <TableCell>{formatDate(txn.createdAt, { locale, timeZone, dateStyle: 'medium' })}</TableCell>
                                             <TableCell>
                                                 <div className="grid gap-0.5">

@@ -252,6 +252,8 @@
         "acceptBody": "Accettando l’offerta, il menu e i piatti scelti vengono salvati e vieni reindirizzato al pagamento.",
         "receipt": "Ricevuta di pagamento",
         "receiptHint": "Ricevuta dell’importo pagato. Non è una fattura. Il cuoco ti fattura direttamente il servizio.",
+        "peopleeatInvoice": "Fattura peopleeat",
+        "peopleeatInvoiceBody": "Fattura di peopleeat per la nostra commissione. Scaricala qui quando è pronta.",
         "receiptFailed": "Impossibile creare la ricevuta di pagamento.",
         "menu": "Menu",
         "suggestedMenus": "Proposte di menu",

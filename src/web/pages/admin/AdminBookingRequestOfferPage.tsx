@@ -27,6 +27,7 @@ import {
     userDisplayName,
 } from '../../../shared';
 import { bookingRequestOfferStatusHue, bookingRequestOfferStatusLabel } from '../../../shared/bookingRequestOfferStatus';
+import { uploadErrorMessage, uploadFile } from '../../chat/fileUpload';
 import { AdminBookingRequestOfferCallRecordingsSection } from '../../components/AdminBookingRequestOfferCallRecordingsSection';
 import {
     adminBookingRequestOfferPaymentStatusDescription,
@@ -75,6 +76,7 @@ import { CookMenuCard } from '../../components/CookMenuCard';
 import { CostBreakdownPanel } from '../../components/CostBreakdownPanel';
 import { OfferMenuConfigured } from '../../components/OfferMenuConfigured';
 import type {
+    GqlCAdminBookingRequestOfferInvoiceKind,
     GqlCAdminBookingRequestOfferPageOfferFragment,
     GqlCAdminBookingRequestOfferPageQuery,
     GqlCAdminBookingRequestOfferPageRequestFragment,
@@ -91,6 +93,7 @@ import {
     AdminBookingRequestOfferChatMessageReactionUpsertDocument,
     AdminBookingRequestOfferChatMessageUpdateDocument,
     AdminBookingRequestOfferChatMessageVisibilityUpdateDocument,
+    AdminBookingRequestOfferInvoiceFileUploadUpdateDocument,
     AdminBookingRequestOfferPageUpdatesDocument,
     AdminBookingRequestOfferPaymentDocumentsRegenerateDocument,
     AdminBookingRequestOfferPayoutAlreadyTookPlaceCheckDocument,
@@ -1440,7 +1443,9 @@ function CostsTabPanel({
 }
 
 function OfferPaymentDocuments({ offer, locale }: { offer: GqlCAdminBookingRequestOfferPageOfferFragment; locale: Locale }) {
-    const [{ fetching }, regenerate] = useMutation(AdminBookingRequestOfferPaymentDocumentsRegenerateDocument);
+    const [{ fetching: regenerating }, regenerate] = useMutation(AdminBookingRequestOfferPaymentDocumentsRegenerateDocument);
+    const [{ fetching: attaching }, attachInvoice] = useMutation(AdminBookingRequestOfferInvoiceFileUploadUpdateDocument);
+    const [uploadingKind, setUploadingKind] = useState<GqlCAdminBookingRequestOfferInvoiceKind | null>(null);
     if (!bookingRequestOfferPaymentDocumentVisible(offer.paymentStatus)) {
         return null;
     }
@@ -1451,6 +1456,31 @@ function OfferPaymentDocuments({ offer, locale }: { offer: GqlCAdminBookingReque
             }
         });
     };
+    const onUploadInvoice = (kind: GqlCAdminBookingRequestOfferInvoiceKind, file: File) => {
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isPdf) {
+            toast.error(t(locale, 'admin', 'copy.invoicePdfOnly'));
+            return;
+        }
+        setUploadingKind(kind);
+        void (async () => {
+            try {
+                const uploaded = await uploadFile(file);
+                const result = await attachInvoice({
+                    bookingRequestOfferId: offer.bookingRequestOfferId,
+                    kind,
+                    fileUploadId: uploaded.fileUploadId,
+                });
+                if (result.error || !result.data?.admin.bookingRequestOfferInvoiceFileUploadUpdate.success) {
+                    toast.error(t(locale, 'admin', 'copy.couldNotUploadInvoice'));
+                }
+            } catch (error) {
+                toast.error(uploadErrorMessage(error, locale));
+            } finally {
+                setUploadingKind(null);
+            }
+        })();
+    };
     return (
         <div className="grid gap-4 @3xl:grid-cols-2">
             <BookingRequestOfferPaymentDocumentPanel
@@ -1458,7 +1488,7 @@ function OfferPaymentDocuments({ offer, locale }: { offer: GqlCAdminBookingReque
                 title={t(locale, 'admin', 'copy.paymentReceiptGuest')}
                 description={t(locale, 'admin', 'copy.onlyWhenTheFeatureIsOnForTheGuestNotAnInvoice')}
                 file={offer.customerReceiptFileUpload}
-                busy={fetching}
+                busy={regenerating}
                 onRegenerate={onRegenerate}
             />
             <BookingRequestOfferPaymentDocumentPanel
@@ -1466,8 +1496,36 @@ function OfferPaymentDocuments({ offer, locale }: { offer: GqlCAdminBookingReque
                 title={t(locale, 'admin', 'copy.payoutStatementCook')}
                 description={t(locale, 'admin', 'copy.onlyWhenTheFeatureIsOnForTheCookNotAnInvoice')}
                 file={offer.cookStatementFileUpload}
-                busy={fetching}
+                busy={regenerating}
                 onRegenerate={onRegenerate}
+            />
+            <BookingRequestOfferPaymentDocumentPanel
+                locale={locale}
+                title={t(locale, 'admin', 'copy.invoiceGuest')}
+                description={t(locale, 'admin', 'copy.invoiceGuestBody')}
+                file={offer.customerInvoiceFileUpload}
+                requested={offer.customerInvoiceRequestedAt != null}
+                notice={
+                    offer.customerInvoiceRequestedAt != null && offer.customerInvoiceFileUpload == null
+                        ? t(locale, 'admin', 'copy.invoiceRequestedByGuest')
+                        : undefined
+                }
+                busy={attaching && uploadingKind === 'CUSTOMER'}
+                onUpload={(file) => onUploadInvoice('CUSTOMER', file)}
+            />
+            <BookingRequestOfferPaymentDocumentPanel
+                locale={locale}
+                title={t(locale, 'admin', 'copy.invoiceCook')}
+                description={t(locale, 'admin', 'copy.invoiceCookBody')}
+                file={offer.cookInvoiceFileUpload}
+                requested={offer.cookInvoiceRequestedAt != null}
+                notice={
+                    offer.cookInvoiceRequestedAt != null && offer.cookInvoiceFileUpload == null
+                        ? t(locale, 'admin', 'copy.invoiceRequestedByCook')
+                        : undefined
+                }
+                busy={attaching && uploadingKind === 'COOK'}
+                onUpload={(file) => onUploadInvoice('COOK', file)}
             />
         </div>
     );

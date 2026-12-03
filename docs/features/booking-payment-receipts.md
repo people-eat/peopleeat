@@ -58,26 +58,36 @@ First build, before any invoice numbers:
 
 1. ~~Collect a billing address from each cook, separate from the travel origin.~~ Shipped: `Cooks.invoiceAddress`, Getting started step
    `INVOICE_ADDRESS` → `/profile/finances` (warning alert + dialog; always editable). See [cook-profile.md](./cook-profile.md).
-2. Let an admin upload the peopleeat-to-cook invoice PDF on each event that took place. The cook can download that file on the offer.
+2. ~~Let an admin upload the peopleeat-to-cook invoice PDF on each event that took place. The cook can download that file on the offer.~~
+   Shipped: `cookInvoiceFileUploadId` / `customerInvoiceFileUploadId` on paid offers. Admins upload PDFs on the offer costs tab. Cooks
+   download the cook invoice on the offer and on `/profile/finances` events. Guests download the guest invoice on the offer. Uploaded
+   invoices download as an outlined **Download invoice** button. When the file is still missing, the cook or guest can **request the
+   invoice**: that stamps `cookInvoiceRequestedAt` / `customerInvoiceRequestedAt`, replies on the booking Slack thread, and lands the offer
+   on the admin-home **invoice-request** queue until ops uploads the PDF. Cooks must save `Cooks.invoiceAddress` first; without it **Request
+   invoice** still shows and opens the invoice-address editor. Paid offers that still lack a cook or guest PDF also sit on `/admin` as
+   **Missing invoices** (oldest event first) so ops can work through historical bookings. Requested items stay highest priority.
 
-The peopleeat-to-guest invoice is the same kind of file later. Sequential invoice numbers and credit notes come after these two steps.
+Sequential invoice numbers and credit notes come after these two steps.
 
 ## Implementation
 
 Toggle `BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS` in `src/shared/featureToggle.ts`. Missing row stays off. Customer capture checks the guest
 `userId`. Cook capture checks the cook `userId`.
 
-| Piece     | Location                                                                                                                                                           |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Columns   | `BookingRequestOffers.customerReceiptFileUploadId`, `cookStatementFileUploadId`                                                                                    |
-| Capture   | `bookingRequestOfferPaymentPdfsCreate`                                                                                                                             |
-| Routes    | `/server/booking-request-offers/$bookingRequestOfferId/customer-receipt` and `.../cook-statement`                                                                  |
-| Page      | `BookingRequestOfferPaymentDocumentPage` (`publicBooking.paymentDocument.*`)                                                                                       |
-| Email     | Customer confirmation attaches the receipt when the offer is `PAYED`. Cook mail `BOOKING_REQUEST_OFFER_PAYMENT_STATEMENT` sends only when the statement PDF exists |
-| Mutations | `bookingRequestOfferCustomerReceiptRegenerate`, cook `bookingRequestOfferCookStatementRegenerate`, admin `bookingRequestOfferPaymentDocumentsRegenerate`           |
-| Refresh   | Amendment apply and cook handover of an already paid offer recapture without a new email                                                                           |
+| Piece     | Location                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Columns   | `BookingRequestOffers.customerReceiptFileUploadId`, `cookStatementFileUploadId`, `cookInvoiceFileUploadId`, `customerInvoiceFileUploadId`                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Capture   | `bookingRequestOfferPaymentPdfsCreate`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Routes    | `/server/booking-request-offers/$bookingRequestOfferId/customer-receipt` and `.../cook-statement`                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Page      | `BookingRequestOfferPaymentDocumentPage` (`publicBooking.paymentDocument.*`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Email     | Customer confirmation attaches the receipt when the offer is `PAYED`. Cook mail `BOOKING_REQUEST_OFFER_PAYMENT_STATEMENT` sends only when the statement PDF exists                                                                                                                                                                                                                                                                                                                                                                                       |
+| Mutations | `bookingRequestOfferCustomerReceiptRegenerate`, cook `bookingRequestOfferCookStatementRegenerate`, admin `bookingRequestOfferPaymentDocumentsRegenerate`                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Invoices  | Admin `bookingRequestOfferInvoiceFileUploadUpdate` (`COOK` / `CUSTOMER`). PDF owned by the admin is reassigned to the cook or guest for download. Cook/guest `bookingRequestOfferInvoiceRequest` stamps `cookInvoiceRequestedAt` / `customerInvoiceRequestedAt`, Slack-threads the booking, and feeds `AdminBookingRequestOfferCriterion.hasInvoiceRequestPending`. Cook requests require `Cooks.invoiceAddress`. `hasMissingInvoice` is paid offers still missing a cook and/or guest PDF (`hasInvoiceRequestPending: false` for the historical queue). |
+| Refresh   | Amendment apply and cook handover of an already paid offer recapture without a new email                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 Paid statuses are `PAYED`, `TRANSFERRED`, and `PAYED_OUT_OF_SYSTEM`. Automatic email runs on the transition that sends the booking
-confirmation while status is `PAYED` (checkout, pull, and €0 accept). `SETUP` does not create documents.
+confirmation while status is `PAYED` (checkout, pull, and €0 accept). `SETUP` does not create documents. Invoice PDFs can be attached only
+on those paid statuses.
 
-Admin download uses the file-upload rule for these two foreign keys. The guest and cook download as owners of the file.
+Admin download uses the file-upload rule for the receipt, statement, and invoice foreign keys. The guest and cook download receipts,
+statements, and invoices as owners of the file (invoices are reassigned from the admin uploader).

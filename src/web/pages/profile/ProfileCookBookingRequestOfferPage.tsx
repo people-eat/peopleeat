@@ -55,10 +55,12 @@ import {
 import { BookingStatusPill } from '../../components/BookingStatusPill';
 import { BookingWhenLabel } from '../../components/BookingWhenLabel';
 import { CookBookingRequestSummaryCard } from '../../components/CookBookingRequestSummaryCard';
+import { CookInvoiceAddressDialog } from '../../components/CookInvoiceAddressDialog';
 import { CookMenuCard } from '../../components/CookMenuCard';
 import { OfferMenuConfigured } from '../../components/OfferMenuConfigured';
 import { ProfilePinnedFooterLayout } from '../../components/ProfilePinnedFooterLayout';
 import type {
+    GqlCInvoiceAddress,
     GqlCProfileCookBookingRequestOfferPageQuery,
     GqlCProfileCookBookingRequestOfferPageUserFragment,
 } from '../../graphql/generated';
@@ -76,6 +78,7 @@ import {
     ProfileCookBookingRequestOfferChatMessageReactionUpsertDocument,
     ProfileCookBookingRequestOfferCookStatementRegenerateDocument,
     ProfileCookBookingRequestOfferDeclineDocument,
+    ProfileCookBookingRequestOfferInvoiceRequestDocument,
     ProfileCookBookingRequestOfferPageUpdatesDocument,
     ProfileCookBookingRequestOfferParticipantAmendmentAcceptDocument,
     ProfileCookBookingRequestOfferParticipantAmendmentDeclineDocument,
@@ -167,6 +170,7 @@ export function ProfileCookBookingRequestOfferPage({
     const cook = user?.cook ?? null;
     const offer = cook?.bookingRequestOffer ?? null;
 
+    const [invoiceDialogOpen, setInvoiceDialogOpen] = useState(false);
     const [declineOpen, setDeclineOpen] = useState(false);
     const [declineReason, setDeclineReason] = useState('');
     const [busy, setBusy] = useState(false);
@@ -553,6 +557,8 @@ export function ProfileCookBookingRequestOfferPage({
                                 offer={offer}
                                 bookingRequestOfferId={bookingRequestOfferId}
                                 locale={locale}
+                                invoiceAddress={cook.invoiceAddress ?? null}
+                                onNeedInvoiceAddress={() => setInvoiceDialogOpen(true)}
                                 canNegotiate={canNegotiate}
                                 busy={actionsBusy}
                                 onAcceptParticipantAmendment={onAcceptParticipantAmendment}
@@ -649,6 +655,13 @@ export function ProfileCookBookingRequestOfferPage({
                         ) : null}
                     </Tabs>
 
+                    <CookInvoiceAddressDialog
+                        open={invoiceDialogOpen}
+                        onOpenChange={setInvoiceDialogOpen}
+                        invoiceAddress={cook.invoiceAddress ?? null}
+                        travelOrigin={cook.exactTravelOriginAddress ?? null}
+                        seed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '' }}
+                    />
                     <AlertDialog open={declineOpen} onOpenChange={setDeclineOpen}>
                         <AlertDialogContent>
                             <AlertDialogHeader>
@@ -686,6 +699,8 @@ function OfferTabPanel({
     offer,
     bookingRequestOfferId,
     locale,
+    invoiceAddress,
+    onNeedInvoiceAddress,
     canNegotiate,
     busy,
     onAcceptParticipantAmendment,
@@ -695,6 +710,8 @@ function OfferTabPanel({
     offer: CookOffer;
     bookingRequestOfferId: string;
     locale: Locale;
+    invoiceAddress: GqlCInvoiceAddress | null;
+    onNeedInvoiceAddress: () => void;
     canNegotiate: boolean;
     busy: boolean;
     onAcceptParticipantAmendment: () => Promise<void>;
@@ -713,6 +730,7 @@ function OfferTabPanel({
     const timeZone = useTimeZone();
     const receiptsEnabled = useFeatureToggleActive('BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS');
     const [{ fetching: statementBusy }, regenerateStatement] = useMutation(ProfileCookBookingRequestOfferCookStatementRegenerateDocument);
+    const [{ fetching: invoiceRequestBusy }, requestInvoice] = useMutation(ProfileCookBookingRequestOfferInvoiceRequestDocument);
     const showPayoutStatement = receiptsEnabled && bookingRequestOfferPaymentDocumentVisible(offer.paymentStatus);
     const request = offer.bookingRequest;
     const showEventCalendar = offer.userAccepted === true && offer.cookAccepted === true && request.status !== 'CANCELED';
@@ -877,6 +895,30 @@ function OfferTabPanel({
                                 if (result.error || !result.data?.user.cook.bookingRequestOfferCookStatementRegenerate.success) {
                                     toast.error(t(locale, 'profileCook', 'offer.statementFailed'));
                                 }
+                            });
+                        }}
+                    />
+                ) : null}
+                {bookingRequestOfferPaymentDocumentVisible(offer.paymentStatus) ? (
+                    <BookingRequestOfferPaymentDocumentPanel
+                        locale={locale}
+                        title={t(locale, 'profileCook', 'offer.peopleeatInvoice')}
+                        description={t(locale, 'profileCook', 'offer.peopleeatInvoiceBody')}
+                        file={offer.cookInvoiceFileUpload}
+                        requested={offer.cookInvoiceRequestedAt != null}
+                        downloadInvoice
+                        busy={invoiceRequestBusy}
+                        onRequest={() => {
+                            if (invoiceAddress == null) {
+                                onNeedInvoiceAddress();
+                                return;
+                            }
+                            void requestInvoice({ bookingRequestOfferId }).then((result) => {
+                                if (result.error || !result.data?.user.cook.bookingRequestOfferInvoiceRequest.success) {
+                                    toast.error(t(locale, 'common', 'paymentDocument.invoiceRequestFailed'));
+                                    return;
+                                }
+                                toast.success(t(locale, 'common', 'paymentDocument.invoiceRequested'));
                             });
                         }}
                     />

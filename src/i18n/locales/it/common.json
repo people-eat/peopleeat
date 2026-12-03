@@ -1062,7 +1062,16 @@
     "paymentDocument": {
         "regeneratePdf": "Rigenera PDF",
         "generatePdf": "Crea PDF",
-        "generating": "Creazione…"
+        "generating": "Creazione…",
+        "uploadPdf": "Carica PDF",
+        "replacePdf": "Sostituisci PDF",
+        "uploading": "Caricamento…",
+        "pending": "Non ancora disponibile.",
+        "requestInvoice": "Richiedi fattura",
+        "requestingInvoice": "Richiesta in corso…",
+        "invoiceRequested": "Richiesta. La caricheremo qui.",
+        "invoiceRequestFailed": "Impossibile richiedere la fattura.",
+        "downloadInvoice": "Scarica fattura"
     },
     "testimonial": {
         "starsOutOf5": "{average} su 5 stelle",

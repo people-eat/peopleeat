@@ -33,6 +33,8 @@ const BLOCKED_BOOKING_REQUESTS_TAKE = 5;
 const DUE_PAYOUT_OFFERS_TAKE = 5;
 const OPEN_SUPPORT_REQUESTS_TAKE = 5;
 const PENDING_OFFER_CHAT_REVIEWS_TAKE = 5;
+const PENDING_INVOICE_REQUESTS_TAKE = 5;
+const MISSING_INVOICES_TAKE = 5;
 
 const blockedBookingRequestsListSearch = {
     publicationStatus: 'PUBLICATION_BLOCKED_BY_ADMIN_REVIEW' as const,
@@ -68,6 +70,17 @@ export function adminOverviewPageVariables() {
             skip: 0,
             take: PENDING_OFFER_CHAT_REVIEWS_TAKE,
             hasAdminChatReviewPending: true as const,
+        },
+        pendingInvoiceRequests: {
+            skip: 0,
+            take: PENDING_INVOICE_REQUESTS_TAKE,
+            hasInvoiceRequestPending: true as const,
+        },
+        missingInvoices: {
+            skip: 0,
+            take: MISSING_INVOICES_TAKE,
+            hasMissingInvoice: true as const,
+            hasInvoiceRequestPending: false as const,
         },
     };
 }
@@ -161,12 +174,18 @@ export function AdminOverviewPage({ data }: { data: GqlCAdminOverviewPageQuery }
     const openSupportRequestsCount = admin?.openSupportRequestsCounts[0] ?? 0;
     const pendingOfferChatReviews = admin?.pendingOfferChatReviews ?? [];
     const pendingOfferChatReviewsCount = admin?.pendingOfferChatReviewsCounts[0] ?? 0;
+    const pendingInvoiceRequests = admin?.pendingInvoiceRequests ?? [];
+    const pendingInvoiceRequestsCount = admin?.pendingInvoiceRequestsCounts[0] ?? 0;
+    const missingInvoices = admin?.missingInvoices ?? [];
+    const missingInvoicesCount = admin?.missingInvoicesCounts[0] ?? 0;
+    const invoicesCount = pendingInvoiceRequestsCount + missingInvoicesCount;
     const allQueuesClear =
         pendingCooksCount === 0 &&
         blockedBookingRequestsCount === 0 &&
         duePayoutOffersCount === 0 &&
         openSupportRequestsCount === 0 &&
-        pendingOfferChatReviewsCount === 0;
+        pendingOfferChatReviewsCount === 0 &&
+        invoicesCount === 0;
 
     const viewAllClassName = 'text-sm font-medium text-foreground underline-offset-4 hover:underline';
 
@@ -182,7 +201,7 @@ export function AdminOverviewPage({ data }: { data: GqlCAdminOverviewPageQuery }
                     <h2 id="admin-open-tasks-heading" className="text-lg font-medium">
                         {t('overview.openTasks')}
                     </h2>
-                    <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
+                    <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                         <AdminOverviewStatCard
                             label={t('overview.approvals')}
                             value={pendingCooksCount}
@@ -215,6 +234,7 @@ export function AdminOverviewPage({ data }: { data: GqlCAdminOverviewPageQuery }
                             attention={pendingOfferChatReviewsCount > 0}
                             to="/{-$locale}/admin/offer-chat-reviews"
                         />
+                        <AdminOverviewStatCard label={t('overview.invoices')} value={invoicesCount} attention={invoicesCount > 0} />
                     </dl>
                 </section>
 
@@ -358,6 +378,79 @@ export function AdminOverviewPage({ data }: { data: GqlCAdminOverviewPageQuery }
                                             />
                                         </li>
                                     ))}
+                                </ul>
+                            </AdminOverviewQueueSection>
+                        ) : null}
+
+                        {pendingInvoiceRequestsCount > 0 ? (
+                            <AdminOverviewQueueSection headingId="pending-invoice-requests-heading" title={t('overview.invoicesRequested')}>
+                                <ul className="grid gap-2">
+                                    {pendingInvoiceRequests.map((offer) => {
+                                        const cookRequested = offer.cookInvoiceRequestedAt != null && offer.cookInvoiceFileUploadId == null;
+                                        const guestRequested =
+                                            offer.customerInvoiceRequestedAt != null && offer.customerInvoiceFileUploadId == null;
+                                        const who =
+                                            cookRequested && guestRequested
+                                                ? t('overview.invoiceRequestedBoth')
+                                                : cookRequested
+                                                  ? t('overview.invoiceRequestedCook')
+                                                  : t('overview.invoiceRequestedGuest');
+                                        const requestedAt = [
+                                            cookRequested ? offer.cookInvoiceRequestedAt : null,
+                                            guestRequested ? offer.customerInvoiceRequestedAt : null,
+                                        ]
+                                            .filter((value): value is string => value != null)
+                                            .sort((left, right) => Date.parse(left) - Date.parse(right))[0];
+                                        return (
+                                            <li key={offer.bookingRequestOfferId}>
+                                                <AdminOverviewQueueItemLink
+                                                    to="/{-$locale}/admin/booking-requests/$bookingRequestId/offers/$bookingRequestOfferId"
+                                                    params={{
+                                                        bookingRequestId: offer.bookingRequestId,
+                                                        bookingRequestOfferId: offer.bookingRequestOfferId,
+                                                    }}
+                                                    search={{ tab: 'costs' }}
+                                                    title={offer.bookingRequest.occasion}
+                                                    detail={`${userDisplayName(offer.cook.user)} · ${userDisplayName(offer.bookingRequest.customer)} · ${who}${
+                                                        requestedAt
+                                                            ? ` · ${formatDate(requestedAt, { locale, timeZone, dateStyle: 'medium' })}`
+                                                            : ''
+                                                    }`}
+                                                />
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </AdminOverviewQueueSection>
+                        ) : null}
+
+                        {missingInvoicesCount > 0 ? (
+                            <AdminOverviewQueueSection headingId="missing-invoices-heading" title={t('overview.invoicesMissing')}>
+                                <ul className="grid gap-2">
+                                    {missingInvoices.map((offer) => {
+                                        const cookMissing = offer.cookInvoiceFileUploadId == null;
+                                        const guestMissing = offer.customerInvoiceFileUploadId == null;
+                                        const who =
+                                            cookMissing && guestMissing
+                                                ? t('overview.invoiceMissingBoth')
+                                                : cookMissing
+                                                  ? t('overview.invoiceMissingCook')
+                                                  : t('overview.invoiceMissingGuest');
+                                        return (
+                                            <li key={offer.bookingRequestOfferId}>
+                                                <AdminOverviewQueueItemLink
+                                                    to="/{-$locale}/admin/booking-requests/$bookingRequestId/offers/$bookingRequestOfferId"
+                                                    params={{
+                                                        bookingRequestId: offer.bookingRequestId,
+                                                        bookingRequestOfferId: offer.bookingRequestOfferId,
+                                                    }}
+                                                    search={{ tab: 'costs' }}
+                                                    title={offer.bookingRequest.occasion}
+                                                    detail={`${userDisplayName(offer.cook.user)} · ${userDisplayName(offer.bookingRequest.customer)} · ${who} · ${formatDate(offer.bookingRequest.dateTime, { locale, timeZone, dateStyle: 'medium' })}`}
+                                                />
+                                            </li>
+                                        );
+                                    })}
                                 </ul>
                             </AdminOverviewQueueSection>
                         ) : null}

@@ -337,6 +337,20 @@
             "when": 1795858582733,
             "tag": "0047_common_edwin_jarvis",
             "breakpoints": true
+        },
+        {
+            "idx": 48,
+            "version": "7",
+            "when": 1796307466465,
+            "tag": "0048_fine_zeigeist",
+            "breakpoints": true
+        },
+        {
+            "idx": 49,
+            "version": "7",
+            "when": 1796308544647,
+            "tag": "0049_curly_sheva_callister",
+            "breakpoints": true
         }
     ]
 }

@@ -22,6 +22,29 @@ fragment ProfileFinancesTravelOrigin on CookTravelOriginAddress {
     country
 }
 
+fragment ProfileFinancesPaidOffer on CookBookingRequestOffer {
+    bookingRequestOfferId
+    paymentStatus
+    payoutCentsCook
+    payoutDateTime
+    cookInvoiceRequestedAt
+    cookInvoiceFileUpload {
+        fileUploadId
+        filename
+        url
+    }
+    bookingRequest {
+        occasion
+        dateTime
+        exactEventAddress {
+            city
+        }
+        user {
+            display
+        }
+    }
+}
+
 fragment ProfileFinancesCook on Cook {
     cookId
     isApprovedByAdmin
@@ -32,6 +55,9 @@ fragment ProfileFinancesCook on Cook {
     }
     invoiceAddress {
         ...ProfileFinancesInvoiceAddress
+    }
+    bookingRequestOffers(criterion: { paid: true }) {
+        ...ProfileFinancesPaidOffer
     }
 }
 
@@ -159,6 +185,17 @@ mutation ProfileCookFinancesInvoiceAddressUpdate($input: CookUpdate!) {
     user {
         cook {
             update(input: $input) {
+                success
+                referenceId
+            }
+        }
+    }
+}
+
+mutation ProfileCookFinancesInvoiceRequest($bookingRequestOfferId: ID!) {
+    user {
+        cook {
+            bookingRequestOfferInvoiceRequest(bookingRequestOfferId: $bookingRequestOfferId) {
                 success
                 referenceId
             }

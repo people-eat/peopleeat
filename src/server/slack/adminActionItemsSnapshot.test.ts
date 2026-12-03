@@ -38,6 +38,8 @@ describe('adminActionItemsSnapshot', () => {
         expect(typeof snapshot.duePayoutOffers.count).toBe('number');
         expect(typeof snapshot.openSupportRequests.count).toBe('number');
         expect(typeof snapshot.pendingOfferChatReviews.count).toBe('number');
+        expect(typeof snapshot.pendingInvoiceRequests.count).toBe('number');
+        expect(typeof snapshot.missingInvoices.count).toBe('number');
     });
 
     it('includes pending cooks, blocked bookings, due payouts, open support, and offer-chat reviews', async () => {
@@ -288,5 +290,108 @@ describe('adminActionItemsSnapshot', () => {
         const matching = snapshot.openSupportRequests.items.filter((item) => item.subject.startsWith(`Cap-${token}`));
         expect(matching.length).toBeLessThanOrEqual(5);
         expect(snapshot.openSupportRequests.count).toBeGreaterThanOrEqual(7);
+    });
+
+    it('includes paid offers with a pending cook or guest invoice request', async () => {
+        const { serverRuntime } = await commandSetup();
+        const token = idCreate().slice(0, 8);
+        const cook = await commandSetup.withUser({ firstName: `InvCook-${token}`, lastName: 'Chef' });
+        await testDb.insert(cooks).values({ cookId: cook.user.userId, isApprovedByAdmin: true, isVisible: true });
+        const customer = await commandSetup.withUser({ firstName: `InvGuest-${token}`, lastName: 'Host' });
+
+        const bookingRequestId = idCreate();
+        await testDb.insert(bookingRequests).values({
+            bookingRequestId,
+            userId: customer.user.userId,
+            occasion: `Invoice-${token}`,
+            dateTime: new Date('2026-08-01T18:00:00.000Z'),
+            exactEventAddress: berlin,
+            priceClassType: 'MEDIUM',
+            originalMessage: 'Hi',
+            publicationStatus: 'PUBLICATION_AUTO_APPROVED',
+            preferences: [],
+        });
+
+        const pendingOfferId = idCreate();
+        await testDb.insert(bookingRequestOffers).values({
+            bookingRequestOfferId: pendingOfferId,
+            bookingRequestId,
+            cookId: cook.user.userId,
+            cookAccepted: true,
+            userAccepted: true,
+            menuPriceCents: 20_000,
+            travelExpensesCents: 2_500,
+            paymentProviderFeeCents: 500,
+            platformFeePercentCook: 18,
+            platformFeePercentCustomer: 0,
+            platformFeeCentsCook: 3_600,
+            platformFeeCentsCustomer: 0,
+            payoutCentsCook: 18_400,
+            totalWithoutDiscountsCentsCustomer: 23_000,
+            totalCentsCustomer: 23_000,
+            paymentStatus: 'PAYED',
+            paymentDateTime: new Date('2026-07-01T16:00:00.000Z'),
+            cookInvoiceRequestedAt: new Date('1901-01-01T00:00:00.000Z'),
+        });
+
+        const snapshot = await adminActionItemsSnapshot(serverRuntime, { now: new Date(), take: 100 });
+        const pending = snapshot.pendingInvoiceRequests.items.find((item) => item.bookingRequestOfferId === pendingOfferId);
+        expect(pending).toMatchObject({
+            occasion: `Invoice-${token}`,
+            cookInvoiceRequested: true,
+            customerInvoiceRequested: false,
+        });
+        expect(snapshot.missingInvoices.items.some((item) => item.bookingRequestOfferId === pendingOfferId)).toBe(false);
+    });
+
+    it('includes paid offers missing an invoice PDF that nobody has requested yet', async () => {
+        const { serverRuntime } = await commandSetup();
+        const token = idCreate().slice(0, 8);
+        const cook = await commandSetup.withUser({ firstName: `MissCook-${token}`, lastName: 'Chef' });
+        await testDb.insert(cooks).values({ cookId: cook.user.userId, isApprovedByAdmin: true, isVisible: true });
+        const customer = await commandSetup.withUser({ firstName: `MissGuest-${token}`, lastName: 'Host' });
+
+        const bookingRequestId = idCreate();
+        await testDb.insert(bookingRequests).values({
+            bookingRequestId,
+            userId: customer.user.userId,
+            occasion: `Missing-${token}`,
+            dateTime: new Date('1901-02-01T18:00:00.000Z'),
+            exactEventAddress: berlin,
+            priceClassType: 'MEDIUM',
+            originalMessage: 'Hi',
+            publicationStatus: 'PUBLICATION_AUTO_APPROVED',
+            preferences: [],
+        });
+
+        const missingOfferId = idCreate();
+        await testDb.insert(bookingRequestOffers).values({
+            bookingRequestOfferId: missingOfferId,
+            bookingRequestId,
+            cookId: cook.user.userId,
+            cookAccepted: true,
+            userAccepted: true,
+            menuPriceCents: 20_000,
+            travelExpensesCents: 2_500,
+            paymentProviderFeeCents: 500,
+            platformFeePercentCook: 18,
+            platformFeePercentCustomer: 0,
+            platformFeeCentsCook: 3_600,
+            platformFeeCentsCustomer: 0,
+            payoutCentsCook: 18_400,
+            totalWithoutDiscountsCentsCustomer: 23_000,
+            totalCentsCustomer: 23_000,
+            paymentStatus: 'PAYED',
+            paymentDateTime: new Date('1901-01-15T16:00:00.000Z'),
+        });
+
+        const snapshot = await adminActionItemsSnapshot(serverRuntime, { now: new Date(), take: 100 });
+        const missing = snapshot.missingInvoices.items.find((item) => item.bookingRequestOfferId === missingOfferId);
+        expect(missing).toMatchObject({
+            occasion: `Missing-${token}`,
+            cookInvoiceMissing: true,
+            customerInvoiceMissing: true,
+        });
+        expect(snapshot.pendingInvoiceRequests.items.some((item) => item.bookingRequestOfferId === missingOfferId)).toBe(false);
     });
 });

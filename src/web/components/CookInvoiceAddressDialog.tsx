@@ -6,6 +6,7 @@ import { useMutation, useQuery } from 'urql';
 
 import { t } from '../../i18n/t';
 import { invoiceAddressNormalize } from '../../shared/invoiceAddressNormalize';
+import type { Locale } from '../../shared/locale';
 import type {
     GqlCCookTravelOriginAddress,
     GqlCInvoiceAddress,
@@ -74,14 +75,96 @@ function invoiceAddressFromTravelOrigin(origin: TravelOriginFields, current: Gql
     };
 }
 
-function isInvoiceAddressComplete(value: GqlCInvoiceAddressInput): boolean {
+function fieldErrorText(errors: unknown[]): string | undefined {
+    const first = errors[0];
+    return typeof first === 'string' && first.length > 0 ? first : undefined;
+}
+
+function requiredTrimmed(value: string, message: string): string | undefined {
+    if (value.trim().length === 0) return message;
+    return undefined;
+}
+
+function countryError(value: string, locale: Locale): string | undefined {
+    const trimmed = value.trim();
+    if (trimmed.length === 0) {
+        return t(locale, 'profileCook', 'finances.invoiceAddress.countryRequired');
+    }
+    if (!/^[A-Za-z]{2}$/.test(trimmed)) {
+        return t(locale, 'profileCook', 'finances.invoiceAddress.countryInvalid');
+    }
+    return undefined;
+}
+
+function stringFieldValidators(validate: (value: string) => string | undefined) {
+    return {
+        onChange: ({ value }: { value: string }) => validate(value),
+        onBlur: ({ value }: { value: string }) => validate(value),
+        onSubmit: ({ value }: { value: string }) => validate(value),
+    };
+}
+
+function InvoiceAddressTextField({
+    field,
+    id,
+    label,
+    autoComplete,
+    required,
+    maxLength,
+    help,
+    helpId,
+    submissionAttempts,
+    transform,
+}: {
+    field: {
+        name: string;
+        state: { value: string; meta: { errors: unknown[]; isBlurred: boolean } };
+        handleBlur: () => void;
+        handleChange: (value: string) => void;
+    };
+    id: string;
+    label: string;
+    autoComplete: string;
+    required?: boolean;
+    maxLength?: number;
+    help?: string;
+    helpId?: string;
+    submissionAttempts: number;
+    transform?: (value: string) => string;
+}) {
+    const errorMessage = fieldErrorText(field.state.meta.errors);
+    const showError = errorMessage != null && (field.state.meta.isBlurred || submissionAttempts > 0);
+    const errorId = `${field.name}-error`;
+    const describedBy = [showError ? errorId : null, helpId].filter(Boolean).join(' ') || undefined;
+
     return (
-        value.firstName.trim().length > 0 &&
-        value.lastName.trim().length > 0 &&
-        value.country.trim().length > 0 &&
-        value.city.trim().length > 0 &&
-        value.postalCode.trim().length > 0 &&
-        value.line1.trim().length > 0
+        <div className="grid content-start gap-1.5">
+            <label htmlFor={id} className="text-sm font-medium">
+                {label}
+            </label>
+            <Input
+                id={id}
+                name={field.name}
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(event) => field.handleChange(transform ? transform(event.target.value) : event.target.value)}
+                autoComplete={autoComplete}
+                maxLength={maxLength}
+                aria-required={required || undefined}
+                aria-invalid={showError || undefined}
+                aria-describedby={describedBy}
+            />
+            {help && helpId ? (
+                <p id={helpId} className="text-sm text-muted-foreground">
+                    {help}
+                </p>
+            ) : null}
+            {showError ? (
+                <p id={errorId} className="text-sm text-destructive" role="alert">
+                    {errorMessage}
+                </p>
+            ) : null}
+        </div>
     );
 }
 
@@ -97,10 +180,6 @@ export function CookInvoiceAddressDialog({ open, onOpenChange, invoiceAddress, t
     const form = useForm({
         defaultValues: formValuesFromAddress(invoiceAddress, seed),
         onSubmit: async ({ value }) => {
-            if (!isInvoiceAddressComplete(value)) {
-                toast.error(t(locale, 'common', 'stripePayment.billingIncomplete'));
-                return;
-            }
             const normalized = invoiceAddressNormalize(value);
             const result = await updateCook({
                 input: {
@@ -126,6 +205,7 @@ export function CookInvoiceAddressDialog({ open, onOpenChange, invoiceAddress, t
     });
 
     const isSubmitting = useSelector(form.store, (state) => state.isSubmitting);
+    const submissionAttempts = useSelector(form.store, (state) => state.submissionAttempts);
     const debouncedLocationSearch = useDebouncedValue(locationSearchText, 300);
     const [{ data: suggestionsData, fetching: suggestionsFetching }] = useQuery({
         query: ProfileCookFinancesLocationSuggestionsDocument,
@@ -150,6 +230,7 @@ export function CookInvoiceAddressDialog({ open, onOpenChange, invoiceAddress, t
         form.setFieldValue('city', next.city);
         form.setFieldValue('postalCode', next.postalCode);
         form.setFieldValue('country', next.country);
+        void form.validateAllFields('change');
         setLocationSearchText('');
         setSelectedLocation(null);
         toast.message(t(locale, 'profileCook', 'finances.invoiceAddress.travelOriginApplied'));
@@ -164,6 +245,7 @@ export function CookInvoiceAddressDialog({ open, onOpenChange, invoiceAddress, t
         form.setFieldValue('city', next.city);
         form.setFieldValue('postalCode', next.postalCode);
         form.setFieldValue('country', next.country);
+        void form.validateAllFields('change');
         setSelectedLocation(suggestion);
         setLocationSearchText(suggestion.displayText);
     }
@@ -189,55 +271,47 @@ export function CookInvoiceAddressDialog({ open, onOpenChange, invoiceAddress, t
 
             <form.Field name="companyName">
                 {(field) => (
-                    <div className="grid gap-1.5">
-                        <label htmlFor="cook-invoice-company" className="text-sm font-medium">
-                            {t(locale, 'common', 'stripePayment.companyOptional')}
-                        </label>
-                        <Input
-                            id="cook-invoice-company"
-                            name={field.name}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
-                            autoComplete="organization"
-                        />
-                    </div>
+                    <InvoiceAddressTextField
+                        field={field}
+                        id="cook-invoice-company"
+                        label={t(locale, 'common', 'stripePayment.companyOptional')}
+                        autoComplete="organization"
+                        submissionAttempts={submissionAttempts}
+                    />
                 )}
             </form.Field>
-            <form.Field name="firstName">
+            <form.Field
+                name="firstName"
+                validators={stringFieldValidators((value) =>
+                    requiredTrimmed(value, t(locale, 'profileCook', 'finances.invoiceAddress.firstNameRequired')),
+                )}
+            >
                 {(field) => (
-                    <div className="grid gap-1.5">
-                        <label htmlFor="cook-invoice-first-name" className="text-sm font-medium">
-                            {t(locale, 'profileCook', 'finances.invoiceAddress.firstName')}
-                        </label>
-                        <Input
-                            id="cook-invoice-first-name"
-                            name={field.name}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
-                            required
-                            autoComplete="given-name"
-                        />
-                    </div>
+                    <InvoiceAddressTextField
+                        field={field}
+                        id="cook-invoice-first-name"
+                        label={t(locale, 'profileCook', 'finances.invoiceAddress.firstName')}
+                        autoComplete="given-name"
+                        required
+                        submissionAttempts={submissionAttempts}
+                    />
                 )}
             </form.Field>
-            <form.Field name="lastName">
+            <form.Field
+                name="lastName"
+                validators={stringFieldValidators((value) =>
+                    requiredTrimmed(value, t(locale, 'profileCook', 'finances.invoiceAddress.lastNameRequired')),
+                )}
+            >
                 {(field) => (
-                    <div className="grid gap-1.5">
-                        <label htmlFor="cook-invoice-last-name" className="text-sm font-medium">
-                            {t(locale, 'profileCook', 'finances.invoiceAddress.lastName')}
-                        </label>
-                        <Input
-                            id="cook-invoice-last-name"
-                            name={field.name}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
-                            required
-                            autoComplete="family-name"
-                        />
-                    </div>
+                    <InvoiceAddressTextField
+                        field={field}
+                        id="cook-invoice-last-name"
+                        label={t(locale, 'profileCook', 'finances.invoiceAddress.lastName')}
+                        autoComplete="family-name"
+                        required
+                        submissionAttempts={submissionAttempts}
+                    />
                 )}
             </form.Field>
         </div>
@@ -288,100 +362,84 @@ export function CookInvoiceAddressDialog({ open, onOpenChange, invoiceAddress, t
                 <p className="text-sm text-muted-foreground">{t(locale, 'profileCook', 'finances.invoiceAddress.searchAddressHint')}</p>
             </div>
 
-            <form.Field name="line1">
+            <form.Field
+                name="line1"
+                validators={stringFieldValidators((value) =>
+                    requiredTrimmed(value, t(locale, 'profileCook', 'finances.invoiceAddress.line1Required')),
+                )}
+            >
                 {(field) => (
-                    <div className="grid gap-1.5">
-                        <label htmlFor="cook-invoice-line1" className="text-sm font-medium">
-                            {t(locale, 'profileCook', 'finances.invoiceAddress.line1')}
-                        </label>
-                        <Input
-                            id="cook-invoice-line1"
-                            name={field.name}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
-                            required
-                            autoComplete="address-line1"
-                        />
-                    </div>
+                    <InvoiceAddressTextField
+                        field={field}
+                        id="cook-invoice-line1"
+                        label={t(locale, 'profileCook', 'finances.invoiceAddress.line1')}
+                        autoComplete="address-line1"
+                        required
+                        submissionAttempts={submissionAttempts}
+                    />
                 )}
             </form.Field>
             <form.Field name="line2">
                 {(field) => (
-                    <div className="grid gap-1.5">
-                        <label htmlFor="cook-invoice-line2" className="text-sm font-medium">
-                            {t(locale, 'profileCook', 'finances.invoiceAddress.line2')}
-                        </label>
-                        <Input
-                            id="cook-invoice-line2"
-                            name={field.name}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
-                            autoComplete="address-line2"
-                        />
-                    </div>
+                    <InvoiceAddressTextField
+                        field={field}
+                        id="cook-invoice-line2"
+                        label={t(locale, 'profileCook', 'finances.invoiceAddress.line2')}
+                        autoComplete="address-line2"
+                        submissionAttempts={submissionAttempts}
+                    />
                 )}
             </form.Field>
-            <div className="grid gap-4 sm:grid-cols-[8rem_1fr]">
-                <form.Field name="postalCode">
+            <div className="grid items-start gap-4 sm:grid-cols-[8rem_1fr]">
+                <form.Field
+                    name="postalCode"
+                    validators={stringFieldValidators((value) =>
+                        requiredTrimmed(value, t(locale, 'profileCook', 'finances.invoiceAddress.postalCodeRequired')),
+                    )}
+                >
                     {(field) => (
-                        <div className="grid gap-1.5">
-                            <label htmlFor="cook-invoice-postal" className="text-sm font-medium">
-                                {t(locale, 'profileCook', 'finances.invoiceAddress.postalCode')}
-                            </label>
-                            <Input
-                                id="cook-invoice-postal"
-                                name={field.name}
-                                value={field.state.value}
-                                onBlur={field.handleBlur}
-                                onChange={(event) => field.handleChange(event.target.value)}
-                                required
-                                autoComplete="postal-code"
-                            />
-                        </div>
+                        <InvoiceAddressTextField
+                            field={field}
+                            id="cook-invoice-postal"
+                            label={t(locale, 'profileCook', 'finances.invoiceAddress.postalCode')}
+                            autoComplete="postal-code"
+                            required
+                            submissionAttempts={submissionAttempts}
+                        />
                     )}
                 </form.Field>
-                <form.Field name="city">
+                <form.Field
+                    name="city"
+                    validators={stringFieldValidators((value) =>
+                        requiredTrimmed(value, t(locale, 'profileCook', 'finances.invoiceAddress.cityRequired')),
+                    )}
+                >
                     {(field) => (
-                        <div className="grid gap-1.5">
-                            <label htmlFor="cook-invoice-city" className="text-sm font-medium">
-                                {t(locale, 'profileCook', 'finances.invoiceAddress.city')}
-                            </label>
-                            <Input
-                                id="cook-invoice-city"
-                                name={field.name}
-                                value={field.state.value}
-                                onBlur={field.handleBlur}
-                                onChange={(event) => field.handleChange(event.target.value)}
-                                required
-                                autoComplete="address-level2"
-                            />
-                        </div>
+                        <InvoiceAddressTextField
+                            field={field}
+                            id="cook-invoice-city"
+                            label={t(locale, 'profileCook', 'finances.invoiceAddress.city')}
+                            autoComplete="address-level2"
+                            required
+                            submissionAttempts={submissionAttempts}
+                        />
                     )}
                 </form.Field>
             </div>
-            <form.Field name="country">
+            <form.Field name="country" validators={stringFieldValidators((value) => countryError(value, locale))}>
                 {(field) => (
-                    <div className="grid gap-1.5">
-                        <label htmlFor="cook-invoice-country" className="text-sm font-medium">
-                            {t(locale, 'profileCook', 'finances.invoiceAddress.country')}
-                        </label>
-                        <Input
-                            id="cook-invoice-country"
-                            name={field.name}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
-                            required
-                            maxLength={2}
-                            autoComplete="country"
-                            aria-describedby="cook-invoice-country-help"
-                        />
-                        <p id="cook-invoice-country-help" className="text-sm text-muted-foreground">
-                            {t(locale, 'profileCook', 'finances.invoiceAddress.countryHelp')}
-                        </p>
-                    </div>
+                    <InvoiceAddressTextField
+                        field={field}
+                        id="cook-invoice-country"
+                        label={t(locale, 'profileCook', 'finances.invoiceAddress.country')}
+                        autoComplete="country"
+                        required
+                        maxLength={2}
+                        help={t(locale, 'profileCook', 'finances.invoiceAddress.countryHelp')}
+                        helpId="cook-invoice-country-help"
+                        submissionAttempts={submissionAttempts}
+                        transform={(value) => value.toUpperCase().slice(0, 2)}
+                    />
                 )}
             </form.Field>
         </div>
@@ -390,7 +448,8 @@ export function CookInvoiceAddressDialog({ open, onOpenChange, invoiceAddress, t
     const formBody = (
         <form
             id="cook-invoice-address-form"
-            className="grid gap-6 md:grid-cols-2 md:gap-8"
+            className="grid items-start gap-6 md:grid-cols-2 md:gap-8"
+            noValidate
             onSubmit={(event) => {
                 event.preventDefault();
                 event.stopPropagation();

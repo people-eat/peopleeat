@@ -252,6 +252,8 @@
         "acceptBody": "Als je de offerte accepteert, worden je gekozen menu en gerechten opgeslagen en word je doorgestuurd naar de betaling.",
         "receipt": "Betaalbewijs",
         "receiptHint": "Bewijs van het bedrag dat je hebt betaald. Geen factuur. De kok factureert je rechtstreeks voor de catering.",
+        "peopleeatInvoice": "peopleeat-factuur",
+        "peopleeatInvoiceBody": "Factuur van peopleeat voor onze vergoeding. Download hem hier zodra hij klaar is.",
         "receiptFailed": "Het betaalbewijs kon niet worden aangemaakt.",
         "menu": "Menu",
         "suggestedMenus": "Voorgestelde menu's",

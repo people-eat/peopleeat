@@ -1122,7 +1122,16 @@
     "paymentDocument": {
         "regeneratePdf": "PDF erneuern",
         "generatePdf": "PDF erstellen",
-        "generating": "Wird erstellt…"
+        "generating": "Wird erstellt…",
+        "uploadPdf": "PDF hochladen",
+        "replacePdf": "PDF ersetzen",
+        "uploading": "Wird hochgeladen…",
+        "pending": "Noch nicht verfügbar.",
+        "requestInvoice": "Rechnung anfordern",
+        "requestingInvoice": "Wird angefordert…",
+        "invoiceRequested": "Angefordert. Wir laden sie hier hoch.",
+        "invoiceRequestFailed": "Die Rechnung konnte nicht angefordert werden.",
+        "downloadInvoice": "Rechnung herunterladen"
     },
     "testimonial": {
         "starsOutOf5": "{average} von 5 Sternen",

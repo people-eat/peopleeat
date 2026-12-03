@@ -1,4 +1,4 @@
-import { desc, eq } from 'drizzle-orm';
+import { and, desc, eq, inArray } from 'drizzle-orm';
 
 import { bookingRequestOffers, bookingRequests } from '../db/schema';
 import { bookingRequestOfferListBucketDerive } from '../domain/bookingRequest';
@@ -6,6 +6,8 @@ import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSCook, GqlSCookBookingRequestOffer, GqlSCookBookingRequestOffersArgs, GqlSSession } from '../graphql/generated';
 import { cookBookingRequestOfferHydrate } from '../utils/cookBookingRequestOfferHydrate';
 import { userLocaleRequire } from '../utils/userLocaleRequire';
+
+const PAID_PAYMENT_STATUSES = ['PAYED', 'TRANSFERRED', 'PAYED_OUT_OF_SYSTEM'] as const;
 
 export async function cookBookingRequestOfferFindMany(
     { cookId }: GqlSCook,
@@ -15,6 +17,11 @@ export async function cookBookingRequestOfferFindMany(
 ): Promise<GqlSCookBookingRequestOffer[]> {
     try {
         const locale = await userLocaleRequire(serverRuntime, cookId);
+        const paid = args.criterion?.paid === true;
+        const filters = [eq(bookingRequestOffers.cookId, cookId)];
+        if (paid) {
+            filters.push(inArray(bookingRequestOffers.paymentStatus, [...PAID_PAYMENT_STATUSES]));
+        }
         const rows = await serverRuntime.db
             .select({
                 offer: bookingRequestOffers,
@@ -22,8 +29,8 @@ export async function cookBookingRequestOfferFindMany(
             })
             .from(bookingRequestOffers)
             .innerJoin(bookingRequests, eq(bookingRequests.bookingRequestId, bookingRequestOffers.bookingRequestId))
-            .where(eq(bookingRequestOffers.cookId, cookId))
-            .orderBy(desc(bookingRequestOffers.createdAt));
+            .where(and(...filters))
+            .orderBy(paid ? desc(bookingRequests.dateTime) : desc(bookingRequestOffers.createdAt));
 
         const offers = await cookBookingRequestOfferHydrate(rows, serverRuntime, locale);
         const bucket = args.criterion?.bucket;

@@ -176,6 +176,12 @@ fragment ProfileCustomerBookingRequestOfferPageUser on User {
                 filename
                 url
             }
+            customerInvoiceRequestedAt
+            customerInvoiceFileUpload {
+                fileUploadId
+                filename
+                url
+            }
             payment {
                 clientSecret
                 publishableKey
@@ -230,6 +236,15 @@ subscription ProfileCustomerBookingRequestOfferPageUpdates($bookingRequestId: ID
 mutation ProfileCustomerBookingRequestOfferCustomerReceiptRegenerate($bookingRequestOfferId: ID!) {
     user {
         bookingRequestOfferCustomerReceiptRegenerate(bookingRequestOfferId: $bookingRequestOfferId) {
+            success
+            referenceId
+        }
+    }
+}
+
+mutation ProfileCustomerBookingRequestOfferInvoiceRequest($bookingRequestOfferId: ID!) {
+    user {
+        bookingRequestOfferInvoiceRequest(bookingRequestOfferId: $bookingRequestOfferId) {
             success
             referenceId
         }

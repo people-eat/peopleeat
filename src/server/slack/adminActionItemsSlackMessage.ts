@@ -42,7 +42,9 @@ export function adminActionItemsSlackMessageBuild(snapshot: AdminActionItemsSnap
         snapshot.blockedBookingRequests.count +
         snapshot.duePayoutOffers.count +
         snapshot.openSupportRequests.count +
-        snapshot.pendingOfferChatReviews.count;
+        snapshot.pendingOfferChatReviews.count +
+        snapshot.pendingInvoiceRequests.count +
+        snapshot.missingInvoices.count;
 
     if (total === 0) {
         return slackMessageBlocksBuild({
@@ -89,12 +91,32 @@ export function adminActionItemsSlackMessageBuild(snapshot: AdminActionItemsSnap
         return `• ${item.occasion} · ${item.customerName} · ${item.cookName} · ${pending} · <${slackAdminOfferChatReviewUrl(item.bookingRequestOfferId)}|öffnen>`;
     });
 
+    const invoiceLines = snapshot.pendingInvoiceRequests.items.map((item) => {
+        const who =
+            item.cookInvoiceRequested && item.customerInvoiceRequested ? 'Koch und Gast' : item.cookInvoiceRequested ? 'Koch' : 'Gast';
+        const requested = formatDate(item.requestedAt, { locale: 'de', timeZone: SLACK_TIME_ZONE, dateStyle: 'medium' });
+        return `• ${item.occasion} · ${item.cookName} · ${item.customerName} · ${who} · ${requested} · <${slackAdminBookingRequestOfferUrl(item.bookingRequestId, item.bookingRequestOfferId)}?tab=costs|öffnen>`;
+    });
+
+    const missingInvoiceLines = snapshot.missingInvoices.items.map((item) => {
+        const who =
+            item.cookInvoiceMissing && item.customerInvoiceMissing
+                ? 'Koch- und Gast-Rechnung fehlen'
+                : item.cookInvoiceMissing
+                  ? 'Koch-Rechnung fehlt'
+                  : 'Gast-Rechnung fehlt';
+        const when = formatDate(item.dateTime, { locale: 'de', timeZone: SLACK_TIME_ZONE, dateStyle: 'medium' });
+        return `• ${item.occasion} · ${item.cookName} · ${item.customerName} · ${who} · ${when} · <${slackAdminBookingRequestOfferUrl(item.bookingRequestId, item.bookingRequestOfferId)}?tab=costs|öffnen>`;
+    });
+
     const body = [
         queueSection('Freischaltungen ausstehend', snapshot.pendingCooks.count, pendingLines),
         queueSection('Buchungsanfragen zur Prüfung', snapshot.blockedBookingRequests.count, blockedLines),
         queueSection('Auszahlungen fällig', snapshot.duePayoutOffers.count, payoutLines),
         queueSection('Offene Support-Anfragen', snapshot.openSupportRequests.count, supportLines),
         queueSection('Angebots-Chats zur Prüfung', snapshot.pendingOfferChatReviews.count, offerChatLines),
+        queueSection('Rechnungen angefordert', snapshot.pendingInvoiceRequests.count, invoiceLines),
+        queueSection('Fehlende Rechnungen', snapshot.missingInvoices.count, missingInvoiceLines),
     ].join('\n\n');
 
     return slackMessageBlocksBuild({

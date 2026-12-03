@@ -4,7 +4,7 @@ import { bookingRequestParticipants, bookingRequests, users } from '../db/schema
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import { bookingRequestSlackRootPost, bookingRequestSlackThreadReply } from './bookingRequestSlack';
 import { bookingRequestSlackSummaryFields, bookingRequestSlackSummaryLoad } from './bookingRequestSlackSummaryLoad';
-import { slackAdminCallUrl } from './slackAdminUrls';
+import { slackAdminBookingRequestOfferUrl, slackAdminCallUrl } from './slackAdminUrls';
 import { SLACK_CTA } from './slackCta';
 import {
     SLACK_PAYMENT_MISMATCH_BODY,
@@ -497,6 +497,28 @@ export async function slackNotifyTestimonialReminderSent(
         header: summary ? `Bewertungserinnerung gesendet · ${summary.customerName}` : 'Bewertungserinnerung gesendet',
         fields,
         adminOfferId: args.bookingRequestOfferId,
+    });
+}
+
+export async function slackNotifyInvoiceRequested(
+    serverRuntime: ServerRuntime,
+    args: { bookingRequestId: string; bookingRequestOfferId: string; kind: 'COOK' | 'CUSTOMER' },
+): Promise<void> {
+    const summary = await bookingRequestSlackSummaryLoad(serverRuntime, {
+        bookingRequestId: args.bookingRequestId,
+        bookingRequestOfferId: args.bookingRequestOfferId,
+    });
+    const header =
+        args.kind === 'COOK'
+            ? `Koch hat Rechnung angefordert${summary?.cookName ? ` · ${summary.cookName}` : ''}`
+            : `Gast hat Rechnung angefordert${summary?.customerName ? ` · ${summary.customerName}` : ''}`;
+    await bookingRequestSlackThreadReply(serverRuntime, {
+        bookingRequestId: args.bookingRequestId,
+        header,
+        fields: summary ? bookingRequestSlackSummaryFields(summary, { includeCook: true }) : undefined,
+        body: 'Bitte peopleeat-Rechnung im Kosten-Tab hochladen.',
+        adminHref: `${slackAdminBookingRequestOfferUrl(args.bookingRequestId, args.bookingRequestOfferId)}?tab=costs`,
+        adminButtonTitle: SLACK_CTA.offer,
     });
 }
 

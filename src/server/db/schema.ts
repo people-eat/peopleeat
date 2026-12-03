@@ -2079,6 +2079,19 @@ export const bookingRequestOffers = pgTable(
             onUpdate: 'cascade',
             onDelete: 'set null',
         }),
+        // Manual peopleeat tax invoices (PDF). Not the courtesy receipt/statement.
+        // See docs/features/booking-payment-receipts.md.
+        cookInvoiceFileUploadId: nanoId().references(() => fileUploads.fileUploadId, {
+            onUpdate: 'cascade',
+            onDelete: 'set null',
+        }),
+        customerInvoiceFileUploadId: nanoId().references(() => fileUploads.fileUploadId, {
+            onUpdate: 'cascade',
+            onDelete: 'set null',
+        }),
+        // Set when the cook / guest asks ops to upload the matching peopleeat invoice.
+        cookInvoiceRequestedAt: timestamp({ withTimezone: true }),
+        customerInvoiceRequestedAt: timestamp({ withTimezone: true }),
         // Invite fee-credit applied at cook offer create. Consumed when this offer
         // becomes PAYED. See docs/features/cook-invite.md.
         cookInviteRewardId: nanoId(),
@@ -2126,6 +2139,10 @@ export const bookingRequestOffers = pgTable(
         index('BookingRequestOffers_adminChatReviewPendingCount_idx').on(table.adminChatReviewPendingCount),
         index('BookingRequestOffers_customerReceiptFileUploadId_idx').on(table.customerReceiptFileUploadId),
         index('BookingRequestOffers_cookStatementFileUploadId_idx').on(table.cookStatementFileUploadId),
+        index('BookingRequestOffers_cookInvoiceFileUploadId_idx').on(table.cookInvoiceFileUploadId),
+        index('BookingRequestOffers_customerInvoiceFileUploadId_idx').on(table.customerInvoiceFileUploadId),
+        index('BookingRequestOffers_cookInvoiceRequestedAt_idx').on(table.cookInvoiceRequestedAt),
+        index('BookingRequestOffers_customerInvoiceRequestedAt_idx').on(table.customerInvoiceRequestedAt),
         index('BookingRequestOffers_cookInviteRewardId_idx').on(table.cookInviteRewardId),
     ],
 );

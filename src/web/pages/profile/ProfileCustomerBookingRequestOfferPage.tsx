@@ -81,6 +81,7 @@ import {
     ProfileCustomerBookingRequestOfferChatMessageReactionUpsertDocument,
     ProfileCustomerBookingRequestOfferConfiguredMenuCreateDocument,
     ProfileCustomerBookingRequestOfferCustomerReceiptRegenerateDocument,
+    ProfileCustomerBookingRequestOfferInvoiceRequestDocument,
     ProfileCustomerBookingRequestOfferPageUpdatesDocument,
     ProfileCustomerBookingRequestOfferParticipantAmendmentCancelDocument,
     ProfileCustomerBookingRequestOfferUnreadNotificationCountResetDocument,
@@ -787,6 +788,7 @@ function OfferTabPanel({
     const timeZone = useTimeZone();
     const receiptsEnabled = useFeatureToggleActive('BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS');
     const [{ fetching: receiptBusy }, regenerateReceipt] = useMutation(ProfileCustomerBookingRequestOfferCustomerReceiptRegenerateDocument);
+    const [{ fetching: invoiceRequestBusy }, requestInvoice] = useMutation(ProfileCustomerBookingRequestOfferInvoiceRequestDocument);
     const showPaymentReceipt = receiptsEnabled && bookingRequestOfferPaymentDocumentVisible(offer.paymentStatus);
     const negotiationOpen = offer.userAccepted !== false && offer.cookAccepted !== false && !dualAccepted;
     const showAddonPicker = offerAddonsEnabled && offer.addons.length > 0 && negotiationOpen && offer.paymentStatus === 'EMPTY';
@@ -842,6 +844,28 @@ function OfferTabPanel({
                                 if (result.error || !result.data?.user.bookingRequestOfferCustomerReceiptRegenerate.success) {
                                     toast.error(t(locale, 'profileCustomer', 'offer.receiptFailed'));
                                 }
+                            });
+                        }}
+                    />
+                </div>
+            ) : null}
+            {bookingRequestOfferPaymentDocumentVisible(offer.paymentStatus) ? (
+                <div className={cn(hasMenu && '@5xl:col-span-2')}>
+                    <BookingRequestOfferPaymentDocumentPanel
+                        locale={locale}
+                        title={t(locale, 'profileCustomer', 'offer.peopleeatInvoice')}
+                        description={t(locale, 'profileCustomer', 'offer.peopleeatInvoiceBody')}
+                        file={offer.customerInvoiceFileUpload}
+                        requested={offer.customerInvoiceRequestedAt != null}
+                        downloadInvoice
+                        busy={invoiceRequestBusy}
+                        onRequest={() => {
+                            void requestInvoice({ bookingRequestOfferId }).then((result) => {
+                                if (result.error || !result.data?.user.bookingRequestOfferInvoiceRequest.success) {
+                                    toast.error(t(locale, 'common', 'paymentDocument.invoiceRequestFailed'));
+                                    return;
+                                }
+                                toast.success(t(locale, 'common', 'paymentDocument.invoiceRequested'));
                             });
                         }}
                     />

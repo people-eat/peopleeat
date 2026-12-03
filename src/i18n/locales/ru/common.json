@@ -1122,7 +1122,16 @@
     "paymentDocument": {
         "regeneratePdf": "Создать PDF заново",
         "generatePdf": "Создать PDF",
-        "generating": "Создание…"
+        "generating": "Создание…",
+        "uploadPdf": "Загрузить PDF",
+        "replacePdf": "Заменить PDF",
+        "uploading": "Загрузка…",
+        "pending": "Пока недоступно.",
+        "requestInvoice": "Запросить счёт",
+        "requestingInvoice": "Запрос…",
+        "invoiceRequested": "Запрошен. Мы загрузим его сюда.",
+        "invoiceRequestFailed": "Не удалось запросить счёт.",
+        "downloadInvoice": "Скачать счёт"
     },
     "testimonial": {
         "starsOutOf5": "{average} из 5 звёзд",

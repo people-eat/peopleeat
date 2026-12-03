@@ -3,7 +3,11 @@ import { asc, desc, eq, sql } from 'drizzle-orm';
 import { bookingRequestOffers, bookingRequests } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminBookingRequestOffer, GqlSAdminBookingRequestOffersArgs, GqlSSession } from '../graphql/generated';
-import { adminBookingRequestOfferCriterionWhere } from '../utils/adminBookingRequestOfferCriterionWhere';
+import {
+    adminBookingRequestOfferCriterionWhere,
+    adminBookingRequestOfferInvoiceRequestPendingOrderBy,
+    adminBookingRequestOfferMissingInvoiceOrderBy,
+} from '../utils/adminBookingRequestOfferCriterionWhere';
 import { adminBookingRequestOfferHydrate } from '../utils/adminBookingRequestOfferHydrate';
 import { findManySkip, findManyTake } from '../utils/findManyTake';
 import { userLocaleRequire } from '../utils/userLocaleRequire';
@@ -21,11 +25,15 @@ export async function adminBookingRequestOfferFindMany(
         const criterion = args.criterion;
         const where = adminBookingRequestOfferCriterionWhere(criterion);
         const orderBy =
-            criterion.hasAdminChatReviewPending === true
-                ? [sql`${bookingRequestOffers.adminChatReviewedAt} ASC NULLS FIRST`, asc(bookingRequestOffers.createdAt)]
-                : criterion.plannedPayoutDateTimeTo != null
-                  ? [asc(bookingRequestOffers.plannedPayoutDateTime)]
-                  : [desc(bookingRequestOffers.createdAt)];
+            criterion.hasInvoiceRequestPending === true
+                ? [adminBookingRequestOfferInvoiceRequestPendingOrderBy()]
+                : criterion.hasMissingInvoice === true
+                  ? [adminBookingRequestOfferMissingInvoiceOrderBy()]
+                  : criterion.hasAdminChatReviewPending === true
+                    ? [sql`${bookingRequestOffers.adminChatReviewedAt} ASC NULLS FIRST`, asc(bookingRequestOffers.createdAt)]
+                    : criterion.plannedPayoutDateTimeTo != null
+                      ? [asc(bookingRequestOffers.plannedPayoutDateTime)]
+                      : [desc(bookingRequestOffers.createdAt)];
 
         const rows = await serverRuntime.db
             .select({

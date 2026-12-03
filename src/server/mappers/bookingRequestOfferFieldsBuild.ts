@@ -72,6 +72,10 @@ export type BookingRequestOfferFields = {
     payoutDateTime: Date | null;
     customerReceiptFileUploadId: string | null;
     cookStatementFileUploadId: string | null;
+    cookInvoiceFileUploadId: string | null;
+    customerInvoiceFileUploadId: string | null;
+    cookInvoiceRequestedAt: Date | null;
+    customerInvoiceRequestedAt: Date | null;
     createdAt: Date;
     callBookings: GqlSCookCallSlotBooking[];
     preparationsCompletedAt: Date | null;
@@ -200,6 +204,10 @@ export function bookingRequestOfferFieldsBuild(input: BookingRequestOfferFieldsI
         payoutDateTime: offer.payoutDateTime ?? null,
         customerReceiptFileUploadId: offer.customerReceiptFileUploadId ?? null,
         cookStatementFileUploadId: offer.cookStatementFileUploadId ?? null,
+        cookInvoiceFileUploadId: offer.cookInvoiceFileUploadId ?? null,
+        customerInvoiceFileUploadId: offer.customerInvoiceFileUploadId ?? null,
+        cookInvoiceRequestedAt: offer.cookInvoiceRequestedAt ?? null,
+        customerInvoiceRequestedAt: offer.customerInvoiceRequestedAt ?? null,
         createdAt: offer.createdAt,
         callBookings: callBookings.map((booking) => toGqlCookCallSlotBooking(booking, undefined, input.bookingRequest.occasion)),
         preparationsCompletedAt: offer.preparationsCompletedAt ?? null,

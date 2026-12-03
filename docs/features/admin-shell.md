@@ -51,19 +51,21 @@ Home aggregates urgent queues and jump-off search — detail work stays on dedic
 - Due cook payouts → offer detail (payment tab).
 - Open support requests → support detail. See [support-requests.md](./support-requests.md).
 - Offer chats awaiting admin review → review pipeline. See [admin-offer-chat-review.md](./admin-offer-chat-review.md).
+- Pending peopleeat invoice requests (cook and/or guest asked, PDF not uploaded yet) → offer costs tab. Highest invoice priority.
+- Missing peopleeat invoices on paid offers that nobody has requested yet (historical backlog, oldest event first) → offer costs tab.
 
-The same five queues are summarized daily at 08:00 Europe/Berlin on the Slack ops-alerts channel — see
-[slack-notifications.md](./slack-notifications.md).
+The same queues are summarized daily at 08:00 Europe/Berlin on the Slack ops-alerts channel — see
+[slack-notifications.md](./slack-notifications.md). The invoices KPI counts requested plus other missing PDFs.
 
 **Planned queue:** offers where someone tagged `@concierge` / `@juliana` in offer chat — deep-link to admin offer chat tab. Separate from
 the mandatory offer-chat review pipeline. See [booking-offer-chat.md](./booking-offer-chat.md).
 
-**Layout:** KPI strip (`AdminOverviewStatCard`) for the five queue counts — one column on narrow viewports, two from `sm`, three from `xl`,
-five from `2xl` so long German labels are not mid-word broken. Cards with work waiting use a soft warning highlight and deep-link to the
-filtered list where one exists (approvals, booking review, support, offer chats; due payouts stay count-only). Item lists render only for
-non-zero queues (two columns from `lg`). When every queue is clear, one success `StatusAlert` replaces the empty panels. Sticky sidebar
-filter + ⌘K/Ctrl+K pages dialog sit under the logo (evolve in place: entity global search). When the sidebar nav is scrolled down, a
-floating scroll-to-top control appears at the top of the visible sidebar.
+**Layout:** KPI strip (`AdminOverviewStatCard`) for the six queue counts — one column on narrow viewports, two from `sm`, three from `xl`
+(the invoices card combines requested and other missing PDFs). Cards with work waiting use a soft warning highlight and deep-link to the
+filtered list where one exists (approvals, booking review, support, offer chats; due payouts and invoices stay count-only). Item lists
+render only for non-zero queues (two columns from `lg`). Invoice requests render above missing invoices. When every queue is clear, one
+success `StatusAlert` replaces the empty panels. Sticky sidebar filter + ⌘K/Ctrl+K pages dialog sit under the logo (evolve in place: entity
+global search). When the sidebar nav is scrolled down, a floating scroll-to-top control appears at the top of the visible sidebar.
 
 Stub routes show bilingual “coming soon” until shipped. Sessions, traffic, analytics, map ([admin-map.md](./admin-map.md)), logs, scheduled
 jobs, AI generations, promo codes, booking requests, assistant chats, gift cards, outbound emails (overview + list), important links, web
@@ -133,9 +135,9 @@ Stub catalog shared until real pages land.
 - Sidebar order/groups: `ADMIN_NAV_GROUPS` (+ `ADMIN_STUB_ROUTES` in matching sequence) in `adminCatalog.ts`; `AdminSidebar` maps groups to
   `SidebarGroup` / `SidebarGroupLabel`.
 - Overview: KPI strip + conditional queue lists (pending cooks, still-open blocked publications, due payouts, open support, offer-chat
-  reviews; each list capped at 5); `AdminOverviewStatCard` attention tone when count > 0. `AdminSidebarNavFilter` is sticky in
-  `SidebarHeader`; `AdminPagesCommandDialog` handles ⌘K/Ctrl+K. A floating scroll-to-top control appears when the nav scrollport is scrolled
-  down.
+  reviews, invoice requests, missing invoices; each list capped at 5); `AdminOverviewStatCard` attention tone when count > 0.
+  `AdminSidebarNavFilter` is sticky in `SidebarHeader`; `AdminPagesCommandDialog` handles ⌘K/Ctrl+K. A floating scroll-to-top control
+  appears when the nav scrollport is scrolled down.
 - Header assistant control: `AssistantTriggerButton` (accent pill + mount orbit) from `AdminPageChrome`.
 - Key files: `AdminLayout.tsx`, `AdminSidebar.tsx`, `AdminSidebarNavFilter.tsx`, `AdminPagesCommandDialog.tsx`, `AdminPageChrome.tsx`,
   `AdminPinnedFooterLayout.tsx`, `AdminListPaginationBar.tsx`, `adminListPaginationSearch.ts`, `AssistantTriggerButton.tsx`,

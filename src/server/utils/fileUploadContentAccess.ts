@@ -240,6 +240,8 @@ export async function fileUploadReferencedByBookingRequestOfferPaymentPdf(db: Da
             or(
                 eq(bookingRequestOffers.customerReceiptFileUploadId, fileUploadId),
                 eq(bookingRequestOffers.cookStatementFileUploadId, fileUploadId),
+                eq(bookingRequestOffers.cookInvoiceFileUploadId, fileUploadId),
+                eq(bookingRequestOffers.customerInvoiceFileUploadId, fileUploadId),
             ),
         )
         .limit(1);

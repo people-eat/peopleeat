@@ -252,6 +252,8 @@
         "acceptBody": "En acceptant l’offre, le menu et les plats choisis sont enregistrés et tu es redirigé vers le paiement.",
         "receipt": "Reçu de paiement",
         "receiptHint": "Reçu du montant payé. Pas une facture. Le cuisinier te facture directement la prestation.",
+        "peopleeatInvoice": "Facture peopleeat",
+        "peopleeatInvoiceBody": "Facture de peopleeat pour nos frais. Télécharge-la ici dès qu’elle est prête.",
         "receiptFailed": "Le reçu de paiement n’a pas pu être créé.",
         "menu": "Menu",
         "suggestedMenus": "Suggestions de menus",

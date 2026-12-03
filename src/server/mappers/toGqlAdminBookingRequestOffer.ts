@@ -55,6 +55,8 @@ export function toGqlAdminBookingRequestOffer(input: ToGqlAdminBookingRequestOff
         cookPayoutBlockedReason,
         customerReceiptFileUpload: null,
         cookStatementFileUpload: null,
+        cookInvoiceFileUpload: null,
+        customerInvoiceFileUpload: null,
         messages: [],
         callRecordings: [],
         queuedJobs: [],

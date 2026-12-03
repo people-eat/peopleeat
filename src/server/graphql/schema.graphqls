@@ -1568,6 +1568,10 @@ type CookMutation {
     # Re-capture the cook payout statement for a paid offer owned by this cook.
     # Requires BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS for this cook.
     bookingRequestOfferCookStatementRegenerate(bookingRequestOfferId: ID!): MutationResult!
+    # Ask ops to upload the peopleeat-to-cook invoice on a paid offer owned by this cook.
+    # Posts a Slack thread reply. Idempotent when already requested and the file is still missing.
+    # Returns `bookingRequestOfferId` as `referenceId`.
+    bookingRequestOfferInvoiceRequest(bookingRequestOfferId: ID!): MutationResult!
     bookingRequestOfferPriceUpdate(input: BookingRequestOfferPriceUpdate!): MutationResult!
     bookingRequestOfferSuggestedMenusUpdate(input: BookingRequestOfferSuggestedMenusUpdate!): MutationResult!
     # Replace offer-attached addon set from library ids (deep copy). Gated by
@@ -2186,6 +2190,11 @@ type UserBookingRequestOffer {
     # Courtesy payment receipt. Not a tax invoice. Null until generated.
     customerReceiptFileUploadId: ID
     customerReceiptFileUpload: FileUpload
+    # peopleeat invoice to the guest (platform fee + card processing). Manual admin upload.
+    customerInvoiceFileUploadId: ID
+    customerInvoiceFileUpload: FileUpload
+    # Set when this guest asked ops to upload the peopleeat invoice (still pending while the file is null).
+    customerInvoiceRequestedAt: DateTime
     createdAt: DateTime!
     cook: PublicCook!
     # Cook's profile IANA zone. Used to label times when cook and customer offsets differ. Not on PublicUser.
@@ -2280,6 +2289,11 @@ type CookBookingRequestOffer {
     # Courtesy payout statement. Not a tax invoice. Null until generated.
     cookStatementFileUploadId: ID
     cookStatementFileUpload: FileUpload
+    # peopleeat invoice to the cook (platform fee withheld). Manual admin upload.
+    cookInvoiceFileUploadId: ID
+    cookInvoiceFileUpload: FileUpload
+    # Set when this cook asked ops to upload the peopleeat invoice (still pending while the file is null).
+    cookInvoiceRequestedAt: DateTime
     createdAt: DateTime!
     suggestedMenus: [CookMenu!]!
     addons: [CookOfferAddon!]!
@@ -2344,6 +2358,16 @@ type AdminBookingRequestOffer {
     # Courtesy payout statement for the cook. Not a tax invoice.
     cookStatementFileUploadId: ID
     cookStatementFileUpload: FileUpload
+    # peopleeat invoice to the cook (platform fee withheld). Manual admin upload.
+    cookInvoiceFileUploadId: ID
+    cookInvoiceFileUpload: FileUpload
+    # peopleeat invoice to the guest (platform fee + card processing). Manual admin upload.
+    customerInvoiceFileUploadId: ID
+    customerInvoiceFileUpload: FileUpload
+    # Set when the cook asked ops to upload the cook invoice (pending while the file is null).
+    cookInvoiceRequestedAt: DateTime
+    # Set when the guest asked ops to upload the guest invoice (pending while the file is null).
+    customerInvoiceRequestedAt: DateTime
     # True when the cook can receive a Stripe bank payout (account present, active, payouts enabled).
     cookPayoutReady: Boolean!
     # Present when `cookPayoutReady` is false — drives admin copy (no raw Stripe errors).
@@ -2410,6 +2434,12 @@ enum AdminCookPayoutBlockedReason {
     MISSING_STRIPE_ACCOUNT
     STRIPE_ACCOUNT_INACTIVE
     STRIPE_PAYOUTS_DISABLED
+}
+
+# Which peopleeat tax invoice PDF an admin is attaching on a paid offer.
+enum AdminBookingRequestOfferInvoiceKind {
+    COOK
+    CUSTOMER
 }
 
 # Applied promo snapshot on a customer booking request (from `BookingRequests.promoCodeId`).
@@ -2824,6 +2854,8 @@ enum CookBookingRequestOfferListBucket {
 
 input CookBookingRequestOfferFindManyCriterion {
     bucket: CookBookingRequestOfferListBucket
+    # When true, only offers whose payment has actually moved (PAYED / TRANSFERRED / PAYED_OUT_OF_SYSTEM).
+    paid: Boolean
 }
 
 input BookingRequestOfferCreate {
@@ -3046,6 +3078,13 @@ input AdminBookingRequestCriterion {
 # `plannedPayoutDateTimeTo` keeps offers whose `plannedPayoutDateTime` is set and
 # `<=` that instant (due-payout queue). Optional `hasAdminChatReviewPending` keeps
 # offers with `adminChatReviewPendingCount > 0` (offer-chat review pipeline).
+# Optional `hasInvoiceRequestPending` keeps offers where the cook and/or guest
+# asked for a peopleeat invoice that is not uploaded yet.
+# Optional `hasMissingInvoice` keeps paid offers (`PAYED` / `TRANSFERRED` /
+# `PAYED_OUT_OF_SYSTEM`) where the cook and/or guest peopleeat invoice PDF is
+# still missing. Combine with `hasInvoiceRequestPending: false` for the
+# historical queue of missing invoices that nobody has requested yet
+# (requested items stay highest priority).
 # `skip` / `take` ignored by counts.
 input AdminBookingRequestOfferCriterion {
     skip: Int! = 0
@@ -3055,6 +3094,8 @@ input AdminBookingRequestOfferCriterion {
     paymentStatuses: [BookingRequestOfferPaymentStatus!]
     plannedPayoutDateTimeTo: DateTime
     hasAdminChatReviewPending: Boolean
+    hasInvoiceRequestPending: Boolean
+    hasMissingInvoice: Boolean
 }
 
 # Result of acknowledging an offer-chat review item. `nextOfferId` is the next
@@ -3420,6 +3461,10 @@ type UserMutation {
     # Re-capture the customer payment receipt for a paid offer owned by this user.
     # Requires BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS for this user.
     bookingRequestOfferCustomerReceiptRegenerate(bookingRequestOfferId: ID!): MutationResult!
+    # Ask ops to upload the peopleeat-to-guest invoice on a paid offer owned by this user.
+    # Posts a Slack thread reply. Idempotent when already requested and the file is still missing.
+    # Returns `bookingRequestOfferId` as `referenceId`.
+    bookingRequestOfferInvoiceRequest(bookingRequestOfferId: ID!): MutationResult!
     bookingRequestOfferDecline(bookingRequestOfferId: ID!, reason: String!): MutationResult!
     bookingRequestOfferConfiguredMenuCreate(
         bookingRequestOfferId: ID!
@@ -5614,6 +5659,14 @@ type AdminMutation {
     # Re-capture customer receipt and cook statement when each party's
     # BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS toggle is on. Success when at least one PDF is written.
     bookingRequestOfferPaymentDocumentsRegenerate(bookingRequestOfferId: ID!): MutationResult!
+    # Attach or clear a peopleeat tax invoice PDF on a paid offer. `fileUploadId` null clears.
+    # Upload must be a PDF owned by the admin session. Reassigned to the cook or guest for download.
+    # Returns `bookingRequestOfferId` as `referenceId`.
+    bookingRequestOfferInvoiceFileUploadUpdate(
+        bookingRequestOfferId: ID!
+        kind: AdminBookingRequestOfferInvoiceKind!
+        fileUploadId: ID
+    ): MutationResult!
     # Checks Stripe for a matching Connect bank payout on a due PAYED offer, or
     # on a `PAYED_OUT_OF_SYSTEM` offer (ops may have marked that by accident).
     # When found, sets `TRANSFERRED` + `payoutDateTime` without calling

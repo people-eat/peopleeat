@@ -78,8 +78,10 @@ create / negotiate and for customer booking / accept / pay paths; a ban auto-dec
    `/profile/menus/$menuId` (view-first detail with edit). Auto-adjusted prices show an info banner above the cost overview (copy
    distinguishes guest-count vs travel vs both via `priceAutoAdjustReason`). After the event (`COMPLETED`), an info banner under the cost
    overview tells the cook which amount to invoice (menu + travel, before the peopleeat fee) and that the fee was deducted at payout. When
-   payment receipts are on for that cook, the banner also points at the emailed payout statement. The guest invoice address stays on the
-   Request tab. They can also re-accept or withdraw.
+   payment receipts are on for that cook, the banner also points at the emailed payout statement. When peopleeat has uploaded the cook
+   invoice PDF, it is downloadable on the offer as **Download invoice** (and listed on `/profile/finances` events). If it is still missing,
+   the cook can request it (Slack thread + admin-home queue) after they have saved an invoice address. The guest invoice address stays on
+   the Request tab. They can also re-accept or withdraw.
 4. Negotiation continues until both sides accept (at most one dual-accepted offer per request) or someone declines / the request is canceled
    / expires. Declining an offer (or a cook ban that auto-declines open offers) also declines PENDING discovery-call requests on that offer;
    request cancel / expiry cancel those PENDING slots. Customer request edits can clear cook acceptance and email cooks; paid-headcount

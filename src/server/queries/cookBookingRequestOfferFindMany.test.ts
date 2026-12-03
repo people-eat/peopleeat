@@ -142,6 +142,26 @@ describe('cookBookingRequestOfferFindMany', () => {
         expect(completed).toEqual([]);
         expect(archived).toEqual([]);
     });
+
+    it('filters to paid offers when paid is true', async () => {
+        const { serverRuntime, requestingSession, user } = await setupCook();
+        const unpaid = await insertOffer(user.userId);
+        const paid = await insertOffer(user.userId);
+        await testDb
+            .update(bookingRequestOffers)
+            .set({ paymentStatus: 'PAYED', userAccepted: true, cookAccepted: true })
+            .where(eq(bookingRequestOffers.bookingRequestOfferId, paid.bookingRequestOfferId));
+
+        const rows = await cookBookingRequestOfferFindMany(
+            cookParent(user.userId),
+            { criterion: { paid: true } },
+            requestingSession,
+            serverRuntime,
+        );
+
+        expect(rows.map((offer) => offer.bookingRequestOfferId)).toEqual([paid.bookingRequestOfferId]);
+        expect(rows.map((offer) => offer.bookingRequestOfferId)).not.toContain(unpaid.bookingRequestOfferId);
+    });
 });
 
 describe('cookBookingRequestOfferFindOne', () => {
