@@ -84,12 +84,14 @@ visitor. Coming-to and founding-chef visits store `params.countryId` as the expa
 - Visit write: `webPageKeyFromPath` captures catalog path segments, the plan-page `venueId` / `partnerId` query, and coming-to /
   founding-chef country slugs; `sessionWebPageVisitParamsResolve` maps slugs or ids to stable ids in `sessionWebPageVisitCreate` (country
   accepts slug or ISO, persists slug). Public `/partners` 301s to `/venues`; the path map still records those URLs as `VENUES`. Plan visits
-  store a sanitized `/booking-request/plan?venueId=…` path (not the full search, which can include `firstName`).
+  store a sanitized `/booking-request/plan?venueId=…` or `/booking-request/plan-b?venueId=…` path (not the full search, which can include
+  `firstName`).
 - Backfill: `sessionWebPageVisitParamsBackfill` (chunked), queued job `session-web-page-visit-params-backfill` enqueued once on worker
   start. Historical plan visits that stored pathname only cannot recover venue attribution. Historical coming-to / founding-chef visits
   recover `countryId` from the stored path.
 - Indexes: partial `(params.cityId|partnerVenueId|occasionId|blogPostId|countryId, createdAt)` on `WEB_PAGE_VISITED` for those keys, plus
-  `BOOKING_REQUEST_PLAN` × `partnerVenueId`, `COMING_TO` × `countryId`, and `FOUNDING_CHEF` × `countryId`
+  `BOOKING_REQUEST_PLAN` × `partnerVenueId`, `COMING_TO` × `countryId`, and `FOUNDING_CHEF` × `countryId`. Plan B uses the same
+  `partnerVenueId` param without a dedicated partial index yet.
 - UI: `AdminTrafficPage`, `AdminTrafficEntitySearch`, `AdminOverviewLineChart`, `AdminWebPageVisitTrafficPreview` (Web Pages SEO and city
   CMS SEO), `adminTrafficLinks.ts` (Analytics action uses `adminAnalyticsSearchForPageKey`), route `traffic.tsx`, nav via `adminCatalog`
   (`traffic`)

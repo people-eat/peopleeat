@@ -1,0 +1,71 @@
+# Booking request plan B (3-step)
+
+Public alternative create funnel beside `/booking-request/plan`: evening → taste → contact. Split layout with a photo pane, a floating price
+banner, and a shorter path designed for venue deep-links.
+
+## Behavior
+
+1. Visitor opens `/booking-request/plan-b` (same optional query as plan: `venueId` / legacy `partnerId`, `firstName`, `minDateTime` /
+   `maxDateTime`, guests, cuisine).
+2. **Chrome** — standard public `Header` (wordmark, nav, session, request CTA pointing at this funnel). No marketing footer.
+3. **Left photo** — `/booking-request/booking-request-plan-b.png` with a dark gradient, venue guest pill, step-specific kicker/title, and a
+   live summary of date, guests, menu start, and (from taste onward) cuisine. On viewports below 768px the photo sits above the form and can
+   be dismissed for the rest of the visit; a “Show image” control brings it back. From 768px the photo pane stays put while only the form
+   column scrolls. On wide screens the photo and form sit together as a centered pair instead of stretching to the viewport edges.
+4. **Step 1 (evening)** — occasion chips (just enjoy, family, friends, time for two, celebrate, other + free text), adult and child
+   steppers, where (venue stays copy when a partner venue is locked, otherwise the address Combobox), dinner date, menu start (30-minute
+   slots, default 19:00) with the chef-arrival hint directly under the time. Questions sheet (plan FAQs + WhatsApp). Required-field problems
+   show as inline TanStack Form errors on the field, not toasts.
+5. **Step 2 (taste)** — four cuisine cards (same keys as plan, with sample-menu dialog) and optional allergies / notes.
+6. **Step 3 (contact)** — `AuthIdentityGate` (visible email label, “Send code”, then profile / legal as today). `onReady` creates the
+   booking request after sign-in or registration. Already signed-in visitors get an explicit send CTA.
+7. **Tabs** — visitors can open any step at any time. The sticky banner CTA validates evening fields (inline) before advancing from evening.
+   Create / final submit validates the same fields and, if they are incomplete, returns to that tab and scrolls to the first error.
+8. **Sticky banner** — estimated total from `Query.bookingRequestExpectedMenuPriceRange` (skeleton until it resolves), date · guests, time /
+   cuisine, pencil back to evening, and a primary CTA that advances or submits. “Non-binding request” under the button. Create omits
+   `priceClassType` and `setting`.
+9. Cooks are redirected to `/profile`. Page is `noindex`.
+10. Visits emit `WEB_PAGE_VISITED` with `webPageKey: BOOKING_REQUEST_PLAN_B`. When the URL has `venueId` or legacy `partnerId`, the event
+    stores `params.partnerVenueId` so Admin Traffic can split this page by venue.
+
+## Decisions
+
+| Approach                                 | Notes                                                                        |
+| ---------------------------------------- | ---------------------------------------------------------------------------- |
+| New route beside `/booking-request/plan` | **Chosen** — does not replace plan A or the wizard                           |
+| Three steps (evening / taste / contact)  | **Chosen** — matches the conversion mockup                                   |
+| Expected menu-price range always on      | **Chosen** — no price-class cards; create omits `priceClassType`             |
+| Menu start is a concrete time            | **Chosen** — default 19:00; no “still open” until the end-to-end flow exists |
+| AuthIdentityGate before create           | **Chosen** — same create mutation as the form and plan                       |
+| Dismissible photo on small viewports     | **Chosen** — desktop keeps a non-scrolling split                             |
+| Tabs are free to jump                    | **Chosen** — banner / submit own the required-field checks                   |
+
+### Alternatives considered
+
+- Replacing `/booking-request/plan` in place: rejected so venue partners can A/B the two funnels.
+- Keeping price-class cards: rejected; the mockup leads with a total range.
+- Default menu start “still open”: rejected until create, cook offer, and guest confirmation handle an unset time.
+
+## Next steps
+
+- Optional DB partial index on `BOOKING_REQUEST_PLAN_B` × `partnerVenueId` if venue ranking on this key becomes hot.
+- Optional funnel session events for plan-b steps (mirror form instrumentation).
+- Venue CTA defaults may point at `/booking-request/plan-b?venueId=…` instead of plan or the multi-step form.
+
+## Ideas
+
+- Persist photo-dismissed in session storage across reloads.
+
+## Implementation
+
+- Route: `src/routes/{-$locale}/booking-request_.plan-b.tsx`
+- Page / search: `BookingRequestPlanBPage.tsx`, `bookingRequestPlanBSearch.ts` (+ tests)
+- Copy: `src/i18n/locales/{de,en,fr,it,ru,nl}/publicBooking.json` (`planB.*`, including `planB.errors.*`)
+- Evening fields stay mounted (hidden off-step) so banner / create `handleSubmit` can validate them; invalid submit returns to evening and
+  scrolls to the first `role="alert"` (or closed-market notice)
+- Visit / SEO key: `WebPageKey.BOOKING_REQUEST_PLAN_B` (`webPageKeyFromPath` reads `?venueId=` / `?partnerId=`, admin traffic Conversion
+  group with venue ranking, `publicWebPage.findOne`)
+- GraphQL: `BookingRequestPlanBPage.graphql` (`publicWebPage.findOne`, `publicPartnerVenue.findOne`, create mutation, location suggestions,
+  expected menu-price range)
+- Photo: `public/booking-request/booking-request-plan-b.png`
+- Related: [booking-request-plan.md](./booking-request-plan.md), [booking-request-create.md](./booking-request-create.md)

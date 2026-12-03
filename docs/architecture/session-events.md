@@ -105,8 +105,8 @@ Admin descriptions mark these with “(Legacy)” / “(legacy)”.
   `webPageKey = 'CHEFS'`, and `params.cookId` is present, so a session-scoped MRU scan does not walk unrelated pageviews. See
   [last-visited-cook-profiles.md](../features/last-visited-cook-profiles.md).
 - Admin traffic entity ranking uses matching partial indexes on `params.cityId` / `partnerVenueId` / `occasionId` / `blogPostId` /
-  `countryId` + `createdAt` for those `webPageKey`s, including `BOOKING_REQUEST_PLAN` × `partnerVenueId`, `COMING_TO` × `countryId`, and
-  `FOUNDING_CHEF` × `countryId`. See [admin-traffic.md](../features/admin-traffic.md).
+  `countryId` + `createdAt` for those `webPageKey`s, including `BOOKING_REQUEST_PLAN` / `BOOKING_REQUEST_PLAN_B` × `partnerVenueId`,
+  `COMING_TO` × `countryId`, and `FOUNDING_CHEF` × `countryId`. See [admin-traffic.md](../features/admin-traffic.md).
 - Admin booking-request Origin (`AdminBookingRequest.creatingSession`) reverse-looks up the earliest `BOOKING_REQUEST_CREATED` row by
   `payload->>'bookingRequestId'`. Partial index `SessionEvents_bookingRequestCreated_bookingRequestId_createdAt_idx` on
   `(payload->>'bookingRequestId', createdAt)` where `type = 'BOOKING_REQUEST_CREATED'` and that JSON key is present. Predecessor
@@ -125,9 +125,9 @@ Admin descriptions mark these with “(Legacy)” / “(legacy)”.
 ## How it works
 
 1. Client route tracker maps locale-stripped paths → `WebPageKey` (`webPageKeyFromPath`) and calls `sessionWebPageVisitCreate` (skips
-   `/admin/*`, `/profile/*`). `/log-on` and legacy `/sign-in` both map to `SIGN_IN`. `/booking-request/plan?venueId=` (legacy `partnerId`)
-   stores `params.partnerVenueId`. `/coming-to/{country}` and `/how-to-become-a-chef/{country}` store `params.countryId` (expansion-market
-   slug).
+   `/admin/*`, `/profile/*`). `/log-on` and legacy `/sign-in` both map to `SIGN_IN`. `/booking-request/plan?venueId=` and
+   `/booking-request/plan-b?venueId=` (legacy `partnerId`) store `params.partnerVenueId`. `/coming-to/{country}` and
+   `/how-to-become-a-chef/{country}` store `params.countryId` (expansion-market slug).
 2. Booking form emits funnel interactions; cook pool detail / offer create emit cook offer funnel interactions; create/cancel and
    marketplace accept/decline/payment commands emit booking lifecycle events. Booking checkout UI emits checkout funnel interactions.
 3. Auth commands emit `AUTH_*` (and user-create / legal-accept) events.

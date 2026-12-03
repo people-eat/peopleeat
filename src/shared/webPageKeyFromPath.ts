@@ -68,6 +68,12 @@ export function webPageKeyFromPath(pathWithoutLocale: string, search = ''): WebP
             ? { webPageKey: 'BOOKING_REQUEST_PLAN', params: { partnerVenueId: venueId } }
             : { webPageKey: 'BOOKING_REQUEST_PLAN' };
     }
+    if (path === '/booking-request/plan-b') {
+        const venueId = visitSearchParam(searchParams, 'venueId') ?? visitSearchParam(searchParams, 'partnerId');
+        return venueId
+            ? { webPageKey: 'BOOKING_REQUEST_PLAN_B', params: { partnerVenueId: venueId } }
+            : { webPageKey: 'BOOKING_REQUEST_PLAN_B' };
+    }
     if (path === '/chef-sign-up') return { webPageKey: 'CHEF_SIGN_UP' };
     if (path === '/imprint') return { webPageKey: 'IMPRINT' };
     if (path === '/terms-and-conditions') return { webPageKey: 'TERMS_AND_CONDITIONS' };

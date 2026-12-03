@@ -359,6 +359,107 @@
             "edit": "Aanpassen"
         }
     },
+    "planB": {
+        "seo": {
+            "title": "Diner plannen · PeopleEat",
+            "description": "Plan jullie privé diner van drie gangen in drie stappen. Vrijblijvend en zonder betaling."
+        },
+        "createMessage": "Menurichting: {cuisine}.\n\n{notes}",
+        "createMessageCuisineOnly": "Menurichting: {cuisine}.",
+        "hero": {
+            "dismiss": "Beeld verbergen",
+            "show": "Beeld tonen",
+            "guestOf": "Voor gasten van {venue}",
+            "alt": "Privéchef schikt een gerecht met hazelnoten",
+            "evening": {
+                "kicker": "Jullie verblijf. Jullie avond.",
+                "title": "Een beetje voorpret. Heel veel smaak."
+            },
+            "taste": {
+                "kicker": "Precies zoals jullie het lekker vinden.",
+                "title": "Voor jullie smaak. Met veel gevoel."
+            },
+            "contact": {
+                "kicker": "Alles begint bij jullie wensen.",
+                "title": "Een menu dat bij jullie past."
+            }
+        },
+        "steps": {
+            "evening": "Jullie avond",
+            "taste": "Smaak",
+            "contact": "Contact"
+        },
+        "overlay": {
+            "evening": "Jullie avond",
+            "atTable": "Aan tafel",
+            "menuStart": "Start van het menu",
+            "cuisine": "Keuken"
+        },
+        "evening": {
+            "eyebrow": "Jullie avond. Zoals jullie het willen.",
+            "title": "Wat maakt jullie avond bijzonder?",
+            "subtitle": "Gewoon samen genieten of iets vieren: vertel ons over jullie.",
+            "occasions": {
+                "enjoy": "Gewoon genieten",
+                "family": "Met het gezin",
+                "friends": "Met vrienden",
+                "together": "Tijd voor twee",
+                "celebrate": "Iets vieren",
+                "other": "Andere gelegenheid"
+            },
+            "otherPlaceholder": "Welke gelegenheid?",
+            "dinnerDate": "Jullie dineravond",
+            "adults": "Volwassenen",
+            "adultsHint": "Vanaf 11 jaar",
+            "children": "Kinderen",
+            "childrenHint": "Tot 10 jaar · 50% korting",
+            "menuStart": "Start van het menu",
+            "chefArrivalHint": "Jullie kok komt meestal 1,5 uur voor de start van het menu. Het tijdstip kunnen jullie later nog samen afstemmen.",
+            "accommodation": "Jullie verblijf",
+            "where": "Waar is jullie avond?"
+        },
+        "taste": {
+            "eyebrow": "Net zo persoonlijk als jullie avond",
+            "title": "Waar kijken jullie naar uit?",
+            "subtitle": "Een eerste richting is genoeg. Jullie kok ontwikkelt het menu samen met jullie.",
+            "cuisineTitle": "Welke keuken vinden jullie lekker?",
+            "allergies": "Allergieën of intoleranties",
+            "allergiesOptional": "Optioneel",
+            "allergiesPlaceholder": "Waar moet jullie kok bij de menuplanning op letten?",
+            "allergiesHint": "Allergieën en eetwensen stemt jullie kok persoonlijk met jullie af voor de boeking."
+        },
+        "contact": {
+            "eyebrow": "Jullie persoonlijke menuvoorstel",
+            "title": "Waar mag jullie voorpret naartoe?",
+            "subtitle": "Bevestig eerst je e-mailadres. Daarna ontbreken alleen nog je contactgegevens.",
+            "emailHint": "Hier ontvangen jullie jullie persoonlijke menuvoorstel.",
+            "sendCode": "Code versturen",
+            "send": "Boekingsaanvraag versturen",
+            "sending": "Aanvraag wordt verstuurd…"
+        },
+        "nav": {
+            "back": "Terug",
+            "questions": "Nog vragen?"
+        },
+        "questions": {
+            "title": "Nog vragen?",
+            "whatsapp": "Stuur ons een WhatsApp"
+        },
+        "banner": {
+            "priceOrientation": "Prijsindicatie",
+            "forEvening": "{range} voor jullie avond",
+            "continueTaste": "Verder naar smaak",
+            "continueEmail": "Verder naar e-mail",
+            "nonBinding": "Vrijblijvende aanvraag",
+            "edit": "Gegevens aanpassen"
+        },
+        "errors": {
+            "occasionOther": "Beschrijf de gelegenheid.",
+            "adults": "Kies minstens één volwassene.",
+            "address": "Kies een volledig adres uit de lijst.",
+            "dateTime": "Kies een datum en starttijd van het menu."
+        }
+    },
     "submitted": {
         "seo": {
             "title": "Aanvraag verstuurd",

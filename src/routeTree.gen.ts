@@ -89,6 +89,7 @@ import { Route as Char123LocaleChar125BlogPostsPathNameRouteImport } from './rou
 import { Route as Char123LocaleChar125BookingRequestChatRouteImport } from './routes/{-$locale}/booking-request_.chat'
 import { Route as Char123LocaleChar125BookingRequestFormRouteImport } from './routes/{-$locale}/booking-request_.form'
 import { Route as Char123LocaleChar125BookingRequestPlanRouteImport } from './routes/{-$locale}/booking-request_.plan'
+import { Route as Char123LocaleChar125BookingRequestPlanBRouteImport } from './routes/{-$locale}/booking-request_.plan-b'
 import { Route as Char123LocaleChar125ChefsPathNameRouteImport } from './routes/{-$locale}/chefs_.$pathName'
 import { Route as Char123LocaleChar125CitiesPathNameRouteImport } from './routes/{-$locale}/cities_.$pathName'
 import { Route as Char123LocaleChar125ComingToCountryRouteImport } from './routes/{-$locale}/coming-to_.$country'
@@ -650,6 +651,12 @@ const Char123LocaleChar125BookingRequestPlanRoute =
   Char123LocaleChar125BookingRequestPlanRouteImport.update({
     id: '/booking-request_/plan',
     path: '/booking-request/plan',
+    getParentRoute: () => Char123LocaleChar125Route,
+  } as any)
+const Char123LocaleChar125BookingRequestPlanBRoute =
+  Char123LocaleChar125BookingRequestPlanBRouteImport.update({
+    id: '/booking-request_/plan-b',
+    path: '/booking-request/plan-b',
     getParentRoute: () => Char123LocaleChar125Route,
   } as any)
 const Char123LocaleChar125ChefsPathNameRoute =
@@ -1398,6 +1405,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/booking-request/chat': typeof Char123LocaleChar125BookingRequestChatRoute
   '/{-$locale}/booking-request/form': typeof Char123LocaleChar125BookingRequestFormRoute
   '/{-$locale}/booking-request/plan': typeof Char123LocaleChar125BookingRequestPlanRoute
+  '/{-$locale}/booking-request/plan-b': typeof Char123LocaleChar125BookingRequestPlanBRoute
   '/{-$locale}/chefs/$pathName': typeof Char123LocaleChar125ChefsPathNameRoute
   '/{-$locale}/cities/$pathName': typeof Char123LocaleChar125CitiesPathNameRoute
   '/{-$locale}/coming-to/$country': typeof Char123LocaleChar125ComingToCountryRoute
@@ -1581,6 +1589,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/booking-request/chat': typeof Char123LocaleChar125BookingRequestChatRoute
   '/{-$locale}/booking-request/form': typeof Char123LocaleChar125BookingRequestFormRoute
   '/{-$locale}/booking-request/plan': typeof Char123LocaleChar125BookingRequestPlanRoute
+  '/{-$locale}/booking-request/plan-b': typeof Char123LocaleChar125BookingRequestPlanBRoute
   '/{-$locale}/chefs/$pathName': typeof Char123LocaleChar125ChefsPathNameRoute
   '/{-$locale}/cities/$pathName': typeof Char123LocaleChar125CitiesPathNameRoute
   '/{-$locale}/coming-to/$country': typeof Char123LocaleChar125ComingToCountryRoute
@@ -1768,6 +1777,7 @@ export interface FileRoutesById {
   '/{-$locale}/booking-request_/chat': typeof Char123LocaleChar125BookingRequestChatRoute
   '/{-$locale}/booking-request_/form': typeof Char123LocaleChar125BookingRequestFormRoute
   '/{-$locale}/booking-request_/plan': typeof Char123LocaleChar125BookingRequestPlanRoute
+  '/{-$locale}/booking-request_/plan-b': typeof Char123LocaleChar125BookingRequestPlanBRoute
   '/{-$locale}/chefs_/$pathName': typeof Char123LocaleChar125ChefsPathNameRoute
   '/{-$locale}/cities_/$pathName': typeof Char123LocaleChar125CitiesPathNameRoute
   '/{-$locale}/coming-to_/$country': typeof Char123LocaleChar125ComingToCountryRoute
@@ -1956,6 +1966,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/booking-request/chat'
     | '/{-$locale}/booking-request/form'
     | '/{-$locale}/booking-request/plan'
+    | '/{-$locale}/booking-request/plan-b'
     | '/{-$locale}/chefs/$pathName'
     | '/{-$locale}/cities/$pathName'
     | '/{-$locale}/coming-to/$country'
@@ -2139,6 +2150,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/booking-request/chat'
     | '/{-$locale}/booking-request/form'
     | '/{-$locale}/booking-request/plan'
+    | '/{-$locale}/booking-request/plan-b'
     | '/{-$locale}/chefs/$pathName'
     | '/{-$locale}/cities/$pathName'
     | '/{-$locale}/coming-to/$country'
@@ -2325,6 +2337,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/booking-request_/chat'
     | '/{-$locale}/booking-request_/form'
     | '/{-$locale}/booking-request_/plan'
+    | '/{-$locale}/booking-request_/plan-b'
     | '/{-$locale}/chefs_/$pathName'
     | '/{-$locale}/cities_/$pathName'
     | '/{-$locale}/coming-to_/$country'
@@ -3024,6 +3037,13 @@ declare module '@tanstack/react-router' {
       path: '/booking-request/plan'
       fullPath: '/{-$locale}/booking-request/plan'
       preLoaderRoute: typeof Char123LocaleChar125BookingRequestPlanRouteImport
+      parentRoute: typeof Char123LocaleChar125Route
+    }
+    '/{-$locale}/booking-request_/plan-b': {
+      id: '/{-$locale}/booking-request_/plan-b'
+      path: '/booking-request/plan-b'
+      fullPath: '/{-$locale}/booking-request/plan-b'
+      preLoaderRoute: typeof Char123LocaleChar125BookingRequestPlanBRouteImport
       parentRoute: typeof Char123LocaleChar125Route
     }
     '/{-$locale}/chefs_/$pathName': {
@@ -4157,6 +4177,7 @@ interface Char123LocaleChar125RouteChildren {
   Char123LocaleChar125BookingRequestChatRoute: typeof Char123LocaleChar125BookingRequestChatRoute
   Char123LocaleChar125BookingRequestFormRoute: typeof Char123LocaleChar125BookingRequestFormRoute
   Char123LocaleChar125BookingRequestPlanRoute: typeof Char123LocaleChar125BookingRequestPlanRoute
+  Char123LocaleChar125BookingRequestPlanBRoute: typeof Char123LocaleChar125BookingRequestPlanBRoute
   Char123LocaleChar125ChefsPathNameRoute: typeof Char123LocaleChar125ChefsPathNameRoute
   Char123LocaleChar125CitiesPathNameRoute: typeof Char123LocaleChar125CitiesPathNameRoute
   Char123LocaleChar125ComingToCountryRoute: typeof Char123LocaleChar125ComingToCountryRoute
@@ -4201,6 +4222,8 @@ const Char123LocaleChar125RouteChildren: Char123LocaleChar125RouteChildren = {
     Char123LocaleChar125BookingRequestFormRoute,
   Char123LocaleChar125BookingRequestPlanRoute:
     Char123LocaleChar125BookingRequestPlanRoute,
+  Char123LocaleChar125BookingRequestPlanBRoute:
+    Char123LocaleChar125BookingRequestPlanBRoute,
   Char123LocaleChar125ChefsPathNameRoute:
     Char123LocaleChar125ChefsPathNameRoute,
   Char123LocaleChar125CitiesPathNameRoute:

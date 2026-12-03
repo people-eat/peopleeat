@@ -76,6 +76,9 @@ export function AuthIdentityGate({
     profileInitialValues,
     registerHeading,
     submitLabel,
+    emailSubmitLabel,
+    showEmailFieldLabel,
+    emailFormId,
 }: {
     initialSession: AuthSession;
     /** Called once when the session is signed in (profile collected at create). */
@@ -114,6 +117,12 @@ export function AuthIdentityGate({
     registerHeading?: string | null;
     /** Override the registration profile submit label (defaults to create account / chef account). */
     submitLabel?: string;
+    /** Override the anonymous email OTP submit label. */
+    emailSubmitLabel?: string;
+    /** Show a visible label above the email field instead of screen-reader-only. */
+    showEmailFieldLabel?: boolean;
+    /** Optional id on the anonymous email form so a parent CTA can submit it. */
+    emailFormId?: string;
 }) {
     const locale = useLocale();
     const { t } = useT('public');
@@ -352,7 +361,15 @@ export function AuthIdentityGate({
 
     return (
         <div className="grid gap-6">
-            <AuthEmailOtpFlow session={session} busy={busy} setBusy={setBusy} sessionRefresh={sessionRefresh} />
+            <AuthEmailOtpFlow
+                session={session}
+                busy={busy}
+                setBusy={setBusy}
+                sessionRefresh={sessionRefresh}
+                submitLabel={emailSubmitLabel}
+                showEmailFieldLabel={showEmailFieldLabel}
+                formId={emailFormId}
+            />
             {footer?.(session, sessionRefresh)}
         </div>
     );

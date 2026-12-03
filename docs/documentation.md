@@ -55,6 +55,7 @@ docs/
 │   ├── booking-request-create.md # Form, publication, customer request surfaces
 │   ├── booking-request-cook-direct.md # Chef-page exclusive request + expand to radius
 │   ├── booking-request-plan.md   # Alternative 2-step plan funnel (venue deep-link)
+│   ├── booking-request-plan-b.md # Alternative 3-step plan B funnel (photo split)
 │   ├── booking-offers.md         # Cook pool, offer create, dual accept, negotiation
 │   ├── booking-offer-addons.md   # Offer extras: templates, cook library, guest picker
 │   ├── ai-menu-evaluation.md     # AI menu ranking + inventory recommendation on pool open

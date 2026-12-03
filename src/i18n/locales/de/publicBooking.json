@@ -359,6 +359,107 @@
             "edit": "Bearbeiten"
         }
     },
+    "planB": {
+        "seo": {
+            "title": "Dinner planen · PeopleEat",
+            "description": "Plant euer privates 3-Gänge-Dinner in drei Schritten. Unverbindlich und ohne Zahlung."
+        },
+        "createMessage": "Menürichtung: {cuisine}.\n\n{notes}",
+        "createMessageCuisineOnly": "Menürichtung: {cuisine}.",
+        "hero": {
+            "dismiss": "Bild ausblenden",
+            "show": "Bild anzeigen",
+            "guestOf": "Für Gäste von {venue}",
+            "alt": "Privatkoch richtet ein Gericht mit Haselnüssen an",
+            "evening": {
+                "kicker": "Euer Urlaub. Euer Abend.",
+                "title": "Ein bisschen Vorfreude. Ganz viel Genuss."
+            },
+            "taste": {
+                "kicker": "So, wie ihr es mögt.",
+                "title": "Für euren Geschmack. Mit viel Gefühl."
+            },
+            "contact": {
+                "kicker": "Alles beginnt mit euren Wünschen.",
+                "title": "Ein Menü, das zu euch passt."
+            }
+        },
+        "steps": {
+            "evening": "Euer Abend",
+            "taste": "Geschmack",
+            "contact": "Kontakt"
+        },
+        "overlay": {
+            "evening": "Euer Abend",
+            "atTable": "Am Tisch",
+            "menuStart": "Menübeginn",
+            "cuisine": "Küche"
+        },
+        "evening": {
+            "eyebrow": "Euer Abend. Nach euren Wünschen.",
+            "title": "Was macht euren Abend besonders?",
+            "subtitle": "Einfach zusammen genießen oder etwas feiern: erzählt uns von euch.",
+            "occasions": {
+                "enjoy": "Einfach genießen",
+                "family": "Mit der Familie",
+                "friends": "Mit Freunden",
+                "together": "Zeit zu zweit",
+                "celebrate": "Etwas feiern",
+                "other": "Anderer Anlass"
+            },
+            "otherPlaceholder": "Welcher Anlass?",
+            "dinnerDate": "Euer Dinner-Abend",
+            "adults": "Erwachsene",
+            "adultsHint": "Ab 11 Jahren",
+            "children": "Kinder",
+            "childrenHint": "Bis 10 Jahre · 50 % Ermäßigung",
+            "menuStart": "Menübeginn",
+            "chefArrivalHint": "Euer Koch kommt in der Regel 1,5 Stunden vor Menübeginn. Die Uhrzeit könnt ihr auch später gemeinsam abstimmen.",
+            "accommodation": "Eure Unterkunft",
+            "where": "Wo findet euer Abend statt?"
+        },
+        "taste": {
+            "eyebrow": "So persönlich wie euer Abend",
+            "title": "Worauf freut ihr euch?",
+            "subtitle": "Eine erste Richtung genügt. Das Menü entwickelt euer Koch mit euch.",
+            "cuisineTitle": "Welche Küche mögt ihr?",
+            "allergies": "Allergien oder Unverträglichkeiten",
+            "allergiesOptional": "Optional",
+            "allergiesPlaceholder": "Was soll euer Koch bei der Menüplanung berücksichtigen?",
+            "allergiesHint": "Allergien und Ernährungswünsche stimmt euer Koch vor der Buchung persönlich mit euch ab."
+        },
+        "contact": {
+            "eyebrow": "Euer persönlicher Menüvorschlag",
+            "title": "Wohin darf eure Vorfreude gehen?",
+            "subtitle": "Bestätigt zuerst eure E-Mail-Adresse. Danach fehlen nur noch eure Kontaktdaten.",
+            "emailHint": "Hier erhaltet ihr euren persönlichen Menüvorschlag.",
+            "sendCode": "Code senden",
+            "send": "Buchungsanfrage senden",
+            "sending": "Anfrage wird gesendet…"
+        },
+        "nav": {
+            "back": "Zurück",
+            "questions": "Noch Fragen?"
+        },
+        "questions": {
+            "title": "Noch Fragen?",
+            "whatsapp": "Schreib uns auf WhatsApp"
+        },
+        "banner": {
+            "priceOrientation": "Preisorientierung",
+            "forEvening": "{range} für euren Abend",
+            "continueTaste": "Weiter zum Geschmack",
+            "continueEmail": "Weiter zur E-Mail",
+            "nonBinding": "Unverbindliche Anfrage",
+            "edit": "Angaben bearbeiten"
+        },
+        "errors": {
+            "occasionOther": "Bitte beschreibt euren Anlass.",
+            "adults": "Mindestens eine erwachsene Person wählen.",
+            "address": "Bitte wählt eine vollständige Adresse aus der Liste.",
+            "dateTime": "Bitte Datum und Menübeginn wählen."
+        }
+    },
     "submitted": {
         "seo": {
             "title": "Anfrage gesendet",

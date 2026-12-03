@@ -2487,6 +2487,7 @@
             "BOOKING_REQUEST_FORM": "Buchungsanfrage: Formular",
             "BOOKING_REQUEST_CHAT": "Buchungsanfrage: Chat",
             "BOOKING_REQUEST_PLAN": "Buchungsanfrage: Plan",
+            "BOOKING_REQUEST_PLAN_B": "Buchungsanfrage: Plan B",
             "CHEF_SIGN_UP": "Koch-Registrierung",
             "IMPRINT": "Impressum",
             "TERMS_AND_CONDITIONS": "AGB",

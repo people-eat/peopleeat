@@ -8,6 +8,7 @@ import {
     webPageVisitEntityPublicPath,
     webPageVisitEntityUsesCountry,
     webPageVisitEntityUsesPartnerVenue,
+    webPageVisitEntityUsesQueryVenueId,
 } from '../../../shared/webPage';
 import type { Locale } from '../../utils/locale';
 import { adminAnalyticsSearchForPageKey } from './adminAnalyticsSearch';
@@ -40,10 +41,10 @@ function adminTrafficPublicPageHref(
     if (entityId === WEB_PAGE_VISIT_INDEX_RANK_ID || (!pathName && !entityId)) {
         return localePath(locale, webPageKeyPublicPathByKey[webPageKey]);
     }
-    if (webPageKey === 'BOOKING_REQUEST_PLAN' && entityId) {
-        return localePath(locale, webPageVisitEntityPublicPath('BOOKING_REQUEST_PLAN', entityId));
+    if (webPageKeyHasVisitEntity(webPageKey) && webPageVisitEntityUsesQueryVenueId(webPageKey) && entityId) {
+        return localePath(locale, webPageVisitEntityPublicPath(webPageKey, entityId));
     }
-    if (pathName && webPageKeyHasVisitEntity(webPageKey) && webPageKey !== 'BOOKING_REQUEST_PLAN') {
+    if (pathName && webPageKeyHasVisitEntity(webPageKey) && !webPageVisitEntityUsesQueryVenueId(webPageKey)) {
         return localePath(locale, webPageVisitEntityPublicPath(webPageKey, pathName));
     }
     return localePath(locale, webPageKeyPublicPathByKey[webPageKey]);

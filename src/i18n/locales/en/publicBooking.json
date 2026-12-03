@@ -359,6 +359,107 @@
             "edit": "Edit"
         }
     },
+    "planB": {
+        "seo": {
+            "title": "Plan your dinner · PeopleEat",
+            "description": "Plan your private three-course dinner in three steps. Non-binding and with no payment yet."
+        },
+        "createMessage": "Cuisine direction: {cuisine}.\n\n{notes}",
+        "createMessageCuisineOnly": "Cuisine direction: {cuisine}.",
+        "hero": {
+            "dismiss": "Hide image",
+            "show": "Show image",
+            "guestOf": "For guests of {venue}",
+            "alt": "Private chef plating a dish with hazelnuts",
+            "evening": {
+                "kicker": "Your stay. Your evening.",
+                "title": "A little anticipation. A lot of flavour."
+            },
+            "taste": {
+                "kicker": "Just the way you like it.",
+                "title": "For your taste. With a lot of feeling."
+            },
+            "contact": {
+                "kicker": "Everything starts with your wishes.",
+                "title": "A menu that fits you."
+            }
+        },
+        "steps": {
+            "evening": "Your evening",
+            "taste": "Taste",
+            "contact": "Contact"
+        },
+        "overlay": {
+            "evening": "Your evening",
+            "atTable": "At the table",
+            "menuStart": "Menu start",
+            "cuisine": "Cuisine"
+        },
+        "evening": {
+            "eyebrow": "Your evening. The way you want it.",
+            "title": "What makes your evening special?",
+            "subtitle": "Simply enjoy together or celebrate something: tell us about you.",
+            "occasions": {
+                "enjoy": "Just enjoy",
+                "family": "With family",
+                "friends": "With friends",
+                "together": "Time for two",
+                "celebrate": "Celebrate something",
+                "other": "Another occasion"
+            },
+            "otherPlaceholder": "Which occasion?",
+            "dinnerDate": "Your dinner evening",
+            "adults": "Adults",
+            "adultsHint": "From 11 years",
+            "children": "Children",
+            "childrenHint": "Up to 10 years · 50% off",
+            "menuStart": "Menu start",
+            "chefArrivalHint": "Your chef usually arrives 1.5 hours before the menu starts. You can still agree on the time later.",
+            "accommodation": "Your stay",
+            "where": "Where is your evening taking place?"
+        },
+        "taste": {
+            "eyebrow": "As personal as your evening",
+            "title": "What are you looking forward to?",
+            "subtitle": "A first direction is enough. Your chef develops the menu with you.",
+            "cuisineTitle": "Which cuisine do you like?",
+            "allergies": "Allergies or intolerances",
+            "allergiesOptional": "Optional",
+            "allergiesPlaceholder": "What should your chef consider for the menu?",
+            "allergiesHint": "Your chef aligns allergies and dietary wishes with you in person before the booking."
+        },
+        "contact": {
+            "eyebrow": "Your personal menu proposal",
+            "title": "Where should your anticipation go?",
+            "subtitle": "First confirm your email address. After that, only your contact details are missing.",
+            "emailHint": "This is where you receive your personal menu proposal.",
+            "sendCode": "Send code",
+            "send": "Send booking request",
+            "sending": "Sending request…"
+        },
+        "nav": {
+            "back": "Back",
+            "questions": "Any questions?"
+        },
+        "questions": {
+            "title": "Any questions?",
+            "whatsapp": "Message us on WhatsApp"
+        },
+        "banner": {
+            "priceOrientation": "Price guide",
+            "forEvening": "{range} for your evening",
+            "continueTaste": "Continue to taste",
+            "continueEmail": "Continue to email",
+            "nonBinding": "Non-binding request",
+            "edit": "Edit details"
+        },
+        "errors": {
+            "occasionOther": "Please describe the occasion.",
+            "adults": "Choose at least one adult.",
+            "address": "Please choose a full address from the list.",
+            "dateTime": "Please choose a date and menu start time."
+        }
+    },
     "submitted": {
         "seo": {
             "title": "Request submitted",

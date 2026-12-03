@@ -13,6 +13,7 @@ describe('namespacesForPath', () => {
         expect(namespacesForPath('/booking-request')).toEqual(['common', 'public', 'publicBooking']);
         expect(namespacesForPath('/booking-request/form')).toEqual(['common', 'public', 'publicBooking']);
         expect(namespacesForPath('/booking-request/plan')).toEqual(['common', 'public', 'publicBooking']);
+        expect(namespacesForPath('/booking-request/plan-b')).toEqual(['common', 'public', 'publicBooking']);
         expect(namespacesForPath('/booking-request/abc/submitted')).toEqual(['common', 'public', 'publicBooking']);
     });
 

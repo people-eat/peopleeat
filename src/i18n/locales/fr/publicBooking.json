@@ -359,6 +359,107 @@
             "edit": "Modifier"
         }
     },
+    "planB": {
+        "seo": {
+            "title": "Planifier un dîner · PeopleEat",
+            "description": "Planifie ton dîner privé en 3 plats en trois étapes. Sans engagement et sans paiement."
+        },
+        "createMessage": "Direction culinaire : {cuisine}.\n\n{notes}",
+        "createMessageCuisineOnly": "Direction culinaire : {cuisine}.",
+        "hero": {
+            "dismiss": "Masquer l’image",
+            "show": "Afficher l’image",
+            "guestOf": "Pour les hôtes de {venue}",
+            "alt": "Chef privé dresse un plat avec des noisettes",
+            "evening": {
+                "kicker": "Votre séjour. Votre soirée.",
+                "title": "Un peu d’impatience. Beaucoup de goût."
+            },
+            "taste": {
+                "kicker": "Comme vous l’aimez.",
+                "title": "Pour votre goût. Avec beaucoup de soin."
+            },
+            "contact": {
+                "kicker": "Tout commence par vos envies.",
+                "title": "Un menu qui vous ressemble."
+            }
+        },
+        "steps": {
+            "evening": "Votre soirée",
+            "taste": "Goût",
+            "contact": "Contact"
+        },
+        "overlay": {
+            "evening": "Votre soirée",
+            "atTable": "À table",
+            "menuStart": "Début du menu",
+            "cuisine": "Cuisine"
+        },
+        "evening": {
+            "eyebrow": "Votre soirée. Selon vos envies.",
+            "title": "Qu’est-ce qui rend votre soirée spéciale ?",
+            "subtitle": "Simplement profiter ensemble ou fêter quelque chose : parlez-nous de vous.",
+            "occasions": {
+                "enjoy": "Juste profiter",
+                "family": "En famille",
+                "friends": "Entre amis",
+                "together": "Moment à deux",
+                "celebrate": "Fêter quelque chose",
+                "other": "Autre occasion"
+            },
+            "otherPlaceholder": "Quelle occasion ?",
+            "dinnerDate": "Votre soirée dîner",
+            "adults": "Adultes",
+            "adultsHint": "À partir de 11 ans",
+            "children": "Enfants",
+            "childrenHint": "Jusqu’à 10 ans · 50 % de réduction",
+            "menuStart": "Début du menu",
+            "chefArrivalHint": "Votre chef arrive en général 1,5 heure avant le début du menu. Vous pouvez encore convenir de l’heure plus tard.",
+            "accommodation": "Votre hébergement",
+            "where": "Où a lieu votre soirée ?"
+        },
+        "taste": {
+            "eyebrow": "Aussi personnel que votre soirée",
+            "title": "Qu’attendez-vous avec plaisir ?",
+            "subtitle": "Une première direction suffit. Votre chef compose le menu avec vous.",
+            "cuisineTitle": "Quelle cuisine aimez-vous ?",
+            "allergies": "Allergies ou intolérances",
+            "allergiesOptional": "Facultatif",
+            "allergiesPlaceholder": "Que doit prendre en compte votre chef pour le menu ?",
+            "allergiesHint": "Votre chef aligne allergies et souhaits alimentaires avec vous avant la réservation."
+        },
+        "contact": {
+            "eyebrow": "Votre proposition de menu personnelle",
+            "title": "Où envoyer votre impatience ?",
+            "subtitle": "Confirme d’abord ton adresse e-mail. Ensuite, il ne manque plus que tes coordonnées.",
+            "emailHint": "C’est ici que vous recevez votre proposition de menu personnelle.",
+            "sendCode": "Envoyer le code",
+            "send": "Envoyer la demande",
+            "sending": "Envoi de la demande…"
+        },
+        "nav": {
+            "back": "Retour",
+            "questions": "Des questions ?"
+        },
+        "questions": {
+            "title": "Des questions ?",
+            "whatsapp": "Écris-nous sur WhatsApp"
+        },
+        "banner": {
+            "priceOrientation": "Repère de prix",
+            "forEvening": "{range} pour votre soirée",
+            "continueTaste": "Continuer vers le goût",
+            "continueEmail": "Continuer vers l’e-mail",
+            "nonBinding": "Demande sans engagement",
+            "edit": "Modifier les informations"
+        },
+        "errors": {
+            "occasionOther": "Décrivez l’occasion.",
+            "adults": "Choisissez au moins une personne adulte.",
+            "address": "Choisissez une adresse complète dans la liste.",
+            "dateTime": "Choisissez une date et une heure de début du menu."
+        }
+    },
     "submitted": {
         "seo": {
             "title": "Demande envoyée",

@@ -42,11 +42,17 @@ export function AuthEmailOtpFlow({
     busy,
     setBusy,
     sessionRefresh,
+    submitLabel,
+    showEmailFieldLabel = false,
+    formId,
 }: {
     session: AuthEmailOtpSession;
     busy: boolean;
     setBusy: (busy: boolean) => void;
     sessionRefresh: AuthSessionRefresh;
+    submitLabel?: string;
+    showEmailFieldLabel?: boolean;
+    formId?: string;
 }) {
     const locale = useLocale();
     const { t } = useT('public');
@@ -127,6 +133,7 @@ export function AuthEmailOtpFlow({
     return (
         <>
             <form
+                id={formId}
                 className="grid gap-3"
                 noValidate
                 onSubmit={(event) => {
@@ -158,7 +165,7 @@ export function AuthEmailOtpFlow({
 
                         return (
                             <div className="grid gap-1.5">
-                                <label htmlFor="auth-email-otp-email" className="sr-only">
+                                <label htmlFor="auth-email-otp-email" className={showEmailFieldLabel ? 'text-sm font-medium' : 'sr-only'}>
                                     {emailFieldLabel}
                                 </label>
                                 <Input
@@ -187,8 +194,8 @@ export function AuthEmailOtpFlow({
                         );
                     }}
                 </form.Field>
-                <Button type="submit" disabled={emailFieldDisabled}>
-                    {t('auth.continueEmail')}
+                <Button type="submit" disabled={emailFieldDisabled} className="w-full">
+                    {submitLabel ?? t('auth.continueEmail')}
                 </Button>
             </form>
 

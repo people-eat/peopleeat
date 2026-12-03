@@ -2,7 +2,7 @@ import { useLocation, useRouterState } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
 import { useMutation } from 'urql';
 
-import { webPageKeyFromPath } from '../../shared';
+import { webPageKeyFromPath, webPageVisitEntityUsesQueryVenueId } from '../../shared';
 import { SessionWebPageVisitTrackerCreateDocument } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
 import { pathWithoutLocale } from '../utils/locale';
@@ -27,7 +27,7 @@ export function SessionWebPageVisitTracker() {
         if (!match) return;
 
         const storedPath =
-            match.webPageKey === 'BOOKING_REQUEST_PLAN' && match.params?.partnerVenueId
+            webPageVisitEntityUsesQueryVenueId(match.webPageKey) && match.params?.partnerVenueId
                 ? `${stripped}?venueId=${encodeURIComponent(match.params.partnerVenueId)}`
                 : stripped;
 

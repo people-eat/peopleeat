@@ -28,6 +28,7 @@ function isPublicBookingPath(path: string): boolean {
         path === '/booking-request' ||
         path === '/booking-request/form' ||
         path === '/booking-request/plan' ||
+        path === '/booking-request/plan-b' ||
         path === '/booking-request/chat' ||
         /^\/booking-request\/[^/]+\/submitted$/.test(path)
     );

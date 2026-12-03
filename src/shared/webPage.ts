@@ -18,6 +18,7 @@ export const webPageKeys = [
     'BOOKING_REQUEST_FORM',
     'BOOKING_REQUEST_CHAT',
     'BOOKING_REQUEST_PLAN',
+    'BOOKING_REQUEST_PLAN_B',
     'CHEF_SIGN_UP',
     'IMPRINT',
     'TERMS_AND_CONDITIONS',
@@ -43,6 +44,7 @@ const webPageKeysWithVisitEntity = [
     'OCCASIONS',
     'BLOG_POSTS',
     'BOOKING_REQUEST_PLAN',
+    'BOOKING_REQUEST_PLAN_B',
     'COMING_TO',
     'FOUNDING_CHEF',
 ] as const;
@@ -55,6 +57,7 @@ export const webPageVisitEntityParamByKey = {
     OCCASIONS: 'occasionId',
     BLOG_POSTS: 'blogPostId',
     BOOKING_REQUEST_PLAN: 'partnerVenueId',
+    BOOKING_REQUEST_PLAN_B: 'partnerVenueId',
     COMING_TO: 'countryId',
     FOUNDING_CHEF: 'countryId',
 } as const satisfies Record<WebPageKeyWithVisitEntity, 'cookId' | 'cityId' | 'partnerVenueId' | 'occasionId' | 'blogPostId' | 'countryId'>;
@@ -66,6 +69,7 @@ export const webPageVisitDetailPathPatternByKey = {
     OCCASIONS: '^/occasions/[^/]+/?$',
     BLOG_POSTS: '^/blog-posts/[^/]+/?$',
     BOOKING_REQUEST_PLAN: '^/booking-request/plan/?\\?(?:[^#]*&)?(?:venueId|partnerId)=',
+    BOOKING_REQUEST_PLAN_B: '^/booking-request/plan-b/?\\?(?:[^#]*&)?(?:venueId|partnerId)=',
     COMING_TO: '^/coming-to/(netherlands|switzerland)/?$',
     FOUNDING_CHEF: '^/how-to-become-a-chef/(netherlands|switzerland)/?$',
 } as const satisfies Record<WebPageKeyWithVisitEntity, string>;
@@ -91,6 +95,7 @@ export const webPageKeyPublicPathByKey = {
     BOOKING_REQUEST_FORM: '/booking-request/form',
     BOOKING_REQUEST_CHAT: '/booking-request/chat',
     BOOKING_REQUEST_PLAN: '/booking-request/plan',
+    BOOKING_REQUEST_PLAN_B: '/booking-request/plan-b',
     CHEF_SIGN_UP: '/chef-sign-up',
     IMPRINT: '/imprint',
     TERMS_AND_CONDITIONS: '/terms-and-conditions',
@@ -105,6 +110,7 @@ const webPageVisitEntityDetailPathPrefixByKey = {
     OCCASIONS: '/occasions',
     BLOG_POSTS: '/blog-posts',
     BOOKING_REQUEST_PLAN: '/booking-request/plan',
+    BOOKING_REQUEST_PLAN_B: '/booking-request/plan-b',
     COMING_TO: '/coming-to',
     FOUNDING_CHEF: '/how-to-become-a-chef',
 } as const satisfies Record<WebPageKeyWithVisitEntity, string>;
@@ -127,6 +133,7 @@ export const webPageKeysTrafficConversion = [
     'BOOKING_REQUEST_FORM',
     'BOOKING_REQUEST_CHAT',
     'BOOKING_REQUEST_PLAN',
+    'BOOKING_REQUEST_PLAN_B',
     'GIFT_CARD',
     'CHEF_SIGN_UP',
 ] as const satisfies readonly WebPageKeyTracked[];
@@ -139,9 +146,13 @@ export const webPageKeysTrafficLegal = [
     'PRIVACY_POLICY',
 ] as const satisfies readonly WebPageKeyTracked[];
 
+export function webPageVisitEntityUsesQueryVenueId(key: WebPageKey): boolean {
+    return key === 'BOOKING_REQUEST_PLAN' || key === 'BOOKING_REQUEST_PLAN_B';
+}
+
 export function webPageVisitEntityPublicPath(key: WebPageKeyWithVisitEntity, pathName: string): `/${string}` {
-    if (key === 'BOOKING_REQUEST_PLAN') {
-        return `/booking-request/plan?venueId=${pathName}` as `/${string}`;
+    if (webPageVisitEntityUsesQueryVenueId(key)) {
+        return `${webPageVisitEntityDetailPathPrefixByKey[key]}?venueId=${pathName}` as `/${string}`;
     }
     return `${webPageVisitEntityDetailPathPrefixByKey[key]}/${pathName}` as `/${string}`;
 }
@@ -277,6 +288,12 @@ const webPageDefaultsDeEn: Record<WebPageKey, Omit<WebPageSeoDefaults, 'titleNl'
         titleEn: 'Booking request: plan',
         descriptionDe: 'Plant euer privates Dinner in zwei Schritten.',
         descriptionEn: 'Plan your private dinner in two steps.',
+    },
+    BOOKING_REQUEST_PLAN_B: {
+        titleDe: 'Buchungsanfrage: Plan B',
+        titleEn: 'Booking request: plan B',
+        descriptionDe: 'Plant euer privates Dinner in drei Schritten.',
+        descriptionEn: 'Plan your private dinner in three steps.',
     },
     CHEF_SIGN_UP: {
         titleDe: 'Als Koch registrieren',

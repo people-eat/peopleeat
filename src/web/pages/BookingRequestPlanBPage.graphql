@@ -1,0 +1,60 @@
+query BookingRequestPlanBPage($venueId: ID!, $includeVenue: Boolean!) {
+    currentSession {
+        ...AuthSessionFields
+        user {
+            ...PublicHeaderUser
+        }
+    }
+    publicWebPage {
+        findOne(webPageKey: BOOKING_REQUEST_PLAN_B) {
+            titleDe
+            titleEn
+            titleNl
+            descriptionDe
+            descriptionEn
+            descriptionNl
+        }
+    }
+    publicPartnerVenue {
+        findOne(partnerVenueId: $venueId) @include(if: $includeVenue) {
+            ...PublicPartnerVenueFields
+        }
+    }
+}
+
+mutation BookingRequestPlanBCreate($input: UserBookingRequestCreate!) {
+    user {
+        bookingRequestCreate(input: $input) {
+            success
+            referenceId
+        }
+    }
+}
+
+query BookingRequestPlanBLocationSuggestions($searchText: String!, $onlyFullAddresses: Boolean! = true) {
+    currentSession {
+        locationSuggestions(searchText: $searchText, onlyFullAddresses: $onlyFullAddresses) {
+            displayText
+            latitude
+            longitude
+            structuredAddress {
+                displayText
+                latitude
+                longitude
+                addressLine1
+                addressLine2
+                city
+                postCode
+                state
+                country
+            }
+        }
+    }
+}
+
+query BookingRequestPlanBExpectedMenuPriceRange($participantsAdult: Int!, $participantsDiscounted: Int!) {
+    bookingRequestExpectedMenuPriceRange(participantsAdult: $participantsAdult, participantsDiscounted: $participantsDiscounted) {
+        minAmountCents
+        maxAmountCents
+    }
+}

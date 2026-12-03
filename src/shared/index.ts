@@ -242,6 +242,7 @@ export {
     webPageVisitEntityParamByKey,
     webPageVisitEntityUsesCountry,
     webPageVisitEntityUsesPartnerVenue,
+    webPageVisitEntityUsesQueryVenueId,
 } from './webPage';
 export type { WebPageKey, WebPageKeyTracked, WebPageKeyWithVisitEntity, WebPageSeoDefaults } from './webPage';
 export { webPageKeyFromPath } from './webPageKeyFromPath';
