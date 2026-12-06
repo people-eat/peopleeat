@@ -1,10 +1,10 @@
 import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 
-import { formatDate, formatMonthYear } from '../../../shared';
 import type { Locale } from '../../../shared';
+import { formatDate, formatMonthYear } from '../../../shared';
 import { Card, CardContent } from '../../components/base/card';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '../../components/base/chart';
 import type { ChartConfig } from '../../components/base/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '../../components/base/chart';
 
 export type AdminOverviewBarChartSeries = {
     dataKey: string;

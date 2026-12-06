@@ -15,6 +15,7 @@ import { ProfileCookInvitePageUpdatesDocument } from '../../graphql/generated';
 import { useFeatureToggleActive } from '../../hooks/useFeatureToggleActive';
 import { useLocale } from '../../hooks/useLocale';
 import { cn } from '../../utils/cn';
+
 import { cookNavRouteBySlug } from './cookCatalog';
 
 const route = cookNavRouteBySlug('invite');

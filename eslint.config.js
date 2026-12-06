@@ -28,13 +28,16 @@ export default [
         },
         rules: {
             'import/no-cycle': 'off',
-            // Override TanStack's import/order: alphabetize within groups, and keep
-            // `import type` with its module path (not a trailing type-only group).
+            // Override TanStack's import/order: alphabetize within groups, require a
+            // blank line between groups, and keep `import type` with its module path
+            // (not a trailing type-only group). Same-path `import type` before value
+            // matches TypeScript Organize Imports (Shift+Option+O / Shift+Alt+O).
             'import/order': [
                 'error',
                 {
                     groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index', 'object'],
-                    alphabetize: { order: 'asc', caseInsensitive: true },
+                    'newlines-between': 'always',
+                    alphabetize: { order: 'asc', caseInsensitive: true, orderImportKind: 'asc' },
                 },
             ],
             // Member names inside `{ a, b }` — declaration order is owned by import/order.

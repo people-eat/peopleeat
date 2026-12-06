@@ -73,6 +73,7 @@ import type { QuestionsAndAnswersEntry } from '../sections/SectionQuestionsAndAn
 import { SectionQuestionsAndAnswers } from '../sections/SectionQuestionsAndAnswers';
 import { SITE_WHATSAPP_URL } from '../seo/seoConstants';
 import { cn } from '../utils/cn';
+
 import type {
     BookingRequestPlanCuisineKey,
     BookingRequestPlanSearch,

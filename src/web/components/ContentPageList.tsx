@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { contentLocaleText } from '../../shared/contentSection';
 import type { Locale } from '../../shared/locale';
 import { cn } from '../utils/cn';
+
 import { AppImage } from './AppImage';
 
 const CONTENT_PAGE_DETAIL_ROUTES = {

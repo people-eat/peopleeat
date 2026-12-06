@@ -1,6 +1,7 @@
 import type { GiftCard } from '../db/schema';
 import { environmentVariables } from '../env/environmentVariablesCreate';
 import type { GqlSGiftCard } from '../graphql/generated';
+
 import { toGqlInvoiceAddress } from './toGqlInvoiceAddress';
 
 export function toGqlGiftCard(giftCard: GiftCard): GqlSGiftCard {

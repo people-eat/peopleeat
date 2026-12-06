@@ -4,8 +4,8 @@ import { toast } from 'sonner';
 import { useMutation } from 'urql';
 
 import { t } from '../../../i18n/t';
-import { bookingRequestOfferPriceCalculate, containsPhoneNumber, cookBookingRequestOfferFunnelArea } from '../../../shared';
 import type { CookBookingRequestOfferFunnelClientStep, Locale } from '../../../shared';
+import { bookingRequestOfferPriceCalculate, containsPhoneNumber, cookBookingRequestOfferFunnelArea } from '../../../shared';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -21,8 +21,8 @@ import { Checkbox } from '../../components/base/checkbox';
 import { StatusAlert } from '../../components/base/status-alert';
 import { Textarea } from '../../components/base/textarea';
 import { BookingRequestOfferPriceConfigurationPanel } from '../../components/BookingRequestOfferPriceConfigurationPanel';
-import { CookBookingRequestPoolUnavailable } from '../../components/CookBookingRequestPoolUnavailable';
 import type { CookBookingRequestPoolUnavailableKind } from '../../components/CookBookingRequestPoolUnavailable';
+import { CookBookingRequestPoolUnavailable } from '../../components/CookBookingRequestPoolUnavailable';
 import { CookMenuSelectPanel, cookMenuSelectPanelMenuIsComplete } from '../../components/CookMenuSelectPanel';
 import { CustomerBookingRequestOfferCard } from '../../components/CustomerBookingRequestOfferCard';
 import { ProfilePinnedFooterLayout } from '../../components/ProfilePinnedFooterLayout';
@@ -41,6 +41,7 @@ import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
 import { cn } from '../../utils/cn';
 import { offerAddonPriceLabel } from '../../utils/offerAddonPriceLabel';
 import { returnToFromLocation } from '../../utils/returnTo';
+
 import { cookStubRouteBySlug } from './cookCatalog';
 
 const OFFER_CREATE_MESSAGE_MAX_LENGTH = 2000;

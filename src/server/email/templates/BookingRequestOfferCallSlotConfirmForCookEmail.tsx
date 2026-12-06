@@ -1,8 +1,8 @@
+import type { BookingRequestOfferCallSlotConfirmBodyProps } from '../components/BookingRequestOfferCallSlotConfirmBody';
 import {
     BookingRequestOfferCallSlotConfirmBody,
     bookingRequestOfferCallSlotConfirmEmailSubject,
 } from '../components/BookingRequestOfferCallSlotConfirmBody';
-import type { BookingRequestOfferCallSlotConfirmBodyProps } from '../components/BookingRequestOfferCallSlotConfirmBody';
 
 export function BookingRequestOfferCallSlotConfirmForCookEmail(props: BookingRequestOfferCallSlotConfirmBodyProps) {
     return <BookingRequestOfferCallSlotConfirmBody {...props} />;

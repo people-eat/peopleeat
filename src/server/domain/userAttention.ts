@@ -1,8 +1,8 @@
 import type { UserAttentionKind } from '../../shared/attentionCopy';
 import type { BookingRequestOfferStatus } from '../../shared/bookingRequestOfferStatus';
 import type { BookingRequestStatus } from '../../shared/bookingRequestStatus';
-import { cookCallSlotBookingNextStepIsBefore, cookCallSlotBookingNextStepPick } from '../../shared/cookCallSlotBookingStatus';
 import type { CookCallSlotBookingNextStep } from '../../shared/cookCallSlotBookingStatus';
+import { cookCallSlotBookingNextStepIsBefore, cookCallSlotBookingNextStepPick } from '../../shared/cookCallSlotBookingStatus';
 
 export type UserAttentionRequest = {
     bookingRequestId: string;

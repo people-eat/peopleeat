@@ -1,4 +1,5 @@
 import { t } from '../i18n/t';
+
 import type { Locale } from './locale';
 
 export function cookMenuDraftTitle(locale: Locale): string {

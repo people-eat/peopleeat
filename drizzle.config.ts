@@ -1,6 +1,6 @@
 import { config } from 'dotenv';
-import { defineConfig } from 'drizzle-kit';
 import type { Config } from 'drizzle-kit';
+import { defineConfig } from 'drizzle-kit';
 
 config({ path: ['.env.local'] });
 

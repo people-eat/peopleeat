@@ -9,6 +9,7 @@ import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSSession } from '../graphql/generated';
 import { aiTelemetry } from '../observability/aiTelemetry';
 import { cookAssistantStateSnapshotFormat, cookAssistantStateSnapshotRead } from '../queries/cookAssistantStateSnapshotRead';
+
 import { agentUserFacingWritingRules, currentDateForAgent, googleAgentProviderOptionsFor } from './agentScaffolding';
 import { toolPromptUserForInput } from './toolPromptUserForInput';
 

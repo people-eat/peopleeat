@@ -2,10 +2,11 @@ import { eq } from 'drizzle-orm';
 
 import { idCreate } from '../../shared/idCreate';
 import { textNormalizeSingleLine, textNormalizeTitled } from '../../shared/textNormalize';
-import { bookingRequestOffers, bookingRequestParticipants, bookingRequests, cooks, giftCards, promoCodes, users } from '../db/schema';
 import type { BookingRequest, BookingRequestOffer, BookingRequestParticipant, Cook, GiftCard, PromoCode, User } from '../db/schema';
+import { bookingRequestOffers, bookingRequestParticipants, bookingRequests, cooks, giftCards, promoCodes, users } from '../db/schema';
 import type { BookingRequestExactEventAddress, BookingRequestOfferParticipantAmendment } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import {
     bookingRequestOfferAmendmentBlockReason,
     bookingRequestOfferHasPendingDeltaPayment,

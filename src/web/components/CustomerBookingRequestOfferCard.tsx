@@ -10,12 +10,13 @@ import { bookingRequestOfferStatusHue, bookingRequestOfferStatusLabel } from '..
 import { useLocale } from '../hooks/useLocale';
 import { useTimeZone } from '../hooks/useTimeZone';
 import { cn } from '../utils/cn';
+
 import { Avatar, AvatarFallback, AvatarImage } from './base/avatar';
 import { NotificationBadge } from './base/notification-badge';
 import { bookingRequestCardInteractionClassName } from './bookingRequestCardInteraction';
 import { BookingStatusPill } from './BookingStatusPill';
-import { callBookingOverviewHint } from './callBookingOverviewHint';
 import type { CallBookingOverviewItem } from './callBookingOverviewHint';
+import { callBookingOverviewHint } from './callBookingOverviewHint';
 import { CookProfileTags } from './CookProfileTags';
 
 export type CustomerBookingRequestOfferCardOffer = {

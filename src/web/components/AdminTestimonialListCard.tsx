@@ -5,8 +5,9 @@ import type { Locale } from '../../shared';
 import type { GqlCTestimonialPublicationStatus } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
 import { cn } from '../utils/cn';
-import { AdminTestimonialPublicPagePlacementBadges } from './AdminTestimonialPublicPagePlacements';
+
 import type { AdminTestimonialPublicPagePlacement } from './AdminTestimonialPublicPagePlacements';
+import { AdminTestimonialPublicPagePlacementBadges } from './AdminTestimonialPublicPagePlacements';
 import { Badge } from './base/badge';
 import { StatusBadge } from './base/status-badge';
 import { bookingRequestCardInteractionClassName } from './bookingRequestCardInteraction';

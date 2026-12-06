@@ -36,6 +36,7 @@ import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
 import type { OfferAddonPricingUnit } from '../../utils/offerAddonPriceLabel';
 import { offerAddonPriceFieldHelp, offerAddonPricingUnitHelp, offerAddonPricingUnitLabel } from '../../utils/offerAddonPriceLabel';
+
 import { cookNavRouteBySlug } from './cookCatalog';
 
 const addonsRoute = cookNavRouteBySlug('offer-addons');

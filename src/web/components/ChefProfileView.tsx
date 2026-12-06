@@ -2,14 +2,14 @@ import type { ReactNode } from 'react';
 
 import { cookBiographyNormalize } from '../../shared/cookBiographyContact';
 import { SectionCookAbout } from '../sections/SectionCookAbout';
-import { SectionCookHero } from '../sections/SectionCookHero';
 import type { SectionCookHeroBookCta, SectionCookHeroCook } from '../sections/SectionCookHero';
-import { SectionCookMeals } from '../sections/SectionCookMeals';
+import { SectionCookHero } from '../sections/SectionCookHero';
 import type { SectionCookMeal } from '../sections/SectionCookMeals';
-import { SectionCookMenus } from '../sections/SectionCookMenus';
+import { SectionCookMeals } from '../sections/SectionCookMeals';
 import type { SectionCookMenu } from '../sections/SectionCookMenus';
-import { SectionCookTestimonials } from '../sections/SectionCookTestimonials';
+import { SectionCookMenus } from '../sections/SectionCookMenus';
 import type { SectionCookTestimonial } from '../sections/SectionCookTestimonials';
+import { SectionCookTestimonials } from '../sections/SectionCookTestimonials';
 import { SectionQuestionsAndAnswers } from '../sections/SectionQuestionsAndAnswers';
 
 export type ChefProfileViewModel = SectionCookHeroCook & {

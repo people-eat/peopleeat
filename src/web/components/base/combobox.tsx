@@ -1,9 +1,10 @@
 import { Combobox as ComboboxPrimitive } from '@base-ui/react';
 import { CheckIcon, ChevronDownIcon, XIcon } from 'lucide-react';
-import { useRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
+import { useRef } from 'react';
 
 import { cn } from '../../utils/cn';
+
 import { Button } from './button';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from './input-group';
 import { usePortalContainer } from './portal-container';

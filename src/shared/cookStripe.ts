@@ -1,5 +1,6 @@
 import { i18nAudienceNamespace } from '../i18n/audienceNamespace';
 import { t } from '../i18n/t';
+
 import type { Locale } from './locale';
 import type { StatusTone } from './statusTone';
 

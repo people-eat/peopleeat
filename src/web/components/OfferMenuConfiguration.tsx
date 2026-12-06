@@ -2,6 +2,7 @@ import { CheckIcon, PlusIcon } from 'lucide-react';
 
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
+
 import { Button } from './base/button';
 import { CustomerMealCard } from './CustomerMealCard';
 import { ExpandableText } from './ExpandableText';

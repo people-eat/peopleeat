@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { fixtureBookingRequestId, fixtureOfferId } from '../storybook/fixtures/booking';
+
 import { BookingRequestOfferAttentionBanner } from './BookingRequestOfferAttentionBanner';
 
 const meta = {

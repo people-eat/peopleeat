@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { i18nResourcesLoad } from '../../i18n/catalogCache';
+
 import { BookingRequestOfferPaymentDocumentPage } from './BookingRequestOfferPaymentDocumentPage';
 
 const paidAt = new Date('2026-06-01T16:00:00.000Z');

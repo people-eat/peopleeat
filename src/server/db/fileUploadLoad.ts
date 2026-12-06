@@ -1,7 +1,8 @@
 import { eq } from 'drizzle-orm';
 
-import { fileUploads } from './schema';
 import type { FileUpload } from './schema';
+import { fileUploads } from './schema';
+
 import type { Database, DatabaseTransaction } from './index';
 
 // By-id load including `bytes`. **Only** for GET /api/file-uploads/:id (and any

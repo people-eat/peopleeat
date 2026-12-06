@@ -5,8 +5,8 @@ import { formatBookingEventDateFromCountry, formatBookingWhenJoined } from '../.
 import type { Locale } from '../../shared/locale';
 import { bookingRequestOffers, bookingRequests, cookCallSlotBookings, users } from '../db/schema';
 import type { CookCallSlotBookingStatus } from '../domain/bookingRequest';
-import { notificationWhatsAppAllowed } from '../domain/notificationSettings';
 import type { UserNotificationSettingsStored } from '../domain/notificationSettings';
+import { notificationWhatsAppAllowed } from '../domain/notificationSettings';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { OutboundWhatsAppPurpose } from '../domain/whatsapp';
 import { whatsappPhoneNumberNormalize } from '../domain/whatsapp';

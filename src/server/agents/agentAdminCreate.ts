@@ -1,5 +1,6 @@
 import type { GenerateTextOnStepEndCallback } from 'ai';
 import { hasToolCall, isStepCount, ToolLoopAgent } from 'ai';
+
 import type { GqlCChatAssistantOptions } from '../../web/graphql/generated';
 import { toolAdminCookMealUpsert } from '../commands/adminCookMealUpsert';
 import { toolAdminCookMenuUpsert } from '../commands/adminCookMenuUpsert';
@@ -13,6 +14,7 @@ import { toolAdminGiftCardsFindMany } from '../queries/adminGiftCardFindMany';
 import { toolAdminSupportRequestsFindMany } from '../queries/adminSupportRequestFindMany';
 import { toolAdminTestimonialsFindMany } from '../queries/adminTestimonialsFindMany';
 import { toolAdminUsersFindMany } from '../queries/adminUserFindMany';
+
 import { agentUserFacingWritingRules, currentDateForAgent, googleAgentProviderOptionsFor } from './agentScaffolding';
 import { productDocsCatalogFormat } from './productDocsWiki';
 import { toolProductDocsRead } from './toolProductDocsRead';

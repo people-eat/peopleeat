@@ -6,6 +6,7 @@ import { bookingRequestOfferEvents, bookingRequestOffers, bookingRequests, cooks
 import type { BookingRequestOfferPaymentData } from '../domain/bookingRequest';
 import { slackNotifyPaymentConfirmed, slackNotifyPaymentFinalizeMismatch } from '../slack/slackNotifyBooking';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { bookingRequestOfferPaymentConfirmedEmailSend } from './bookingRequestLifecycleEmails';
 import { bookingRequestOfferPaymentFinalize } from './bookingRequestOfferPaymentFinalize';
 

@@ -1,5 +1,5 @@
-import { ilike, or, sql } from 'drizzle-orm';
 import type { AnyColumn, SQL } from 'drizzle-orm';
+import { ilike, or, sql } from 'drizzle-orm';
 
 /**
  * Case-insensitive contains match on first name, last name, and full name in

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { BookingRequestOfferEvent } from '../db/schema';
 import type { BookingRequestOfferEventType } from '../domain/bookingRequest';
+
 import { toGqlOfferChatMessages } from './toGqlOfferChatMessages';
 
 const customer = { display: 'Guest', status: 'ACTIVE' as const, createdAt: new Date('2020-01-01'), profilePicture: null };

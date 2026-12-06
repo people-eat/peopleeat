@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 
 import { t } from '../../../i18n/t';
+import type { BookingWhenPeer, Locale } from '../../../shared';
 import {
     bookingRequestOfferPriceCalculate,
     formatBookingCallWhen,
@@ -25,7 +26,6 @@ import {
     formatDate,
     formatTime,
 } from '../../../shared';
-import type { BookingWhenPeer, Locale } from '../../../shared';
 import type { GqlCChatMessageBookingRequestOfferEvent, GqlCChatMessageBookingRequestOfferEventType } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
@@ -33,6 +33,7 @@ import { cn } from '../../utils/cn';
 import type { StatusTone } from '../base/status';
 import { statusBadgeToneClass, statusIconToneClass } from '../base/status';
 import { useBookingOfferTimeContext } from '../BookingOfferTimeContext';
+
 import { MessageRow, Timestamp } from './shared';
 
 /** Compact centered milestone pill for a booking-request offer domain event. */

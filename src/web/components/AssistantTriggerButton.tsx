@@ -3,8 +3,9 @@ import { useLayoutEffect, useRef, useState } from 'react';
 
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { cn } from '../utils/cn';
-import { roundedRectPath } from '../utils/roundedRectPath';
 import type { CornerRadii } from '../utils/roundedRectPath';
+import { roundedRectPath } from '../utils/roundedRectPath';
+
 import { Button } from './base/button';
 import { useSidebar } from './base/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from './base/tooltip';

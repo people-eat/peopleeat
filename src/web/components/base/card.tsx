@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react';
+
 import { cn } from '../../utils/cn';
 
 function Card({ className, ...props }: ComponentProps<'div'>) {

@@ -8,8 +8,10 @@ import {
 } from '@shadcn/react/message-scroller';
 import { ArrowDownIcon } from 'lucide-react';
 import type { ComponentProps } from 'react';
+
 import { useT } from '../../hooks/useT';
 import { cn } from '../../utils/cn';
+
 import { Button } from './button';
 
 // shadcn/ui `message-scroller` — anchored chat transcript viewport with

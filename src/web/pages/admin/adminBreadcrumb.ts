@@ -1,6 +1,7 @@
 import { t } from '../../../i18n/t';
-import { DEFAULT_LOCALE } from '../../utils/locale';
 import type { Locale } from '../../utils/locale';
+import { DEFAULT_LOCALE } from '../../utils/locale';
+
 import { adminAiGenerationsSectionLabel, parseAdminAiGenerationsSectionFromPath } from './adminAiGenerations';
 import { adminAssistantChatsSectionLabel, parseAdminAssistantChatsSectionFromPath } from './adminAssistantChats';
 import { adminBookingRequestsSectionLabel, parseAdminBookingRequestsSectionFromPath } from './adminBookingRequests';

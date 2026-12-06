@@ -10,6 +10,7 @@ import type { GqlCAdminOfferChatReviewsPageAdminFragment, GqlCAdminOfferChatRevi
 import { AdminOfferChatReviewsPageUpdatesDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminStubRouteBySlug, adminStubRouteDescription, adminStubRouteTitle } from './adminCatalog';
 
 const route = adminStubRouteBySlug('offer-chat-reviews');

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { promoCodes } from '../db/schema';
 import type { PromoCodeCreate } from '../db/schema';
+import { promoCodes } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminPromoCodeFindMany } from './adminPromoCodeFindMany';
 
 async function insertPromoCode(overrides: Partial<PromoCodeCreate> = {}) {

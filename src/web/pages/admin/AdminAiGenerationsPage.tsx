@@ -10,8 +10,9 @@ import type { GqlCAdminAiGenerationKind, GqlCAdminAiGenerationsPageQuery } from 
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
-import { ADMIN_AI_GENERATION_KINDS, ADMIN_AI_GENERATIONS_SORT_FIELDS, adminAiGenerationKindLabel } from './adminAiGenerationsColumns';
+
 import type { AdminAiGenerationsSortField } from './adminAiGenerationsColumns';
+import { ADMIN_AI_GENERATION_KINDS, ADMIN_AI_GENERATIONS_SORT_FIELDS, adminAiGenerationKindLabel } from './adminAiGenerationsColumns';
 import { AdminAiGenerationsDataTable } from './AdminAiGenerationsDataTable';
 import {
     adminListSortFromSortingState,

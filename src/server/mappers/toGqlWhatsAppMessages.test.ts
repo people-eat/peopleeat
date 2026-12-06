@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { WhatsAppMessage } from '../db/schema';
+
 import { toGqlWhatsAppMessages } from './toGqlWhatsAppMessages';
 
 const customer = { display: 'Customer', status: 'ACTIVE' as const, createdAt: new Date(0), profilePicture: null };

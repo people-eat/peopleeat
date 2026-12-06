@@ -16,6 +16,8 @@ import type {
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
+import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListPageCount,
     adminListPageSize,
@@ -24,7 +26,6 @@ import {
     parseAdminListPage,
     parseAdminListPageSize,
 } from './adminListPaginationSearch';
-import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListSortFromSortingState,
     adminListSortingState,
@@ -32,12 +33,12 @@ import {
     adminListSortToCriterion,
     parseAdminListSortSearch,
 } from './adminListSortSearch';
+import type { AdminOutboundEmailsSortField } from './adminOutboundEmailsColumns';
 import {
     ADMIN_OUTBOUND_EMAILS_SORT_FIELDS,
     adminOutboundEmailLifecycleStatusLabel,
     adminOutboundEmailPurposeLabel,
 } from './adminOutboundEmailsColumns';
-import type { AdminOutboundEmailsSortField } from './adminOutboundEmailsColumns';
 import { AdminOutboundEmailsDataTable } from './AdminOutboundEmailsDataTable';
 
 export function adminOutboundEmailsPageTitle(locale: Locale): string {

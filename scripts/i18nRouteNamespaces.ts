@@ -3,8 +3,8 @@ import path from 'node:path';
 
 import ts from 'typescript';
 
-import { I18N_WEB_NAMESPACES } from '../src/i18n/namespaces';
 import type { I18nWebNamespace } from '../src/i18n/namespaces';
+import { I18N_WEB_NAMESPACES } from '../src/i18n/namespaces';
 import { namespacesLoadedForPath } from '../src/i18n/namespacesForPath';
 
 const REPO_ROOT = process.cwd();

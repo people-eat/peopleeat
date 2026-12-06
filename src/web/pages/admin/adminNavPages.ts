@@ -3,24 +3,25 @@ import { ScaleIcon, UsersIcon } from 'lucide-react';
 
 import { t } from '../../../i18n/t';
 import type { Locale } from '../../../shared/locale';
-import { ADMIN_AI_GENERATIONS_SECTIONS, adminAiGenerationsSectionLabel, adminAiGenerationsSectionTo } from './adminAiGenerations';
+
 import type { AdminAiGenerationsSectionTo } from './adminAiGenerations';
-import { ADMIN_ASSISTANT_CHATS_SECTIONS, adminAssistantChatsSectionLabel, adminAssistantChatsSectionTo } from './adminAssistantChats';
+import { ADMIN_AI_GENERATIONS_SECTIONS, adminAiGenerationsSectionLabel, adminAiGenerationsSectionTo } from './adminAiGenerations';
 import type { AdminAssistantChatsSectionTo } from './adminAssistantChats';
-import { ADMIN_BOOKING_REQUESTS_SECTIONS, adminBookingRequestsSectionLabel, adminBookingRequestsSectionTo } from './adminBookingRequests';
+import { ADMIN_ASSISTANT_CHATS_SECTIONS, adminAssistantChatsSectionLabel, adminAssistantChatsSectionTo } from './adminAssistantChats';
 import type { AdminBookingRequestsSectionTo } from './adminBookingRequests';
-import { ADMIN_STUB_ROUTES, adminStubRouteDescription, adminStubRouteTitle } from './adminCatalog';
+import { ADMIN_BOOKING_REQUESTS_SECTIONS, adminBookingRequestsSectionLabel, adminBookingRequestsSectionTo } from './adminBookingRequests';
 import type { AdminStubSlug } from './adminCatalog';
-import { ADMIN_GIFT_CARDS_SECTIONS, adminGiftCardsSectionLabel, adminGiftCardsSectionTo } from './adminGiftCards';
+import { ADMIN_STUB_ROUTES, adminStubRouteDescription, adminStubRouteTitle } from './adminCatalog';
 import type { AdminGiftCardsSectionTo } from './adminGiftCards';
-import { ADMIN_LEGAL_KINDS, adminLegalKindLabel, adminLegalKindTo } from './adminLegal';
+import { ADMIN_GIFT_CARDS_SECTIONS, adminGiftCardsSectionLabel, adminGiftCardsSectionTo } from './adminGiftCards';
 import type { AdminLegalDocumentTo, AdminLegalKind } from './adminLegal';
-import { ADMIN_LOGS_SECTIONS, adminLogsSectionLabel, adminLogsSectionTo } from './adminLogs';
+import { ADMIN_LEGAL_KINDS, adminLegalKindLabel, adminLegalKindTo } from './adminLegal';
 import type { AdminLogsSectionTo } from './adminLogs';
-import { ADMIN_SESSIONS_SECTIONS, adminSessionsSectionLabel, adminSessionsSectionTo } from './adminSessions';
+import { ADMIN_LOGS_SECTIONS, adminLogsSectionLabel, adminLogsSectionTo } from './adminLogs';
 import type { AdminSessionsSectionTo } from './adminSessions';
-import { ADMIN_USERS_SECTIONS, adminUsersSectionLabel, adminUsersSectionTo } from './adminUsers';
+import { ADMIN_SESSIONS_SECTIONS, adminSessionsSectionLabel, adminSessionsSectionTo } from './adminSessions';
 import type { AdminUsersSectionTo } from './adminUsers';
+import { ADMIN_USERS_SECTIONS, adminUsersSectionLabel, adminUsersSectionTo } from './adminUsers';
 
 type AdminNavPageTo =
     | '/{-$locale}/admin/users'

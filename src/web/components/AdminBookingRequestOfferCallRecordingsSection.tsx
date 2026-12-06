@@ -4,6 +4,7 @@ import { ChevronRightIcon } from 'lucide-react';
 import { t } from '../../i18n/t';
 import { useLocale } from '../hooks/useLocale';
 import type { Locale } from '../utils/locale';
+
 import { Badge } from './base/badge';
 
 export type AdminBookingRequestOfferCallRecording = {

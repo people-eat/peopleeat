@@ -9,6 +9,7 @@ import type { GqlCAdminAiGenerationPageQuery } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import type { Locale } from '../../utils/locale';
+
 import { adminAiGenerationKindLabel } from './adminAiGenerationsColumns';
 
 export function adminAiGenerationPageTitle(locale: Locale): string {

@@ -1,6 +1,7 @@
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminMutation, GqlSAdminMutationCookBiographySummarySuggestArgs, GqlSSession } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
+
 import { cookBiographySummaryGenerate } from './cookBiographySummaryGenerate';
 
 export async function adminCookBiographySummarySuggest(

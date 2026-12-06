@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { faviconDomainFromSource, sourceFaviconUrl } from './sourceFaviconUrl';
 
 describe('faviconDomainFromSource', () => {

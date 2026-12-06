@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { admins } from '../db/schema';
 import { toGqlUser } from '../mappers/toGqlUser';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { userAdminFindOne } from './userAdminFindOne';
 
 describe('userAdminFindOne', () => {

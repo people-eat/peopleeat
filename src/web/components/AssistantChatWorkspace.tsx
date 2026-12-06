@@ -1,7 +1,7 @@
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { PanelLeftIcon } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery } from 'urql';
 
 import { t } from '../../i18n/t';
@@ -9,17 +9,18 @@ import { idCreate } from '../../shared/idCreate';
 import { writeActiveChatId } from '../chat/assistantActiveChatStorage';
 import { assistantChatDetailTo, assistantChatIndexTo } from '../chat/assistantChatRoutes';
 import { assistantChatTitle } from '../chat/assistantChatTitle';
-import { assistantEmptyBlurb, assistantSidebarLabel } from '../chat/assistantSidebarCopy';
 import type { AssistantSidebarSurface } from '../chat/assistantSidebarCopy';
+import { assistantEmptyBlurb, assistantSidebarLabel } from '../chat/assistantSidebarCopy';
 import { assistantSidebarSuggestions } from '../chat/assistantSidebarSuggestions';
-import { ChatComposer } from '../chat/ChatComposer';
 import type { ChatComposerHandle } from '../chat/ChatComposer';
+import { ChatComposer } from '../chat/ChatComposer';
 import { useAssistantSidebarUserUpdates } from '../chat/useAssistantSidebarUserUpdates';
 import { useChatTurnLiveUpdates } from '../chat/useChatTurnLiveUpdates';
 import { ChatInputCollectionRespondDocument, ChatPageDocument, ChatToolApprovalRespondDocument } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
-import { DEFAULT_LOCALE } from '../utils/locale';
 import type { Locale } from '../utils/locale';
+import { DEFAULT_LOCALE } from '../utils/locale';
+
 import { Button } from './base/button';
 import { ChatTranscriptShell } from './base/chat-transcript-shell';
 import { MessageScrollerItem } from './base/message-scroller';

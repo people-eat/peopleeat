@@ -3,8 +3,8 @@ import { eq } from 'drizzle-orm';
 import { callCalendarEventIcs } from '../../shared/calendarEventContent';
 import type { Locale } from '../../shared/locale';
 import { bookingRequestOffers, bookingRequests, cookCallSlotBookings, users } from '../db/schema';
-import { notificationEmailAllowed } from '../domain/notificationSettings';
 import type { NotificationAudience, UserNotificationSettingsStored } from '../domain/notificationSettings';
+import { notificationEmailAllowed } from '../domain/notificationSettings';
 import type { OutboundEmailPurpose } from '../domain/outboundEmail';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import {
@@ -44,6 +44,7 @@ import {
     bookingRequestOfferCallSlotRequestForCustomerEmailSubject,
 } from '../email/templates/BookingRequestOfferCallSlotRequestForCustomerEmail';
 import { environmentVariables } from '../env/environmentVariablesCreate';
+
 import {
     bookingRequestOfferCallSlotCancelWhatsAppSend,
     bookingRequestOfferCallSlotConfirmWhatsAppSend,

@@ -1,5 +1,5 @@
-import { bookingRequestOfferPriceGuidance } from '../../shared/bookingRequestOfferPriceGuidance';
 import type { BookingRequestOfferPriceClassType } from '../../shared/bookingRequestOfferPriceGuidance';
+import { bookingRequestOfferPriceGuidance } from '../../shared/bookingRequestOfferPriceGuidance';
 import type { BookingRequestParticipant } from '../db/schema';
 
 export function bookingRequestParticipantCounts(participants: Pick<BookingRequestParticipant, 'type'>[]): {

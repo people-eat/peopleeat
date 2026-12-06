@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { cities, cityCooks, cooks, fileUploads, meals } from '../db/schema';
 import type { CityCreate } from '../db/schema';
+import { cities, cityCooks, cooks, fileUploads, meals } from '../db/schema';
 import { toGqlPublicCity } from '../mappers/toGqlCity';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { cityFeaturedCooksFindMany } from './cityFeaturedCooksFindMany';
 
 const berlinOrigin = {

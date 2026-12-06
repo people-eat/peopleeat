@@ -8,6 +8,7 @@ import { ContentPageView } from '../components/ContentPageView';
 import { contentSectionsFromGql } from '../components/contentSectionsMap';
 import type { GqlCPublicCityPageQuery } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
+
 import { CITY_CHEF_CTA_FALLBACK_IMAGE, CITY_HERO_FALLBACK_IMAGE } from './cityPageAssets';
 
 export function cityIndexLinkLabel(locale: Locale): string {

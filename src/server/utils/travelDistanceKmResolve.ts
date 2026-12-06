@@ -1,5 +1,5 @@
-import { geoDistance } from '../../shared/geoDistance';
 import type { GeoCoordinates } from '../../shared/geoDistance';
+import { geoDistance } from '../../shared/geoDistance';
 import type { Places } from '../places/Places';
 
 /**

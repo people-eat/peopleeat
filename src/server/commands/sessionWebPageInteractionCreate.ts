@@ -1,8 +1,8 @@
 import { eq } from 'drizzle-orm';
 
 import { bookingRequestCheckoutFunnelArea, isBookingRequestCheckoutFunnelClientStep } from '../../shared/bookingRequestCheckoutFunnel';
-import { bookingRequestFormFunnelArea, isBookingRequestFormFunnelStep } from '../../shared/bookingRequestFormFunnel';
 import type { BookingRequestFormLocationSettingChoice } from '../../shared/bookingRequestFormFunnel';
+import { bookingRequestFormFunnelArea, isBookingRequestFormFunnelStep } from '../../shared/bookingRequestFormFunnel';
 import { chefSignUpFunnelArea, isChefSignUpFunnelClientStep } from '../../shared/chefSignUpFunnel';
 import { cookBookingRequestOfferFunnelArea, isCookBookingRequestOfferFunnelClientStep } from '../../shared/cookBookingRequestOfferFunnel';
 import { giftCardFunnelArea, isGiftCardFunnelClientStep } from '../../shared/giftCardFunnel';

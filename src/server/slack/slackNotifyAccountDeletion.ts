@@ -1,9 +1,10 @@
 import type { KnownBlock } from '@slack/web-api';
 
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import { slackAdminUserUrl } from './slackAdminUrls';
-import { slackMessageBlocksBuild } from './slackBlocks';
 import type { SlackField } from './slackBlocks';
+import { slackMessageBlocksBuild } from './slackBlocks';
 import { SLACK_CTA } from './slackCta';
 import { slackFormatDateTime } from './slackFormat';
 

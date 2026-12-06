@@ -1,4 +1,5 @@
 import { t } from '../i18n/t';
+
 import { formatBookingCallWhen, formatBookingWhenJoined } from './formatBookingWhen';
 import { formatDate, formatTime } from './formatDate';
 import type { Locale } from './locale';

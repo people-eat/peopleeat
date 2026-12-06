@@ -2,6 +2,7 @@ import { SearchIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { useT } from '../hooks/useT';
+
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from './base/input-group';
 import { Kbd } from './base/kbd';
 

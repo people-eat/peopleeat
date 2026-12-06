@@ -1,5 +1,6 @@
 import { tool } from 'ai';
 import { z } from 'zod';
+
 import { PRODUCT_DOCS_READ_MAX_SLUGS, productDocsReadPages } from './productDocsWiki';
 
 /**

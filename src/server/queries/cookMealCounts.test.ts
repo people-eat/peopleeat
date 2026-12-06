@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { cooks, meals } from '../db/schema';
 import type { MealCreate } from '../db/schema';
+import { cooks, meals } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { cookMealCounts } from './cookMealCounts';
 
 function cookParent(cookId: string) {

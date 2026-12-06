@@ -7,6 +7,7 @@ import type { ChatMessageBody } from '../domain/chatMessageBody';
 import { chatDebugEnabled } from '../mappers/toGqlChatTurn';
 import { toGqlFileUpload } from '../mappers/toGqlFileUpload';
 import { commandSetup, findLogsForSession, testDb } from '../test/commandTestUtils';
+
 import { chatTurnsFindMany } from './chatTurnsFindMany';
 
 async function seedChat(userId: string) {

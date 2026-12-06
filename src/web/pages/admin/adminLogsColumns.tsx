@@ -7,6 +7,7 @@ import type { Locale } from '../../../shared/locale';
 import { Badge } from '../../components/base/badge';
 import { statusBadgeToneClass } from '../../components/base/status';
 import type { GqlCAdminLogLevel } from '../../graphql/generated';
+
 import { AdminDataTableSortHeader } from './AdminDataTableSortHeader';
 import type { AdminLogsDataTableFeatures } from './adminLogsDataTableFeatures';
 

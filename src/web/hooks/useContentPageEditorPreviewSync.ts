@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import type { RefObject } from 'react';
+import { useEffect } from 'react';
 
 /** Editor form blocks that drive the sticky live preview scroll position. */
 const CONTENT_EDITOR_ANCHOR_ATTR = 'data-content-editor-anchor';

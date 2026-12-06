@@ -2,8 +2,8 @@ import { eq, sql } from 'drizzle-orm';
 import { isbot } from 'isbot';
 
 import { zNanoId } from '../../shared/idCreate';
-import { CATALOG_LOCALES, DEFAULT_LOCALE, localePath } from '../../shared/locale';
 import type { Locale } from '../../shared/locale';
+import { CATALOG_LOCALES, DEFAULT_LOCALE, localePath } from '../../shared/locale';
 import { bookingRequestOffers, bookingRequests, cookCallSlotBookings, outboundWhatsAppMessages, whatsAppMessages } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { OutboundWhatsAppPurpose, OutboundWhatsAppRelatedEntityType } from '../domain/whatsapp';

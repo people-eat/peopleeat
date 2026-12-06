@@ -1,8 +1,8 @@
 import { and, asc, eq, inArray, isNull } from 'drizzle-orm';
 
 import type { Database } from '../db';
-import { meals, menuCourseMealOptions, menuCourses } from '../db/schema';
 import type { Menu } from '../db/schema';
+import { meals, menuCourseMealOptions, menuCourses } from '../db/schema';
 import type {
     GqlSCookMenu,
     GqlSCookMenuCourse,

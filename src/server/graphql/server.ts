@@ -6,6 +6,7 @@ import { ApolloServer } from '@apollo/server';
 import { makeExecutableSchema } from '@graphql-tools/schema';
 import { SpanStatusCode, trace } from '@opentelemetry/api';
 import { parse, subscribe } from 'graphql';
+
 import { serverRuntimeCreate } from '../domain/serverRuntimeCreate';
 import { serverI18nBootstrap } from '../i18nBootstrap';
 import { ensureJobsStarted } from '../jobs';
@@ -13,6 +14,7 @@ import { chatTurnRecover } from '../lib/chatTurnRecover';
 import { graphqlErrorClass, graphqlOperationNameResolve, graphqlOperationType } from '../observability/graphqlOperationMeta';
 import { observabilityStart } from '../observability/observabilityStart';
 import { graphqlOperationRecord, graphqlOperationWindowRecord } from '../observability/redMetrics';
+
 import type { GqlSSession } from './generated';
 import { resolversCreate } from './resolversCreate';
 import schemaSource from './schema.graphqls?raw';

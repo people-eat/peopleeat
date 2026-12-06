@@ -7,6 +7,7 @@ import { useLocale } from '../hooks/useLocale';
 import { useTimeZone } from '../hooks/useTimeZone';
 import { adminGiftCardPaymentStatusLabel } from '../pages/admin/adminGiftCardsColumns';
 import { cn } from '../utils/cn';
+
 import { Badge } from './base/badge';
 import { bookingRequestCardInteractionClassName } from './bookingRequestCardInteraction';
 

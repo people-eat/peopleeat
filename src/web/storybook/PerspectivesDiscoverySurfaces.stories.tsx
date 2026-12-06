@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { perspectivesCanvasDecorator } from '../../../.storybook/decorators';
 
+import { perspectivesCanvasDecorator } from '../../../.storybook/decorators';
 import { CookMenuCardMedia } from '../components/CookMenuCard';
 import { CookProfileTags } from '../components/CookProfileTags';
 import { CustomerMealCard } from '../components/CustomerMealCard';
 import { PublicCookCard } from '../components/PublicCookCard';
 import { useT } from '../hooks/useT';
+
 import { fixturePublicCook } from './fixtures/booking';
 import {
     fixtureCook,

@@ -1,9 +1,11 @@
 import { XIcon } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
-import { useState } from 'react';
 import type { ComponentProps } from 'react';
+import { useState } from 'react';
+
 import { useT } from '../../hooks/useT';
 import { cn } from '../../utils/cn';
+
 import { Button } from './button';
 import { PortalContainerProvider } from './portal-container';
 

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { idCreate } from '../../shared/idCreate';
 import { adminLegalTermsAndConditions } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminLegalTermsAndConditionsFindMany } from './adminLegalTermsAndConditionsFindMany';
 
 describe('adminLegalTermsAndConditionsFindMany', () => {

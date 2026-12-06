@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { fixtureCook, fixtureMealImage, fixtureMenuImageA, fixtureMenuImageB, fixtureMenuImageC } from '../../storybook/fixtures/people';
+
 import type { ChatArtifactCardData } from './ChatArtifactCard';
 import { ChatArtifactCard } from './ChatArtifactCard';
 import { ChatCardList } from './ChatCardList';

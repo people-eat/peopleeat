@@ -6,6 +6,7 @@ import { formatDate, userDisplayName } from '../../../shared';
 import type { Locale } from '../../../shared/locale';
 import { Badge } from '../../components/base/badge';
 import type { GqlCChatSurface } from '../../graphql/generated';
+
 import { adminAssistantChatTitle, adminChatSurfaceLabel } from './adminAssistantChats';
 import type { AdminAssistantChatsDataTableFeatures } from './adminAssistantChatsDataTableFeatures';
 

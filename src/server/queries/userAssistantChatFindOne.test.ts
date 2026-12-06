@@ -6,6 +6,7 @@ import { chats } from '../db/schema';
 import { toGqlChat } from '../mappers/toGqlChat';
 import { toGqlUser } from '../mappers/toGqlUser';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { userAssistantChatFindOne } from './userAssistantChatFindOne';
 
 describe('userAssistantChatFindOne', () => {

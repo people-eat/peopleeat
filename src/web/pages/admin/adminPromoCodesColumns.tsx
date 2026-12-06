@@ -3,6 +3,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { t } from '../../../i18n/t';
 import { formatCurrency, formatDate } from '../../../shared';
 import type { Locale } from '../../../shared/locale';
+
 import { AdminDataTableSortHeader } from './AdminDataTableSortHeader';
 import type { AdminPromoCodesDataTableFeatures } from './adminPromoCodesDataTableFeatures';
 

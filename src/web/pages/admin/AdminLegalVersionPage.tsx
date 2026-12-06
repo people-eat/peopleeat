@@ -13,6 +13,7 @@ import { AdminLegalDocumentPageUpdatesDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import type { Locale } from '../../utils/locale';
+
 import type { AdminLegalKind } from './adminLegal';
 import { adminLegalKindLabel, adminLegalPublishedRows, adminLegalRowsFromAdmin } from './adminLegal';
 

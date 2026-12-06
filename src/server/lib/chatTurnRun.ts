@@ -2,10 +2,11 @@ import { and, eq, lt, sql } from 'drizzle-orm';
 
 import { chatMessages, chats, chatTurns } from '../db/schema';
 import type { ChatMessageBody } from '../domain/chatMessageBody';
-import { chatMessageBodyRead } from '../domain/chatTurn';
 import type { ChatTurnAggregate, ChatTurnCompletion, ChatTurnFunction } from '../domain/chatTurn';
+import { chatMessageBodyRead } from '../domain/chatTurn';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import { chatTitleGenerate } from '../jobs/handlers/chatTitleGenerate';
+
 import { chatTurnFindOne } from './chatTurnFindOne';
 
 const PERSISTENCE_INTERVAL_MS = 75;

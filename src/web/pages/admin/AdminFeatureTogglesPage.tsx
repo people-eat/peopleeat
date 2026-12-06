@@ -38,13 +38,14 @@ import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import type { Locale } from '../../utils/locale';
+
+import type { AdminFeatureToggleOverrideMode } from './adminFeatureToggles';
 import {
     adminFeatureToggleDescription,
     adminFeatureToggleLabel,
     adminFeatureToggleOverrideModeFromEnabled,
     adminFeatureToggleOverrideModeLabel,
 } from './adminFeatureToggles';
-import type { AdminFeatureToggleOverrideMode } from './adminFeatureToggles';
 import { adminOverviewCardClassName } from './adminOverviewLinkCard';
 
 export function adminFeatureTogglesPageTitle(locale: Locale): string {

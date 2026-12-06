@@ -5,6 +5,7 @@ import { bookingRequests } from '../db/schema';
 import type { BookingRequestExactEventAddress } from '../domain/bookingRequest';
 import type { GqlSUser } from '../graphql/generated';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { userPreviousEventAddressesFindMany } from './userPreviousEventAddressesFindMany';
 
 const munich: BookingRequestExactEventAddress = {

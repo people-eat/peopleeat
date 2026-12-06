@@ -3,6 +3,15 @@ import { convertToModelMessages, getToolName, isDataUIPart, isToolUIPart, readUI
 
 import { adminListDetailFromToolPart, adminListToolOutputForModel } from '../agents/adminListToolDetail';
 import { assistantPresentationNormalize, chatAssistantTextLooksLikeStructuredOutput } from '../agents/assistantPresentationOutput';
+import type {
+    ChatAdminBookingRequestListItem,
+    ChatAdminGiftCardListItem,
+    ChatAdminMealListItem,
+    ChatAdminMenuListItem,
+    ChatAdminSupportRequestListItem,
+    ChatAdminTestimonialListItem,
+    ChatAdminUserListItem,
+} from '../db/chatPayloadTypes';
 import {
     CHAT_DATA_TYPE_ADMIN_BOOKING_REQUEST_LIST,
     CHAT_DATA_TYPE_ADMIN_GIFT_CARD_LIST,
@@ -20,15 +29,7 @@ import {
     CHAT_TOOL_ADMIN_TESTIMONIALS_FIND_MANY,
     CHAT_TOOL_ADMIN_USERS_FIND_MANY,
 } from '../db/chatPayloadTypes';
-import type {
-    ChatAdminBookingRequestListItem,
-    ChatAdminGiftCardListItem,
-    ChatAdminMealListItem,
-    ChatAdminMenuListItem,
-    ChatAdminSupportRequestListItem,
-    ChatAdminTestimonialListItem,
-    ChatAdminUserListItem,
-} from '../db/chatPayloadTypes';
+
 import type { ChatMessageBody, ChatMessagePart, ChatToolApproval, ChatToolState } from './chatMessageBody';
 
 type AiMessagePart = UIMessagePart<Record<string, unknown>, UITools>;

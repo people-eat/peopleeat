@@ -1,4 +1,5 @@
 import type { GqlCAdminCookTestimonialPageQuery, GqlCAdminCustomerTestimonialPageQuery } from '../../graphql/generated';
+
 import { AdminCookTestimonialPage, adminCookTestimonialPageDescription, adminCookTestimonialPageTitle } from './AdminCookTestimonialPage';
 import {
     AdminCustomerTestimonialPage,

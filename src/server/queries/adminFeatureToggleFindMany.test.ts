@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { featureToggleKeys } from '../../shared/featureToggle';
 import { featureToggles } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminFeatureToggleFindMany } from './adminFeatureToggleFindMany';
 
 describe('adminFeatureToggleFindMany', () => {

@@ -2,6 +2,7 @@ import { Text } from 'react-email';
 
 import { tEmail } from '../../../i18n/tEmail';
 import type { Locale } from '../../../shared/locale';
+
 import { emailStyles } from './emailStyles';
 
 export function EmailGreeting({ recipientFirstName, locale }: { recipientFirstName?: string; locale: Locale }) {

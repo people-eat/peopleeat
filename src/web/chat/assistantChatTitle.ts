@@ -1,4 +1,5 @@
 import type { Locale } from '../utils/locale';
+
 import { assistantSidebarLabel } from './assistantSidebarCopy';
 
 /** List/header title; empty server title → localized untitled label. */

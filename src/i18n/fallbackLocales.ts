@@ -1,5 +1,5 @@
-import { DEFAULT_LOCALE } from '../shared/locale';
 import type { CatalogLocale } from '../shared/locale';
+import { DEFAULT_LOCALE } from '../shared/locale';
 
 /** Fallback chain: `fr | it | ru | nl | en → de`. Missing keys render German, never a raw key. */
 export function i18nFallbackLocales(locale: CatalogLocale): CatalogLocale[] {

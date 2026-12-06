@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { idCreate } from '../../shared/idCreate';
 import { toGqlUser } from '../mappers/toGqlUser';
 import { commandSetup } from '../test/commandTestUtils';
+
 import { sessionUserFindOne } from './sessionUserFindOne';
 
 describe('sessionUserFindOne', () => {

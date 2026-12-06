@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { cn } from '../utils/cn';
+
 import { AppImage } from './AppImage';
 
 export function CookStripeBanner({

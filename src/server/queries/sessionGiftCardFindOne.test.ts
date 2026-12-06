@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { giftCards } from '../db/schema';
 import type { GiftCard, GiftCardCreate } from '../db/schema';
+import { giftCards } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { sessionGiftCardFindOne } from './sessionGiftCardFindOne';
 
 async function insertGiftCard(sessionId: string, overrides: Partial<GiftCardCreate> = {}): Promise<GiftCard> {

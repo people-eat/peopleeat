@@ -4,6 +4,7 @@ import { cooks } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSCookMutation, GqlSMutationResult, GqlSSession } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
+
 import { cookStripeAccountStatusApply } from './cookStripeAccountStatusApply';
 
 export async function cookStripeStatusSync(

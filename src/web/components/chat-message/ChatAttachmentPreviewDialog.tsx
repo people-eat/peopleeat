@@ -1,5 +1,6 @@
 import { ChevronLeftIcon, ChevronRightIcon, DownloadIcon, ExternalLinkIcon, FileIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+
 import { t } from '../../../i18n/t';
 import { formatBytes } from '../../../shared';
 import { previewKindFor } from '../../chat/chatAttachmentPreview';

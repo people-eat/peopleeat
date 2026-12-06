@@ -1,4 +1,5 @@
 import { t } from '../i18n/t';
+
 import type { Locale } from './locale';
 
 /** Static offer-create note for the cook to edit, in the customer's profile language. */

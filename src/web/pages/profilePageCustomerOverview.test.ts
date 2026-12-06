@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_TIME_ZONE } from '../../shared';
+
 import type { CustomerOverviewAttention, CustomerOverviewRequest } from './profilePageCustomerOverview';
 import { profilePageCustomerOverview } from './profilePageCustomerOverview';
 

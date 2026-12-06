@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm';
 
 import { users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import { userLegalAcceptanceCompute } from './userLegalAcceptanceCompute';
 
 export async function userLegalAcceptanceRequired(userId: string, serverRuntime: ServerRuntime): Promise<boolean> {

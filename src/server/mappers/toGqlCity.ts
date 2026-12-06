@@ -1,6 +1,7 @@
 import { fileUploadPublicUrl } from '../../shared/contentSection';
 import type { City } from '../db/schema';
 import type { GqlSAdminCity, GqlSPublicCity } from '../graphql/generated';
+
 import { toGqlContentSection } from './toGqlContentSection';
 
 function cityContentFields(row: City) {

@@ -2,6 +2,7 @@ import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSCookMutation, GqlSCookMutationBiographySuggestArgs, GqlSSession } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
 import { featureToggleIsEnabled } from '../utils/featureToggleIsEnabled';
+
 import { cookBiographySuggestGenerate } from './cookBiographySuggestGenerate';
 
 export async function cookBiographySuggest(

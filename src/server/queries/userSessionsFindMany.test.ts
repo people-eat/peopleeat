@@ -4,6 +4,7 @@ import { idCreate } from '../../shared/idCreate';
 import { sessions } from '../db/schema';
 import { toGqlUser } from '../mappers/toGqlUser';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { userSessionsFindMany } from './userSessionsFindMany';
 
 describe('userSessionsFindMany', () => {

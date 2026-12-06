@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react';
 
 import { useT } from '../../hooks/useT';
 import { cn } from '../../utils/cn';
+
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './dialog';
 
 function Command({ className, ...props }: ComponentProps<typeof CommandPrimitive>) {

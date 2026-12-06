@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { bookingRequestCooks, bookingRequests, cooks } from '../db/schema';
 import type { BookingRequest } from '../db/schema';
+import { bookingRequestCooks, bookingRequests, cooks } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { bookingRequestPoolCookIdsFind, bookingRequestPoolCooksPublish } from './bookingRequestPoolCooksPublish';
 
 /** Remote spot + tight radii so the assertions do not depend on cooks from parallel tests. */

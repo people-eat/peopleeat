@@ -2,6 +2,7 @@ import { Link } from 'react-email';
 
 import { tEmail } from '../../../i18n/tEmail';
 import type { Locale } from '../../../shared/locale';
+
 import { bookingRequestEmailTermsUrl } from './bookingRequestEmailUrls';
 import { EmailSectionHeading } from './EmailSectionHeading';
 import { emailStyles } from './emailStyles';

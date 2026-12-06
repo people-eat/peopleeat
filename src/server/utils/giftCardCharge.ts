@@ -1,7 +1,7 @@
 import { and, eq, sql } from 'drizzle-orm';
 
-import { giftCards } from '../db/schema';
 import type { GiftCard } from '../db/schema';
+import { giftCards } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 
 /**

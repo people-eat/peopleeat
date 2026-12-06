@@ -1,6 +1,7 @@
 import type { GqlSPublicCook, GqlSPublicCookMenu, GqlSPublicCookOfferAddon, GqlSUserBookingRequestOffer } from '../graphql/generated';
-import { bookingRequestOfferFieldsBuild } from './bookingRequestOfferFieldsBuild';
+
 import type { BookingRequestOfferFieldsInput } from './bookingRequestOfferFieldsBuild';
+import { bookingRequestOfferFieldsBuild } from './bookingRequestOfferFieldsBuild';
 
 export type ToGqlUserBookingRequestOfferInput = BookingRequestOfferFieldsInput & {
     cook: GqlSPublicCook;

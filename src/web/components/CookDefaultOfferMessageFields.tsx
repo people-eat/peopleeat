@@ -2,6 +2,7 @@ import { bookingRequestSuggestedOfferMessage, containsPhoneNumber, COOK_DEFAULT_
 import type { CookDefaultOfferMessageMode } from '../../shared/cookDefaultOfferMessage';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
+
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './base/select';
 import { StatusAlert } from './base/status-alert';
 import { Textarea } from './base/textarea';

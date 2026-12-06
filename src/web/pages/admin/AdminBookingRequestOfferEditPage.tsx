@@ -13,13 +13,14 @@ import type { GqlCAdminBookingRequestOfferEditPageOfferFragment, GqlCAdminBookin
 import { AdminBookingRequestOfferUpdateDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
+import type { AdminOfferAcceptTriad } from './adminBookingRequestOfferFeeForm';
 import {
     acceptTriadFromBool,
     acceptTriadToBool,
     ADMIN_OFFER_ACCEPT_OPTIONS,
     adminOfferAcceptOptionLabel,
 } from './adminBookingRequestOfferFeeForm';
-import type { AdminOfferAcceptTriad } from './adminBookingRequestOfferFeeForm';
 import { adminStubRouteBySlug, adminStubRouteTitle } from './adminCatalog';
 
 const listRoute = adminStubRouteBySlug('booking-requests');

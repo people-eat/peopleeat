@@ -1,7 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import { ChevronUpIcon, ScaleIcon, SummaryIcon, UserCogIcon, UserIcon, UsersIcon } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode, UIEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createRequest, useClient } from 'urql';
 import { pipe, subscribe } from 'wonka';
 
@@ -9,79 +9,80 @@ import { t } from '../../i18n/t';
 import { AdminSidebarNavBadgesUpdatesDocument } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
 import { accountPageTitle } from '../pages/accountLabels';
+import type { AdminAiGenerationsSectionTo } from '../pages/admin/adminAiGenerations';
 import {
     ADMIN_AI_GENERATIONS_SECTIONS,
     adminAiGenerationsSectionLabel,
     adminAiGenerationsSectionTo,
     parseAdminAiGenerationsSectionFromPath,
 } from '../pages/admin/adminAiGenerations';
-import type { AdminAiGenerationsSectionTo } from '../pages/admin/adminAiGenerations';
+import type { AdminAssistantChatsSectionTo } from '../pages/admin/adminAssistantChats';
 import {
     ADMIN_ASSISTANT_CHATS_SECTIONS,
     adminAssistantChatsSectionLabel,
     adminAssistantChatsSectionTo,
     parseAdminAssistantChatsSectionFromPath,
 } from '../pages/admin/adminAssistantChats';
-import type { AdminAssistantChatsSectionTo } from '../pages/admin/adminAssistantChats';
+import type { AdminBookingRequestsSectionTo } from '../pages/admin/adminBookingRequests';
 import {
     ADMIN_BOOKING_REQUESTS_SECTIONS,
     adminBookingRequestsSectionLabel,
     adminBookingRequestsSectionTo,
     parseAdminBookingRequestsSectionFromPath,
 } from '../pages/admin/adminBookingRequests';
-import type { AdminBookingRequestsSectionTo } from '../pages/admin/adminBookingRequests';
+import type { AdminCallsSectionTo } from '../pages/admin/adminCalls';
 import {
     ADMIN_CALLS_SECTIONS,
     adminCallsSectionLabel,
     adminCallsSectionTo,
     parseAdminCallsSectionFromPath,
 } from '../pages/admin/adminCalls';
-import type { AdminCallsSectionTo } from '../pages/admin/adminCalls';
-import { ADMIN_NAV_GROUPS, adminNavGroupLabel, adminStubRouteBySlug, adminStubRouteTitle } from '../pages/admin/adminCatalog';
 import type { AdminNavItemKey, AdminStubSlug } from '../pages/admin/adminCatalog';
+import { ADMIN_NAV_GROUPS, adminNavGroupLabel, adminStubRouteBySlug, adminStubRouteTitle } from '../pages/admin/adminCatalog';
+import type { AdminGiftCardsSectionTo } from '../pages/admin/adminGiftCards';
 import {
     ADMIN_GIFT_CARDS_SECTIONS,
     adminGiftCardsSectionLabel,
     adminGiftCardsSectionTo,
     parseAdminGiftCardsSectionFromPath,
 } from '../pages/admin/adminGiftCards';
-import type { AdminGiftCardsSectionTo } from '../pages/admin/adminGiftCards';
-import { ADMIN_LEGAL_KINDS, adminLegalKindLabel, adminLegalKindTo, parseAdminLegalKindFromPath } from '../pages/admin/adminLegal';
 import type { AdminLegalDocumentTo } from '../pages/admin/adminLegal';
-import { ADMIN_LOGS_SECTIONS, adminLogsSectionLabel, adminLogsSectionTo, parseAdminLogsSectionFromPath } from '../pages/admin/adminLogs';
+import { ADMIN_LEGAL_KINDS, adminLegalKindLabel, adminLegalKindTo, parseAdminLegalKindFromPath } from '../pages/admin/adminLegal';
 import type { AdminLogsSectionTo } from '../pages/admin/adminLogs';
+import { ADMIN_LOGS_SECTIONS, adminLogsSectionLabel, adminLogsSectionTo, parseAdminLogsSectionFromPath } from '../pages/admin/adminLogs';
+import type { AdminOutboundEmailsSectionTo } from '../pages/admin/adminOutboundEmails';
 import {
     ADMIN_OUTBOUND_EMAILS_SECTIONS,
     adminOutboundEmailsSectionLabel,
     adminOutboundEmailsSectionTo,
     parseAdminOutboundEmailsSectionFromPath,
 } from '../pages/admin/adminOutboundEmails';
-import type { AdminOutboundEmailsSectionTo } from '../pages/admin/adminOutboundEmails';
+import type { AdminPromoCodesSectionTo } from '../pages/admin/adminPromoCodes';
 import {
     ADMIN_PROMO_CODES_SECTIONS,
     adminPromoCodesSectionLabel,
     adminPromoCodesSectionTo,
     parseAdminPromoCodesSectionFromPath,
 } from '../pages/admin/adminPromoCodes';
-import type { AdminPromoCodesSectionTo } from '../pages/admin/adminPromoCodes';
+import type { AdminSessionsSectionTo } from '../pages/admin/adminSessions';
 import {
     ADMIN_SESSIONS_SECTIONS,
     adminSessionsSectionLabel,
     adminSessionsSectionTo,
     parseAdminSessionsSectionFromPath,
 } from '../pages/admin/adminSessions';
-import type { AdminSessionsSectionTo } from '../pages/admin/adminSessions';
+import type { AdminUsersSectionTo } from '../pages/admin/adminUsers';
 import {
     ADMIN_USERS_SECTIONS,
     adminUsersSectionLabel,
     adminUsersSectionTo,
     parseAdminUsersSectionFromPath,
 } from '../pages/admin/adminUsers';
-import type { AdminUsersSectionTo } from '../pages/admin/adminUsers';
 import { profilePageTitle } from '../pages/profile/profileLabels';
 import { SITE_LOGO, SITE_LOGO_DISPLAY, SITE_LOGO_SRC_SET, SITE_NAME } from '../seo/seoConstants';
-import { DEFAULT_LOCALE } from '../utils/locale';
 import type { Locale } from '../utils/locale';
+import { DEFAULT_LOCALE } from '../utils/locale';
+
 import { AdminPagesCommandDialog } from './AdminPagesCommandDialog';
 import { AdminSidebarNavFilter } from './AdminSidebarNavFilter';
 import { AppImage } from './AppImage';

@@ -1,6 +1,7 @@
 import { Slider as SliderPrimitive } from 'radix-ui';
 import type { ComponentProps } from 'react';
 import { useMemo } from 'react';
+
 import { cn } from '../../utils/cn';
 
 function Slider({ className, defaultValue, value, min = 0, max = 100, ...props }: ComponentProps<typeof SliderPrimitive.Root>) {

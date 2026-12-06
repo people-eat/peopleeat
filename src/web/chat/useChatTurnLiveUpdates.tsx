@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useClient } from 'urql';
 
-import { ChatTurnUpdatesDocument } from '../graphql/generated';
 import type { GqlCChatTurnFieldsFragment, GqlCChatTurnUpdatesSubscription } from '../graphql/generated';
+import { ChatTurnUpdatesDocument } from '../graphql/generated';
 
 type ChatTurnUpdate = GqlCChatTurnUpdatesSubscription['chatTurnUpdates'];
 

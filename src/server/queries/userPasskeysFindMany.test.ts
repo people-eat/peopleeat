@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { authPasskeys } from '../db/schema';
 import type { AuthPasskeyCreate } from '../db/schema';
+import { authPasskeys } from '../db/schema';
 import { toGqlUser } from '../mappers/toGqlUser';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { userPasskeysFindMany } from './userPasskeysFindMany';
 
 async function insertPasskey(userId: string, overrides: Partial<AuthPasskeyCreate> = {}) {

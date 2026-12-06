@@ -1,8 +1,9 @@
 import type { ComponentProps, ReactNode } from 'react';
 
 import { cn } from '../../utils/cn';
-import { statusBadgeToneClass } from './status';
+
 import type { StatusTone } from './status';
+import { statusBadgeToneClass } from './status';
 import { StatusIcon } from './status-icon';
 
 export type StatusBadgeProps = Omit<ComponentProps<'span'>, 'children'> & {

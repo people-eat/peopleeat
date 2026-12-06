@@ -1,6 +1,7 @@
 import type { FileUploadMetadata } from '../db/fileUploadMetadata';
 import type { SupportRequestMessage, User } from '../db/schema';
 import type { GqlSHumanChatMessage, GqlSPublicUser } from '../graphql/generated';
+
 import { toGqlFileUpload } from './toGqlFileUpload';
 import { toGqlPublicUser } from './toGqlPublicUser';
 

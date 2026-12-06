@@ -1,6 +1,7 @@
 import { t } from '../i18n/t';
-import { calendarEventIcs } from './calendarEventIcs';
+
 import type { CalendarEventIcsInput } from './calendarEventIcs';
+import { calendarEventIcs } from './calendarEventIcs';
 import { formatTime } from './formatDate';
 import type { Locale } from './locale';
 import { formatTimeZonePlaceLabel } from './timeZone';

@@ -8,8 +8,8 @@ import {
     chefsDiscoveryShareKey,
 } from '../../shared/chefsDiscovery';
 import { featureToggleIsActive } from '../../shared/featureToggle';
-import { ChefProfileView } from '../components/ChefProfileView';
 import type { ChefProfileViewModel } from '../components/ChefProfileView';
+import { ChefProfileView } from '../components/ChefProfileView';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { ShareButton } from '../components/ShareButton';

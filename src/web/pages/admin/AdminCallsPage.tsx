@@ -14,10 +14,12 @@ import type { GqlCAdminCallListItemKind, GqlCAdminCallsPageQuery, GqlCCookCallSl
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminCallKindLabel } from './AdminCallsAttentionBoard';
 import type { AdminCallsSortField, AdminCallsTableRow } from './adminCallsColumns';
 import { ADMIN_CALLS_SORT_FIELDS, adminCallInitiatorLabel } from './adminCallsColumns';
 import { AdminCallsDataTable } from './AdminCallsDataTable';
+import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListPageCount,
     adminListPageSize,
@@ -26,7 +28,6 @@ import {
     parseAdminListPage,
     parseAdminListPageSize,
 } from './adminListPaginationSearch';
-import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListSortFromSortingState,
     adminListSortingState,

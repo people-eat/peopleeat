@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { t } from '../../i18n/t';
 import { formatCurrency } from '../../shared';
 import type { Locale } from '../utils/locale';
+
 import { Button } from './base/button';
 import { Input } from './base/input';
 import { StatusAlert } from './base/status-alert';

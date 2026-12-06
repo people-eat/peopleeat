@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm';
 
 import { bookingRequestCheckoutFunnelArea } from '../../shared/bookingRequestCheckoutFunnel';
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import { sessionEventCreate } from './sessionEventCreate';
 import { sessionIdForUserLatestFind } from './sessionIdForUserLatestFind';
 

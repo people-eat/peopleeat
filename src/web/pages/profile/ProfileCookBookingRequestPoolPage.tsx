@@ -10,6 +10,7 @@ import type { GqlCProfileCookBookingRequestPoolPageQuery } from '../../graphql/g
 import { ProfileCookBookingRequestPoolPageUpdatesDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
+
 import { cookStubRouteBySlug } from './cookCatalog';
 
 const route = cookStubRouteBySlug('booking-request-pool');

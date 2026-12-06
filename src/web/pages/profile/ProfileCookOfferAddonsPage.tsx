@@ -22,6 +22,7 @@ import { useFeatureToggleActive } from '../../hooks/useFeatureToggleActive';
 import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
 import { offerAddonPriceLabel } from '../../utils/offerAddonPriceLabel';
+
 import { cookNavRouteBySlug } from './cookCatalog';
 
 const route = cookNavRouteBySlug('offer-addons');

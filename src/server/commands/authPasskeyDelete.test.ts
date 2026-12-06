@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { idCreate } from '../../shared/idCreate';
 import { authPasskeys } from '../db/schema';
 import { commandSetup, findLogsForSession, testDb, userMutationParent } from '../test/commandTestUtils';
+
 import { authPasskeyDelete } from './authPasskeyDelete';
 
 async function passkeyInsert(userId: string, overrides: Partial<{ authPasskeyId: string; credentialId: string }> = {}) {

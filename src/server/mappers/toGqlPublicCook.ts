@@ -2,6 +2,7 @@ import { cookBiographyNormalize } from '../../shared/cookBiographyContact';
 import type { Cook, User } from '../db/schema';
 import { cookCanReceiveDirectBookingRequests } from '../domain/cook';
 import type { GqlSFileUpload, GqlSPublicCook } from '../graphql/generated';
+
 import { toGqlPublicUser } from './toGqlPublicUser';
 
 export function toGqlPublicCook(

@@ -34,6 +34,7 @@ import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import type { Locale } from '../../utils/locale';
+
 import { AdminOverviewListCardLink } from './AdminOverviewListCard';
 
 export function adminPartnersPageTitle(locale: Locale): string {

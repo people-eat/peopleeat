@@ -1,5 +1,6 @@
 import type { GiftCard } from '../db/schema';
 import type { GqlSUserGiftCard } from '../graphql/generated';
+
 import { toGqlInvoiceAddress } from './toGqlInvoiceAddress';
 
 export function toGqlUserGiftCard(giftCard: GiftCard): GqlSUserGiftCard {

@@ -1,8 +1,9 @@
 import { t } from '../../i18n/t';
 import { useLocale } from '../hooks/useLocale';
-import { ADMIN_LIST_PAGE_SIZE_OPTIONS } from '../pages/admin/adminListPaginationSearch';
 import type { AdminListPageSize } from '../pages/admin/adminListPaginationSearch';
+import { ADMIN_LIST_PAGE_SIZE_OPTIONS } from '../pages/admin/adminListPaginationSearch';
 import { cn } from '../utils/cn';
+
 import { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious } from './base/pagination';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './base/select';
 

@@ -23,6 +23,7 @@ import { authOauthProfilePictureImport } from '../utils/authOauthProfilePictureI
 import { authOauthTicketReplace } from '../utils/authOauthTicketReplace';
 import { featureToggleIsEnabled } from '../utils/featureToggleIsEnabled';
 import { sessionEventCreate } from '../utils/sessionEventCreate';
+
 import { sessionPrimaryAuthComplete } from './sessionPrimaryAuthComplete';
 
 export type AuthGoogleCallbackResult = {

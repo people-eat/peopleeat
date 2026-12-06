@@ -1,6 +1,7 @@
 import { Img, Section } from 'react-email';
 
 import { SITE_LOGO, SITE_LOGO_DISPLAY, SITE_NAME } from '../../../shared/siteBranding';
+
 import { emailAssetUrl, emailStyles } from './emailStyles';
 
 export function EmailHeader({ webPageUrl }: { webPageUrl: string }) {

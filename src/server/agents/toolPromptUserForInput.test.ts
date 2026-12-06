@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { chatAssistantInputCollectionInputSchema, FORM_MODE_MAX_SLOTS, selectOptionToNaturalLanguage } from './toolPromptUserForInput';
 
 describe('selectOptionToNaturalLanguage', () => {

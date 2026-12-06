@@ -1,6 +1,7 @@
 import { t } from '../../../i18n/t';
 import type { Locale } from '../../../shared/locale';
 import { AssistantChatWorkspace } from '../../components/AssistantChatWorkspace';
+
 import { useProfileNavSidebar } from './ProfileAssistantPane';
 
 export function profileAssistantPageTitle(locale: Locale): string {

@@ -21,7 +21,9 @@ import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import { cn } from '../../utils/cn';
 import type { Locale } from '../../utils/locale';
+
 import { adminStubRouteBySlug, adminStubRouteDescription, adminStubRouteTitle } from './adminCatalog';
+import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListPageCount,
     adminListPageSize,
@@ -30,7 +32,6 @@ import {
     parseAdminListPage,
     parseAdminListPageSize,
 } from './adminListPaginationSearch';
-import type { AdminListPageSize } from './adminListPaginationSearch';
 import { adminOverviewLinkCardClassName } from './adminOverviewLinkCard';
 
 const route = adminStubRouteBySlug('whats-app-chats');

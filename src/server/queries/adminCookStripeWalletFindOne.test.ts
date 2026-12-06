@@ -1,11 +1,12 @@
 import { eq } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 
-import { cooks } from '../db/schema';
 import type { CookCreate } from '../db/schema';
+import { cooks } from '../db/schema';
 import { toGqlAdminCook } from '../mappers/toGqlAdminCook';
 import { commandSetup, testDb } from '../test/commandTestUtils';
 import { featureToggleIsEnabled } from '../utils/featureToggleIsEnabled';
+
 import { adminCookStripeWalletFindOne } from './adminCookStripeWalletFindOne';
 
 vi.mock('../utils/featureToggleIsEnabled', () => ({

@@ -1,4 +1,5 @@
 import { phoneNumberForWhatsAppApi, phoneNumberNormalize } from '../../shared/phoneNumber';
+
 import { whatsappTemplateDefinitionFind } from './whatsappTemplates';
 
 export type OutboundWhatsAppProvider = 'meta' | 'console';

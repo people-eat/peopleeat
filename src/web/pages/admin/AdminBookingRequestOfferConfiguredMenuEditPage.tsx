@@ -7,12 +7,12 @@ import { useMutation } from 'urql';
 import { t } from '../../../i18n/t';
 import { userDisplayName } from '../../../shared';
 import { idCreate } from '../../../shared/idCreate';
+import type { AdminConfiguredMenuCourseDraft } from '../../components/AdminConfiguredMenuCoursesEditor';
 import {
     AdminConfiguredMenuCoursesEditor,
     adminConfiguredMenuDraftValidate,
     createEmptyConfiguredMenuCourse,
 } from '../../components/AdminConfiguredMenuCoursesEditor';
-import type { AdminConfiguredMenuCourseDraft } from '../../components/AdminConfiguredMenuCoursesEditor';
 import { AdminPageChrome } from '../../components/AdminPageChrome';
 import { AdminPinnedFooterLayout } from '../../components/AdminPinnedFooterLayout';
 import { Button } from '../../components/base/button';
@@ -26,6 +26,7 @@ import type {
 import { AdminBookingRequestOfferConfiguredMenuUpdateDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminStubRouteBySlug, adminStubRouteTitle } from './adminCatalog';
 
 const listRoute = adminStubRouteBySlug('booking-requests');

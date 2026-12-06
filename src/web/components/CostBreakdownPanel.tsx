@@ -1,5 +1,5 @@
-import { formatCurrency } from '../../shared';
 import type { Locale } from '../../shared';
+import { formatCurrency } from '../../shared';
 import { cn } from '../utils/cn';
 
 type CostBreakdownLineItem = {

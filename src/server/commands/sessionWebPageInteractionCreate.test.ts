@@ -7,6 +7,7 @@ import { chefsDiscoveryArea, chefsDiscoveryMealOpenKey, chefsDiscoveryMenuOpenKe
 import { idCreate } from '../../shared/idCreate';
 import { sessionEvents } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { sessionWebPageInteractionCreate } from './sessionWebPageInteractionCreate';
 
 describe('sessionWebPageInteractionCreate', () => {

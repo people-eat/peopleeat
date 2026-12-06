@@ -3,6 +3,7 @@ import { asc, eq, inArray } from 'drizzle-orm';
 import type { FileUploadMetadata } from './fileUploadMetadata';
 import { fileUploadMetadataColumns } from './fileUploadMetadata';
 import { fileUploads, supportRequestMessageAttachments } from './schema';
+
 import type { Database, DatabaseTransaction } from './index';
 
 /** Bulk-load attachment metadata for support messages — one IN query, bucketed by message id. Never selects bytes. */

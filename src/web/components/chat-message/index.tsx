@@ -1,4 +1,5 @@
 import type { GqlCChatTurnFieldsFragment, GqlCHumanChatMessageFieldsFragment } from '../../graphql/generated';
+
 import { ChatMessageBookingRequestOfferEventView } from './ChatMessageBookingRequestOfferEvent';
 import { ChatMessagePartsView } from './ChatMessageParts';
 import { ChatMessageUserView } from './ChatMessageUser';

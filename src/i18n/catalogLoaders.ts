@@ -1,4 +1,5 @@
 import type { CatalogLocale } from '../shared/locale';
+
 import type { I18nWebNamespace } from './namespaces';
 
 type CatalogModule = { default: Record<string, unknown> };

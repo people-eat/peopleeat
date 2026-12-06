@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { whatsappWebhookApply } from '../../../server/commands/whatsappWebhookApply';
 import type { WhatsAppWebhookPayload } from '../../../server/commands/whatsappWebhookApply';
+import { whatsappWebhookApply } from '../../../server/commands/whatsappWebhookApply';
 import { environmentVariables } from '../../../server/env/environmentVariablesCreate';
 import { serverRuntimeGet } from '../../../server/graphql/server';
 import { withIngressSpan } from '../../../server/observability/withIngressSpan';

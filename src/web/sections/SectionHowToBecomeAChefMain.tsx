@@ -1,11 +1,11 @@
 import { Link } from '@tanstack/react-router';
 
+import type { ExpansionMarket } from '../../shared/expansionMarkets';
 import {
     expansionMarketComingToTitle,
     expansionMarketFoundingChefTitle,
     expansionMarketInCountryPhrase,
 } from '../../shared/expansionMarkets';
-import type { ExpansionMarket } from '../../shared/expansionMarkets';
 import { AppImage } from '../components/AppImage';
 import { Button } from '../components/base/button';
 import { ExpansionMarketFlag } from '../components/ExpansionMarketFlag';

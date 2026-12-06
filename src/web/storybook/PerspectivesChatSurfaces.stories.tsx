@@ -3,6 +3,7 @@ import { fn } from 'storybook/test';
 
 import { perspectivesCanvasDecorator, withFeatureToggles } from '../../../.storybook/decorators';
 import { BookingRequestOfferChat } from '../components/BookingRequestOfferChat';
+
 import { fixtureOfferChatTranscript } from './fixtures/chat';
 import { fixtureCook, fixtureCustomer } from './fixtures/people';
 import { RoleColumn } from './gallery';

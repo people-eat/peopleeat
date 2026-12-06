@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { BookingRequest, Cook } from '../db/schema';
+
 import { cookIsEligibleForBookingRequestPool } from './cookBookingRequestPoolEligibility';
 
 const berlin = {

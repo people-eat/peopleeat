@@ -1,8 +1,9 @@
 import { and, desc, eq, isNotNull, isNull, ne, or, sql } from 'drizzle-orm';
 
-import { bookingRequestCooks, bookingRequestOffers, bookingRequests, users } from '../db/schema';
 import type { BookingRequest, BookingRequestCook, Cook } from '../db/schema';
+import { bookingRequestCooks, bookingRequestOffers, bookingRequests, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import { cookIsEligibleForBookingRequestPool } from './cookBookingRequestPoolEligibility';
 
 export type CookBookingRequestPoolRow = {

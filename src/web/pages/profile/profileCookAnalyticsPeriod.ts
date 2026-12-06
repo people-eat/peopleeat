@@ -1,4 +1,5 @@
 import { t } from '../../../i18n/t';
+import type { CookAnalyticsChannel, CookAnalyticsPeriod } from '../../../shared';
 import {
     COOK_ANALYTICS_CHANNEL_DEFAULT,
     COOK_ANALYTICS_PERIOD_DEFAULT,
@@ -7,7 +8,6 @@ import {
     cookAnalyticsPeriodParse,
     cookAnalyticsPeriods,
 } from '../../../shared';
-import type { CookAnalyticsChannel, CookAnalyticsPeriod } from '../../../shared';
 import type { Locale } from '../../utils/locale';
 
 export type ProfileCookAnalyticsSearch = {

@@ -10,11 +10,12 @@ import type { GqlCAdminAnalyticsPageQuery } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { DATE_FNS_LOCALE } from '../../utils/dateFnsLocale';
 import type { Locale } from '../../utils/locale';
+
 import { AdminAnalyticsBookingTab } from './AdminAnalyticsBookingTab';
 import { AdminAnalyticsCooksTab } from './AdminAnalyticsCooksTab';
 import { AdminAnalyticsGiftCardsTab } from './AdminAnalyticsGiftCardsTab';
-import { ADMIN_ANALYTICS_TABS, adminAnalyticsSearchForUrl, adminAnalyticsTabResolve } from './adminAnalyticsSearch';
 import type { AdminAnalyticsSearch, AdminAnalyticsTab } from './adminAnalyticsSearch';
+import { ADMIN_ANALYTICS_TABS, adminAnalyticsSearchForUrl, adminAnalyticsTabResolve } from './adminAnalyticsSearch';
 import { AdminAnalyticsSignInTab } from './AdminAnalyticsSignInTab';
 import { adminOverviewRangeResolve } from './adminOverviewRange';
 

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { commandSetup } from '../../test/commandTestUtils';
 import { resendEmailQuotaAtRisk } from '../../utils/resendEmailQuotaAtRisk';
+
 import { europeBerlinHour, resendUsageSlackAlertRun } from './resendUsageSlackAlert';
 
 describe('europeBerlinHour', () => {

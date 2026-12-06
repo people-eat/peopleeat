@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { featureToggles, featureToggleUserOverrides } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { sessionFeatureToggleFindActive } from './sessionFeatureToggleFindActive';
 
 async function setGlobalToggle(featureToggleKey: 'ASSISTANT_CUSTOMER' | 'ASSISTANT_COOK' | 'PUBLICATION_MENUS', enabled: boolean) {

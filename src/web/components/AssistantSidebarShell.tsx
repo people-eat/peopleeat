@@ -10,8 +10,8 @@ import {
     Trash2Icon,
     XIcon,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode, PointerEvent as ReactPointerEvent, RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery } from 'urql';
 
 import { t } from '../../i18n/t';
@@ -19,8 +19,8 @@ import { idCreate } from '../../shared/idCreate';
 import { clearActiveChatId, readActiveChatId, writeActiveChatId } from '../chat/assistantActiveChatStorage';
 import { assistantChatDetailTo, assistantChatIndexTo } from '../chat/assistantChatRoutes';
 import { assistantChatTitle } from '../chat/assistantChatTitle';
-import { assistantEmptyBlurb, assistantSidebarLabel } from '../chat/assistantSidebarCopy';
 import type { AssistantSidebarSurface } from '../chat/assistantSidebarCopy';
+import { assistantEmptyBlurb, assistantSidebarLabel } from '../chat/assistantSidebarCopy';
 import { assistantSidebarSuggestions } from '../chat/assistantSidebarSuggestions';
 import {
     ASSISTANT_SIDEBAR_WIDTH_DEFAULT_REM,
@@ -28,8 +28,8 @@ import {
     readAssistantSidebarWidthRem,
     writeAssistantSidebarWidthRem,
 } from '../chat/assistantSidebarWidth';
-import { ChatComposer } from '../chat/ChatComposer';
 import type { ChatComposerHandle } from '../chat/ChatComposer';
+import { ChatComposer } from '../chat/ChatComposer';
 import { formatChatRelativeTime } from '../chat/formatChatRelativeTime';
 import { useAssistantSidebarUserUpdates } from '../chat/useAssistantSidebarUserUpdates';
 import { useChatTurnLiveUpdates } from '../chat/useChatTurnLiveUpdates';
@@ -45,8 +45,9 @@ import { useIsMobile } from '../hooks/use-mobile';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useLocale } from '../hooks/useLocale';
 import { cn } from '../utils/cn';
-import { DEFAULT_LOCALE } from '../utils/locale';
 import type { Locale } from '../utils/locale';
+import { DEFAULT_LOCALE } from '../utils/locale';
+
 import {
     AlertDialog,
     AlertDialogAction,

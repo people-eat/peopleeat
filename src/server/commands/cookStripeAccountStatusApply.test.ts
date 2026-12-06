@@ -2,9 +2,10 @@ import { eq } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { cooks } from '../db/schema';
 import type { CookCreate } from '../db/schema';
+import { cooks } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { cookStripeAccountStatusApply } from './cookStripeAccountStatusApply';
 
 async function setupCook(overrides: Partial<CookCreate> = {}) {

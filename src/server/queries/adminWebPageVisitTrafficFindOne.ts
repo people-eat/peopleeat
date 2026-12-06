@@ -3,8 +3,9 @@ import { eq, inArray, sql } from 'drizzle-orm';
 import { t } from '../../i18n/t';
 import { contentLocaleText } from '../../shared/contentSection';
 import { expansionMarketFromParam, expansionMarketList } from '../../shared/expansionMarkets';
-import { DEFAULT_LOCALE } from '../../shared/locale';
 import type { Locale } from '../../shared/locale';
+import { DEFAULT_LOCALE } from '../../shared/locale';
+import type { WebPageKey, WebPageKeyWithVisitEntity } from '../../shared/webPage';
 import {
     WEB_PAGE_VISIT_ENTITY_RANK_MAX,
     WEB_PAGE_VISIT_INDEX_RANK_ID,
@@ -18,7 +19,6 @@ import {
     webPageVisitEntityUsesCountry,
     webPageVisitEntityUsesPartnerVenue,
 } from '../../shared/webPage';
-import type { WebPageKey, WebPageKeyWithVisitEntity } from '../../shared/webPage';
 import { blogPosts, cities, cooks, occasions, partnerVenues, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type {

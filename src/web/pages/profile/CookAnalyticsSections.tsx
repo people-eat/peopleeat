@@ -4,11 +4,11 @@ import type { ReactNode } from 'react';
 import { Bar, BarChart, CartesianGrid, Cell, XAxis, YAxis } from 'recharts';
 
 import { t } from '../../../i18n/t';
-import { formatCurrency, formatDate } from '../../../shared';
 import type { CookAnalyticsChannel } from '../../../shared';
+import { formatCurrency, formatDate } from '../../../shared';
 import { Button } from '../../components/base/button';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '../../components/base/chart';
 import type { ChartConfig } from '../../components/base/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '../../components/base/chart';
 import type { StatusTone } from '../../components/base/status';
 import { StatusAlert } from '../../components/base/status-alert';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/base/tooltip';
@@ -21,6 +21,7 @@ import type {
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import { cn } from '../../utils/cn';
+
 import { cookAnalyticsFormatDurationMinutes, cookAnalyticsFormatPercent } from './cookAnalyticsFormat';
 
 function MetricHelp({ label, body }: { label: string; body: string }) {

@@ -9,6 +9,7 @@ import type { GqlCAdminLogPageQuery } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import type { Locale } from '../../utils/locale';
+
 import { adminLogLevelBadgeClassName, adminLogLevelLabel } from './adminLogsColumns';
 
 export function adminLogPageTitle(locale: Locale): string {

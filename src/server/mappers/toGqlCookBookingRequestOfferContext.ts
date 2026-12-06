@@ -2,6 +2,7 @@ import type { BookingRequest, BookingRequestOffer, BookingRequestParticipant } f
 import { bookingRequestStatusDerive } from '../domain/bookingRequest';
 import type { GqlSCookBookingRequestOfferContext, GqlSFileUpload, GqlSPublicUser } from '../graphql/generated';
 import { bookingRequestOfferInitialMessageResolve } from '../utils/bookingRequestOfferInitialChatMessage';
+
 import { bookingRequestOfferPriceGuidanceFromRequest } from './bookingRequestOfferPriceGuidanceFromRequest';
 import { toGqlBookingRequestKitchenDetails } from './toGqlBookingRequestKitchenDetails';
 import { toGqlBookingRequestParticipant } from './toGqlBookingRequestParticipant';

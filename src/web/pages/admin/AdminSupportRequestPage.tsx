@@ -32,6 +32,7 @@ import {
 } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminSupportRequestsPageTitle } from './AdminSupportRequestsPage';
 
 export function adminSupportRequestPageTitle(locale: Locale): string {

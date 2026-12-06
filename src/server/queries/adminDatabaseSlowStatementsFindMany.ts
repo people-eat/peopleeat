@@ -1,5 +1,6 @@
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminDatabaseSlowStatement, GqlSAdminDatabaseSlowStatementsArgs, GqlSSession } from '../graphql/generated';
+
 import { databaseSlowStatementsFindMany, databaseSlowStatementsUnavailable } from './databaseSlowStatementsFindMany';
 
 /**

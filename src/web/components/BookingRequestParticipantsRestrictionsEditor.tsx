@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 
 import { t } from '../../i18n/t';
-import { defaultBookingRequestRestrictions, textNormalizeTitled } from '../../shared';
 import type { BookingRequestParticipantDraft, Locale } from '../../shared';
+import { defaultBookingRequestRestrictions, textNormalizeTitled } from '../../shared';
 import { useLocale } from '../hooks/useLocale';
+
 import { Button } from './base/button';
 import { Input } from './base/input';
 import { SelectableChip } from './SelectableChip';

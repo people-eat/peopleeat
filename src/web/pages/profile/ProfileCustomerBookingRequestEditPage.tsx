@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { useMutation, useQuery } from 'urql';
 
 import { t } from '../../../i18n/t';
+import type { BookingRequestKitchenDetailsDraft, BookingRequestParticipantDraft, BookingRequestSettingChoice } from '../../../shared';
 import {
     bookingRequestParticipantsFromCounts,
     bookingRequestSettingChoiceFromStored,
@@ -14,20 +15,19 @@ import {
     defaultBookingRequestPreferences,
     textNormalizeTitled,
 } from '../../../shared';
-import type { BookingRequestKitchenDetailsDraft, BookingRequestParticipantDraft, BookingRequestSettingChoice } from '../../../shared';
 import type { Locale } from '../../../shared/locale';
 import { Button } from '../../components/base/button';
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from '../../components/base/combobox';
 import { DateTimePicker } from '../../components/base/date-time-picker';
 import { Input } from '../../components/base/input';
 import { StatusAlert } from '../../components/base/status-alert';
+import type { BookingRequestKitchenDetailsPhoto } from '../../components/BookingRequestKitchenDetailsFields';
 import {
     bookingRequestKitchenDetailsDraftFromGql,
     BookingRequestKitchenDetailsFields,
     bookingRequestKitchenDetailsInputFromDraft,
     bookingRequestKitchenDetailsPhotosFromGql,
 } from '../../components/BookingRequestKitchenDetailsFields';
-import type { BookingRequestKitchenDetailsPhoto } from '../../components/BookingRequestKitchenDetailsFields';
 import {
     BookingRequestOfferPriceImpactPreview,
     BookingRequestOfferTravelImpactPreview,

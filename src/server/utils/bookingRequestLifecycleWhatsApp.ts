@@ -9,8 +9,8 @@ import {
 import type { Locale } from '../../shared/locale';
 import { formatTimeZonePlaceLabel, timeZoneFromCountry } from '../../shared/timeZone';
 import { bookingRequests, users } from '../db/schema';
-import { notificationWhatsAppAllowed } from '../domain/notificationSettings';
 import type { UserNotificationSettingsStored } from '../domain/notificationSettings';
+import { notificationWhatsAppAllowed } from '../domain/notificationSettings';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { OutboundWhatsAppPurpose, OutboundWhatsAppRelatedEntityType } from '../domain/whatsapp';
 import { whatsappPhoneNumberNormalize } from '../domain/whatsapp';

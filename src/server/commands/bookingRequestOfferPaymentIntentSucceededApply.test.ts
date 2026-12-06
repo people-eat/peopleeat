@@ -5,6 +5,7 @@ import { idCreate } from '../../shared/idCreate';
 import { bookingRequestOfferEvents, bookingRequestOffers, bookingRequests, cooks } from '../db/schema';
 import type { BookingRequestOfferPaymentData } from '../domain/bookingRequest';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { bookingRequestOfferPaymentIntentSucceededApply } from './bookingRequestOfferPaymentIntentSucceededApply';
 
 const berlin = {

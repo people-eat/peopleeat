@@ -4,6 +4,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { i18nResourcesLoad } from '../../i18n/catalogCache';
 import { i18nCreateSync } from '../../i18n/i18nCreate';
+
 import { TooltipProvider } from './base/tooltip';
 import { MessageComposer } from './MessageComposer';
 

@@ -24,8 +24,10 @@
 
 import { randomUUID } from 'node:crypto';
 import { EventEmitter } from 'node:events';
-import { Client } from 'pg';
+
 import type { Notification, Pool } from 'pg';
+import { Client } from 'pg';
+
 import type { Database } from '../db';
 import { environmentVariables } from '../env/environmentVariablesCreate';
 

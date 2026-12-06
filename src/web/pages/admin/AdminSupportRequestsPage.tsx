@@ -22,7 +22,9 @@ import { AdminSupportRequestsPageUpdatesDocument } from '../../graphql/generated
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminStubRouteBySlug, adminStubRouteDescription, adminStubRouteTitle } from './adminCatalog';
+import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListPageCount,
     adminListPageSize,
@@ -31,7 +33,6 @@ import {
     parseAdminListPage,
     parseAdminListPageSize,
 } from './adminListPaginationSearch';
-import type { AdminListPageSize } from './adminListPaginationSearch';
 
 const route = adminStubRouteBySlug('support-requests');
 

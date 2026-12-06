@@ -1,8 +1,8 @@
 import { and, eq } from 'drizzle-orm';
 
 import type { Database, DatabaseTransaction } from '../db';
-import { fileUploads } from '../db/schema';
 import type { FileUpload } from '../db/schema';
+import { fileUploads } from '../db/schema';
 
 const PROFILE_PICTURE_MEDIA_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 

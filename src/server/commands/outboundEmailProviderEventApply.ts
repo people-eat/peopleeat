@@ -1,7 +1,7 @@
 import { and, eq, isNull } from 'drizzle-orm';
 
-import { outboundEmails } from '../db/schema';
 import type { OutboundEmailCreate } from '../db/schema';
+import { outboundEmails } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 
 export type OutboundEmailProviderEvent = {

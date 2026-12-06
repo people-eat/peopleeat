@@ -6,6 +6,7 @@ import { outboundWhatsAppMessages, whatsAppMessages } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
 import { phoneNumberCreate } from '../test/phoneNumberCreate';
 import type { WhatsApp } from '../whatsapp/WhatsApp';
+
 import { whatsappTemplateOutboundSend } from './whatsappOutboundSend';
 
 function providerCreate() {

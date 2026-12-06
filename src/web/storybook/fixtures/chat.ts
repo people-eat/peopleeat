@@ -4,6 +4,7 @@ import type {
     GqlCFileUpload,
     GqlCHumanChatMessageFieldsFragment,
 } from '../../graphql/generated';
+
 import { fixtureAvatarCook, fixtureAvatarCustomer, fixtureCook, fixtureCustomer } from './people';
 
 function fileUploadFixture(

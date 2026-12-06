@@ -2,8 +2,8 @@ import { and, eq } from 'drizzle-orm';
 
 import { containsPhoneNumber } from '../../shared';
 import { idCreate } from '../../shared/idCreate';
-import { bookingRequestOfferEventAttachments, bookingRequestOfferEvents, bookingRequestOffers, bookingRequests } from '../db/schema';
 import type { BookingRequestOfferEventAttachmentCreate } from '../db/schema';
+import { bookingRequestOfferEventAttachments, bookingRequestOfferEvents, bookingRequestOffers, bookingRequests } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type {
     GqlSMutationResult,

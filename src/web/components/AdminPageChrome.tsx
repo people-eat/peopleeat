@@ -8,6 +8,7 @@ import type { AdminBreadcrumbCrumb } from '../pages/admin/adminBreadcrumb';
 import { adminBreadcrumbsForPath, adminPathWithoutLocale } from '../pages/admin/adminBreadcrumb';
 import { useAdminNavSidebar } from '../pages/admin/AdminLayout';
 import { cn } from '../utils/cn';
+
 import { AdminBreadcrumbTrail } from './AdminBreadcrumbTrail';
 import { AssistantTriggerButton } from './AssistantTriggerButton';
 import { Button } from './base/button';

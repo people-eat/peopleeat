@@ -1,10 +1,11 @@
 import { eq } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 
-import { cooks } from '../db/schema';
 import type { CookCreate } from '../db/schema';
+import { cooks } from '../db/schema';
 import { toGqlCook } from '../mappers/toGqlCook';
 import { commandSetup, findLogsForSession, testDb } from '../test/commandTestUtils';
+
 import { cookStripeAccountDetailsFindOne } from './cookStripeAccountDetailsFindOne';
 
 async function setupCook(overrides: Partial<CookCreate> = {}) {

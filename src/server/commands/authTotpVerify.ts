@@ -11,6 +11,7 @@ import {
     authTotpSecretDecrypt,
 } from '../utils/authTotpUtils';
 import { sessionEventCreate } from '../utils/sessionEventCreate';
+
 import { sessionUserBind } from './sessionUserBind';
 
 export async function authTotpVerify(

@@ -1,6 +1,7 @@
 import { PauseIcon, PlayIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
+
 import { audioWaveformBars, formatAudioDuration } from '../utils/audioWaveform';
 import { cn } from '../utils/cn';
 

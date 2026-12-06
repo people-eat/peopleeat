@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { admins, users } from '../db/schema';
 import { adminMutationParent, commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminUserUpdate } from './adminUserUpdate';
 
 describe('adminUserUpdate', () => {

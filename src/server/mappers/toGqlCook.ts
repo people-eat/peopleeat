@@ -4,6 +4,7 @@ import type { BookingRequestExactEventAddress } from '../domain/bookingRequest';
 import { cookCanCreateOffersDerive, cookStripeStatusDerive } from '../domain/cook';
 import type { UserStatus } from '../domain/user';
 import type { GqlSCook, GqlSCookAttentionCounts, GqlSCookTravelOriginAddress, GqlSPublicCookRating } from '../graphql/generated';
+
 import { toGqlInvoiceAddress } from './toGqlInvoiceAddress';
 
 export function toGqlCookTravelOriginAddress(address: NonNullable<Cook['exactTravelOriginAddress']>): GqlSCookTravelOriginAddress {

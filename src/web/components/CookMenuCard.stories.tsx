@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { perspectivesCanvasDecorator } from '../../../.storybook/decorators';
 import { fixtureMenuImageA, fixtureMenuImageB, fixtureMenuImageC, fixtureMenuImageD } from '../storybook/fixtures/people';
+
 import { CookMenuCardMedia } from './CookMenuCard';
 
 const meta = {

@@ -1,5 +1,5 @@
-import { startAuthentication } from '@simplewebauthn/browser';
 import type { PublicKeyCredentialRequestOptionsJSON } from '@simplewebauthn/browser';
+import { startAuthentication } from '@simplewebauthn/browser';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useMutation } from 'urql';

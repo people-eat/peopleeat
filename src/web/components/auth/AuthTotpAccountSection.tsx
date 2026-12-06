@@ -1,7 +1,7 @@
 import { ShieldCheckIcon } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
-import { useRef, useState } from 'react';
 import type { SubmitEventHandler } from 'react';
+import { useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useMutation } from 'urql';
 

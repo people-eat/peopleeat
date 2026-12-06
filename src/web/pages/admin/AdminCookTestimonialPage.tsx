@@ -41,6 +41,7 @@ import {
 } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminStubRouteBySlug, adminStubRouteTitle } from './adminCatalog';
 import { AdminTestimonialImageManager } from './AdminTestimonialImageManager';
 import { testimonialPublicationStatusLabel } from './adminTestimonialsShared';

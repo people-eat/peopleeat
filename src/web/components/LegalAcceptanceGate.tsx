@@ -1,6 +1,7 @@
 import { useRouter } from '@tanstack/react-router';
 
 import type { GqlCSessionStartupGatesQuery } from '../graphql/generated';
+
 import { AlertDialog, AlertDialogContent } from './base/alert-dialog';
 import { LegalAcceptancePanel } from './LegalAcceptancePanel';
 

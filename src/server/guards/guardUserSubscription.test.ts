@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { commandSetup } from '../test/commandTestUtils';
+
 import { guardUserSubscription } from './guardUserSubscription';
 
 describe('guardUserSubscription', () => {

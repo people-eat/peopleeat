@@ -3,6 +3,7 @@ import type { ExpansionMarket } from '../../shared/expansionMarkets';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
+
 import { AppImage } from './AppImage';
 
 const badgeSize = {

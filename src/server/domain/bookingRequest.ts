@@ -6,6 +6,7 @@
 
 import type { BookingRequestOfferStatus } from '../../shared/bookingRequestOfferStatus';
 import type { BookingRequestStatus } from '../../shared/bookingRequestStatus';
+
 import type { CookTravelOriginAddress } from './cook';
 import type { GiftCardInvoiceAddress } from './giftCard';
 

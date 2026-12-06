@@ -5,6 +5,7 @@ import { contentLocaleText } from '../../shared/contentSection';
 import { formatCurrency } from '../../shared/formatCurrency';
 import type { Locale } from '../../shared/locale';
 import { cn } from '../utils/cn';
+
 import { SectionChefCta } from './SectionChefCta';
 
 export type SectionChefForAnyOccasionPromo = {

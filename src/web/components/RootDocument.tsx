@@ -8,8 +8,9 @@ import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { searchNoindexGet } from '../seo/searchNoindexGet';
 import { cn } from '../utils/cn';
-import { isWorkspaceNoDocumentScrollPath, pathWithoutLocale } from '../utils/locale';
 import type { Locale } from '../utils/locale';
+import { isWorkspaceNoDocumentScrollPath, pathWithoutLocale } from '../utils/locale';
+
 import { Toaster } from './base/sonner';
 import { TooltipProvider } from './base/tooltip';
 import { I18nProvider } from './I18nProvider';

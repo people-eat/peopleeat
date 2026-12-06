@@ -6,6 +6,7 @@ import { formatDateTime, userDisplayName } from '../../../shared';
 import type { Locale } from '../../../shared/locale';
 import { Badge } from '../../components/base/badge';
 import type { GqlCAdminAiGenerationKind } from '../../graphql/generated';
+
 import type { AdminAiGenerationsDataTableFeatures } from './adminAiGenerationsDataTableFeatures';
 import { AdminDataTableSortHeader } from './AdminDataTableSortHeader';
 

@@ -1,5 +1,6 @@
 import { AlertDialog as AlertDialogPrimitive } from 'radix-ui';
 import type { ComponentProps } from 'react';
+
 import { cn } from '../../utils/cn';
 
 import { Button } from './button';

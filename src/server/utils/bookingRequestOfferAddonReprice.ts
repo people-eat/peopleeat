@@ -2,9 +2,10 @@ import { and, eq } from 'drizzle-orm';
 
 import { bookingRequestOfferPriceCalculate } from '../../shared/bookingRequestOfferPrice';
 import { bookingRequestPaidParticipants } from '../../shared/bookingRequestOfferPriceGuidance';
-import { bookingRequestOffers, bookingRequestParticipants, cookOfferAddons } from '../db/schema';
 import type { BookingRequestOffer } from '../db/schema';
+import { bookingRequestOffers, bookingRequestParticipants, cookOfferAddons } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import { bookingRequestOfferAddonPriceFromRows } from './bookingRequestOfferAddonPriceFromRows';
 
 type DbExecutor = Pick<ServerRuntime['db'], 'select' | 'update'>;

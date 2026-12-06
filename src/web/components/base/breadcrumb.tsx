@@ -1,6 +1,7 @@
 import { ChevronRightIcon, MoreHorizontalIcon } from 'lucide-react';
 import { Slot } from 'radix-ui';
 import type { ComponentProps } from 'react';
+
 import { useT } from '../../hooks/useT';
 import { cn } from '../../utils/cn';
 

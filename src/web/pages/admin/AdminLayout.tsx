@@ -1,6 +1,6 @@
 import { Outlet, useRouterState } from '@tanstack/react-router';
-import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
+import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react';
 
 import { namespacesForPath } from '../../../i18n/namespacesForPath';
 import { ASSISTANT_SIDEBAR_WIDTH_DEFAULT_REM } from '../../chat/assistantSidebarWidth';

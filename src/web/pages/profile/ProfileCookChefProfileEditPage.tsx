@@ -55,6 +55,7 @@ import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useFeatureToggleActive } from '../../hooks/useFeatureToggleActive';
 import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
+
 import { cookNavRouteBySlug } from './cookCatalog';
 
 const route = cookNavRouteBySlug('chef-profile');

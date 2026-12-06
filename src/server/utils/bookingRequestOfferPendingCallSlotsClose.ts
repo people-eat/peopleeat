@@ -5,6 +5,7 @@ import type { DatabaseTransaction } from '../db';
 import { bookingRequestOfferEvents, cookCallSlotBookings } from '../db/schema';
 import type { BookingRequestOfferEventType, CookCallSlotBookingActor } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import { bookingRequestOfferCallSlotsCompleteCancel } from './bookingRequestOfferCallSlotsCompleteSchedule';
 
 export type BookingRequestOfferPendingCallSlotsCloseReason =

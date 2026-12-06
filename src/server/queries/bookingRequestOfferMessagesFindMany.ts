@@ -1,8 +1,8 @@
 import { asc, eq, inArray } from 'drizzle-orm';
 
 import { offerEventAttachmentsByEventIdLoad } from '../db/offerEventAttachmentsLoad';
-import { bookingRequestOfferEventReactions, bookingRequestOfferEvents, bookingRequests } from '../db/schema';
 import type { BookingRequestOfferEventReaction } from '../db/schema';
+import { bookingRequestOfferEventReactions, bookingRequestOfferEvents, bookingRequests } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSHumanChatMessage, GqlSSession } from '../graphql/generated';
 import type { OfferChatViewerRole } from '../mappers/toGqlOfferChatMessages';

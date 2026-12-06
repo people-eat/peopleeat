@@ -1,7 +1,7 @@
 import { desc, inArray } from 'drizzle-orm';
 
-import { partners, partnerVenues } from '../db/schema';
 import type { PartnerVenue } from '../db/schema';
+import { partners, partnerVenues } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminPartner } from '../graphql/generated';
 import { toGqlAdminPartner } from '../mappers/toGqlPartner';

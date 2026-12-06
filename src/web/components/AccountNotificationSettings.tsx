@@ -7,6 +7,7 @@ import { t } from '../../i18n/t';
 import type { Locale } from '../../shared';
 import type { GqlCUserNotificationSettings, GqlCUserNotificationSettingsInput } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
+
 import {
     AlertDialog,
     AlertDialogAction,

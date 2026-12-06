@@ -4,6 +4,7 @@ import { idCreate } from '../../shared/idCreate';
 import { featureToggles } from '../db/schema';
 import { bookingRequestAdjustedMessageGenerate } from '../jobs/handlers/bookingRequestAdjustedMessageGenerate';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { bookingRequestAdjustedMessageGenerateScheduleIfEnabled } from './bookingRequestAdjustedMessageGenerateSchedule';
 
 describe('bookingRequestAdjustedMessageGenerateScheduleIfEnabled', () => {

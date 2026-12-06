@@ -1,10 +1,12 @@
 import { Link } from '@tanstack/react-router';
 import { BookOpenIcon } from 'lucide-react';
-import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+
 import { useFeatureToggleActive } from '../hooks/useFeatureToggleActive';
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
+
 import { AppImage } from './AppImage';
 import { Badge } from './base/badge';
 import { MenuDetailsDialog } from './MenuDetailsDialog';

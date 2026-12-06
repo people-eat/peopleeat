@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { cooks, fileUploads, meals } from '../db/schema';
 import type { MealCreate } from '../db/schema';
+import { cooks, fileUploads, meals } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
 import { sessionEventCreate } from '../utils/sessionEventCreate';
+
 import { sessionLastVisitedCookProfilesFindMany } from './sessionLastVisitedCookProfilesFindMany';
 
 async function insertMealImage(cookId: string) {

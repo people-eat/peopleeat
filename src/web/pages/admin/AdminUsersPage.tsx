@@ -14,6 +14,8 @@ import type { GqlCAdminUsersPageQuery, GqlCAdminUserType, GqlCUserStatus } from 
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
+import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListPageCount,
     adminListPageSize,
@@ -22,7 +24,6 @@ import {
     parseAdminListPage,
     parseAdminListPageSize,
 } from './adminListPaginationSearch';
-import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListSortFromSortingState,
     adminListSortingState,
@@ -30,8 +31,8 @@ import {
     adminListSortToCriterion,
     parseAdminListSortSearch,
 } from './adminListSortSearch';
-import { ADMIN_USERS_SORT_FIELDS, adminUserStatusLabel, adminUserTypeLabel } from './adminUsersColumns';
 import type { AdminUsersSortField } from './adminUsersColumns';
+import { ADMIN_USERS_SORT_FIELDS, adminUserStatusLabel, adminUserTypeLabel } from './adminUsersColumns';
 import { AdminUsersDataTable } from './AdminUsersDataTable';
 
 export function adminUsersPageTitle(locale: Locale): string {

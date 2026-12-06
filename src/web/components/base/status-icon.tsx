@@ -1,8 +1,9 @@
 import type { ComponentProps } from 'react';
 
 import { cn } from '../../utils/cn';
-import { statusIcons, statusIconToneClass } from './status';
+
 import type { StatusTone } from './status';
+import { statusIcons, statusIconToneClass } from './status';
 
 const sizeClass = {
     sm: 'size-5 [&_svg]:size-3',

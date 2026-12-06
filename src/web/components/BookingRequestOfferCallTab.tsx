@@ -2,10 +2,11 @@ import type { DocumentInput } from '@urql/core';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 
-import { isCallJoinable } from '../../shared';
 import type { BookingWhenPeer } from '../../shared';
+import { isCallJoinable } from '../../shared';
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
+
 import { Button } from './base/button';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from './base/card';
 import { StatusAlert } from './base/status-alert';

@@ -3,6 +3,7 @@ import { textNormalizeProse } from '../../shared/textNormalize';
 import type { BookingRequestKitchenDetails } from '../domain/bookingRequest';
 import { bookingRequestKitchenDetailsIsEmpty } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import { featureToggleIsEnabled } from './featureToggleIsEnabled';
 
 const availabilities = new Set(['FULL', 'LIMITED', 'NONE', 'UNKNOWN']);

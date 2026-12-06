@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { SessionCookieConfiguration } from '../env/EnvironmentVariables';
 import type { GqlSChat } from '../graphql/generated';
+
 import { createSetCookieString, sessionUtils } from './sessionUtils';
 
 const sessionCookieConfig: SessionCookieConfiguration = {

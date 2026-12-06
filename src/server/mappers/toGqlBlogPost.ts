@@ -1,6 +1,7 @@
 import { fileUploadPublicUrl } from '../../shared/contentSection';
 import type { BlogPost } from '../db/schema';
 import type { GqlSAdminBlogPost, GqlSPublicBlogPost } from '../graphql/generated';
+
 import { toGqlContentSection } from './toGqlContentSection';
 
 function blogPostContentFields(row: BlogPost) {

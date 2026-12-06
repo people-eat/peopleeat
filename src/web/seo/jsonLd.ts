@@ -35,6 +35,7 @@ import {
     SITE_LINKEDIN_URL,
     SITE_POSTAL_ADDRESS,
 } from '../../shared/siteBranding';
+
 import { SITE_LOGO, SITE_NAME } from './seoConstants';
 import { canonicalUrlBuild, imageUrlAbsolute } from './seoMeta';
 

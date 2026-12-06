@@ -1,6 +1,7 @@
 import { fileUploadPublicUrl } from '../../shared/contentSection';
 import type { Partner, PartnerVenue } from '../db/schema';
 import type { GqlSAdminPartner, GqlSAdminPartnerVenue, GqlSPublicPartnerVenue } from '../graphql/generated';
+
 import { toGqlContentSection } from './toGqlContentSection';
 import { toGqlCookTravelOriginAddress } from './toGqlCook';
 

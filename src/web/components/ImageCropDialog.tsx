@@ -1,11 +1,13 @@
 import { RotateCwIcon, ZoomInIcon, ZoomOutIcon } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Cropper from 'react-easy-crop';
 import type { Area, MediaSize, Size } from 'react-easy-crop';
+import Cropper from 'react-easy-crop';
+
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
-import { IMAGE_CROP_ASPECT, IMAGE_CROP_PRESETS, imageCropCompress, imageCropZoomBounds } from '../utils/imageCropCompress';
 import type { ImageCropVariant } from '../utils/imageCropCompress';
+import { IMAGE_CROP_ASPECT, IMAGE_CROP_PRESETS, imageCropCompress, imageCropZoomBounds } from '../utils/imageCropCompress';
+
 import { Button } from './base/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from './base/dialog';
 import { Slider } from './base/slider';

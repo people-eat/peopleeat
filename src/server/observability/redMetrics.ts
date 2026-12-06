@@ -1,5 +1,5 @@
-import { metrics } from '@opentelemetry/api';
 import type { Counter, Histogram, Meter } from '@opentelemetry/api';
+import { metrics } from '@opentelemetry/api';
 
 import type { GraphqlErrorClass, GraphqlOperationType } from './graphqlOperationMeta';
 

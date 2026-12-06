@@ -2,11 +2,11 @@ import { and, eq, inArray } from 'drizzle-orm';
 
 import { bookingRequestPriceClassCustomLabel, bookingRequestPriceClassLabel } from '../../shared/bookingRequestFormDefaults';
 import type { Locale } from '../../shared/locale';
-import { bookingRequestCooks, bookingRequestOffers, bookingRequestParticipants, bookingRequests, users } from '../db/schema';
 import type { BookingRequest, BookingRequestOffer } from '../db/schema';
+import { bookingRequestCooks, bookingRequestOffers, bookingRequestParticipants, bookingRequests, users } from '../db/schema';
 import { bookingRequestDirectNeedsExpansion } from '../domain/bookingRequest';
-import { notificationEmailAllowed } from '../domain/notificationSettings';
 import type { NotificationAudience, UserNotificationSettingsStored } from '../domain/notificationSettings';
+import { notificationEmailAllowed } from '../domain/notificationSettings';
 import type { OutboundEmailPurpose } from '../domain/outboundEmail';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import {
@@ -87,6 +87,7 @@ import {
     userBookingRequestUpdateForCookEmailSubject,
 } from '../email/templates/UserBookingRequestUpdateForCookEmail';
 import { environmentVariables } from '../env/environmentVariablesCreate';
+
 import { bookingEventCalendarAttachment } from './bookingEventCalendarFile';
 import {
     cookBookingRequestOfferCreateWhatsAppSend,

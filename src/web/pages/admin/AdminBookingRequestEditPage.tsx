@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { useMutation, useQuery } from 'urql';
 
 import { t } from '../../../i18n/t';
+import type { BookingRequestKitchenDetailsDraft, BookingRequestParticipantDraft, BookingRequestSettingChoice } from '../../../shared';
 import {
     bookingRequestOfferPriceCalculate,
     bookingRequestParticipantsFromCounts,
@@ -15,7 +16,6 @@ import {
     defaultBookingRequestPreferences,
     textNormalizeTitled,
 } from '../../../shared';
-import type { BookingRequestKitchenDetailsDraft, BookingRequestParticipantDraft, BookingRequestSettingChoice } from '../../../shared';
 import { AdminBookingRequestOfferAmendmentConfirmDialog } from '../../components/AdminBookingRequestOfferAmendmentConfirmDialog';
 import { AdminPageChrome } from '../../components/AdminPageChrome';
 import { AdminPinnedFooterLayout } from '../../components/AdminPinnedFooterLayout';
@@ -26,13 +26,13 @@ import { Input } from '../../components/base/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/base/select';
 import { StatusAlert } from '../../components/base/status-alert';
 import { Textarea } from '../../components/base/textarea';
+import type { BookingRequestKitchenDetailsPhoto } from '../../components/BookingRequestKitchenDetailsFields';
 import {
     bookingRequestKitchenDetailsDraftFromGql,
     BookingRequestKitchenDetailsFields,
     bookingRequestKitchenDetailsInputFromDraft,
     bookingRequestKitchenDetailsPhotosFromGql,
 } from '../../components/BookingRequestKitchenDetailsFields';
-import type { BookingRequestKitchenDetailsPhoto } from '../../components/BookingRequestKitchenDetailsFields';
 import {
     BookingRequestOfferPriceImpactPreview,
     BookingRequestOfferTravelImpactPreview,
@@ -62,6 +62,7 @@ import { useLocale } from '../../hooks/useLocale';
 import { cn } from '../../utils/cn';
 import { DATE_FNS_LOCALE } from '../../utils/dateFnsLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminStubRouteBySlug, adminStubRouteTitle } from './adminCatalog';
 
 const listRoute = adminStubRouteBySlug('booking-requests');

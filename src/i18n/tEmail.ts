@@ -1,9 +1,10 @@
-import i18next from 'i18next';
 import type { i18n, ParseKeys, Resource, TOptions } from 'i18next';
+import i18next from 'i18next';
 import ICU from 'i18next-icu';
 
-import { DEFAULT_LOCALE } from '../shared/locale';
 import type { CatalogLocale } from '../shared/locale';
+import { DEFAULT_LOCALE } from '../shared/locale';
+
 import { emailCatalogLoaders } from './emailCatalogLoaders';
 import { i18nFallbackLng, i18nFallbackLocales } from './fallbackLocales';
 import { I18N_EMAIL_NAMESPACE } from './namespaces';

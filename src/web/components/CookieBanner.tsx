@@ -6,6 +6,7 @@ import { useMutation } from 'urql';
 
 import { SessionStartupGatesCookieAcceptAllDocument, SessionStartupGatesCookieAcceptMandatoryDocument } from '../graphql/generated';
 import { useT } from '../hooks/useT';
+
 import { Button } from './base/button';
 
 export function CookieBanner({

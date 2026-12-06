@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_TIME_ZONE } from '../../shared';
-import { callBookingOverviewHint, callBookingOverviewHintAcrossOffers } from './callBookingOverviewHint';
+
 import type { CallBookingOverviewItem } from './callBookingOverviewHint';
+import { callBookingOverviewHint, callBookingOverviewHintAcrossOffers } from './callBookingOverviewHint';
 
 function booking(overrides: Partial<CallBookingOverviewItem>): CallBookingOverviewItem {
     return {

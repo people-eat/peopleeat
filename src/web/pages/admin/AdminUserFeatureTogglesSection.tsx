@@ -5,8 +5,8 @@ import { useMutation } from 'urql';
 
 import { t } from '../../../i18n/t';
 import { formatDate } from '../../../shared';
-import { featureToggleKeys } from '../../../shared/featureToggle';
 import type { FeatureToggleKey } from '../../../shared/featureToggle';
+import { featureToggleKeys } from '../../../shared/featureToggle';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/base/select';
 import { StatusBadge } from '../../components/base/status-badge';
 import type { GqlCAdminUserPageQuery, GqlCFeatureToggleKey } from '../../graphql/generated';
@@ -16,12 +16,13 @@ import {
 } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
+
+import type { AdminFeatureToggleOverrideMode } from './adminFeatureToggles';
 import {
     adminFeatureToggleLabel,
     adminFeatureToggleOverrideModeFromEnabled,
     adminFeatureToggleOverrideModeLabel,
 } from './adminFeatureToggles';
-import type { AdminFeatureToggleOverrideMode } from './adminFeatureToggles';
 import { adminOverviewCardClassName } from './adminOverviewLinkCard';
 
 type AdminUserRow = NonNullable<NonNullable<NonNullable<GqlCAdminUserPageQuery['currentSession']['user']>['admin']>['user']>;

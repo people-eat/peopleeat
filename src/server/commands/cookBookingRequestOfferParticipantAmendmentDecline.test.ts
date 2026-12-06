@@ -6,6 +6,7 @@ import { bookingRequestOfferEvents, bookingRequestOffers, bookingRequestParticip
 import type { BookingRequestOfferParticipantAmendment } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import { commandSetup, cookMutationParent, testDb } from '../test/commandTestUtils';
+
 import { cookBookingRequestOfferParticipantAmendmentDecline } from './cookBookingRequestOfferParticipantAmendmentDecline';
 
 const berlin = {

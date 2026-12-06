@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { SessionEvent } from '../db/schema';
+
 import { toGqlAdminSessionEvent } from './toGqlAdminSessionEvent';
 
 function baseEvent(overrides: Partial<SessionEvent> & Pick<SessionEvent, 'type' | 'payload'>): SessionEvent {

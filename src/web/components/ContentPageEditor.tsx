@@ -11,6 +11,7 @@ import { useContentPageEditorPreviewSync } from '../hooks/useContentPageEditorPr
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
 import { DATE_FNS_LOCALE } from '../utils/dateFnsLocale';
+
 import {
     AlertDialog,
     AlertDialogAction,
@@ -29,8 +30,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from './base/input';
 import { Tabs, TabsList, TabsTrigger } from './base/tabs';
 import { Textarea } from './base/textarea';
-import { ContentPageView } from './ContentPageView';
 import type { ContentPageViewModel } from './ContentPageView';
+import { ContentPageView } from './ContentPageView';
 import { ContentSectionsEditor } from './ContentSectionsEditor';
 import type { PublicHeaderUser } from './Header';
 

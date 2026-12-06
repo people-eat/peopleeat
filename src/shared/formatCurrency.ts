@@ -1,6 +1,7 @@
 import { t } from '../i18n/t';
-import { languageTagFromLocale } from './locale';
+
 import type { Locale } from './locale';
+import { languageTagFromLocale } from './locale';
 
 type FormatCurrencyNullAs = 'zero' | 'emDash' | 'empty';
 

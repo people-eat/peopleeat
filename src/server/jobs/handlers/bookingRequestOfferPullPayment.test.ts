@@ -7,6 +7,7 @@ import type { BookingRequestOfferPaymentData } from '../../domain/bookingRequest
 import { slackNotifyPaymentConfirmed, slackNotifyPaymentFailed } from '../../slack/slackNotifyBooking';
 import { commandSetup, testDb } from '../../test/commandTestUtils';
 import { scheduleTestimonialReminderJobs } from '../../utils/scheduleTestimonialReminderJobs';
+
 import { bookingRequestOfferPullPayment } from './bookingRequestOfferPullPayment';
 
 vi.mock('../../utils/scheduleTestimonialReminderJobs', () => ({

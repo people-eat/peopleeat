@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import type { ProductDocsPage } from './productDocsWiki';
 import {
     PRODUCT_DOCS_READ_MAX_SLUGS,

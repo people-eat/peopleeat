@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { whatsappTemplateDefinitionFind } from '../domain/whatsappTemplates';
+
 import { whatsappTemplateBlockReason, whatsappTemplateMetaPayloadCreate, whatsappTemplatesMetaCreate } from './whatsappTemplatesMeta';
 
 afterEach(() => vi.restoreAllMocks());

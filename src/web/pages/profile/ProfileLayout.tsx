@@ -1,16 +1,17 @@
 import { useRouterState } from '@tanstack/react-router';
-import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
+import { lazy, Suspense } from 'react';
 
 import { namespacesLoadedForProfileSession } from '../../../i18n/namespacesForPath';
 import { featureToggleIsActive } from '../../../shared/featureToggle';
 import { I18nProvider } from '../../components/I18nProvider';
-import { ProfileBanStatusUpdatesDocument } from '../../graphql/generated';
 import type { GqlCProfilePageQuery } from '../../graphql/generated';
+import { ProfileBanStatusUpdatesDocument } from '../../graphql/generated';
 import { FeatureToggleKeysProvider } from '../../hooks/useFeatureToggleActive';
 import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
 import { pathWithoutLocale } from '../../utils/locale';
+
 import { ProfileBanBanner } from './ProfileBanBanner';
 
 // Profile shell — cooks and customers get a floating sidebar. Account lives at

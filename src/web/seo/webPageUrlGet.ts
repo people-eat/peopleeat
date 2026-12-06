@@ -1,4 +1,5 @@
 import { createIsomorphicFn } from '@tanstack/react-start';
+
 import { environmentVariables } from '../../server/env/environmentVariablesCreate';
 
 // Resolves the absolute origin used for canonicals, hreflang alternates, OG

@@ -4,6 +4,7 @@ import { fn } from 'storybook/test';
 import { chatViewportDecorator, withFeatureToggles } from '../../../.storybook/decorators';
 import { fixtureOfferChatTranscript } from '../storybook/fixtures/chat';
 import { fixtureAvatarCook, fixtureAvatarCustomer, fixtureCook, fixtureCustomer } from '../storybook/fixtures/people';
+
 import { BookingRequestOfferChat } from './BookingRequestOfferChat';
 
 const onSend = fn(async () => true);

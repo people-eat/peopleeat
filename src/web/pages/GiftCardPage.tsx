@@ -7,8 +7,8 @@ import { createRequest, useClient, useMutation } from 'urql';
 import { pipe, subscribe } from 'wonka';
 
 import { formatCurrency } from '../../shared';
-import { giftCardFunnelArea } from '../../shared/giftCardFunnel';
 import type { GiftCardFunnelClientStep } from '../../shared/giftCardFunnel';
+import { giftCardFunnelArea } from '../../shared/giftCardFunnel';
 import { AuthIdentityGate } from '../components/auth/AuthIdentityGate';
 import { AuthIdentityGateLogOnFooter } from '../components/auth/AuthIdentityGateLogOnFooter';
 import { sessionAuthPhase } from '../components/auth/sessionAuthPhase';
@@ -25,6 +25,7 @@ import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { SITE_WHATSAPP_URL } from '../seo/seoConstants';
 import { cn } from '../utils/cn';
+
 import type { GiftCardFormSearch, GiftCardFormStep, GiftCardFormValues } from './giftCardFormSearch';
 import {
     AMOUNT_PRESETS_EUROS,

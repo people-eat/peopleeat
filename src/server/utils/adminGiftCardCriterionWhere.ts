@@ -1,8 +1,9 @@
-import { and, ilike, inArray, or } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
+import { and, ilike, inArray, or } from 'drizzle-orm';
 
 import { giftCards } from '../db/schema';
 import type { GqlSAdminGiftCardCriterion } from '../graphql/generated';
+
 import { likeContainsPattern } from './likeContainsPattern';
 
 /** Shared `WHERE` for `adminGiftCardFindMany` / `adminGiftCardCounts`. Returns

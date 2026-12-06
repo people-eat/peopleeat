@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { buildAttachments, chatMessageUserFixture } from '../../storybook/fixtures/chat';
+
 import { ChatMessageUserView } from './ChatMessageUser';
 
 const moderationStubs = {

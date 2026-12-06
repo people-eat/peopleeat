@@ -1,6 +1,7 @@
 import { EllipsisVerticalIcon, PaperclipIcon } from 'lucide-react';
 import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
 import { useMutation } from 'urql';
+
 import { FILE_UPLOAD_ACCEPT } from '../../shared/fileUploadMediaTypes';
 import { idCreate } from '../../shared/idCreate';
 import {
@@ -15,11 +16,12 @@ import {
     DropdownMenuTrigger,
 } from '../components/base/dropdown-menu';
 import { InputGroupButton } from '../components/base/input-group';
-import { MessageComposer } from '../components/MessageComposer';
 import type { ComposerAttachment } from '../components/MessageComposer';
+import { MessageComposer } from '../components/MessageComposer';
 import { ChatMessageCreateDocument } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
+
 import { uploadErrorMessage, uploadFile } from './fileUpload';
 
 type ToolCallApprovalMode = 'auto' | 'manual';

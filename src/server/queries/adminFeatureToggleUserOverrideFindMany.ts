@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 
-import { featureToggleKeys } from '../../shared/featureToggle';
 import type { FeatureToggleKey } from '../../shared/featureToggle';
+import { featureToggleKeys } from '../../shared/featureToggle';
 import { featureToggleUserOverrides } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminFeatureToggleUserOverride, GqlSAdminUser } from '../graphql/generated';

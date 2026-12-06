@@ -5,6 +5,7 @@ import { idCreate } from '../../shared/idCreate';
 import { chats } from '../db/schema';
 import { toGqlAdminAssistantChat } from '../mappers/toGqlAdminAssistantChat';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminAssistantChatFindOne } from './adminAssistantChatFindOne';
 
 describe('adminAssistantChatFindOne', () => {

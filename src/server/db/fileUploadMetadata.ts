@@ -1,7 +1,8 @@
 import { eq } from 'drizzle-orm';
 
-import { fileUploads } from './schema';
 import type { FileUpload } from './schema';
+import { fileUploads } from './schema';
+
 import type { Database, DatabaseTransaction } from './index';
 
 /** Columns GraphQL / URL consumers need — never include `bytes` (served only via GET /api/file-uploads/:id). */

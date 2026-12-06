@@ -5,6 +5,7 @@ import type { GiftCardReceiptPageProps } from '../../web/pages/GiftCardReceiptPa
 import { db } from '../db';
 import { giftCards } from '../db/schema';
 import { serverI18nBootstrap } from '../i18nBootstrap';
+
 import { verifyServerToken } from './serverToken';
 
 // Server-only loader body for `/server/gift-cards/:id/receipt`. Kept in its own

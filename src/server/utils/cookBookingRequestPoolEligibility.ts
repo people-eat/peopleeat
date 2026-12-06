@@ -1,4 +1,5 @@
 import type { BookingRequest, Cook } from '../db/schema';
+
 import { cookIsInTravelRadius } from './cookIsInTravelRadius';
 
 type PoolEligibilityRequest = Pick<BookingRequest, 'userId' | 'publicationStatus' | 'exactEventAddress' | 'requestedCookId'>;

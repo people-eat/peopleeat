@@ -1,6 +1,7 @@
 import type { KnownBlock } from '@slack/web-api';
 
 import type { RedWindowSnapshot } from '../observability/redMetrics';
+
 import type { SlackField } from './slackBlocks';
 import { slackMessageBlocksBuild } from './slackBlocks';
 

@@ -5,6 +5,7 @@ import { Button } from '../../components/base/button';
 import { Card, CardContent } from '../../components/base/card';
 import { useLocale } from '../../hooks/useLocale';
 import { cn } from '../../utils/cn';
+
 import { adminOverviewLinkCardChevronClassName } from './adminOverviewLinkCard';
 
 const labelClassName = 'min-w-0 hyphens-auto break-words text-xs font-medium tracking-wide text-muted-foreground uppercase';

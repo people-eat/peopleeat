@@ -1,7 +1,7 @@
 import { useForm, useSelector } from '@tanstack/react-form';
 import { FileTextIcon, PencilSparklesIcon, SparklesIcon, TextCursorInputIcon, XIcon } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from 'urql';
 
@@ -9,16 +9,17 @@ import { t as translate } from '../../i18n/t';
 import { COOK_MENU_SUGGESTION_FILE_MAX } from '../../shared/cookMenuSuggestion';
 import { FILE_UPLOAD_ACCEPT } from '../../shared/fileUploadMediaTypes';
 import { useComposerFileAttachments } from '../chat/useComposerFileAttachments';
+import type { GqlCCookMenuCreateDialogSuggestionFromTextMutation } from '../graphql/generated';
 import {
     CookMenuCreateDialogMealsDocument,
     CookMenuCreateDialogSuggestionApplyDocument,
     CookMenuCreateDialogSuggestionFromTextDocument,
 } from '../graphql/generated';
-import type { GqlCCookMenuCreateDialogSuggestionFromTextMutation } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
 import type { Locale } from '../utils/locale';
+
 import { AttachmentGroup } from './base/attachment';
 import { Badge } from './base/badge';
 import { Button } from './base/button';

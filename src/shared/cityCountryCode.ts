@@ -1,4 +1,5 @@
 import { t } from '../i18n/t';
+
 import type { Locale } from './locale';
 
 /** Markets that can own a public city landing page. */

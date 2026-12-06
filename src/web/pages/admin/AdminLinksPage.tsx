@@ -4,6 +4,7 @@ import { t } from '../../../i18n/t';
 import { AdminPathPageChrome } from '../../components/AdminPageChrome';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminStubRouteBySlug, adminStubRouteDescription, adminStubRouteTitle } from './adminCatalog';
 import { AdminOverviewListCardExternal } from './AdminOverviewListCard';
 

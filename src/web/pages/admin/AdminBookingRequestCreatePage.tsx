@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { useMutation, useQuery } from 'urql';
 
 import { t } from '../../../i18n/t';
+import type { BookingRequestParticipantDraft, BookingRequestSettingChoice, Locale } from '../../../shared';
 import {
     bookingRequestParticipantsFromCounts,
     bookingRequestSettingFromChoice,
@@ -14,7 +15,6 @@ import {
     formatParticipants,
     userDisplayName,
 } from '../../../shared';
-import type { BookingRequestParticipantDraft, BookingRequestSettingChoice, Locale } from '../../../shared';
 import { AdminPathPageChrome } from '../../components/AdminPageChrome';
 import { AdminPinnedFooterLayout } from '../../components/AdminPinnedFooterLayout';
 import { Badge } from '../../components/base/badge';
@@ -28,17 +28,17 @@ import { StatusAlert } from '../../components/base/status-alert';
 import { Textarea } from '../../components/base/textarea';
 import { BookingRequestParticipantsRestrictionsEditor } from '../../components/BookingRequestParticipantsRestrictionsEditor';
 import { BookingRequestSettingPicker } from '../../components/BookingRequestSettingPicker';
+import type {
+    GqlCAdminBookingRequestCreateCooksInTravelRadiusQuery,
+    GqlCAdminBookingRequestExactEventAddressInput,
+    GqlCLocationSuggestion,
+} from '../../graphql/generated';
 import {
     AdminBookingRequestCreateCooksInTravelRadiusDocument,
     AdminBookingRequestCreateCustomerSearchDocument,
     AdminBookingRequestCreateDocument,
     AdminBookingRequestCreateLocationSuggestionsDocument,
     AdminBookingRequestCreatePrefillUserDocument,
-} from '../../graphql/generated';
-import type {
-    GqlCAdminBookingRequestCreateCooksInTravelRadiusQuery,
-    GqlCAdminBookingRequestExactEventAddressInput,
-    GqlCLocationSuggestion,
 } from '../../graphql/generated';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useFeatureToggleActive } from '../../hooks/useFeatureToggleActive';

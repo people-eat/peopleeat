@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { cardCanvasDecorator } from '../../../.storybook/decorators';
 
+import { cardCanvasDecorator } from '../../../.storybook/decorators';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
+
 import { CostBreakdownPanel } from './CostBreakdownPanel';
 
 const meta = {

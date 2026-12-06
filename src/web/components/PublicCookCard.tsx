@@ -6,6 +6,7 @@ import { t as translate } from '../../i18n/t';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
+
 import { Avatar, AvatarFallback, AvatarImage } from './base/avatar';
 import { bookingRequestCardInteractionClassName } from './bookingRequestCardInteraction';
 import { CookProfileTags } from './CookProfileTags';

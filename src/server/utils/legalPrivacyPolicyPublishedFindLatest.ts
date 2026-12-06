@@ -1,7 +1,7 @@
 import { desc, isNotNull } from 'drizzle-orm';
 
-import { adminLegalPrivacyPolicies } from '../db/schema';
 import type { AdminLegalPrivacyPolicy } from '../db/schema';
+import { adminLegalPrivacyPolicies } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 
 export async function legalPrivacyPolicyPublishedFindLatest(serverRuntime: ServerRuntime): Promise<AdminLegalPrivacyPolicy | null> {

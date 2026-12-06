@@ -14,6 +14,7 @@ import {
     bookingRequestOfferChatMessageNotifyForCustomerEmailSubject,
 } from '../email/templates/BookingRequestOfferChatMessageNotifyForCustomerEmail';
 import { environmentVariables } from '../env/environmentVariablesCreate';
+
 import {
     bookingRequestOfferChatUnreadCookWhatsAppSend,
     bookingRequestOfferChatUnreadCustomerWhatsAppSend,

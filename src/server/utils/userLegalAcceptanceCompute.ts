@@ -3,6 +3,7 @@ import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSUserLegalAcceptance } from '../graphql/generated';
 import { toGqlPublicLegalPrivacyPolicy } from '../mappers/toGqlPublicLegalPrivacyPolicy';
 import { toGqlPublicLegalTermsAndConditions } from '../mappers/toGqlPublicLegalTermsAndConditions';
+
 import { legalPrivacyPolicyPublishedFindLatest } from './legalPrivacyPolicyPublishedFindLatest';
 import { legalTermsAndConditionsPublishedFindLatest } from './legalTermsAndConditionsPublishedFindLatest';
 

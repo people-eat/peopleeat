@@ -1,8 +1,8 @@
 import { t } from '../../i18n/t';
-import { formatBookingCallWhen, formatBookingWhenJoined } from '../../shared';
 import type { BookingWhenPeer } from '../../shared';
-import { cookCallSlotBookingNextStepIsBefore, cookCallSlotBookingNextStepPick } from '../../shared/cookCallSlotBookingStatus';
+import { formatBookingCallWhen, formatBookingWhenJoined } from '../../shared';
 import type { CookCallSlotBookingNextStep } from '../../shared/cookCallSlotBookingStatus';
+import { cookCallSlotBookingNextStepIsBefore, cookCallSlotBookingNextStepPick } from '../../shared/cookCallSlotBookingStatus';
 import type { Locale } from '../utils/locale';
 
 export type CallBookingOverviewItem = {

@@ -5,6 +5,7 @@ import { formatCurrency, formatDate } from '../../../shared';
 import type { Locale } from '../../../shared/locale';
 import { Badge } from '../../components/base/badge';
 import type { GqlCGiftCardPaymentStatus } from '../../graphql/generated';
+
 import { AdminDataTableSortHeader } from './AdminDataTableSortHeader';
 import type { AdminGiftCardsDataTableFeatures } from './adminGiftCardsDataTableFeatures';
 

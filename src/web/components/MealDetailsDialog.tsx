@@ -1,6 +1,7 @@
 import { SoupIcon } from 'lucide-react';
 
 import { useT } from '../hooks/useT';
+
 import { AppImage } from './AppImage';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './base/dialog';
 

@@ -1,5 +1,5 @@
-import { generateText } from 'ai';
 import type * as AiModule from 'ai';
+import { generateText } from 'ai';
 import { eq } from 'drizzle-orm';
 import { EgressStatus } from 'livekit-server-sdk';
 import { describe, expect, it, vi } from 'vitest';
@@ -13,6 +13,7 @@ import {
     cooks,
 } from '../../db/schema';
 import { commandSetup, testDb } from '../../test/commandTestUtils';
+
 import { bookingRequestOfferCallRecordingFinalize } from './bookingRequestOfferCallRecordingFinalize';
 
 vi.mock('ai', async (importOriginal) => {

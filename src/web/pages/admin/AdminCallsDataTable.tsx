@@ -3,8 +3,9 @@ import type { OnChangeFn, SortingState } from '@tanstack/react-table';
 import { t } from '../../../i18n/t';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
-import { adminCallsColumns } from './adminCallsColumns';
+
 import type { AdminCallsTableRow } from './adminCallsColumns';
+import { adminCallsColumns } from './adminCallsColumns';
 import { adminCallsDataTableFeatures } from './adminCallsDataTableFeatures';
 import type { AdminDataTableRowLink } from './AdminDataTable';
 import { AdminDataTable } from './AdminDataTable';

@@ -1,6 +1,7 @@
 import { Img, Link, Section } from 'react-email';
 
 import { SITE_EMAIL_INSTAGRAM_ICON, SITE_EMAIL_INSTAGRAM_ICON_DISPLAY, SITE_INSTAGRAM_URL } from '../../../shared/siteBranding';
+
 import { emailAssetUrl, emailStyles } from './emailStyles';
 
 export function EmailFooter({ webPageUrl }: { webPageUrl: string }) {

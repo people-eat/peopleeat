@@ -1,7 +1,7 @@
 import { eq, inArray } from 'drizzle-orm';
 
-import { cities, cityTestimonials, cookTestimonials, customerTestimonials } from '../db/schema';
 import type { CityTestimonialCreate } from '../db/schema';
+import { cities, cityTestimonials, cookTestimonials, customerTestimonials } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminMutation, GqlSAdminMutationCityTestimonialsUpdateArgs, GqlSMutationResult, GqlSSession } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';

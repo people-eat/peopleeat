@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
-import { useState } from 'react';
 import type { SubmitEventHandler } from 'react';
+import { useState } from 'react';
 import { useMutation } from 'urql';
 
 import { t } from '../../../i18n/t';

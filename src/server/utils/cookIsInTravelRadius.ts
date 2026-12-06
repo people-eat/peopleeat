@@ -1,5 +1,5 @@
-import { geoDistance } from '../../shared/geoDistance';
 import type { GeoCoordinates } from '../../shared/geoDistance';
+import { geoDistance } from '../../shared/geoDistance';
 import type { Cook } from '../db/schema';
 
 /** Pure travel-radius check (origin + max distance). Visibility / approval are call-site concerns. */

@@ -1,6 +1,7 @@
 import type { LanguageModel, Tool } from 'ai';
 import type { JobWithMetadata } from 'pg-boss';
 import type { ReactElement } from 'react';
+
 import type { Locale } from '../../shared/locale';
 import type { Database, DatabaseTransaction } from '../db';
 import type { QueuedJobDefinition } from '../jobs/types';
@@ -14,6 +15,7 @@ import type { AiGenerationsRecorder } from '../utils/aiGenerationsCreate';
 import type { BrowserCaptureOptions, BrowserCapturePdfOptions } from '../utils/browserCapture';
 import type { Logger } from '../utils/loggerCreate';
 import type { WhatsAppTemplateOutboundArgs, WhatsAppTextOutboundArgs } from '../utils/whatsappOutboundSend';
+
 import type { EmailUsage, OutboundEmailPurpose, OutboundEmailRelatedEntityType } from './outboundEmail';
 
 type EmailSendAttachment = {

@@ -1,7 +1,7 @@
 import { idCreate } from '../../shared/idCreate';
 import type { Database } from '../db';
-import { fileUploads } from '../db/schema';
 import type { FileUpload, FileUploadCreate } from '../db/schema';
+import { fileUploads } from '../db/schema';
 
 // Persists a single uploaded file into `FileUploads`. The upload route
 // (`src/routes/api/file-uploads.ts`) enforces the per-file size cap and

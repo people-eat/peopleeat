@@ -16,6 +16,7 @@ import {
 } from '../domain/whatsappTemplates';
 import { environmentVariables } from '../env/environmentVariablesCreate';
 import type { WhatsApp } from '../whatsapp/WhatsApp';
+
 import { whatsappLinkPathAssert, whatsappLinkPathFind } from './whatsappLink';
 
 type RelatedEntity = { type: OutboundWhatsAppRelatedEntityType; id: string };

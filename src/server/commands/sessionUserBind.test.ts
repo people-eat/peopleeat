@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { sessions } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { sessionUserBind } from './sessionUserBind';
 
 describe('sessionUserBind', () => {

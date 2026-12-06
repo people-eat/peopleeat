@@ -1,6 +1,6 @@
 import { createContext, useContext, useId, useMemo } from 'react';
-import * as RechartsPrimitive from 'recharts';
 import type { TooltipValueType } from 'recharts';
+import * as RechartsPrimitive from 'recharts';
 
 import { cn } from '../../utils/cn';
 

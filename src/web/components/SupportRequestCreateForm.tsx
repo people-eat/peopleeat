@@ -4,11 +4,13 @@ import { de as deLocale, enUS } from 'date-fns/locale';
 import { PaperclipIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useMutation } from 'urql';
+
 import { FILE_UPLOAD_ACCEPT } from '../../shared/fileUploadMediaTypes';
 import { useComposerFileAttachments } from '../chat/useComposerFileAttachments';
 import { ProfileSupportRequestCreateDocument } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
+
 import { AttachmentGroup } from './base/attachment';
 import { Button } from './base/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './base/card';

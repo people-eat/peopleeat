@@ -6,6 +6,7 @@ import { cookBookingRequestMenuEvaluationGenerate } from '../../commands/cookBoo
 import { cookMenuSuggestionFromInventoryGenerate } from '../../commands/cookMenuSuggestionFromInventoryGenerate';
 import { bookingRequestCooks, bookingRequests, cooks, meals, menuCourseMealOptions, menuCourses, menus } from '../../db/schema';
 import { commandSetup, testDb } from '../../test/commandTestUtils';
+
 import { cookBookingRequestMenuEvaluationGenerateJob } from './cookBookingRequestMenuEvaluationGenerate';
 
 vi.mock('../../commands/cookBookingRequestMenuEvaluationGenerate', () => ({

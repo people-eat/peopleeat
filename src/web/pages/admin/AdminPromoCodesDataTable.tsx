@@ -3,9 +3,10 @@ import type { OnChangeFn, SortingState } from '@tanstack/react-table';
 import { t } from '../../../i18n/t';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
+
 import { AdminDataTable } from './AdminDataTable';
-import { adminPromoCodesColumns } from './adminPromoCodesColumns';
 import type { AdminPromoCodesTableRow } from './adminPromoCodesColumns';
+import { adminPromoCodesColumns } from './adminPromoCodesColumns';
 import { adminPromoCodesDataTableFeatures } from './adminPromoCodesDataTableFeatures';
 
 type AdminPromoCodesDataTableProps = {

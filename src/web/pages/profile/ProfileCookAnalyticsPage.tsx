@@ -9,6 +9,7 @@ import { Tabs, TabsList, TabsTrigger } from '../../components/base/tabs';
 import type { GqlCProfileCookAnalyticsPageQuery } from '../../graphql/generated';
 import { useFeatureToggleActive } from '../../hooks/useFeatureToggleActive';
 import { useLocale } from '../../hooks/useLocale';
+
 import {
     CookAnalyticsCatalog,
     CookAnalyticsChefPage,
@@ -17,6 +18,7 @@ import {
     CookAnalyticsInsights,
 } from './CookAnalyticsSections';
 import { cookNavRouteBySlug } from './cookCatalog';
+import type { ProfileCookAnalyticsSearch } from './profileCookAnalyticsPeriod';
 import {
     cookAnalyticsChannelLabel,
     cookAnalyticsChannels,
@@ -26,7 +28,6 @@ import {
     profileCookAnalyticsChannelResolve,
     profileCookAnalyticsPeriodResolve,
 } from './profileCookAnalyticsPeriod';
-import type { ProfileCookAnalyticsSearch } from './profileCookAnalyticsPeriod';
 
 const route = cookNavRouteBySlug('analytics');
 export const profileCookAnalyticsPageTitle = route.title;

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+
 import { bookingRequestOfferStatusHue, bookingRequestOfferStatusLabel } from '../../shared/bookingRequestOfferStatus';
 import { bookingRequestStatusHue, bookingRequestStatusLabel } from '../../shared/bookingRequestStatus';
 import type { StatusTone } from '../components/base/status';
@@ -9,6 +10,7 @@ import { BookingStatusPill } from '../components/BookingStatusPill';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
+
 import { GallerySection, WarmPage } from './gallery';
 
 const meta = {

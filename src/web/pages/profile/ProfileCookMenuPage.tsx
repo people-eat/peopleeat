@@ -35,6 +35,7 @@ import { useFeatureToggleActive } from '../../hooks/useFeatureToggleActive';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
+
 import { cookStubRouteBySlug } from './cookCatalog';
 
 const menusRoute = cookStubRouteBySlug('menus');

@@ -1,7 +1,7 @@
 import { Link, notFound } from '@tanstack/react-router';
 import { CircleHelpIcon, HeadsetIcon, MapPinIcon, MoreHorizontalIcon, StarIcon } from 'lucide-react';
-import { use, useState } from 'react';
 import type { ReactNode } from 'react';
+import { use, useState } from 'react';
 import { toast } from 'sonner';
 import { useMutation } from 'urql';
 
@@ -35,13 +35,13 @@ import { StatusAlert } from '../../components/base/status-alert';
 import { Textarea } from '../../components/base/textarea';
 import { bookingRequestCardInteractionClassName } from '../../components/bookingRequestCardInteraction';
 import { BookingRequestDiscountEditor } from '../../components/BookingRequestDiscountEditor';
+import type { BookingRequestKitchenDetailsPhoto } from '../../components/BookingRequestKitchenDetailsFields';
 import {
     bookingRequestKitchenDetailsDraftFromGql,
     bookingRequestKitchenDetailsInputFromDraft,
     bookingRequestKitchenDetailsPhotosFromGql,
     BookingRequestKitchenDetailsSaveCard,
 } from '../../components/BookingRequestKitchenDetailsFields';
-import type { BookingRequestKitchenDetailsPhoto } from '../../components/BookingRequestKitchenDetailsFields';
 import { BookingRequestOfferParticipantAmendmentCustomerPanel } from '../../components/BookingRequestOfferParticipantAmendmentPanel';
 import { BookingRequestOpenToOtherCooksButton } from '../../components/BookingRequestOpenToOtherCooksButton';
 import {
@@ -54,8 +54,8 @@ import { CookMenuCardMedia } from '../../components/CookMenuCard';
 import { CookProfileTags } from '../../components/CookProfileTags';
 import { CustomerBookingRequestOfferCard } from '../../components/CustomerBookingRequestOfferCard';
 import { ProfilePinnedFooterLayout } from '../../components/ProfilePinnedFooterLayout';
-import { PublicCookMenuDialog } from '../../components/PublicCookMenuDialog';
 import type { PublicCookMenuDialogCourse } from '../../components/PublicCookMenuDialog';
+import { PublicCookMenuDialog } from '../../components/PublicCookMenuDialog';
 import { UserBookingRequestChurnDialog } from '../../components/UserBookingRequestChurnDialog';
 import type { GqlCProfileCustomerBookingRequestPageQuery } from '../../graphql/generated';
 import {

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_TIME_ZONE, formatDate } from '../../shared';
 import { GIFT_CARD_RECEIPT_ISSUER_LINES } from '../../shared/siteBranding';
+
 import { GiftCardReceiptPage } from './GiftCardReceiptPage';
 
 const payedAt = new Date('2026-03-15T12:00:00.000Z');

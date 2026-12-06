@@ -1,7 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { UserIcon, UserStarIcon } from 'lucide-react';
+
 import { useSessionImpersonation } from '../hooks/useSessionImpersonation';
 import { useT } from '../hooks/useT';
+
 import { Tooltip, TooltipContent, TooltipTrigger } from './base/tooltip';
 import type { PublicHeaderUser } from './Header';
 import { HeaderButton } from './HeaderButton';

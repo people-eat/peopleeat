@@ -24,6 +24,18 @@
     "editor.formatOnPaste": false,
     "editor.codeActionsOnSave": {
         "source.fixAll.eslint": "explicit",
+        "source.organizeImports": "never",
+    },
+    // Match ESLint `import/order` so Shift+Option+O / Shift+Alt+O is a no-op on lint-clean files.
+    "javascript.preferences.organizeImports": {
+        "caseSensitivity": "insensitive",
+        "unicodeCollation": "ordinal",
+        "typeOrder": "last",
+    },
+    "typescript.preferences.organizeImports": {
+        "caseSensitivity": "insensitive",
+        "unicodeCollation": "ordinal",
+        "typeOrder": "last",
     },
     // Tailwind - to hide warnings in lines with tailwind imports
     "files.associations": {

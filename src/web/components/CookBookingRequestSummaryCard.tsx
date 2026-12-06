@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import type { BookingRequestSetting } from '../../shared';
 import {
     bookingRequestSettingLabel,
     formatBookingEventWhen,
@@ -8,13 +9,13 @@ import {
     languageTagFromLocale,
     timeZoneFromCountry,
 } from '../../shared';
-import type { BookingRequestSetting } from '../../shared';
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
 import type { Locale } from '../utils/locale';
+
 import { Avatar, AvatarFallback, AvatarImage } from './base/avatar';
-import { BookingRequestKitchenDetailsFactContent, bookingRequestKitchenDetailsHasFacts } from './BookingRequestVenueConditionsFacts';
 import type { BookingRequestVenueKitchenDetailsFact } from './BookingRequestVenueConditionsFacts';
+import { BookingRequestKitchenDetailsFactContent, bookingRequestKitchenDetailsHasFacts } from './BookingRequestVenueConditionsFacts';
 import { BookingWhenLabel } from './BookingWhenLabel';
 
 export type CookBookingRequestSummaryCardParticipant = {

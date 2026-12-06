@@ -5,6 +5,7 @@ import { formatDate } from '../../../shared';
 import type { Locale } from '../../../shared/locale';
 import { Badge } from '../../components/base/badge';
 import type { GqlCAdminCallListItemKind, GqlCCookCallSlotBookingActor } from '../../graphql/generated';
+
 import { adminCallKindLabel } from './AdminCallsAttentionBoard';
 import type { AdminCallsDataTableFeatures } from './adminCallsDataTableFeatures';
 import { AdminDataTableSortHeader } from './AdminDataTableSortHeader';

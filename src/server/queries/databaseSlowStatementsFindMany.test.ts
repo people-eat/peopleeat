@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { testDb } from '../test/commandTestUtils';
+
 import { databaseSlowStatementsFindMany, databaseSlowStatementsUnavailable } from './databaseSlowStatementsFindMany';
 
 describe('databaseSlowStatementsFindMany', () => {

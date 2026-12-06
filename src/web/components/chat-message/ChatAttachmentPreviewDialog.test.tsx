@@ -2,7 +2,9 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import type { GqlCFileUpload } from '../../graphql/generated';
+
 import { ChatAttachmentPreviewDialog } from './ChatAttachmentPreviewDialog';
 
 afterEach(cleanup);

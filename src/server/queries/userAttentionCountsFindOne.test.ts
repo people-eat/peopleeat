@@ -4,6 +4,7 @@ import { idCreate } from '../../shared/idCreate';
 import { supportRequests } from '../db/schema';
 import type { GqlSUser } from '../graphql/generated';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { userAttentionCountsFindOne } from './userAttentionCountsFindOne';
 
 function userParent(userId: string): GqlSUser {

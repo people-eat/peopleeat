@@ -1,4 +1,5 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router';
+
 import { routeTree } from './routeTree.gen';
 import { RouteError } from './web/components/RouteError';
 import { RouteNotFound } from './web/components/RouteNotFound';

@@ -5,6 +5,7 @@ import { t } from '../../i18n/t';
 import { formatCurrency, userDisplayName } from '../../shared';
 import { useLocale } from '../hooks/useLocale';
 import type { Locale } from '../utils/locale';
+
 import { Avatar, AvatarFallback, AvatarImage } from './base/avatar';
 import { Button } from './base/button';
 import { BookingStatusPill } from './BookingStatusPill';

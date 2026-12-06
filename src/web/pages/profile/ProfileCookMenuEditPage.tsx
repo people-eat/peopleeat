@@ -10,14 +10,15 @@ import { Button } from '../../components/base/button';
 import { Input } from '../../components/base/input';
 import { StatusAlert } from '../../components/base/status-alert';
 import { Textarea } from '../../components/base/textarea';
-import { CookMenuCoursesEditor } from '../../components/CookMenuCoursesEditor';
 import type { CookMenuCourseDraft } from '../../components/CookMenuCoursesEditor';
+import { CookMenuCoursesEditor } from '../../components/CookMenuCoursesEditor';
 import { ProfilePinnedFooterLayout } from '../../components/ProfilePinnedFooterLayout';
 import type { GqlCProfileCookMenuPageQuery } from '../../graphql/generated';
 import { ProfileCookMenuPageUpdatesDocument, ProfileMenuUpsertDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
 import { returnToSafe } from '../../utils/returnTo';
+
 import { cookStubRouteBySlug } from './cookCatalog';
 
 const menusRoute = cookStubRouteBySlug('menus');

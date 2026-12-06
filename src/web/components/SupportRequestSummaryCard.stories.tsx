@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { cardCanvasDecorator } from '../../../.storybook/decorators';
 import { fixtureSupportRequest } from '../storybook/fixtures/booking';
 import { fixtureCustomer } from '../storybook/fixtures/people';
+
 import { SupportRequestSummaryCard } from './SupportRequestSummaryCard';
 
 const meta = {

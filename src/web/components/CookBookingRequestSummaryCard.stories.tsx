@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+
 import { cardCanvasDecorator, STORYBOOK_TIME_ZONE } from '../../../.storybook/decorators';
 import { t } from '../../i18n/t';
-
 import { useLocale } from '../hooks/useLocale';
 import { fixtureSummaryParticipants } from '../storybook/fixtures/booking';
 import { fixtureAddress, fixtureCustomer, fixtureEventDateTime, fixtureOccasion } from '../storybook/fixtures/people';
+
 import { CookBookingRequestSummaryCard } from './CookBookingRequestSummaryCard';
 
 const meta = {

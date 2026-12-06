@@ -89,9 +89,10 @@ import { useFeatureToggleActive } from '../../hooks/useFeatureToggleActive';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
-import { localePath } from '../../utils/locale';
 import type { Locale } from '../../utils/locale';
+import { localePath } from '../../utils/locale';
 import { offerAddonPriceLabel } from '../../utils/offerAddonPriceLabel';
+
 import { cookStubRouteBySlug } from './cookCatalog';
 
 const offersListRoute = cookStubRouteBySlug('booking-request-offers');

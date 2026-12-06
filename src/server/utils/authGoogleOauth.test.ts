@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { authOauthProviders, authOauthSignInFailReasons } from '../domain/authOauth';
+
 import {
     AUTH_GOOGLE_AUTHORIZE_URL,
     AUTH_GOOGLE_PEOPLE_URL,

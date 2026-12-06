@@ -1,4 +1,5 @@
 import { t } from '../i18n/t';
+
 import type { Locale } from './locale';
 import { textNormalizeTitled } from './textNormalize';
 

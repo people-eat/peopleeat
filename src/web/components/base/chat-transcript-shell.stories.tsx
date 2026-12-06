@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { chatViewportDecorator } from '../../../../.storybook/decorators';
 
+import { chatViewportDecorator } from '../../../../.storybook/decorators';
 import { useT } from '../../hooks/useT';
 import { Bubble, MessageRow } from '../chat-message/shared';
+
 import { ChatTranscriptShell } from './chat-transcript-shell';
 import { MessageScrollerItem } from './message-scroller';
 

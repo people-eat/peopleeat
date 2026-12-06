@@ -1,8 +1,9 @@
-import { and, ilike, inArray } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
+import { and, ilike, inArray } from 'drizzle-orm';
 
 import { logs } from '../db/schema';
 import type { GqlSAdminLogCriterion } from '../graphql/generated';
+
 import { likeContainsPattern } from './likeContainsPattern';
 
 /** Shared `WHERE` for `adminLogFindMany` / `adminLogCounts`. Returns `false`

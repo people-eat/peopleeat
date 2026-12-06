@@ -4,15 +4,15 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from 'urql';
 
-import { chefSignUpFunnelArea } from '../../shared/chefSignUpFunnel';
 import type { ChefSignUpFunnelClientStep } from '../../shared/chefSignUpFunnel';
+import { chefSignUpFunnelArea } from '../../shared/chefSignUpFunnel';
 import {
     COOK_TRAVEL_DISTANCE_SELECT_DEFAULT_KM,
     cookTravelDistanceSelectOptions,
     cookTravelDistanceSelectValue,
 } from '../../shared/cookTravelDistance';
-import { expansionMarketFoundingChefTitle, expansionMarketFromParam, expansionMarketInCountryPhrase } from '../../shared/expansionMarkets';
 import type { ExpansionMarketSlug } from '../../shared/expansionMarkets';
+import { expansionMarketFoundingChefTitle, expansionMarketFromParam, expansionMarketInCountryPhrase } from '../../shared/expansionMarkets';
 import { AuthIdentityGate } from '../components/auth/AuthIdentityGate';
 import { AuthIdentityGateLogOnFooter } from '../components/auth/AuthIdentityGateLogOnFooter';
 import { Button } from '../components/base/button';

@@ -1,10 +1,11 @@
-import { generateText } from 'ai';
 import type * as AiModule from 'ai';
+import { generateText } from 'ai';
 import { and, eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { admins, aiGenerations } from '../db/schema';
 import { adminMutationParent, commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminWebPageSeoTranslate } from './adminWebPageSeoTranslate';
 
 vi.mock('ai', async (importOriginal) => {

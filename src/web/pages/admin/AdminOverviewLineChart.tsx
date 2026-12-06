@@ -1,10 +1,10 @@
 import { CartesianGrid, Line, LineChart, XAxis } from 'recharts';
 
-import { formatDate } from '../../../shared';
 import type { Locale } from '../../../shared';
+import { formatDate } from '../../../shared';
 import { Card, CardContent } from '../../components/base/card';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '../../components/base/chart';
 import type { ChartConfig } from '../../components/base/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '../../components/base/chart';
 
 export type AdminOverviewLineChartSeries = {
     dataKey: string;

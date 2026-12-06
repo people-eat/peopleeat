@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { useLocale } from '../../hooks/useLocale';
+
 import { ChatDateMarker } from './ChatDateMarker';
 
 function shiftLocalDay(date: Date, days: number): Date {

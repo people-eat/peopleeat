@@ -9,6 +9,7 @@ import { Button } from '../base/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../base/dialog';
 import { Input } from '../base/input';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '../base/input-otp';
+
 import type { AuthSessionRefresh } from './AuthIdentityGate';
 
 export function AuthTotpChallenge({

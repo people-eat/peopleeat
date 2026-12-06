@@ -11,6 +11,7 @@ import {
     webPageVisitEntityUsesQueryVenueId,
 } from '../../../shared/webPage';
 import type { Locale } from '../../utils/locale';
+
 import { adminAnalyticsSearchForPageKey } from './adminAnalyticsSearch';
 
 export type AdminTrafficLink = {

@@ -1,5 +1,6 @@
 import { useLocation } from '@tanstack/react-router';
 import { useEffect } from 'react';
+
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { localePath } from '../utils/locale';

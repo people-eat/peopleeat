@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { authEmailOtps } from '../db/schema';
 import type { AuthEmailOtp, AuthEmailOtpCreate } from '../db/schema';
+import { authEmailOtps } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { sessionAuthEmailOtpFindOne } from './sessionAuthEmailOtpFindOne';
 
 async function insertOtp(sessionId: string, overrides: Partial<AuthEmailOtpCreate> = {}): Promise<AuthEmailOtp> {

@@ -1,6 +1,7 @@
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSCook, GqlSCookStripeWallet, GqlSSession } from '../graphql/generated';
 import { featureToggleIsEnabled } from '../utils/featureToggleIsEnabled';
+
 import { cookStripeWalletLoad } from './cookStripeWalletLoad';
 
 export async function cookStripeWalletFindOne(

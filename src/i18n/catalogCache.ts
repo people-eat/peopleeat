@@ -1,4 +1,5 @@
 import type { CatalogLocale } from '../shared/locale';
+
 import { catalogLoaders } from './catalogLoaders';
 import { i18nFallbackLocales } from './fallbackLocales';
 import type { I18nWebNamespace } from './namespaces';

@@ -6,6 +6,7 @@ import { fileUploads, users } from '../db/schema';
 import { toGqlFileUpload } from '../mappers/toGqlFileUpload';
 import { toGqlUser } from '../mappers/toGqlUser';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { userProfilePictureFindOne } from './userProfilePictureFindOne';
 
 describe('userProfilePictureFindOne', () => {

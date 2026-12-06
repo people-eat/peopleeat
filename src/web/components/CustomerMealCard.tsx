@@ -1,9 +1,10 @@
 import { SoupIcon } from 'lucide-react';
-import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { useState } from 'react';
 
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
+
 import { AppImage } from './AppImage';
 import { bookingRequestCardInteractionClassName } from './bookingRequestCardInteraction';
 import { MealDetailsDialog } from './MealDetailsDialog';

@@ -1,15 +1,15 @@
-import { startRegistration } from '@simplewebauthn/browser';
 import type { PublicKeyCredentialCreationOptionsJSON } from '@simplewebauthn/browser';
+import { startRegistration } from '@simplewebauthn/browser';
 import { Link } from '@tanstack/react-router';
 import { KeyRoundIcon, LogOutIcon } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
 import type { ReactNode, SubmitEventHandler } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useMutation } from 'urql';
 
 import { t } from '../../i18n/t';
-import { DEFAULT_TIME_ZONE, formatDate, formatDateTime, phoneNumberNormalize, userDisplayName } from '../../shared';
 import type { Locale } from '../../shared';
+import { DEFAULT_TIME_ZONE, formatDate, formatDateTime, phoneNumberNormalize, userDisplayName } from '../../shared';
 import { AccountNotificationSettings } from '../components/AccountNotificationSettings';
 import { AuthEmailOtpSpamHint } from '../components/auth/AuthEmailOtpSpamHint';
 import { AuthTotpAccountSection } from '../components/auth/AuthTotpAccountSection';
@@ -57,6 +57,7 @@ import { useTimeZone } from '../hooks/useTimeZone';
 import { useUserUpdatesSeed } from '../hooks/useUserUpdatesSeed';
 import { redirectAfterSignOut } from '../utils/locale';
 import { sessionDeviceLabel } from '../utils/sessionDeviceLabel';
+
 import { accountPageTitle } from './accountLabels';
 
 export { accountPageDescription, accountPageTitle } from './accountLabels';

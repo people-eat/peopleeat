@@ -1,6 +1,7 @@
 import { useParams } from '@tanstack/react-router';
-import { DEFAULT_LOCALE, isLocale } from '../utils/locale';
+
 import type { Locale } from '../utils/locale';
+import { DEFAULT_LOCALE, isLocale } from '../utils/locale';
 
 export function useLocale(): Locale {
     const params: { locale?: string } = useParams({ strict: false });

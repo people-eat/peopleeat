@@ -54,8 +54,9 @@ import { useTimeZone } from '../../hooks/useTimeZone';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
 import { cn } from '../../utils/cn';
 import { downloadCalendarEvent } from '../../utils/downloadCalendarEvent';
-import { localePath } from '../../utils/locale';
 import type { Locale } from '../../utils/locale';
+import { localePath } from '../../utils/locale';
+
 import { cookNavRouteBySlug } from './cookCatalog';
 import { ProfileCookCallsExceptionDialog } from './ProfileCookCallsExceptionDialog';
 import { profileCookCallsPageVariables } from './profileCookCallsPageVariables';

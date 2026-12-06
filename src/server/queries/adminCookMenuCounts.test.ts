@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { cooks, menus } from '../db/schema';
 import type { MenuCreate } from '../db/schema';
+import { cooks, menus } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminCookMenuCounts } from './adminCookMenuCounts';
 
 async function setupCook() {

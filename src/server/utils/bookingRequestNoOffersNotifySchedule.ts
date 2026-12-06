@@ -1,6 +1,6 @@
 import type { ServerRuntime } from '../domain/ServerRuntime';
-import { bookingRequestNoOffersNotify } from '../jobs/handlers/bookingRequestNoOffersNotify';
 import type { BookingRequestNoOffersNotifyHours } from '../jobs/handlers/bookingRequestNoOffersNotify';
+import { bookingRequestNoOffersNotify } from '../jobs/handlers/bookingRequestNoOffersNotify';
 
 const NO_OFFER_HOURS: BookingRequestNoOffersNotifyHours[] = [24, 48];
 

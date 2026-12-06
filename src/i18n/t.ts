@@ -1,6 +1,7 @@
 import type { ParseKeys, TOptions } from 'i18next';
 
 import type { CatalogLocale } from '../shared/locale';
+
 import { catalogEnsure, i18nResourcesLoad } from './catalogCache';
 import { i18nCreateSync } from './i18nCreate';
 import type { I18nWebNamespace } from './namespaces';

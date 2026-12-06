@@ -1,5 +1,6 @@
 import { fileUploadPublicUrl } from '../../shared/contentSection';
 import type { Database, DatabaseTransaction } from '../db';
+
 import { fileUploadAssertOwned, PROFILE_PICTURE_MEDIA_TYPES } from './fileUploadAssertOwned';
 
 /**

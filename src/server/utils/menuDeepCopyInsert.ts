@@ -1,8 +1,8 @@
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 
 import { idCreate } from '../../shared/idCreate';
-import { menuCourseMealOptions, menuCourses, menus } from '../db/schema';
 import type { MenuCourseCreate, MenuCourseMealOptionCreate } from '../db/schema';
+import { menuCourseMealOptions, menuCourses, menus } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 
 type DbExecutor = Pick<ServerRuntime['db'], 'select' | 'insert'>;

@@ -1,5 +1,5 @@
-import { bookingRequestPriceClassTypes, defaultBookingRequestDateTime } from '../../shared/bookingRequestFormDefaults';
 import type { BookingRequestFormPriceClassType } from '../../shared/bookingRequestFormDefaults';
+import { bookingRequestPriceClassTypes, defaultBookingRequestDateTime } from '../../shared/bookingRequestFormDefaults';
 import type { BookingRequestSettingChoice } from '../../shared/bookingRequestSetting';
 import { bookingRequestSettingChoiceParse } from '../../shared/bookingRequestSetting';
 import type { GqlCUserBookingRequestExactEventAddressInput } from '../graphql/generated';

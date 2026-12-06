@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+
 import {
     IMAGE_COMPRESS_PRESETS,
     IMAGE_CROP_ASPECT,

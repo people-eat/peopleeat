@@ -6,6 +6,7 @@ import type { BookingRequestSettingChoice } from '../../shared';
 import { bookingRequestSettingLabel } from '../../shared';
 import { cn } from '../utils/cn';
 import type { Locale } from '../utils/locale';
+
 import { AppImage } from './AppImage';
 import { Button } from './base/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from './base/card';

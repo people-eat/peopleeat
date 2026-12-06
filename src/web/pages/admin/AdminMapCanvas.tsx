@@ -11,6 +11,7 @@ import type {
     GqlCAdminMapCookPoint,
     GqlCAdminMapPartnerVenuePoint,
 } from '../../graphql/generated';
+
 import type { AdminMapFeatureCollection } from './adminMapGeo';
 import { adminMapCirclePolygon, adminMapEmptyFeatureCollection } from './adminMapGeo';
 import type { AdminMapFocus, AdminMapLayer } from './adminMapSearch';

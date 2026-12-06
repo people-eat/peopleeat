@@ -5,6 +5,7 @@ import { t } from '../../../i18n/t';
 import { formatDate, userDisplayName } from '../../../shared';
 import type { Locale } from '../../../shared/locale';
 import { Badge } from '../../components/base/badge';
+
 import { AdminDataTableSortHeader } from './AdminDataTableSortHeader';
 import type { AdminSessionsDataTableFeatures } from './adminSessionsDataTableFeatures';
 

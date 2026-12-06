@@ -4,9 +4,10 @@ import type { CityTestimonial, CookTestimonial, CustomerTestimonial, OccasionTes
 import { cookTestimonials, customerTestimonials } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSFileUpload } from '../graphql/generated';
+
 import { testimonialAuthorProfilePicturesLoad } from './testimonialAuthorProfilePicturesLoad';
-import { testimonialOfferFallbacksLoad } from './testimonialOfferFallbacksLoad';
 import type { TestimonialOfferFallbacks } from './testimonialOfferFallbacksLoad';
+import { testimonialOfferFallbacksLoad } from './testimonialOfferFallbacksLoad';
 
 type JunctionRow = Pick<CityTestimonial | PartnerVenueTestimonial | OccasionTestimonial, 'testimonialType' | 'testimonialId' | 'index'>;
 

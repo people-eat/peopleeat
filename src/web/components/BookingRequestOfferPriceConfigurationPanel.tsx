@@ -1,9 +1,10 @@
 import { useEffect, useId, useState } from 'react';
 
 import { t } from '../../i18n/t';
-import { bookingRequestOfferPriceCalculate, bookingRequestPaidParticipants, formatCurrency } from '../../shared';
 import type { Locale } from '../../shared';
+import { bookingRequestOfferPriceCalculate, bookingRequestPaidParticipants, formatCurrency } from '../../shared';
 import { cn } from '../utils/cn';
+
 import { Input } from './base/input';
 import { StatusAlert } from './base/status-alert';
 

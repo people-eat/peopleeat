@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { GqlSAdminOutboundEmailPurpose } from '../graphql/generated';
+
 import { adminOutboundEmailCriterionWhere } from './adminOutboundEmailCriterionWhere';
 
 const ALL_PURPOSES: GqlSAdminOutboundEmailPurpose[] = ['AUTH_EMAIL_OTP'];

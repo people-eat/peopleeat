@@ -1,5 +1,6 @@
 import { t } from '../../i18n/t';
 import type { Locale } from '../../shared';
+
 import { Button } from './base/button';
 
 export function BiographySuggestionReview({

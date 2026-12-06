@@ -3,8 +3,9 @@ import type { ComponentProps } from 'react';
 import { toast } from 'sonner';
 
 import { useT } from '../hooks/useT';
-import { webShareOrCopy } from '../utils/webShare';
 import type { WebShareData } from '../utils/webShare';
+import { webShareOrCopy } from '../utils/webShare';
+
 import { Button } from './base/button';
 
 export function ShareButton({

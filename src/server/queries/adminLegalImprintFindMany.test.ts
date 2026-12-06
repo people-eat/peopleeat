@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { idCreate } from '../../shared/idCreate';
 import { adminLegalImprints } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminLegalImprintFindMany } from './adminLegalImprintFindMany';
 
 describe('adminLegalImprintFindMany', () => {

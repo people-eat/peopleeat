@@ -6,6 +6,7 @@ import { t } from '../../i18n/t';
 import { formatCurrency, formatParticipants } from '../../shared';
 import { useFeatureToggleActive } from '../hooks/useFeatureToggleActive';
 import type { Locale } from '../utils/locale';
+
 import {
     AlertDialog,
     AlertDialogAction,

@@ -8,6 +8,7 @@ import { InputGroupAddon } from '../../components/base/input-group';
 import { AdminMapLocationSuggestionsDocument } from '../../graphql/generated';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
+
 import type { AdminMapPlaceFocus } from './adminMapSearch';
 
 type AdminMapLocationSearchProps = {

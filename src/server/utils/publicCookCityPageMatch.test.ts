@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { publicCookCityPageMatch } from './publicCookCityPageMatch';
 import type { PublicCookCityPageCandidate } from './publicCookCityPageMatch';
+import { publicCookCityPageMatch } from './publicCookCityPageMatch';
 
 const berlin: PublicCookCityPageCandidate = { pathName: 'berlin', nameDe: 'Berlin', nameEn: 'Berlin', nameNl: '' };
 const munich: PublicCookCityPageCandidate = { pathName: 'muenchen', nameDe: 'München', nameEn: 'Munich', nameNl: '' };

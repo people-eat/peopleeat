@@ -15,8 +15,8 @@ import { Button } from '../base/button';
 import { Checkbox } from '../base/checkbox';
 import { DatePicker } from '../base/date-picker';
 import { Input } from '../base/input';
-import { CookCreateFields, cookCreateFieldsInitial, cookCreateInputFromFields } from '../CookCreateFields';
 import type { CookCreateFieldsState } from '../CookCreateFields';
+import { CookCreateFields, cookCreateFieldsInitial, cookCreateInputFromFields } from '../CookCreateFields';
 import { PreferredCommunicationField } from '../PreferredCommunicationField';
 
 const legalLinkClassName =

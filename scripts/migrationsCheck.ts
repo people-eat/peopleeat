@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+
 import { Client } from 'pg';
 
 type JournalEntry = { idx: number; tag: string };

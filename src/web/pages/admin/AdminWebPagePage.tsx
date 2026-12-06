@@ -19,6 +19,7 @@ import type { GqlCAdminWebPagePageQuery, GqlCLocale, GqlCWebPageKey } from '../.
 import { AdminWebPagePageUpdatesDocument, AdminWebPageSeoTranslateDocument, AdminWebPageUpsertDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminOverviewRangeToGraphQlVariables } from './adminOverviewRange';
 import { adminTrafficRangeLastDays } from './adminTrafficSearch';
 import { adminWebPageLabel } from './adminWebPages';

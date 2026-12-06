@@ -22,6 +22,7 @@ import {
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
+
 import { cookNavRouteBySlug } from './cookCatalog';
 
 const route = cookNavRouteBySlug('travel');

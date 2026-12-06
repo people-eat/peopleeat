@@ -15,6 +15,7 @@ import type { GqlCProfileCookMealPageQuery } from '../../graphql/generated';
 import { ProfileCookMealPageUpdatesDocument, ProfileMealUpsertDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
+
 import { cookStubRouteBySlug } from './cookCatalog';
 
 const mealsRoute = cookStubRouteBySlug('meals');

@@ -1,8 +1,9 @@
-import i18next from 'i18next';
 import type { i18n, Resource } from 'i18next';
+import i18next from 'i18next';
 import ICU from 'i18next-icu';
 
 import type { CatalogLocale } from '../shared/locale';
+
 import { catalogGet } from './catalogCache';
 import { i18nFallbackLng, i18nFallbackLocales } from './fallbackLocales';
 import type { I18nWebNamespace } from './namespaces';

@@ -1,6 +1,6 @@
 import { BadgePercentIcon, MinusCircleIcon, PhoneIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation } from 'urql';
 
 import { t } from '../../i18n/t';
@@ -12,6 +12,7 @@ import {
 } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
 import { cn } from '../utils/cn';
+
 import { Button } from './base/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from './base/dialog';
 import { StatusBadge } from './base/status-badge';

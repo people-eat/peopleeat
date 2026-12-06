@@ -5,8 +5,9 @@ import { cardCanvasDecorator, STORYBOOK_TIME_ZONE } from '../../../.storybook/de
 import { useLocale } from '../hooks/useLocale';
 import { callBookingsByStatus } from '../storybook/fixtures/calls';
 import { fixtureCook, fixtureCustomer } from '../storybook/fixtures/people';
-import { BookingRequestOfferCallBookingCard } from './BookingRequestOfferCallBookingCard';
+
 import type { BookingRequestOfferCallBookingCardRole } from './BookingRequestOfferCallBookingCard';
+import { BookingRequestOfferCallBookingCard } from './BookingRequestOfferCallBookingCard';
 
 const meta = {
     title: 'Booking/Call Booking Card',

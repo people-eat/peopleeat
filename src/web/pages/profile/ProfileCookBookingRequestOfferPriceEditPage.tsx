@@ -15,6 +15,7 @@ import {
 } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
+
 import { cookStubRouteBySlug } from './cookCatalog';
 import {
     profileCookBookingRequestOfferPriceEditPageDescription,

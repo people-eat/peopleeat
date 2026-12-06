@@ -5,6 +5,7 @@ import type { GiftCardVoucherPageProps } from '../../web/pages/GiftCardVoucherPa
 import { db } from '../db';
 import { giftCards } from '../db/schema';
 import { serverI18nBootstrap } from '../i18nBootstrap';
+
 import { verifyServerToken } from './serverToken';
 
 export async function giftCardVoucherLoadServer(input: { giftCardId: string; token: string }): Promise<GiftCardVoucherPageProps> {

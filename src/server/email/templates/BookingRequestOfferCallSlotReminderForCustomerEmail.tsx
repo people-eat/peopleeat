@@ -1,8 +1,8 @@
+import type { BookingRequestOfferCallSlotReminderBodyProps } from '../components/BookingRequestOfferCallSlotReminderBody';
 import {
     BookingRequestOfferCallSlotReminderBody,
     bookingRequestOfferCallSlotReminderEmailSubject,
 } from '../components/BookingRequestOfferCallSlotReminderBody';
-import type { BookingRequestOfferCallSlotReminderBodyProps } from '../components/BookingRequestOfferCallSlotReminderBody';
 
 export function BookingRequestOfferCallSlotReminderForCustomerEmail(props: BookingRequestOfferCallSlotReminderBodyProps) {
     return <BookingRequestOfferCallSlotReminderBody {...props} />;

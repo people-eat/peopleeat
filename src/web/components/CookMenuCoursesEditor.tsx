@@ -1,16 +1,18 @@
-import { closestCenter, DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import type { DragEndEvent, DragStartEvent, DropAnimation } from '@dnd-kit/core';
+import { closestCenter, DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { restrictToVerticalAxis } from '@dnd-kit/modifiers';
 import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { ArrowDownIcon, ArrowUpIcon, CheckIcon, ChevronDownIcon, GripVerticalIcon, PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
 import { idCreate } from '../../shared/idCreate';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { useT } from '../hooks/useT';
 import { animateListReorder } from '../utils/animateListReorder';
 import { cn } from '../utils/cn';
+
 import {
     AlertDialog,
     AlertDialogAction,
@@ -29,8 +31,8 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './base/select';
 import { StatusBadge } from './base/status-badge';
 import { CookMealCard } from './CookMealCard';
-import { CookMealEditorDialog } from './CookMealEditorDialog';
 import type { CookMealEditorMeal, CookMealEditorSaveHandlers } from './CookMealEditorDialog';
+import { CookMealEditorDialog } from './CookMealEditorDialog';
 
 export type CookMenuCourseDraft = {
     courseId: string;

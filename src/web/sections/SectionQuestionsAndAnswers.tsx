@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from 'lucide-react';
-import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useId, useState } from 'react';
 
 import { t } from '../../i18n/t';
 import type { Locale } from '../../shared/locale';

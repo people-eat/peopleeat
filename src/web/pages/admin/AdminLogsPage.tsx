@@ -12,6 +12,8 @@ import type { GqlCAdminLogLevel, GqlCAdminLogsPageQuery } from '../../graphql/ge
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
+import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListPageCount,
     adminListPageSize,
@@ -20,7 +22,6 @@ import {
     parseAdminListPage,
     parseAdminListPageSize,
 } from './adminListPaginationSearch';
-import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListSortFromSortingState,
     adminListSortingState,
@@ -28,8 +29,8 @@ import {
     adminListSortToCriterion,
     parseAdminListSortSearch,
 } from './adminListSortSearch';
-import { ADMIN_LOGS_SORT_FIELDS, adminLogLevelLabel } from './adminLogsColumns';
 import type { AdminLogsSortField } from './adminLogsColumns';
+import { ADMIN_LOGS_SORT_FIELDS, adminLogLevelLabel } from './adminLogsColumns';
 import { AdminLogsDataTable } from './AdminLogsDataTable';
 
 export function adminLogsPageTitle(locale: Locale): string {

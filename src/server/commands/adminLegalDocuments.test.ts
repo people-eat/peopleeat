@@ -5,6 +5,7 @@ import { idCreate } from '../../shared/idCreate';
 import { adminLegalImprints, adminLegalPrivacyPolicies, adminLegalTermsAndConditions, admins } from '../db/schema';
 import type { GqlSLegalDocumentKind } from '../graphql/generated';
 import { adminMutationParent, commandSetup, findLogsForSession, testDb } from '../test/commandTestUtils';
+
 import { adminLegalDocumentDraftUpsert } from './adminLegalDocumentDraftUpsert';
 import { adminLegalDocumentPublish } from './adminLegalDocumentPublish';
 

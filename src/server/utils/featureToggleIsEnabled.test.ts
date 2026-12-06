@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { featureToggles, featureToggleUserOverrides } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { featureToggleIsEnabled } from './featureToggleIsEnabled';
 
 async function setGlobalToggle(

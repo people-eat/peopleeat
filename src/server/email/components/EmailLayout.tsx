@@ -2,6 +2,7 @@ import type { PropsWithChildren, ReactNode } from 'react';
 import { Body, Head, Html, Preview } from 'react-email';
 
 import type { Locale } from '../../../shared/locale';
+
 import { EmailFooter } from './EmailFooter';
 import { EmailGreeting } from './EmailGreeting';
 import { EmailHeader } from './EmailHeader';

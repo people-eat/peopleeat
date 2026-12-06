@@ -2,8 +2,8 @@ import { eq } from 'drizzle-orm';
 
 import { idCreate } from '../../shared/idCreate';
 import { textNormalizeTitled } from '../../shared/textNormalize';
-import { partners } from '../db/schema';
 import type { PartnerCreate } from '../db/schema';
+import { partners } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminMutation, GqlSAdminMutationPartnerUpsertArgs, GqlSMutationResult, GqlSSession } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';

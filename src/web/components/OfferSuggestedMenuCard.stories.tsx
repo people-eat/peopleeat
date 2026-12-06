@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { cardCanvasDecorator } from '../../../.storybook/decorators';
 import { fixtureMenuImageA, fixtureMenuImageB, fixtureMenuImageC, fixtureMenuImageD } from '../storybook/fixtures/people';
+
 import { OfferSuggestedMenuCard } from './OfferSuggestedMenuCard';
 
 const menuFixture = {

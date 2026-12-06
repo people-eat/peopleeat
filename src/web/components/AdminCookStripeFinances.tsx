@@ -17,6 +17,7 @@ import type { GqlCCookStripeAccountDetails, GqlCCookStripeStatus, GqlCCookStripe
 import { useLocale } from '../hooks/useLocale';
 import { useTimeZone } from '../hooks/useTimeZone';
 import { cn } from '../utils/cn';
+
 import { StatusAlert } from './base/status-alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './base/table';
 

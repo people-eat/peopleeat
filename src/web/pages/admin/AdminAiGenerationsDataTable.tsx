@@ -3,8 +3,9 @@ import type { OnChangeFn, SortingState } from '@tanstack/react-table';
 import { t } from '../../../i18n/t';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
-import { adminAiGenerationsColumns } from './adminAiGenerationsColumns';
+
 import type { AdminAiGenerationsTableRow } from './adminAiGenerationsColumns';
+import { adminAiGenerationsColumns } from './adminAiGenerationsColumns';
 import { adminAiGenerationsDataTableFeatures } from './adminAiGenerationsDataTableFeatures';
 import { AdminDataTable } from './AdminDataTable';
 

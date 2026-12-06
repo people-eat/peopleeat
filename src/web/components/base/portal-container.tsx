@@ -1,5 +1,5 @@
-import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
+import { createContext, useContext } from 'react';
 
 /**
  * Host element inside a modal layer (Dialog, …) for Base UI portals.

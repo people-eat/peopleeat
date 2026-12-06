@@ -18,6 +18,7 @@ import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import type { Locale } from '../../utils/locale';
 import { offerAddonPriceLabel } from '../../utils/offerAddonPriceLabel';
+
 import { AdminOverviewListCardLink } from './AdminOverviewListCard';
 
 export function adminOfferAddonTemplatesPageTitle(locale: Locale): string {

@@ -3,8 +3,8 @@ import { and, asc, desc, eq, isNotNull, lte, sql } from 'drizzle-orm';
 import type { CityCountryCode } from '../../shared/cityCountryCode';
 import { isNanoId } from '../../shared/idCreate';
 import type { Database } from '../db';
-import { blogPosts, cities, occasions, partnerVenues } from '../db/schema';
 import type { BlogPost, City, Occasion, PartnerVenue } from '../db/schema';
+import { blogPosts, cities, occasions, partnerVenues } from '../db/schema';
 
 function publishedNow() {
     return new Date();

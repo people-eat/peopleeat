@@ -4,6 +4,7 @@ import { featureToggleIsActive } from '../../../shared/featureToggle';
 import { useT } from '../../hooks/useT';
 import { returnToFromLocation } from '../../utils/returnTo';
 import { Button } from '../base/button';
+
 import type { AuthSession } from './AuthIdentityGate';
 
 function GoogleMark() {

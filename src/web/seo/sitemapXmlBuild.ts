@@ -1,5 +1,6 @@
-import { CATALOG_LOCALES, DEFAULT_LOCALE } from '../utils/locale';
 import type { Locale } from '../utils/locale';
+import { CATALOG_LOCALES, DEFAULT_LOCALE } from '../utils/locale';
+
 import type { SitemapPath } from './sitemapRoutes';
 
 export interface SitemapUrlEntry extends SitemapPath {

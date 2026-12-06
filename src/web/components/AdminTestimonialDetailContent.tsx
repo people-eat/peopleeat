@@ -3,6 +3,7 @@ import { StarIcon } from 'lucide-react';
 import { t } from '../../i18n/t';
 import { useLocale } from '../hooks/useLocale';
 import { cn } from '../utils/cn';
+
 import { AppImage } from './AppImage';
 
 function AdminTestimonialRating({ rating }: { rating: number }) {

@@ -6,6 +6,7 @@ import { never } from 'wonka';
 
 import { i18nResourcesLoad } from '../../i18n/catalogCache';
 import { i18nCreateSync } from '../../i18n/i18nCreate';
+
 import { LocaleMismatchGate } from './LocaleMismatchGate';
 
 vi.mock('../hooks/useLocale', () => ({ useLocale: () => 'en' as const }));

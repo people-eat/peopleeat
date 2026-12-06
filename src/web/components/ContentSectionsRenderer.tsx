@@ -7,6 +7,7 @@ import { contentLocaleItems, contentLocaleText, fileUploadPublicUrl } from '../.
 import type { Locale } from '../../shared/locale';
 import { SectionQuestionsAndAnswers } from '../sections/SectionQuestionsAndAnswers';
 import { cn } from '../utils/cn';
+
 import { AppImage } from './AppImage';
 import { Button } from './base/button';
 import { MarkdownBody } from './MarkdownBody';

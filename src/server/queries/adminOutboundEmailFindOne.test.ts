@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { outboundEmails } from '../db/schema';
 import type { OutboundEmailCreate } from '../db/schema';
+import { outboundEmails } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminOutboundEmailFindOne } from './adminOutboundEmailFindOne';
 
 async function insertOutboundEmail(overrides: Partial<OutboundEmailCreate> = {}) {

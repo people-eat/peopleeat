@@ -1,4 +1,5 @@
 import type { PropsWithChildren } from 'react';
+
 import { useInView } from '../hooks/useInView';
 import { cn } from '../utils/cn';
 

@@ -1,4 +1,5 @@
 import { idCreate } from '../../shared/idCreate';
+
 import type {
     StripeAccountRequirements,
     StripePayment,

@@ -12,6 +12,8 @@ import type { GqlCAdminSessionKind, GqlCAdminSessionsPageQuery } from '../../gra
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
+import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListPageCount,
     adminListPageSize,
@@ -20,7 +22,6 @@ import {
     parseAdminListPage,
     parseAdminListPageSize,
 } from './adminListPaginationSearch';
-import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListSortFromSortingState,
     adminListSortingState,
@@ -29,8 +30,8 @@ import {
     parseAdminListSortSearch,
 } from './adminListSortSearch';
 import { adminSessionKindLabel } from './adminSessions';
-import { ADMIN_SESSIONS_SORT_FIELDS } from './adminSessionsColumns';
 import type { AdminSessionsSortField } from './adminSessionsColumns';
+import { ADMIN_SESSIONS_SORT_FIELDS } from './adminSessionsColumns';
 import { AdminSessionsDataTable } from './AdminSessionsDataTable';
 
 export function adminSessionsPageTitle(locale: Locale): string {

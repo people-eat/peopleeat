@@ -3,6 +3,7 @@ import { useRef } from 'react';
 
 import { t } from '../../i18n/t';
 import type { Locale } from '../../shared/locale';
+
 import { Button } from './base/button';
 
 export function BookingRequestOfferInvoiceDownloadButton({ locale, href }: { locale: Locale; href: string }) {

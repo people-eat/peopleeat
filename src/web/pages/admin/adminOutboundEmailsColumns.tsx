@@ -5,6 +5,7 @@ import { formatDateTime } from '../../../shared';
 import type { Locale } from '../../../shared/locale';
 import { Badge } from '../../components/base/badge';
 import type { GqlCAdminOutboundEmailLifecycleStatus, GqlCAdminOutboundEmailPurpose } from '../../graphql/generated';
+
 import { AdminDataTableSortHeader } from './AdminDataTableSortHeader';
 import type { AdminOutboundEmailsDataTableFeatures } from './adminOutboundEmailsDataTableFeatures';
 

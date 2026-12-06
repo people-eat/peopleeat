@@ -1,7 +1,9 @@
 import { FileIcon, XIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
+
 import { formatBytes } from '../../shared';
 import { useT } from '../hooks/useT';
+
 import {
     Attachment,
     AttachmentAction,

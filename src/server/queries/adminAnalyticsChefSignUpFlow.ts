@@ -1,11 +1,12 @@
 import { t } from '../../i18n/t';
-import { chefSignUpFunnelArea, chefSignUpFunnelSteps } from '../../shared/chefSignUpFunnel';
 import type { ChefSignUpFunnelStep } from '../../shared/chefSignUpFunnel';
-import { DEFAULT_LOCALE } from '../../shared/locale';
+import { chefSignUpFunnelArea, chefSignUpFunnelSteps } from '../../shared/chefSignUpFunnel';
 import type { Locale } from '../../shared/locale';
+import { DEFAULT_LOCALE } from '../../shared/locale';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminAnalyticsSessionFunnelFlow, GqlSDateTimeRange, GqlSSession } from '../graphql/generated';
 import { userLocaleRequire } from '../utils/userLocaleRequire';
+
 import { adminAnalyticsSessionFunnelFlow } from './adminAnalyticsSessionFunnelFlow';
 
 function funnelLabels(locale: Locale): Record<ChefSignUpFunnelStep, string> {

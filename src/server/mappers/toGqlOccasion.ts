@@ -2,6 +2,7 @@ import { fileUploadPublicUrl } from '../../shared/contentSection';
 import type { OccasionFormatsSection } from '../../shared/occasionFormatsSection';
 import type { Occasion } from '../db/schema';
 import type { GqlSAdminOccasion, GqlSOccasionFormatsSection, GqlSPublicOccasion } from '../graphql/generated';
+
 import { toGqlContentSection } from './toGqlContentSection';
 
 function toGqlOccasionFormatsSection(section: OccasionFormatsSection): GqlSOccasionFormatsSection {

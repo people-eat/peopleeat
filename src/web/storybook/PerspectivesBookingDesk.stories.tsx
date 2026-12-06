@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { perspectivesCanvasDecorator } from '../../../.storybook/decorators';
 
+import { perspectivesCanvasDecorator } from '../../../.storybook/decorators';
 import { BookingRequestOfferAttentionBanner } from '../components/BookingRequestOfferAttentionBanner';
 import { CostBreakdownPanel } from '../components/CostBreakdownPanel';
 import { CustomerBookingRequestCard } from '../components/CustomerBookingRequestCard';
 import { CustomerBookingRequestOfferCard } from '../components/CustomerBookingRequestOfferCard';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
+
 import { fixtureBookingRequestId, fixtureCustomerOffer, fixtureCustomerRequest, fixtureOfferId } from './fixtures/booking';
 import { GallerySection, SurfaceColumn, WarmPage } from './gallery';
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { featureToggles } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { bookingRequestParticipantsPrepareForWrite } from './bookingRequestParticipantsPrepareForWrite';
 
 describe('bookingRequestParticipantsPrepareForWrite', () => {

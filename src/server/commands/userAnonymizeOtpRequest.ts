@@ -1,8 +1,8 @@
 import { and, desc, eq, gt, isNull } from 'drizzle-orm';
 
 import { idCreate } from '../../shared/idCreate';
-import { authEmailOtps, users } from '../db/schema';
 import type { AuthEmailOtpCreate } from '../db/schema';
+import { authEmailOtps, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import {
     AccountDeleteOtpRequestForUserEmail,

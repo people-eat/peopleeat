@@ -1,5 +1,7 @@
 import dmSansLatin from '@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2?url';
+
 import appCss from '../../styles.css?url';
+
 import { searchNoindexGet } from './searchNoindexGet';
 import { DEFAULT_SHARE_IMAGE, DEFAULT_SHARE_IMAGE_DIMENSIONS, SITE_NAME } from './seoConstants';
 import { webPageUrlGet } from './webPageUrlGet';

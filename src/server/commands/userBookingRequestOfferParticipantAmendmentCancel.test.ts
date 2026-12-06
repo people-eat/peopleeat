@@ -15,6 +15,7 @@ import {
 import type { BookingRequestOfferParticipantAmendment } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import { commandSetup, testDb, userMutationParent } from '../test/commandTestUtils';
+
 import { userBookingRequestOfferParticipantAmendmentCancel } from './userBookingRequestOfferParticipantAmendmentCancel';
 
 const berlin = {

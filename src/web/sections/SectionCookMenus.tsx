@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { Button } from '../components/base/button';
 import { bookingRequestCardInteractionClassName } from '../components/bookingRequestCardInteraction';
 import { CookMenuCardMedia } from '../components/CookMenuCard';
-import { PublicCookMenuDialog } from '../components/PublicCookMenuDialog';
 import type { PublicCookMenuDialogCourse } from '../components/PublicCookMenuDialog';
+import { PublicCookMenuDialog } from '../components/PublicCookMenuDialog';
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
 

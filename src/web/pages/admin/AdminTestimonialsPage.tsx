@@ -4,8 +4,8 @@ import { pipe, subscribe } from 'wonka';
 
 import { t } from '../../../i18n/t';
 import { AdminPathPageChrome } from '../../components/AdminPageChrome';
-import { AdminTestimonialListCard } from '../../components/AdminTestimonialListCard';
 import type { AdminTestimonialListCardTestimonial } from '../../components/AdminTestimonialListCard';
+import { AdminTestimonialListCard } from '../../components/AdminTestimonialListCard';
 import { Button } from '../../components/base/button';
 import { Input } from '../../components/base/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/base/select';
@@ -13,8 +13,9 @@ import type { GqlCAdminTestimonialsPageQuery } from '../../graphql/generated';
 import { AdminTestimonialsPageUpdatesDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
-import { testimonialPublicationStatusLabel, testimonialTypeLabel } from './adminTestimonialsShared';
+
 import type { AdminTestimonialType } from './adminTestimonialsShared';
+import { testimonialPublicationStatusLabel, testimonialTypeLabel } from './adminTestimonialsShared';
 
 export function adminTestimonialsPageTitle(locale: Locale): string {
     return t(locale, 'admin', 'nav.testimonials.title');

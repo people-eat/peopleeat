@@ -1,8 +1,9 @@
-import { and, eq, gt, ilike, or, sql } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
+import { and, eq, gt, ilike, or, sql } from 'drizzle-orm';
 
 import { users, whatsAppConversations } from '../db/schema';
 import type { GqlSAdminWhatsAppConversationCriterion } from '../graphql/generated';
+
 import { likeContainsPattern } from './likeContainsPattern';
 import { userNameIlikeMatch } from './userNameIlikeMatch';
 

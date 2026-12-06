@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm';
 import { cooks, users } from '../db/schema';
 import { cookCanReceiveDirectBookingRequests } from '../domain/cook';
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import { featureToggleIsEnabled } from './featureToggleIsEnabled';
 
 /**

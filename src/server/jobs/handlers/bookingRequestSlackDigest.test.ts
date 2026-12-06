@@ -2,9 +2,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { idCreate } from '../../../shared/idCreate';
 import { bookingRequestOffers, bookingRequests, cooks } from '../../db/schema';
-import { bookingRequestStatusDerive } from '../../domain/bookingRequest';
 import type * as BookingRequestDomain from '../../domain/bookingRequest';
+import { bookingRequestStatusDerive } from '../../domain/bookingRequest';
 import { commandSetup, testDb } from '../../test/commandTestUtils';
+
 import { bookingRequestSlackDigest } from './bookingRequestSlackDigest';
 
 const deriveState = vi.hoisted(() => ({

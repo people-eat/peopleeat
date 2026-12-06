@@ -2,9 +2,10 @@ import { count, eq, sum } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { giftCards } from '../db/schema';
 import type { GiftCardCreate } from '../db/schema';
+import { giftCards } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminGiftCardPaidPurchaseAverageCentsFindOne } from './adminGiftCardPaidPurchaseAverageCentsFindOne';
 
 async function insertGiftCard(sessionId: string, overrides: Partial<GiftCardCreate> = {}): Promise<void> {

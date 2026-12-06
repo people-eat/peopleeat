@@ -7,6 +7,7 @@ import type { Locale } from '../../../shared/locale';
 import { Badge } from '../../components/base/badge';
 import { BookingStatusPill } from '../../components/BookingStatusPill';
 import type { GqlCBookingRequestPublicationStatus, GqlCBookingRequestStatus } from '../../graphql/generated';
+
 import type { AdminBookingRequestsDataTableFeatures } from './adminBookingRequestsDataTableFeatures';
 import { AdminDataTableSortHeader } from './AdminDataTableSortHeader';
 

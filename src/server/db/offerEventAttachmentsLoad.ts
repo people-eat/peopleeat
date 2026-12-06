@@ -3,6 +3,7 @@ import { asc, eq, inArray } from 'drizzle-orm';
 import type { FileUploadMetadata } from './fileUploadMetadata';
 import { fileUploadMetadataColumns } from './fileUploadMetadata';
 import { bookingRequestOfferEventAttachments, fileUploads } from './schema';
+
 import type { Database, DatabaseTransaction } from './index';
 
 /** Bulk-load attachment metadata for offer MESSAGE_SIMPLE events — one IN query, bucketed by event id. Never selects bytes. */

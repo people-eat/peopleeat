@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
+
 import { formatDate } from '../../../shared';
 import type { ChatAssistantInputSlot, SlotDraft } from '../../chat/chatAssistantInputKinds';
 import { serializeSlotAnswer, slotsFromToolInput, toAnswerPayload } from '../../chat/chatAssistantInputKinds';
@@ -8,21 +9,22 @@ import type { GqlCChatTurnFieldsFragment } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useT } from '../../hooks/useT';
 import { useTimeZone } from '../../hooks/useTimeZone';
-import { AdminBookingRequestListCard } from '../AdminBookingRequestListCard';
 import type { AdminBookingRequestListCardRequest } from '../AdminBookingRequestListCard';
-import { AdminGiftCardListCard } from '../AdminGiftCardListCard';
+import { AdminBookingRequestListCard } from '../AdminBookingRequestListCard';
 import type { AdminGiftCardListCardGiftCard } from '../AdminGiftCardListCard';
-import { AdminTestimonialListCard } from '../AdminTestimonialListCard';
+import { AdminGiftCardListCard } from '../AdminGiftCardListCard';
 import type { AdminTestimonialListCardTestimonial } from '../AdminTestimonialListCard';
-import { AdminUserListCard } from '../AdminUserListCard';
+import { AdminTestimonialListCard } from '../AdminTestimonialListCard';
 import type { AdminUserListCardUser } from '../AdminUserListCard';
+import { AdminUserListCard } from '../AdminUserListCard';
 import { AssistantMarkdown } from '../AssistantMarkdown';
 import { AssistantPendingStatus } from '../AssistantPendingStatus';
 import { AssistantReasoning } from '../AssistantReasoning';
 import { CookMealCard } from '../CookMealCard';
 import { CookMenuCard } from '../CookMenuCard';
-import { SupportRequestSummaryCard } from '../SupportRequestSummaryCard';
 import type { SupportRequestSummaryCardRequest } from '../SupportRequestSummaryCard';
+import { SupportRequestSummaryCard } from '../SupportRequestSummaryCard';
+
 import { ChatArtifactCard } from './ChatArtifactCard';
 import { ChatCardList } from './ChatCardList';
 import { ToolArgumentsButton } from './shared';

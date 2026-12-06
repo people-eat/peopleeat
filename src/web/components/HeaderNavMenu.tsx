@@ -1,7 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { LogInIcon, MenuIcon, UserIcon, UserStarIcon } from 'lucide-react';
+
 import { useSessionImpersonation } from '../hooks/useSessionImpersonation';
 import { useT } from '../hooks/useT';
+
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from './base/dropdown-menu';
 import type { PublicHeaderUser } from './Header';
 import { HeaderButton } from './HeaderButton';

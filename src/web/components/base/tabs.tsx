@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useT } from '../../hooks/useT';
 import { cn } from '../../utils/cn';
+
 import { Button } from './button';
 
 function Tabs({ className, orientation = 'horizontal', ...props }: ComponentProps<typeof TabsPrimitive.Root>) {

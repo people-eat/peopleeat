@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { admins, featureToggles } from '../db/schema';
 import { adminMutationParent, commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminFeatureToggleUpsert } from './adminFeatureToggleUpsert';
 
 describe('adminFeatureToggleUpsert', () => {

@@ -2,8 +2,9 @@ import { eq, inArray } from 'drizzle-orm';
 
 import { fileUploadImageMediaTypeAllowed } from '../../shared/fileUploadMediaTypes';
 import type { Database, DatabaseTransaction } from '../db';
-import { bookingRequestKitchenDetailsPhotos, fileUploads } from '../db/schema';
 import type { BookingRequestKitchenDetailsPhotoCreate } from '../db/schema';
+import { bookingRequestKitchenDetailsPhotos, fileUploads } from '../db/schema';
+
 import { fileUploadIdsAssertOwned } from './fileUploadIdsAssertOwned';
 
 export async function bookingRequestKitchenDetailsPhotosReplace(

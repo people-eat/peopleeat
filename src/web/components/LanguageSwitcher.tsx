@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from '@tanstack/react-router';
+
 import type { Locale } from '../../shared/locale';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';

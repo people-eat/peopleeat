@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { Fragment } from 'react';
 
 import type { AdminBreadcrumbCrumb } from '../pages/admin/adminBreadcrumb';
+
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from './base/breadcrumb';
 
 export function AdminBreadcrumbTrail({ crumbs }: { crumbs: readonly AdminBreadcrumbCrumb[] }) {

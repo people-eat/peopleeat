@@ -1,7 +1,9 @@
 import { ChevronRightIcon } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
+
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
+
 import { AssistantMarkdown } from './AssistantMarkdown';
 
 // Collapsed Gemini thought-summary region shown above an AI-produced chat

@@ -12,6 +12,7 @@ import {
 import type * as SlackNotifyCallSlotModule from '../slack/slackNotifyCallSlot';
 import { slackNotifyCallRoomEvent } from '../slack/slackNotifyCallSlot';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { bookingRequestOfferCallRoomParticipantLeft } from './bookingRequestOfferCallRoomParticipantLeft';
 
 vi.mock('../slack/slackNotifyCallSlot', async (importOriginal) => {

@@ -11,8 +11,10 @@ import type { GqlCAdminAssistantChatsPageQuery, GqlCChatSurface } from '../../gr
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminChatSurfaceLabel } from './adminAssistantChats';
 import { AdminAssistantChatsDataTable } from './AdminAssistantChatsDataTable';
+import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListPageCount,
     adminListPageSize,
@@ -21,7 +23,6 @@ import {
     parseAdminListPage,
     parseAdminListPageSize,
 } from './adminListPaginationSearch';
-import type { AdminListPageSize } from './adminListPaginationSearch';
 
 export function adminAssistantChatsPageTitle(locale: Locale): string {
     return t(locale, 'admin', 'pages.assistantChats.title');

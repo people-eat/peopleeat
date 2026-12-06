@@ -1,5 +1,6 @@
 import { tEmail } from '../../../i18n/tEmail';
 import type { Locale } from '../../../shared/locale';
+
 import { EmailButton, EmailLayout, EmailText } from './index';
 
 export interface BookingRequestOfferCallSlotDeclineBodyProps {

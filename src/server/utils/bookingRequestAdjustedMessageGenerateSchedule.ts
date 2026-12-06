@@ -3,6 +3,7 @@ import type { JobWithMetadata } from 'pg-boss';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { BookingRequestAdjustedMessageGenerateData } from '../jobs/handlers/bookingRequestAdjustedMessageGenerate';
 import { bookingRequestAdjustedMessageGenerate } from '../jobs/handlers/bookingRequestAdjustedMessageGenerate';
+
 import { featureToggleIsEnabled } from './featureToggleIsEnabled';
 
 function isPendingJob(job: JobWithMetadata<BookingRequestAdjustedMessageGenerateData>): boolean {

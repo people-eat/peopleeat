@@ -12,6 +12,7 @@ import type {
     GqlSPublicUser,
 } from '../graphql/generated';
 import { bookingRequestOfferInitialMessageResolve } from '../utils/bookingRequestOfferInitialChatMessage';
+
 import {
     bookingRequestOfferPriceGuidanceFromRequest,
     bookingRequestParticipantCounts,

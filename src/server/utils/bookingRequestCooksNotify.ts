@@ -10,6 +10,7 @@ import {
     bookingRequestCooksNotifyForCookEmailSubject,
 } from '../email/templates/BookingRequestCooksNotifyForCookEmail';
 import { environmentVariables } from '../env/environmentVariablesCreate';
+
 import { bookingRequestCookNotifyWhatsAppSend } from './bookingRequestLifecycleWhatsApp';
 import { bookingRequestCookNotifiedUpsert } from './cookIdsCanCreateOffersFind';
 import { emailAddressPresent } from './emailAddressPresent';

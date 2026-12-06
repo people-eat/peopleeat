@@ -1,6 +1,7 @@
 import type { FileUploadMetadata } from '../db/fileUploadMetadata';
 import type { AuthOauthTicket } from '../db/schema';
 import type { GqlSAuthOauthTicket } from '../graphql/generated';
+
 import { toGqlFileUpload } from './toGqlFileUpload';
 
 export function toGqlAuthOauthTicket(ticket: AuthOauthTicket, profilePicture: FileUploadMetadata | null = null): GqlSAuthOauthTicket {

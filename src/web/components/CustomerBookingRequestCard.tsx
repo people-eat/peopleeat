@@ -9,14 +9,15 @@ import type { GqlCBookingRequestStatus } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
 import { useTimeZone } from '../hooks/useTimeZone';
 import { cn } from '../utils/cn';
+
 import { Avatar, AvatarFallback, AvatarImage } from './base/avatar';
 import { NotificationBadge } from './base/notification-badge';
 import { StatusBadge } from './base/status-badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from './base/tooltip';
 import { bookingRequestCardInteractionClassName } from './bookingRequestCardInteraction';
 import { BookingStatusPill } from './BookingStatusPill';
-import { callBookingOverviewHintAcrossOffers } from './callBookingOverviewHint';
 import type { CallBookingOverviewItem } from './callBookingOverviewHint';
+import { callBookingOverviewHintAcrossOffers } from './callBookingOverviewHint';
 
 type CustomerBookingRequestCardParticipant = {
     type: 'ADULT' | 'DISCOUNTED' | string;

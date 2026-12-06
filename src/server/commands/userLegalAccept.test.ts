@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { idCreate } from '../../shared/idCreate';
 import { users } from '../db/schema';
 import { commandSetup, findLogsForSession, testDb, userMutationParent } from '../test/commandTestUtils';
+
 import { userLegalAccept } from './userLegalAccept';
 
 describe('userLegalAccept', () => {

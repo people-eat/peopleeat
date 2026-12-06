@@ -2,8 +2,8 @@ import { eq } from 'drizzle-orm';
 
 import { cityCountryCodeAssert } from '../../shared/cityCountryCode';
 import { idCreate } from '../../shared/idCreate';
-import { cities } from '../db/schema';
 import type { CityCreate } from '../db/schema';
+import { cities } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminMutation, GqlSAdminMutationCityUpsertArgs, GqlSMutationResult, GqlSSession } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';

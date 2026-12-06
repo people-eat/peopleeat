@@ -1,4 +1,5 @@
 import { createHmac } from 'node:crypto';
+
 import { eq } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -16,6 +17,7 @@ import { commandSetup, testDb } from '../test/commandTestUtils';
 import { phoneNumberCreate } from '../test/phoneNumberCreate';
 import type { Logger } from '../utils/loggerCreate';
 import { whatsappCreate } from '../whatsapp/whatsappCreate';
+
 import { whatsappWebhookApply } from './whatsappWebhookApply';
 
 const silentLog: Logger = {

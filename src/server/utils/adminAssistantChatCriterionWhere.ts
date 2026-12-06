@@ -1,9 +1,10 @@
-import { and, eq, exists, ilike, inArray, isNotNull, or, sql } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
+import { and, eq, exists, ilike, inArray, isNotNull, or, sql } from 'drizzle-orm';
 
 import { chats, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminAssistantChatCriterion } from '../graphql/generated';
+
 import { likeContainsPattern } from './likeContainsPattern';
 
 /** Shared `WHERE` for `adminAssistantChatFindMany` / `adminAssistantChatsCounts`.

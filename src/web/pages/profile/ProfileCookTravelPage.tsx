@@ -11,6 +11,7 @@ import type { GqlCProfileCookTravelPageQuery } from '../../graphql/generated';
 import { ProfileCookTravelPageUpdatesDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
+
 import { cookNavRouteBySlug } from './cookCatalog';
 
 const route = cookNavRouteBySlug('travel');

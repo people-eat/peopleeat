@@ -4,6 +4,7 @@ import { idCreate } from '../../../shared/idCreate';
 import { supportRequests } from '../../db/schema';
 import { commandSetup, testDb } from '../../test/commandTestUtils';
 import { adminSupportRequestMessageCreateEmailSend } from '../../utils/supportRequestLifecycleEmails';
+
 import { supportRequestCustomerReplyNotify } from './supportRequestCustomerReplyNotify';
 
 vi.mock('../../utils/supportRequestLifecycleEmails', () => ({

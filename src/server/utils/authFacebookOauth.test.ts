@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { authOauthProviders } from '../domain/authOauth';
+
 import {
     AUTH_FACEBOOK_AUTHORIZE_URL,
     AUTH_FACEBOOK_ME_URL,

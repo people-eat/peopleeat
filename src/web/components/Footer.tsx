@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router';
-import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { useState } from 'react';
 import { useMutation } from 'urql';
+
 import type { Locale } from '../../shared/locale';
 import { FooterNewsletterSubscriptionCreateDocument } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
@@ -16,6 +17,7 @@ import {
     SITE_NAME,
     SITE_WHATSAPP_URL,
 } from '../seo/seoConstants';
+
 import { AppImage } from './AppImage';
 import { Button } from './base/button';
 import { Input } from './base/input';

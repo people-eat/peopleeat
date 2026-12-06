@@ -1,5 +1,5 @@
-import { localePath } from '../../../shared/locale';
 import type { Locale } from '../../../shared/locale';
+import { localePath } from '../../../shared/locale';
 
 function webPageBase(webPageUrl: string): string {
     return webPageUrl.replace(/\/$/, '');

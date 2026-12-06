@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { chefsDiscoveryArea, chefsDiscoveryMealOpenKey, chefsDiscoveryMenuOpenKey } from '../../shared/chefsDiscovery';
 import { idCreate } from '../../shared/idCreate';
+import type { CookCreate } from '../db/schema';
 import {
     bookingRequestCooks,
     bookingRequestOffers,
@@ -15,11 +16,11 @@ import {
     menus,
     sessions,
 } from '../db/schema';
-import type { CookCreate } from '../db/schema';
 import { toGqlCook } from '../mappers/toGqlCook';
 import { commandSetup, testDb } from '../test/commandTestUtils';
 import { featureToggleIsEnabled } from '../utils/featureToggleIsEnabled';
 import { sessionEventCreate } from '../utils/sessionEventCreate';
+
 import { cookAnalyticsFind } from './cookAnalyticsFind';
 
 vi.mock('../utils/featureToggleIsEnabled', () => ({

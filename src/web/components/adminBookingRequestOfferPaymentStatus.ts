@@ -2,6 +2,7 @@ import { t } from '../../i18n/t';
 import type { GqlCBookingRequestOfferPaymentStatus } from '../graphql/generated';
 import { bookingPaymentPullIsPast } from '../utils/bookingPaymentPullIsPast';
 import type { Locale } from '../utils/locale';
+
 import type { StatusTone } from './base/status';
 
 /** Short admin label for offer `paymentStatus` (not customer/cook "you"-centric). */

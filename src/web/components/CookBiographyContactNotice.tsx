@@ -1,4 +1,5 @@
 import { cookBiographyContactContains, cookBiographyNormalize } from '../../shared/cookBiographyContact';
+
 import { StatusAlert } from './base/status-alert';
 
 export function CookBiographyContactNotice({ text, warning, previewLabel }: { text: string; warning: string; previewLabel: string }) {

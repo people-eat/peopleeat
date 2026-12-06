@@ -25,10 +25,9 @@ import type { CookInviteConsumption, CookInviteReward, CookInviteRewardStatus } 
 import type { CookPresenceLinks } from '../../shared/cookPresenceLinks';
 import type { FeatureToggleKey } from '../../shared/featureToggle';
 import { idCreate, NANO_ID_LENGTH } from '../../shared/idCreate';
-
 import type { Locale } from '../../shared/locale';
-import { occasionFormatsSectionEmpty } from '../../shared/occasionFormatsSection';
 import type { OccasionFormatsSection } from '../../shared/occasionFormatsSection';
+import { occasionFormatsSectionEmpty } from '../../shared/occasionFormatsSection';
 import type { WebPageKey } from '../../shared/webPage';
 import type { AiGenerationKind } from '../domain/aiGeneration';
 import type { AuthOauthProvider } from '../domain/authOauth';

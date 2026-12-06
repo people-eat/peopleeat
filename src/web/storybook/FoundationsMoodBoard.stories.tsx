@@ -23,6 +23,7 @@ import { CustomerMealCard } from '../components/CustomerMealCard';
 import { PublicCookCard } from '../components/PublicCookCard';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
+
 import {
     fixtureBookingRequestId,
     fixtureCustomerOffer,

@@ -7,8 +7,8 @@ import { t } from '../../../i18n/t';
 import { formatDate, formatTime } from '../../../shared';
 import { AdminOfferPartyCards } from '../../components/AdminOfferPartyCards';
 import { AdminPageChrome } from '../../components/AdminPageChrome';
-import { AudioWaveformPlayer } from '../../components/AudioWaveformPlayer';
 import type { AudioWaveformPlayerHandle } from '../../components/AudioWaveformPlayer';
+import { AudioWaveformPlayer } from '../../components/AudioWaveformPlayer';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -22,8 +22,8 @@ import {
 import { Badge } from '../../components/base/badge';
 import { Button } from '../../components/base/button';
 import { StatusAlert } from '../../components/base/status-alert';
-import { AdminCallRecordingDeleteDocument, AdminCallRecordingSummaryGenerateDocument } from '../../graphql/generated';
 import type { GqlCAdminCallPageQuery } from '../../graphql/generated';
+import { AdminCallRecordingDeleteDocument, AdminCallRecordingSummaryGenerateDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import { cn } from '../../utils/cn';

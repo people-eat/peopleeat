@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { idCreate } from '../../shared/idCreate';
 import { sessions } from '../db/schema';
 import { testDb, testLogger } from '../test/commandTestUtils';
+
 import { sessionUpsert } from './sessionUpsert';
 
 const HUMAN_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';

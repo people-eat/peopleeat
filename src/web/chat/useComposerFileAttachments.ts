@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { idCreate } from '../../shared/idCreate';
 import type { ComposerAttachment } from '../components/MessageComposer';
 import { useLocale } from '../hooks/useLocale';
+
 import { uploadErrorMessage, uploadFile } from './fileUpload';
 
 /** Shared attach → upload → settle lifecycle for human chat composers. */

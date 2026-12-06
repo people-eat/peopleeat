@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 
-import { expansionMarketFromParam } from '../../shared/expansionMarkets';
 import type { ExpansionMarketSlug } from '../../shared/expansionMarkets';
+import { expansionMarketFromParam } from '../../shared/expansionMarkets';
 import { ChefSignUpPageDocument } from '../../web/graphql/generated';
 import { routeLoaderGraphqlClient } from '../../web/graphql/routeLoaderGraphqlClient';
 import { ChefSignUpPage } from '../../web/pages/ChefSignUpPage';

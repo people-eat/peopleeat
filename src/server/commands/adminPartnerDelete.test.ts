@@ -11,6 +11,7 @@ import {
     partnerVenueInsert,
     testDb,
 } from '../test/commandTestUtils';
+
 import { adminPartnerDelete } from './adminPartnerDelete';
 
 describe('adminPartnerDelete', () => {

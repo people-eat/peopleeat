@@ -2,6 +2,7 @@ import { and, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import { idCreate } from '../../shared/idCreate';
 import { WHATSAPP_VOICE_MESSAGE_PREVIEW_BODY } from '../../shared/whatsappVoiceMessage';
+import type { OutboundWhatsAppMessageCreate } from '../db/schema';
 import {
     bookingRequestOffers,
     bookingRequests,
@@ -12,7 +13,6 @@ import {
     whatsAppMessageReactions,
     whatsAppMessages,
 } from '../db/schema';
-import type { OutboundWhatsAppMessageCreate } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { WhatsAppMessageKind } from '../domain/whatsapp';
 import {
@@ -23,6 +23,7 @@ import {
     whatsappPhoneNumberUserMatchValues,
 } from '../domain/whatsapp';
 import { whatsappBookingReactionSlackNotify, whatsappInboundSlackNotify } from '../slack/whatsappSlack';
+
 import { fileUploadCreate } from './fileUploadCreate';
 
 type MetaStatus = {

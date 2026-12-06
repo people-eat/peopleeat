@@ -33,8 +33,9 @@ import {
 import { useLocale } from '../../hooks/useLocale';
 import { DATE_FNS_LOCALE } from '../../utils/dateFnsLocale';
 import type { Locale } from '../../utils/locale';
-import { defaultAdminOfferFeePercentFormValues, parseAdminOfferPriceInputs } from './adminBookingRequestOfferFeeForm';
+
 import type { AdminOfferPriceInputFormValues } from './adminBookingRequestOfferFeeForm';
+import { defaultAdminOfferFeePercentFormValues, parseAdminOfferPriceInputs } from './adminBookingRequestOfferFeeForm';
 import { AdminBookingRequestOfferFeePreview } from './AdminBookingRequestOfferFeePreview';
 import { adminStubRouteBySlug, adminStubRouteTitle } from './adminCatalog';
 

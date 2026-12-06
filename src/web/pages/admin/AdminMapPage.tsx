@@ -13,6 +13,7 @@ import type { GqlCAdminMapPageQuery } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { DATE_FNS_LOCALE } from '../../utils/dateFnsLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminStubRouteBySlug, adminStubRouteDescription, adminStubRouteTitle } from './adminCatalog';
 import type { AdminMapCoverageCook } from './AdminMapCanvas';
 import { AdminMapCanvas } from './AdminMapCanvas';

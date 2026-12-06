@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { cardCanvasDecorator } from '../../../.storybook/decorators';
 import { fixtureBookingRequestId, fixtureCustomerOffer } from '../storybook/fixtures/booking';
+
 import { CustomerBookingRequestOfferCard } from './CustomerBookingRequestOfferCard';
 
 const meta = {

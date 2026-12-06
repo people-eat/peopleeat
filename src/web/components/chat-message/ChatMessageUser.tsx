@@ -1,6 +1,7 @@
 import { ChevronDownIcon, EyeIcon, EyeOffIcon, MoreHorizontalIcon, PencilIcon, SmilePlusIcon, Trash2Icon } from 'lucide-react';
 import type { TransitionEvent } from 'react';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+
 import {
     BOOKING_REQUEST_OFFER_CHAT_MESSAGE_AUTHOR_DELETE_WINDOW_MS,
     bookingRequestOfferChatMessageAuthorCanDelete,
@@ -28,6 +29,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '../base/popover';
 import { StatusAlert } from '../base/status-alert';
 import { Textarea } from '../base/textarea';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../base/tooltip';
+
 import { ChatAttachmentPreviewDialog } from './ChatAttachmentPreviewDialog';
 import { ChatAttachmentTileGrid } from './ChatAttachmentTileGrid';
 import { ChatVoiceMessagePlayer } from './ChatVoiceMessagePlayer';

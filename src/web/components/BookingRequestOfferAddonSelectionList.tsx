@@ -8,6 +8,7 @@ import { ProfileCustomerBookingRequestOfferAddonSelectionUpdateDocument } from '
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { offerAddonPriceLabel } from '../utils/offerAddonPriceLabel';
+
 import { Button } from './base/button';
 import { CustomerMealCard } from './CustomerMealCard';
 

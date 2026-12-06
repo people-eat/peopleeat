@@ -1,5 +1,5 @@
-import { generateText } from 'ai';
 import type * as AiModule from 'ai';
+import { generateText } from 'ai';
 import { and, eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -7,6 +7,7 @@ import { idCreate } from '../../shared/idCreate';
 import { aiGenerations, cooks, meals } from '../db/schema';
 import { commandSetup, cookMutationParent, findLogsForSession, testDb } from '../test/commandTestUtils';
 import { featureToggleIsEnabled } from '../utils/featureToggleIsEnabled';
+
 import { cookMenuSuggestionFromText } from './cookMenuSuggestionFromText';
 import { fileUploadCreate } from './fileUploadCreate';
 

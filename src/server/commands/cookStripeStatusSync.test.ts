@@ -1,9 +1,10 @@
 import { eq } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 
-import { cooks } from '../db/schema';
 import type { CookCreate } from '../db/schema';
+import { cooks } from '../db/schema';
 import { commandSetup, cookMutationParent, findLogsForSession, testDb } from '../test/commandTestUtils';
+
 import { cookStripeStatusSync } from './cookStripeStatusSync';
 
 async function setupCook(overrides: Partial<CookCreate> = {}) {

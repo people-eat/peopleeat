@@ -16,6 +16,7 @@ import {
 import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
 import { returnToFromLocation } from '../../utils/returnTo';
+
 import { cookStubRouteBySlug } from './cookCatalog';
 import {
     profileCookBookingRequestOfferMenusEditPageDescription,

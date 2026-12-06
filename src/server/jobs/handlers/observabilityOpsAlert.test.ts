@@ -4,6 +4,7 @@ import { graphqlOperationWindowRecord, httpIngressWindowRecord, redWindowSnapsho
 import { databaseSlowStatementIsMetabase } from '../../queries/databaseSlowStatementIsMetabase';
 import { observabilityOpsAlertSlackMessageBuild } from '../../slack/observabilityOpsAlertSlackMessage';
 import { commandSetup } from '../../test/commandTestUtils';
+
 import { observabilityOpsAlertRun } from './observabilityOpsAlert';
 
 describe('observabilityOpsAlertSlackMessageBuild', () => {

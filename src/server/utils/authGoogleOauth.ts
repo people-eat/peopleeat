@@ -1,11 +1,12 @@
 import { createHash, randomBytes } from 'node:crypto';
 
-import { DEFAULT_LOCALE, isLocale } from '../../shared/locale';
 import type { Locale } from '../../shared/locale';
+import { DEFAULT_LOCALE, isLocale } from '../../shared/locale';
 import { phoneNumberNormalize } from '../../shared/phoneNumber';
 import { textNormalizeTitledOrNull } from '../../shared/textNormalize';
 import { userBirthDateMeetsMinimumAge } from '../../shared/userBirthDate';
 import type { EnvironmentVariables } from '../env/EnvironmentVariables';
+
 import { authGooglePictureUrlNormalize } from './authOauthProfilePictureImport';
 
 export const AUTH_GOOGLE_AUTHORIZE_URL = 'https://accounts.google.com/o/oauth2/v2/auth';

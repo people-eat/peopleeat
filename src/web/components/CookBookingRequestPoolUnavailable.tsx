@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { t } from '../../i18n/t';
 import type { Locale } from '../../shared';
 import { cookStubRouteBySlug } from '../pages/profile/cookCatalog';
+
 import { Button } from './base/button';
 import { StatusAlert } from './base/status-alert';
 

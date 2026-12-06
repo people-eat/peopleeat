@@ -1,10 +1,10 @@
 import type { Locale } from '../../../shared/locale';
 import { EmailButton, EmailLayout, EmailText } from '../components';
+import type { BookingRequestOfferTestimonialReminderKind } from '../components/bookingRequestOfferTestimonialReminderEmailShared';
 import {
     bookingRequestOfferTestimonialReminderCopyFor,
     bookingRequestOfferTestimonialReminderEmailSubject,
 } from '../components/bookingRequestOfferTestimonialReminderEmailShared';
-import type { BookingRequestOfferTestimonialReminderKind } from '../components/bookingRequestOfferTestimonialReminderEmailShared';
 
 export type { BookingRequestOfferTestimonialReminderKind };
 

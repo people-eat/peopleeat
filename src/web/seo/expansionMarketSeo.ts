@@ -11,6 +11,7 @@ import {
     expansionMarketFoundingChefTitle,
 } from '../../shared/expansionMarkets';
 import type { Locale } from '../../shared/locale';
+
 import { jsonLdBreadcrumbList, jsonLdCountryService, jsonLdFaqPage, jsonLdHeadScripts } from './jsonLd';
 import { SITE_NAME } from './seoConstants';
 import { seoMeta } from './seoMeta';

@@ -1,6 +1,8 @@
 import { tEmail } from '../../../i18n/tEmail';
 import type { Locale } from '../../../shared/locale';
+
 import { formatCallSlotDate, formatCallSlotTime } from './bookingRequestOfferCallSlotEmailFormat';
+
 import { EmailButton, EmailLayout, EmailText } from './index';
 
 export interface BookingRequestOfferCallSlotCancelBodyProps {

@@ -1,6 +1,7 @@
 import { t } from '../i18n/t';
-import { languageTagFromLocale } from './locale';
+
 import type { Locale } from './locale';
+import { languageTagFromLocale } from './locale';
 
 const ISO_DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 

@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { SidebarProvider } from '../../components/base/sidebar';
 import { CookBreadcrumbs } from '../../components/CookBreadcrumbs';
 import { CookSidebar } from '../../components/CookSidebar';
+
 import { ProfileAssistantPane } from './ProfileAssistantPane';
 
 export function ProfileCookShell({

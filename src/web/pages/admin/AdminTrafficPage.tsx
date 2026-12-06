@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 
 import { t } from '../../../i18n/t';
 import { formatDateRange, formatIsoDate } from '../../../shared';
+import type { WebPageKey } from '../../../shared/webPage';
 import {
     WEB_PAGE_VISIT_TRAFFIC_SERIES_MAX,
     webPageKeyHasVisitIndex,
@@ -13,7 +14,6 @@ import {
     webPageKeysTrafficDiscovery,
     webPageKeysTrafficLegal,
 } from '../../../shared/webPage';
-import type { WebPageKey } from '../../../shared/webPage';
 import { AdminPathPageChrome } from '../../components/AdminPageChrome';
 import { Button } from '../../components/base/button';
 import { DateRangePicker } from '../../components/base/date-range-picker';
@@ -28,8 +28,9 @@ import { useTimeZone } from '../../hooks/useTimeZone';
 import { cn } from '../../utils/cn';
 import { DATE_FNS_LOCALE } from '../../utils/dateFnsLocale';
 import type { Locale } from '../../utils/locale';
-import { AdminOverviewLineChart } from './AdminOverviewLineChart';
+
 import type { AdminOverviewLineChartPoint, AdminOverviewLineChartSeries } from './AdminOverviewLineChart';
+import { AdminOverviewLineChart } from './AdminOverviewLineChart';
 import { AdminOverviewStatCard } from './AdminOverviewStatCard';
 import { AdminTrafficEntitySearch } from './AdminTrafficEntitySearch';
 import type { AdminTrafficLink } from './adminTrafficLinks';
@@ -39,6 +40,7 @@ import {
     adminTrafficPageKeyActions,
     adminTrafficViewsPerSession,
 } from './adminTrafficLinks';
+import type { AdminTrafficSearch } from './adminTrafficSearch';
 import {
     adminTrafficClearCompare,
     adminTrafficPageVariables,
@@ -48,7 +50,6 @@ import {
     adminTrafficSearchToUrl,
     adminTrafficToggleCompareId,
 } from './adminTrafficSearch';
-import type { AdminTrafficSearch } from './adminTrafficSearch';
 import { adminWebPageLabel } from './adminWebPages';
 
 const CHART_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'] as const;

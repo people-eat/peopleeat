@@ -1,5 +1,5 @@
-import { onCLS, onFCP, onINP, onLCP, onTTFB } from 'web-vitals';
 import type { Metric } from 'web-vitals';
+import { onCLS, onFCP, onINP, onLCP, onTTFB } from 'web-vitals';
 
 import { isBenignClientNetworkErrorMessage } from '../../shared/isBenignClientNetworkErrorMessage';
 import { isStaleClientChunkErrorMessage } from '../../shared/isStaleClientChunkErrorMessage';

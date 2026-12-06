@@ -1,6 +1,7 @@
 import { t as translate } from '../../i18n/t';
 import { cookPathNameSlugify, cookPathNameTryNormalize } from '../../shared/cookPathName';
 import type { Locale } from '../../shared/locale';
+
 import { Input } from './base/input';
 
 export type CookPathNameAvailabilityState = 'AVAILABLE' | 'INVALID' | 'TAKEN' | null;

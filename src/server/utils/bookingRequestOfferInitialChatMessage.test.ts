@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
 import type { BookingRequestOfferEvent } from '../db/schema';
+
 import {
     bookingRequestOfferInitialChatMessageAlreadySeeded,
     bookingRequestOfferInitialMessageResolve,

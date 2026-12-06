@@ -1,12 +1,11 @@
 import { eq } from 'drizzle-orm';
 
 import { formatDate } from '../../../shared/formatDate';
-
 import { bookingRequestOffers, bookingRequests, cookTestimonials, customerTestimonials, users } from '../../db/schema';
 import { bookingRequestOfferPaymentIsPaid } from '../../domain/bookingRequest';
 import { notificationEmailAllowed, notificationWhatsAppAllowed } from '../../domain/notificationSettings';
-import { whatsappPhoneNumberNormalize } from '../../domain/whatsapp';
 import type { OutboundWhatsAppPurpose } from '../../domain/whatsapp';
+import { whatsappPhoneNumberNormalize } from '../../domain/whatsapp';
 import type { BookingRequestOfferTestimonialReminderKind } from '../../email/components/bookingRequestOfferTestimonialReminderEmailShared';
 import {
     BookingRequestOfferTestimonialReminderForCookEmail,

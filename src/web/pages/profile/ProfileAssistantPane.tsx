@@ -1,7 +1,7 @@
 import { Outlet, useRouterState } from '@tanstack/react-router';
 import { PanelLeftIcon } from 'lucide-react';
-import { createContext, useContext } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { createContext, useContext } from 'react';
 
 import { t } from '../../../i18n/t';
 import { ASSISTANT_SIDEBAR_WIDTH_DEFAULT_REM } from '../../chat/assistantSidebarWidth';
@@ -12,8 +12,8 @@ import { SidebarInset, SidebarProvider, useSidebar } from '../../components/base
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/base/tooltip';
 import { ProfileAssistantSidebar } from '../../components/ProfileAssistantSidebar';
 import { useLocale } from '../../hooks/useLocale';
-import { DEFAULT_LOCALE } from '../../utils/locale';
 import type { Locale } from '../../utils/locale';
+import { DEFAULT_LOCALE } from '../../utils/locale';
 
 type ProfileNavSidebar = { toggleSidebar: () => void };
 

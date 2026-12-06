@@ -48,8 +48,9 @@ import { useTimeZone } from '../../hooks/useTimeZone';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
 import { webPageUrlGet } from '../../seo/webPageUrlGet';
 import { cn } from '../../utils/cn';
-import { DEFAULT_LOCALE } from '../../utils/locale';
 import type { Locale } from '../../utils/locale';
+import { DEFAULT_LOCALE } from '../../utils/locale';
+
 import { cookNavRouteBySlug } from './cookCatalog';
 
 const route = cookNavRouteBySlug('finances');

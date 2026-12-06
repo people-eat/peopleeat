@@ -1,7 +1,8 @@
-import { bookingRequestParticipantsNormalize } from '../../shared/bookingRequestParticipants';
 import type { BookingRequestParticipantDraft } from '../../shared/bookingRequestParticipants';
+import { bookingRequestParticipantsNormalize } from '../../shared/bookingRequestParticipants';
 import type { BookingRequestParticipantType } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import { featureToggleIsEnabled } from './featureToggleIsEnabled';
 
 export type BookingRequestParticipantWriteInput = {

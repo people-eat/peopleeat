@@ -1,7 +1,7 @@
 import { Link, useRouter } from '@tanstack/react-router';
 import { CheckIcon, CopyIcon, ExternalLinkIcon } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useMutation } from 'urql';
 

@@ -14,6 +14,7 @@ import { registerTelemetry } from 'ai';
 
 import type { EnvironmentVariables } from '../env/EnvironmentVariables';
 import { environmentVariables } from '../env/environmentVariablesCreate';
+
 import { otelInstrumentationsAlreadyRegistered, otelInstrumentationsMarkRegistered } from './otelInstrumentationsRegistered';
 
 let started = false;

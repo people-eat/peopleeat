@@ -2,8 +2,8 @@ import { and, eq, sql } from 'drizzle-orm';
 
 import { idCreate } from '../../shared/idCreate';
 import { textNormalizeProseTitled } from '../../shared/textNormalize';
-import { supportRequestMessageAttachments, supportRequestMessages, supportRequests, users } from '../db/schema';
 import type { SupportRequestMessageAttachmentCreate } from '../db/schema';
+import { supportRequestMessageAttachments, supportRequestMessages, supportRequests, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type {
     GqlSMutationResult,

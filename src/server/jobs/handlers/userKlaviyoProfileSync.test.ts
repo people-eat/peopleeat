@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { users } from '../../db/schema';
 import { commandSetup, testDb } from '../../test/commandTestUtils';
 import { phoneNumberCreate } from '../../test/phoneNumberCreate';
+
 import { userKlaviyoProfileSync } from './userKlaviyoProfileSync';
 
 describe('userKlaviyoProfileSync', () => {

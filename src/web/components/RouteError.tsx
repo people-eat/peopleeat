@@ -1,12 +1,14 @@
-import { isNotFound, useRouter } from '@tanstack/react-router';
 import type { ErrorComponentProps } from '@tanstack/react-router';
+import { isNotFound, useRouter } from '@tanstack/react-router';
 import { useLayoutEffect, useState } from 'react';
+
 import { isStaleClientChunkErrorMessage } from '../../shared/isStaleClientChunkErrorMessage';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { clientObservabilityRouteErrorReport } from '../observability/clientObservability';
 import { localePath } from '../utils/locale';
 import { staleClientChunkReloadOnce } from '../utils/staleClientChunkReload';
+
 import { Button } from './base/button';
 import { RouteNotFound } from './RouteNotFound';
 

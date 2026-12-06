@@ -1,5 +1,6 @@
 import { phoneNumberNormalize } from '../../shared/phoneNumber';
 import type { Logger } from '../utils/loggerCreate';
+
 import type { Klaviyo, KlaviyoNewsletterSubscribeArgs, KlaviyoProfileUpsertArgs } from './Klaviyo';
 
 export type KlaviyoCreateOptions = {

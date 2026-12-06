@@ -6,6 +6,7 @@ import { authEmailOtps, users } from '../db/schema';
 import { userKlaviyoProfileSync } from '../jobs/handlers/userKlaviyoProfileSync';
 import { commandSetup, testDb, userMutationParent } from '../test/commandTestUtils';
 import * as authOtpUtils from '../utils/authOtpUtils';
+
 import { emailAddressUpdateOtpRequest } from './emailAddressUpdateOtpRequest';
 import { emailAddressUpdateOtpVerify } from './emailAddressUpdateOtpVerify';
 

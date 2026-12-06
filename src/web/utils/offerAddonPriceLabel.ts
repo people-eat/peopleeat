@@ -1,5 +1,6 @@
 import { t } from '../../i18n/t';
 import { formatCurrency } from '../../shared';
+
 import type { Locale } from './locale';
 
 export type OfferAddonPricingUnit = 'FLAT' | 'PER_PERSON';

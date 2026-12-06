@@ -1,8 +1,8 @@
 import { and, desc, eq, gt, isNull, sql } from 'drizzle-orm';
 
 import { idCreate } from '../../shared/idCreate';
-import { authEmailOtps, authOauthTickets, users } from '../db/schema';
 import type { AuthEmailOtpCreate } from '../db/schema';
+import { authEmailOtps, authOauthTickets, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import {
     AuthEmailOtpRequestForUserEmail,

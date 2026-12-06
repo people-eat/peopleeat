@@ -7,8 +7,8 @@ import type {
     GqlSMutationResult,
     GqlSSession,
 } from '../graphql/generated';
-import { clientGraphqlErrorRecord, clientRouteErrorRecord, clientWebVitalRecord } from '../observability/clientMetrics';
 import type { ClientWebVitalName } from '../observability/clientMetrics';
+import { clientGraphqlErrorRecord, clientRouteErrorRecord, clientWebVitalRecord } from '../observability/clientMetrics';
 
 const MESSAGE_MAX = 200;
 const PATH_MAX = 256;

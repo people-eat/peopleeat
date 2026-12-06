@@ -13,7 +13,9 @@ import type { GqlCAdminPromoCodesPageQuery } from '../../graphql/generated';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
 import type { Locale } from '../../utils/locale';
+
 import { adminStubRouteBySlug, adminStubRouteDescription, adminStubRouteTitle } from './adminCatalog';
+import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListPageCount,
     adminListPageSize,
@@ -22,7 +24,6 @@ import {
     parseAdminListPage,
     parseAdminListPageSize,
 } from './adminListPaginationSearch';
-import type { AdminListPageSize } from './adminListPaginationSearch';
 import {
     adminListSortFromSortingState,
     adminListSortingState,
@@ -31,8 +32,8 @@ import {
     parseAdminListSortSearch,
 } from './adminListSortSearch';
 import { adminPromoCodesSectionTo } from './adminPromoCodes';
-import { ADMIN_PROMO_CODES_SORT_FIELDS } from './adminPromoCodesColumns';
 import type { AdminPromoCodesSortField } from './adminPromoCodesColumns';
+import { ADMIN_PROMO_CODES_SORT_FIELDS } from './adminPromoCodesColumns';
 import { AdminPromoCodesDataTable } from './AdminPromoCodesDataTable';
 
 const route = adminStubRouteBySlug('promo-codes');

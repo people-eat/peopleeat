@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { bookingEventCalendarIcsInput } from '../../shared/calendarEventContent';
 import { downloadCalendarEvent } from '../utils/downloadCalendarEvent';
 import type { Locale } from '../utils/locale';
+
 import { AddToCalendarLink } from './AddToCalendarLink';
 
 export function BookingEventCalendarLink({

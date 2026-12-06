@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { formatParticipants } from './formatParticipants';
 
 describe('formatParticipants', () => {

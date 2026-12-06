@@ -7,6 +7,7 @@ import { SessionStartupGatesLegalAcceptDocument, SessionStartupGatesLegalSignOut
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { redirectAfterSignOut } from '../utils/locale';
+
 import { AlertDialogAction, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from './base/alert-dialog';
 import { Button } from './base/button';
 

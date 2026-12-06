@@ -2,6 +2,7 @@ import { asc, eq, inArray } from 'drizzle-orm';
 
 import type { FileUploadMetadata } from '../db/fileUploadMetadata';
 import { fileUploadMetadataColumns } from '../db/fileUploadMetadata';
+import type { WhatsAppMessageReaction } from '../db/schema';
 import {
     fileUploads,
     users,
@@ -10,7 +11,6 @@ import {
     whatsAppMessageReactions,
     whatsAppMessages,
 } from '../db/schema';
-import type { WhatsAppMessageReaction } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import { whatsappPhoneNumberUserMatchValues } from '../domain/whatsapp';
 import type { GqlSHumanChatMessage, GqlSPublicUser } from '../graphql/generated';

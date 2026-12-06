@@ -1,6 +1,7 @@
 import { t } from '../../../i18n/t';
 import type { GqlCAdminAnalyticsPageQuery } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
+
 import { AdminAnalyticsFunnelBlock, sequentialDropOff } from './AdminAnalyticsFunnelBlock';
 import { adminTrafficSearchForAnalyticsTab } from './adminAnalyticsSearch';
 import type { AdminOverviewDateRange } from './adminOverviewRange';

@@ -1,6 +1,7 @@
 import type { BookingRequestSetting } from '../domain/bookingRequest';
 import { bookingRequestSettingParse } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import { featureToggleIsEnabled } from './featureToggleIsEnabled';
 
 /**

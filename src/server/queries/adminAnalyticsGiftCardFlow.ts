@@ -1,11 +1,12 @@
 import { t } from '../../i18n/t';
-import { giftCardFunnelArea, giftCardFunnelSteps } from '../../shared/giftCardFunnel';
 import type { GiftCardFunnelStep } from '../../shared/giftCardFunnel';
-import { DEFAULT_LOCALE } from '../../shared/locale';
+import { giftCardFunnelArea, giftCardFunnelSteps } from '../../shared/giftCardFunnel';
 import type { Locale } from '../../shared/locale';
+import { DEFAULT_LOCALE } from '../../shared/locale';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminAnalyticsSessionFunnelFlow, GqlSDateTimeRange, GqlSSession } from '../graphql/generated';
 import { userLocaleRequire } from '../utils/userLocaleRequire';
+
 import { adminAnalyticsSessionFunnelFlow } from './adminAnalyticsSessionFunnelFlow';
 
 function funnelLabels(locale: Locale): Record<GiftCardFunnelStep, string> {

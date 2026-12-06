@@ -3,13 +3,14 @@ import { useState } from 'react';
 import { useQuery } from 'urql';
 
 import { t } from '../../../i18n/t';
-import { WEB_PAGE_VISIT_ENTITY_SEARCH_MIN_QUERY } from '../../../shared/webPage';
 import type { WebPageKeyWithVisitEntity } from '../../../shared/webPage';
+import { WEB_PAGE_VISIT_ENTITY_SEARCH_MIN_QUERY } from '../../../shared/webPage';
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from '../../components/base/combobox';
 import { InputGroupAddon } from '../../components/base/input-group';
 import { AdminTrafficEntitySearchDocument } from '../../graphql/generated';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useLocale } from '../../hooks/useLocale';
+
 import { adminOverviewRangeToGraphQlVariables } from './adminOverviewRange';
 import { adminTrafficAddEntityLabel } from './adminTrafficLinks';
 import type { AdminTrafficResolved } from './adminTrafficSearch';

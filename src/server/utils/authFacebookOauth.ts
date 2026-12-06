@@ -1,9 +1,10 @@
 import { createHmac, randomBytes } from 'node:crypto';
 
-import { DEFAULT_LOCALE, isLocale } from '../../shared/locale';
 import type { Locale } from '../../shared/locale';
+import { DEFAULT_LOCALE, isLocale } from '../../shared/locale';
 import { textNormalizeTitledOrNull } from '../../shared/textNormalize';
 import type { EnvironmentVariables } from '../env/EnvironmentVariables';
+
 import { authOauthPictureUrlHttpsAllowed } from './authOauthProfilePictureImport';
 
 /** Pin Graph API / dialog version; bump deliberately when Meta requires it. */

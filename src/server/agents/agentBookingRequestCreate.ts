@@ -1,7 +1,9 @@
 import type { GenerateTextOnStepEndCallback } from 'ai';
 import { isStepCount, ToolLoopAgent } from 'ai';
+
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import { aiTelemetry } from '../observability/aiTelemetry';
+
 import { agentUserFacingWritingRules, currentDateForAgent, googleAgentProviderOptionsFor } from './agentScaffolding';
 
 interface AgentBookingRequestCreateOptions {

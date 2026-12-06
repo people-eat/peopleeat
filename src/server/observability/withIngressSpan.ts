@@ -1,8 +1,8 @@
-import { SpanStatusCode, trace } from '@opentelemetry/api';
 import type { Span } from '@opentelemetry/api';
+import { SpanStatusCode, trace } from '@opentelemetry/api';
 
-import { httpIngressRecord, httpIngressWindowRecord } from './redMetrics';
 import type { IngressProvider } from './redMetrics';
+import { httpIngressRecord, httpIngressWindowRecord } from './redMetrics';
 
 const tracer = trace.getTracer('peopleeat.ingress');
 

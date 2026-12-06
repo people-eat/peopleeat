@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { centsToEuros, eurosToCents } from './euroAmount';
 
 describe('centsToEuros', () => {

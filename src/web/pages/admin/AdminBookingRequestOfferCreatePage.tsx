@@ -20,6 +20,8 @@ import { AdminBookingRequestOfferCreateDocument } from '../../graphql/generated'
 import { useLocale } from '../../hooks/useLocale';
 import { DATE_FNS_LOCALE } from '../../utils/dateFnsLocale';
 import type { Locale } from '../../utils/locale';
+
+import type { AdminOfferAcceptTriad, AdminOfferPriceInputFormValues } from './adminBookingRequestOfferFeeForm';
 import {
     acceptTriadToBool,
     ADMIN_OFFER_ACCEPT_OPTIONS,
@@ -27,7 +29,6 @@ import {
     defaultAdminOfferFeePercentFormValues,
     parseAdminOfferPriceInputs,
 } from './adminBookingRequestOfferFeeForm';
-import type { AdminOfferAcceptTriad, AdminOfferPriceInputFormValues } from './adminBookingRequestOfferFeeForm';
 import { AdminBookingRequestOfferFeePreview } from './AdminBookingRequestOfferFeePreview';
 import { adminStubRouteBySlug, adminStubRouteTitle } from './adminCatalog';
 

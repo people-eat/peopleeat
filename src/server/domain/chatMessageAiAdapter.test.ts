@@ -18,9 +18,10 @@ import {
     CHAT_TOOL_ADMIN_TESTIMONIALS_FIND_MANY,
     CHAT_TOOL_ADMIN_USERS_FIND_MANY,
 } from '../db/chatPayloadTypes';
+
 import { expandAdminListToolParts } from './chatMessageAiAdapter';
-import { chatMessageBodyEmpty } from './chatMessageBody';
 import type { ChatMessagePart } from './chatMessageBody';
+import { chatMessageBodyEmpty } from './chatMessageBody';
 
 // Exercise presentation expansion through the public stream adapter path by
 // simulating the same JSON text an Output.object agent emits.

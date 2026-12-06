@@ -1,5 +1,6 @@
 import { tEmail } from '../../../i18n/tEmail';
 import type { Locale } from '../../../shared/locale';
+
 import { EmailSectionHeading } from './EmailSectionHeading';
 import { EmailText } from './EmailText';
 

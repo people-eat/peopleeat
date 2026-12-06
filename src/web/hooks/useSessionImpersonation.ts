@@ -4,6 +4,7 @@ import { useMutation, useQuery } from 'urql';
 import { SessionImpersonationEndDocument, SessionStartupGatesDocument } from '../graphql/generated';
 import { localePath } from '../utils/locale';
 import { sessionSwitchUrl } from '../utils/sessionSwitchUrl';
+
 import { useLocale } from './useLocale';
 
 /**

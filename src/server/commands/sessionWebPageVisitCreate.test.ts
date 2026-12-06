@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { idCreate } from '../../shared/idCreate';
 import { blogPosts, cities, cooks, occasions, sessionEvents, sessions } from '../db/schema';
 import { commandSetup, partnerVenueInsert, testDb } from '../test/commandTestUtils';
+
 import { sessionWebPageVisitCreate } from './sessionWebPageVisitCreate';
 
 describe('sessionWebPageVisitCreate', () => {

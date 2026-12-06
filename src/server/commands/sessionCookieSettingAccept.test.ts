@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { cookieSettings } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { sessionCookieSettingAcceptAll } from './sessionCookieSettingAcceptAll';
 import { sessionCookieSettingAcceptMandatory } from './sessionCookieSettingAcceptMandatory';
 

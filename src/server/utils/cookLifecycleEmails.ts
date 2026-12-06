@@ -8,6 +8,7 @@ import {
     adminCookApprovalUpdateForCookEmailSubject,
 } from '../email/templates/AdminCookApprovalUpdateForCookEmail';
 import { environmentVariables } from '../env/environmentVariablesCreate';
+
 import { emailAddressPresent } from './emailAddressPresent';
 
 async function sendSafely(serverRuntime: ServerRuntime, label: string, entityId: string, send: () => Promise<unknown>): Promise<void> {

@@ -2,12 +2,14 @@ import { Link } from '@tanstack/react-router';
 import { format, parseISO } from 'date-fns';
 import { de as deLocale, enUS } from 'date-fns/locale';
 import { HeadsetIcon } from 'lucide-react';
+
 import { formatInboxListTimestamp } from '../chat/formatInboxListTimestamp';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { useTimeZone } from '../hooks/useTimeZone';
 import { adminOverviewLinkCardClassName } from '../pages/admin/adminOverviewLinkCard';
 import { cn } from '../utils/cn';
+
 import { Avatar, AvatarFallback, AvatarImage } from './base/avatar';
 import { NotificationBadge } from './base/notification-badge';
 import { StatusBadge } from './base/status-badge';

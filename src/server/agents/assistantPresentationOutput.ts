@@ -1,4 +1,5 @@
 import { z } from 'zod';
+
 import type { ChatAssistantBodyBlock, ChatAssistantBodyPayload } from '../db/chatPayloadTypes';
 
 // Structured presentation schema for agents that do **not** also call tools.

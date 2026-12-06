@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { cardCanvasDecorator } from '../../../.storybook/decorators';
 import { useLocale } from '../hooks/useLocale';
 import { fixtureAdminPartyCook, fixtureAdminPartyCustomer } from '../storybook/fixtures/booking';
+
 import { AdminOfferPartyCards } from './AdminOfferPartyCards';
 
 const meta = {

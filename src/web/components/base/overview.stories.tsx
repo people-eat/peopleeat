@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BellIcon, HeartIcon, MailIcon, SettingsIcon } from 'lucide-react';
+
 import { useT } from '../../hooks/useT';
 import { fixtureAvatarCook, fixtureCook, fixtureCustomer } from '../../storybook/fixtures/people';
 import { GallerySection, WarmPage } from '../../storybook/gallery';
+
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from './avatar';
 import { Button } from './button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './card';

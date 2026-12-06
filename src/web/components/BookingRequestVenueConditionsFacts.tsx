@@ -5,6 +5,7 @@ import {
     bookingRequestKitchenDetailsSpaceLabel,
 } from '../../shared';
 import type { Locale } from '../utils/locale';
+
 import { AppImage } from './AppImage';
 
 export type BookingRequestVenueKitchenDetailsFact = {

@@ -17,6 +17,7 @@ import {
     userSupportRequestCreateForCustomerEmailSubject,
 } from '../email/templates/UserSupportRequestCreateForCustomerEmail';
 import { environmentVariables } from '../env/environmentVariablesCreate';
+
 import { emailAddressPresent } from './emailAddressPresent';
 
 async function sendSafely(serverRuntime: ServerRuntime, label: string, entityId: string, send: () => Promise<unknown>): Promise<void> {

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import type { GqlCChatMessageBookingRequestOfferEventType } from '../../graphql/generated';
 import { chatOfferEventFixture } from '../../storybook/fixtures/chat';
+
 import { ChatMessageBookingRequestOfferEventView } from './ChatMessageBookingRequestOfferEvent';
 
 const milestoneTypes: GqlCChatMessageBookingRequestOfferEventType[] = [

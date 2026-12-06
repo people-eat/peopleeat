@@ -14,6 +14,7 @@ import type {
 } from '../../graphql/generated';
 import { AdminMapCoverageDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
+
 import type { AdminMapCoverageCook } from './AdminMapCanvas';
 import type { AdminMapFocus } from './adminMapSearch';
 

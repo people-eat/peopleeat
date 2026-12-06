@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+
 import { DatePicker } from './date-picker';
 
 const PLACEHOLDER = 'Pick a date';

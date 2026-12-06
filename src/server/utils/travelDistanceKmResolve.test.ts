@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import type { Places } from '../places/Places';
+
 import { travelDistanceKmResolve } from './travelDistanceKmResolve';
 
 const berlin = { latitude: 52.52, longitude: 13.405 };

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { fixtureCook, fixtureCookAlt } from '../storybook/fixtures/people';
+
 import { CookProfileTags } from './CookProfileTags';
 
 const meta = {

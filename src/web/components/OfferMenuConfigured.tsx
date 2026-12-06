@@ -1,5 +1,6 @@
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
+
 import { CustomerMealCard } from './CustomerMealCard';
 import { ExpandableText } from './ExpandableText';
 

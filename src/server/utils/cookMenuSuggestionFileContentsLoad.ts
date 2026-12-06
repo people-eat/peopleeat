@@ -4,6 +4,7 @@ import { COOK_MENU_SUGGESTION_FILE_MAX } from '../../shared/cookMenuSuggestion';
 import { fileUploadImageMediaTypeAllowed } from '../../shared/fileUploadMediaTypes';
 import { fileUploads } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
+
 import { docxTextExtract } from './docxTextExtract';
 
 const PDF_MEDIA_TYPE = 'application/pdf';

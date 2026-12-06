@@ -5,6 +5,7 @@ import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSSession } from '../graphql/generated';
 import { authTotpPendingExpiresAt } from '../utils/authTotpUtils';
 import { sessionEventCreate } from '../utils/sessionEventCreate';
+
 import { sessionUserBind } from './sessionUserBind';
 
 /**

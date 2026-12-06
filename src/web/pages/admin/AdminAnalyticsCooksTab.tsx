@@ -2,8 +2,9 @@ import { t } from '../../../i18n/t';
 import type { GqlCAdminAnalyticsPageQuery } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
-import { AdminAnalyticsFunnelBlock, dropOffPercent, sequentialDropOff } from './AdminAnalyticsFunnelBlock';
+
 import type { AdminAnalyticsFunnelStep } from './AdminAnalyticsFunnelBlock';
+import { AdminAnalyticsFunnelBlock, dropOffPercent, sequentialDropOff } from './AdminAnalyticsFunnelBlock';
 import { adminTrafficSearchForAnalyticsTab } from './adminAnalyticsSearch';
 import { AdminOverviewBarChart } from './AdminOverviewBarChart';
 import type { AdminOverviewDateRange } from './adminOverviewRange';

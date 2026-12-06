@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MailIcon, SearchIcon } from 'lucide-react';
+
 import { Input } from './input';
 
 const meta = {

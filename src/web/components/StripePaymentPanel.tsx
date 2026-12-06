@@ -8,6 +8,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { t } from '../../i18n/t';
 import type { Locale } from '../../shared';
 import type { GqlCInvoiceAddressInput } from '../graphql/generated';
+
 import { Input } from './base/input';
 
 type StripePaymentPanelKind = 'SETUP_INTENT' | 'PAYMENT_INTENT';

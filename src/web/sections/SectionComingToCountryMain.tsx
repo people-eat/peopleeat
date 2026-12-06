@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router';
 
 import { cityCountryCodeLabel } from '../../shared/cityCountryCode';
-import { expansionMarketInCountryPhrase } from '../../shared/expansionMarkets';
 import type { ExpansionMarket } from '../../shared/expansionMarkets';
+import { expansionMarketInCountryPhrase } from '../../shared/expansionMarkets';
 import { Button } from '../components/base/button';
 import { Card, CardDescription, CardHeader, CardTitle } from '../components/base/card';
 import { ExpansionMarketFlag } from '../components/ExpansionMarketFlag';

@@ -2,9 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
 import { perspectivesCanvasDecorator, STORYBOOK_TIME_ZONE } from '../../../.storybook/decorators';
-import { BookingRequestOfferCallBookingCard } from '../components/BookingRequestOfferCallBookingCard';
 import type { BookingRequestOfferCallBookingCardRole } from '../components/BookingRequestOfferCallBookingCard';
+import { BookingRequestOfferCallBookingCard } from '../components/BookingRequestOfferCallBookingCard';
 import { useLocale } from '../hooks/useLocale';
+
 import { callBookingsByStatus } from './fixtures/calls';
 import { fixtureCook, fixtureCustomer } from './fixtures/people';
 import { RoleColumn } from './gallery';

@@ -3,6 +3,7 @@ import { ExternalLinkIcon } from 'lucide-react';
 
 import { t } from '../../i18n/t';
 import type { Locale } from '../utils/locale';
+
 import { Avatar, AvatarFallback, AvatarImage } from './base/avatar';
 import { Badge } from './base/badge';
 import { Button } from './base/button';

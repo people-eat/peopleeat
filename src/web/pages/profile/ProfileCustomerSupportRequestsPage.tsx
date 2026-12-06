@@ -8,6 +8,7 @@ import type { GqlCProfileCustomerSupportRequestsPageQuery } from '../../graphql/
 import { ProfileCustomerSupportRequestsPageUpdatesDocument } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
+
 import { customerNavRouteBySlug } from './customerCatalog';
 
 const route = customerNavRouteBySlug('support-requests');

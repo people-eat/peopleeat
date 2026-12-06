@@ -1,5 +1,5 @@
-import { startRegistration } from '@simplewebauthn/browser';
 import type { PublicKeyCredentialCreationOptionsJSON } from '@simplewebauthn/browser';
+import { startRegistration } from '@simplewebauthn/browser';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -11,8 +11,8 @@ import { AuthIdentityGateLogOnFooter } from '../components/auth/AuthIdentityGate
 import { Button } from '../components/base/button';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
-import { AuthPasskeyRegisterOptionsDocument, AuthPasskeyRegisterVerifyDocument } from '../graphql/generated';
 import type { GqlCAuthSessionFieldsFragment, GqlCLogOnPageQuery } from '../graphql/generated';
+import { AuthPasskeyRegisterOptionsDocument, AuthPasskeyRegisterVerifyDocument } from '../graphql/generated';
 import { useT } from '../hooks/useT';
 import { returnToSafe } from '../utils/returnTo';
 

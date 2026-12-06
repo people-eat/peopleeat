@@ -1,7 +1,8 @@
 import { t } from '../../i18n/t';
 import type { Locale } from '../utils/locale';
-import { assistantEmptySuggestions } from './assistantSidebarCopy';
+
 import type { AssistantSidebarSurface } from './assistantSidebarCopy';
+import { assistantEmptySuggestions } from './assistantSidebarCopy';
 
 /**
  * Empty-state suggestion chips: page-aware chip first (when matched), then the

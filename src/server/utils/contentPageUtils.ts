@@ -1,6 +1,6 @@
 import { pathNameSlugify } from '../../shared/contentSection';
-import { occasionFormatsSectionSchema } from '../../shared/occasionFormatsSection';
 import type { OccasionFormatsSection } from '../../shared/occasionFormatsSection';
+import { occasionFormatsSectionSchema } from '../../shared/occasionFormatsSection';
 import type { GqlSContentSectionInput, GqlSOccasionFormatsSectionInput } from '../graphql/generated';
 import { contentSectionsFromInput } from '../mappers/toGqlContentSection';
 

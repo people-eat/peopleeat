@@ -1,4 +1,5 @@
 import { de as deLocale, enUS as enLocale, fr as frLocale, it as itLocale, nl as nlLocale, ru as ruLocale } from 'date-fns/locale';
+
 import type { CatalogLocale } from './locale';
 
 // Maps our two-letter site locale onto the matching `date-fns` locale object

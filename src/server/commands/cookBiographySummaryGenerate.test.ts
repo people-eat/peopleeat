@@ -1,11 +1,12 @@
-import { generateText } from 'ai';
 import type * as AiModule from 'ai';
+import { generateText } from 'ai';
 import { and, eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
 import { aiGenerations, cooks, meals } from '../db/schema';
 import { commandSetup, findLogsForSession, testDb } from '../test/commandTestUtils';
+
 import { cookBiographySummaryGenerate } from './cookBiographySummaryGenerate';
 
 vi.mock('ai', async (importOriginal) => {

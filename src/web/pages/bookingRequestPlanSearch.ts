@@ -1,11 +1,13 @@
 import { t } from '../../i18n/t';
-import { bookingRequestPriceClassTypes, defaultBookingRequestDateTime } from '../../shared/bookingRequestFormDefaults';
 import type { BookingRequestFormPriceClassType } from '../../shared/bookingRequestFormDefaults';
+import { bookingRequestPriceClassTypes, defaultBookingRequestDateTime } from '../../shared/bookingRequestFormDefaults';
 import { bookingRequestParticipantsFromCounts } from '../../shared/bookingRequestParticipants';
 import type { BookingRequestSettingChoice } from '../../shared/bookingRequestSetting';
 import { bookingRequestSettingChoiceParse, bookingRequestSettingFromChoice } from '../../shared/bookingRequestSetting';
 import type { Locale } from '../../shared/locale';
 import type { GqlCUserBookingRequestCreate, GqlCUserBookingRequestExactEventAddressInput } from '../graphql/generated';
+
+import type { BookingRequestFormDateTimeBounds, BookingRequestFormSearch } from './bookingRequestFormSearch';
 import {
     bookingRequestFormClampDateTime,
     bookingRequestFormDateTimeBoundsFromSearch,
@@ -13,7 +15,6 @@ import {
     bookingRequestFormHourOptions,
     bookingRequestFormMinuteOptions,
 } from './bookingRequestFormSearch';
-import type { BookingRequestFormDateTimeBounds, BookingRequestFormSearch } from './bookingRequestFormSearch';
 
 export type BookingRequestPlanStep = 'details' | 'contact';
 

@@ -12,6 +12,7 @@ import { useLocale } from '../hooks/useLocale';
 import { cn } from '../utils/cn';
 import { IMAGE_COMPRESS_PRESETS, IMAGE_CROP_ACCEPT, imageCompress } from '../utils/imageCropCompress';
 import type { Locale } from '../utils/locale';
+
 import { Avatar, AvatarFallback, AvatarImage } from './base/avatar';
 import { Button } from './base/button';
 import { Spinner } from './base/spinner';

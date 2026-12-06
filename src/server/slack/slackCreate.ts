@@ -1,9 +1,10 @@
 import { WebClient } from '@slack/web-api';
 
 import type { Logger } from '../utils/loggerCreate';
+
 import type { Slack, SlackChannels, SlackPostMessageArgs } from './Slack';
-import { slackChannelsCreate } from './slackChannels';
 import type { SlackChannelsCreateOptions } from './slackChannels';
+import { slackChannelsCreate } from './slackChannels';
 
 export type SlackCreateOptions = {
     transport: 'slack' | 'console';

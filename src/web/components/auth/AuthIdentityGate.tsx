@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { createRequest, useClient, useMutation } from 'urql';
 import { pipe, subscribe } from 'wonka';
 
 import { t as translate } from '../../../i18n/t';
+import type { GqlCAuthSessionFieldsFragment } from '../../graphql/generated';
 import {
     AuthEmailOtpDeleteDocument,
     AuthOauthTicketDeleteDocument,
@@ -12,7 +13,6 @@ import {
     AuthSessionUpdatesDocument,
     AuthUserCreateDocument,
 } from '../../graphql/generated';
-import type { GqlCAuthSessionFieldsFragment } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useT } from '../../hooks/useT';
 import { fallbackTimeZone } from '../../hooks/useTimeZone';
@@ -30,11 +30,12 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '../base/avatar';
 import { Button } from '../base/button';
 import { LegalAcceptancePanel } from '../LegalAcceptancePanel';
+
 import { AuthEmailOtpFlow } from './AuthEmailOtpFlow';
 import { AuthTotpChallenge } from './AuthTotpChallenge';
 import { sessionAuthPhase } from './sessionAuthPhase';
-import { UserProfileForm } from './UserProfileForm';
 import type { UserProfileFormValues } from './UserProfileForm';
+import { UserProfileForm } from './UserProfileForm';
 
 export type AuthSession = GqlCAuthSessionFieldsFragment;
 

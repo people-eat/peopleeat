@@ -5,6 +5,7 @@ import { bookingRequestOfferStatusHue, bookingRequestOfferStatusLabel } from '..
 import type { BookingRequestStatus } from '../../shared/bookingRequestStatus';
 import { bookingRequestStatusHue, bookingRequestStatusLabel } from '../../shared/bookingRequestStatus';
 import { useLocale } from '../hooks/useLocale';
+
 import { BookingStatusPill } from './BookingStatusPill';
 
 const requestStatuses: BookingRequestStatus[] = [

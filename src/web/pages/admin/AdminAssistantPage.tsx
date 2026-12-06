@@ -1,6 +1,7 @@
 import { t } from '../../../i18n/t';
 import { AssistantChatWorkspace } from '../../components/AssistantChatWorkspace';
 import type { Locale } from '../../utils/locale';
+
 import { useAdminNavSidebar } from './AdminLayout';
 
 export function adminAssistantPageTitle(locale: Locale): string {

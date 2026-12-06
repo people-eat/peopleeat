@@ -5,8 +5,8 @@ import { supportMessageAttachmentsByMessageIdLoad } from '../db/supportMessageAt
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSHumanChatMessage, GqlSPublicUser } from '../graphql/generated';
 import { toGqlPublicUser } from '../mappers/toGqlPublicUser';
-import { toGqlSupportRequestMessages } from '../mappers/toGqlSupportRequestMessages';
 import type { SupportChatViewerRole } from '../mappers/toGqlSupportRequestMessages';
+import { toGqlSupportRequestMessages } from '../mappers/toGqlSupportRequestMessages';
 
 export async function supportRequestMessagesFindMany(
     input: {

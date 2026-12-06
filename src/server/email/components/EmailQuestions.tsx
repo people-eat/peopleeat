@@ -3,6 +3,7 @@ import { Heading, Link, Text } from 'react-email';
 import { tEmail } from '../../../i18n/tEmail';
 import type { Locale } from '../../../shared/locale';
 import { SITE_CONTACT_EMAIL } from '../../../shared/siteBranding';
+
 import { emailStyles } from './emailStyles';
 
 export function EmailQuestions({ locale }: { locale: Locale }) {

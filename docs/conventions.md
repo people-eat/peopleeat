@@ -862,22 +862,29 @@ bulk paths use `typescript-eslint`’s `disableTypeChecked` so ESLint does not l
 ## Import Ordering
 
 Import order is enforced by ESLint (`import/order` + `sort-imports` in `eslint.config.js`) and autofixed by `npm run lint` / editor
-`source.fixAll.eslint` on save. Do not hand-sort imports — let the fixer own it.
+`source.fixAll.eslint` on save. Do not hand-sort imports — let the fixer own it. Editor Organize Imports (Shift+Option+O / Shift+Alt+O) is
+configured in `.vscode/settings.json` to match this order; it is not a second style.
 
 Rules:
 
-1. Groups, in order: builtin → external → internal → parent → sibling → index
+1. Groups, in order: builtin → external → internal → parent → sibling → index, with exactly one blank line between groups and none inside a
+   group
 2. Alphabetize by module path within each group (case-insensitive)
 3. Named members inside `{ … }` are alphabetized (`sort-imports`)
 4. `import type` stays with its module path (not a separate trailing type-only group) — matches
    `import/consistent-type-specifier-style: prefer-top-level` from the TanStack config
+5. For the same module path, `import type` comes before the value import (`alphabetize.orderImportKind: asc`) — the same order TypeScript
+   Organize Imports uses
 
 ```ts
 import { readFile } from 'node:fs/promises';
-import { eq } from 'drizzle-orm';
+
 import { ToolLoopAgent } from 'ai';
+import { eq } from 'drizzle-orm';
+
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import { userAssistantChatFindOne } from '../queries/userAssistantChatFindOne';
+
 import { toolProjectsList } from './toolProjectsList';
 ```
 

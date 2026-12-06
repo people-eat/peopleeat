@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import { Fragment, useState } from 'react';
 
-import { containsPhoneNumber } from '../../shared';
 import type { BookingWhenPeer } from '../../shared';
+import { containsPhoneNumber } from '../../shared';
 import { groupMessagesByDate, peerUserMessageStreak } from '../chat/chatTranscript';
 import { useComposerFileAttachments } from '../chat/useComposerFileAttachments';
 import type { GqlCHumanChatMessageFieldsFragment } from '../graphql/generated';
@@ -10,6 +10,7 @@ import { useFeatureToggleActive } from '../hooks/useFeatureToggleActive';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
+
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from './base/avatar';
 import { ChatTranscriptShell } from './base/chat-transcript-shell';
 import { MessageScrollerItem } from './base/message-scroller';

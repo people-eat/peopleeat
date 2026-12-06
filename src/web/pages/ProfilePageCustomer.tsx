@@ -10,6 +10,7 @@ import { CustomerBookingRequestCard } from '../components/CustomerBookingRequest
 import type { GqlCProfilePageUserFragment } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
 import { useTimeZone } from '../hooks/useTimeZone';
+
 import type { CustomerOverviewAttentionItem, CustomerOverviewGettingStartedStep } from './profilePageCustomerOverview';
 import { profilePageCustomerOverview } from './profilePageCustomerOverview';
 

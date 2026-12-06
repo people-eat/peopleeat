@@ -1,5 +1,5 @@
-import { calendarEventIcs } from '../../shared/calendarEventIcs';
 import type { CalendarEventIcsInput } from '../../shared/calendarEventIcs';
+import { calendarEventIcs } from '../../shared/calendarEventIcs';
 
 export type DownloadCalendarEventInput = CalendarEventIcsInput & {
     /** Filename for the downloaded `.ics`. Defaults to `peopleeat-event.ics`. */

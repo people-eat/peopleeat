@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { cookieSettings } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { sessionCookieSettingFindOne } from './sessionCookieSettingFindOne';
 
 describe('sessionCookieSettingFindOne', () => {

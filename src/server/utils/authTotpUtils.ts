@@ -5,6 +5,7 @@ import * as OTPAuth from 'otpauth';
 import { SITE_NAME } from '../../shared/siteBranding';
 import type { AuthTotpRecoveryCode } from '../db/schema';
 import { environmentVariables } from '../env/environmentVariablesCreate';
+
 import { authOtpCodeHash, authOtpCodeMatches, authOtpPepperRequire } from './authOtpUtils';
 
 const AES_ALGORITHM = 'aes-256-gcm';

@@ -8,6 +8,7 @@ import type {
     GqlSSession,
 } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
+
 import { bookingRequestOfferCallRecordingSummaryGenerate } from './bookingRequestOfferCallRecordingSummaryGenerate';
 
 export async function adminBookingRequestOfferCallRecordingSummaryGenerate(

@@ -4,6 +4,7 @@ import { fn } from 'storybook/test';
 import { chatViewportDecorator } from '../../../.storybook/decorators';
 import { humanChatMessageUserFragment } from '../storybook/fixtures/chat';
 import { fixtureAvatarCustomer, fixtureCustomer } from '../storybook/fixtures/people';
+
 import { WhatsAppConversationChat } from './WhatsAppConversationChat';
 
 const fixtureWhatsAppTranscript = [

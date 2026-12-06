@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+
 import { environmentVariables } from '../server/env/environmentVariablesCreate';
 import { robotsTxtBuild } from '../web/seo/robotsTxtBuild';
 import { searchIndexingResponseHeaders } from '../web/seo/searchIndexingHeaders';

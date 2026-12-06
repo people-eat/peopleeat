@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { adminNavPages } from '../pages/admin/adminNavPages';
+
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from './base/command';
 
 export function AdminPagesCommandDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {

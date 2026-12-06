@@ -1,4 +1,5 @@
 import type { CookStripeStatus } from '../../shared/cookStripe';
+
 import type { UserStatus } from './user';
 
 export type { CookStripeStatus } from '../../shared/cookStripe';

@@ -1,5 +1,6 @@
 import { i18nAudienceNamespace } from '../i18n/audienceNamespace';
 import { t } from '../i18n/t';
+
 import type { BookingLifecycleHue } from './bookingLifecycleHue';
 import type { Locale } from './locale';
 

@@ -29,6 +29,7 @@ import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
 import type { Locale } from '../../utils/locale';
 import { DEFAULT_LOCALE } from '../../utils/locale';
 import { publicChefUrl } from '../../utils/webShare';
+
 import { cookNavRouteBySlug } from './cookCatalog';
 
 const route = cookNavRouteBySlug('chef-profile');

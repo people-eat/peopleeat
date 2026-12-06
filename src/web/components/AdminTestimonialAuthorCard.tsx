@@ -4,6 +4,7 @@ import { ExternalLinkIcon } from 'lucide-react';
 import { t } from '../../i18n/t';
 import { userDisplayName } from '../../shared';
 import { useLocale } from '../hooks/useLocale';
+
 import { AdminTestimonialOfferLink } from './AdminTestimonialOfferLink';
 import { Avatar, AvatarFallback, AvatarImage } from './base/avatar';
 import { Badge } from './base/badge';

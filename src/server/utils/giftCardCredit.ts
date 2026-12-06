@@ -1,7 +1,7 @@
 import { eq, sql } from 'drizzle-orm';
 
-import { giftCards } from '../db/schema';
 import type { GiftCard } from '../db/schema';
+import { giftCards } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 
 /** Restores `amountCents` to a gift card’s remaining balance, never above `originalBalanceCents`. */

@@ -1,6 +1,6 @@
 import { t } from '../../i18n/t';
-import { formatBookingCallWhen, formatDate, formatTime } from '../../shared';
 import type { BookingWhenPeer } from '../../shared';
+import { formatBookingCallWhen, formatDate, formatTime } from '../../shared';
 import { callCalendarEventIcsInput } from '../../shared/calendarEventContent';
 import type {
     CookCallSlotBookingActor,
@@ -11,6 +11,7 @@ import { cookCallSlotBookingStatusLabel, cookCallSlotBookingStatusTone } from '.
 import { cn } from '../utils/cn';
 import { downloadCalendarEvent } from '../utils/downloadCalendarEvent';
 import type { Locale } from '../utils/locale';
+
 import { AddToCalendarLink } from './AddToCalendarLink';
 import { Button } from './base/button';
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from './base/card';

@@ -1,6 +1,7 @@
 import { webPageUrlGet } from '../seo/webPageUrlGet';
-import { DEFAULT_LOCALE } from './locale';
+
 import type { Locale } from './locale';
+import { DEFAULT_LOCALE } from './locale';
 
 export function publicChefUrl(pathName: string, locale: Locale): string {
     const origin = webPageUrlGet();

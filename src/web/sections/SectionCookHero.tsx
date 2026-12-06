@@ -10,6 +10,7 @@ import { useLocale } from '../hooks/useLocale';
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
 import type { Locale } from '../utils/locale';
+
 import { chefTestimonialsSectionId } from './SectionCookTestimonials';
 
 type SectionCookHeroRating = {

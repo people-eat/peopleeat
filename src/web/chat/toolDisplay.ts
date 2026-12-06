@@ -5,6 +5,7 @@
 // derived from the tool name.
 
 import type { ParseKeys } from 'i18next';
+import type { LucideIcon } from 'lucide-react';
 import {
     BookOpenIcon,
     ClipboardListIcon,
@@ -17,7 +18,6 @@ import {
     StarIcon,
     UsersIcon,
 } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
 
 import { t } from '../../i18n/t';
 import type { Locale } from '../utils/locale';

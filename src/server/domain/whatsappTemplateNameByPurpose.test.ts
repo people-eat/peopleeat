@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { CatalogLocale } from '../../shared/locale';
+
 import { WHATSAPP_BOOKING_REQUEST_REACTION_LABELS, whatsappTemplateNameByPurpose } from './whatsapp';
 import {
     whatsappTemplateDefinitionFind,

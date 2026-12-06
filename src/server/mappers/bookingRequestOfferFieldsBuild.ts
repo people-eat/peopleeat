@@ -17,6 +17,7 @@ import {
     bookingRequestOfferCanCompletePreparations,
     bookingRequestOfferCanRequestParticipantAmendment,
 } from '../utils/bookingRequestOfferParticipantAmendmentGates';
+
 import { toGqlBookingRequestOfferConfiguredMenu } from './toGqlBookingRequestOfferConfiguredMenu';
 import { toGqlBookingRequestOfferParticipantAmendment } from './toGqlBookingRequestOfferParticipantAmendment';
 import { toGqlCookCallSlotBooking } from './toGqlCookCallSlotBooking';

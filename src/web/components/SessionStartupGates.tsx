@@ -7,6 +7,7 @@ import { SessionStartupGatesDocument } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
 import { TimeZoneProvider } from '../hooks/useTimeZone';
 import { ClientObservabilityBootstrap } from '../observability/ClientObservabilityBootstrap';
+
 import { AnalyticsClarity } from './AnalyticsClarity';
 import { AnalyticsGoogle } from './AnalyticsGoogle';
 import { CookieBanner } from './CookieBanner';

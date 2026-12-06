@@ -2,6 +2,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 import { cn } from '../utils/cn';
+
 import { Button } from './base/button';
 
 export type BookingRequestFormCompletedStep = {

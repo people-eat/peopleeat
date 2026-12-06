@@ -2,8 +2,8 @@ import { and, eq } from 'drizzle-orm';
 
 import { idCreate } from '../../shared/idCreate';
 import { textNormalizeProse, textNormalizeTitled } from '../../shared/textNormalize';
-import { giftCards, sessions, users } from '../db/schema';
 import type { GiftCardCreate } from '../db/schema';
+import { giftCards, sessions, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import { environmentVariables } from '../env/environmentVariablesCreate';
 import type {

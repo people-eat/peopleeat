@@ -16,6 +16,7 @@ import type { GqlCAdminAssistantChatPageQuery } from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import type { Locale } from '../../utils/locale';
+
 import { adminAssistantChatTitle, adminChatSurfaceLabel } from './adminAssistantChats';
 
 export function adminAssistantChatPageTitle(locale: Locale): string {

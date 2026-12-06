@@ -2,6 +2,7 @@ import { tEmail } from '../../../i18n/tEmail';
 import { formatBookingEventDate } from '../../../shared/formatBookingWhen';
 import type { Locale } from '../../../shared/locale';
 import { timeZoneFromCountry } from '../../../shared/timeZone';
+
 import { EmailSectionHeading } from './EmailSectionHeading';
 import { EmailText } from './EmailText';
 

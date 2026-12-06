@@ -4,8 +4,9 @@ import type {
     GqlSCookMenu,
     GqlSCookOfferAddon,
 } from '../graphql/generated';
-import { bookingRequestOfferFieldsBuild } from './bookingRequestOfferFieldsBuild';
+
 import type { BookingRequestOfferFieldsInput } from './bookingRequestOfferFieldsBuild';
+import { bookingRequestOfferFieldsBuild } from './bookingRequestOfferFieldsBuild';
 
 export type ToGqlCookBookingRequestOfferInput = BookingRequestOfferFieldsInput & {
     suggestedMenus?: GqlSCookMenu[];

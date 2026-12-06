@@ -2,8 +2,8 @@
 // before `tsyringe` loads. Keep this import first; `reflectMetadataForTsyringe`
 // in `vite.config.ts` also injects the polyfill into the Nitro SSR chunk.
 import 'reflect-metadata';
-import { verifyAuthenticationResponse } from '@simplewebauthn/server';
 import type { AuthenticationResponseJSON } from '@simplewebauthn/server';
+import { verifyAuthenticationResponse } from '@simplewebauthn/server';
 import { and, eq, gt } from 'drizzle-orm';
 
 import { authPasskeys, authWebAuthnChallenges, users } from '../db/schema';
@@ -11,6 +11,7 @@ import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSMutationAuthPasskeyAuthenticateVerifyArgs, GqlSMutationResult, GqlSSession } from '../graphql/generated';
 import { sessionEventCreate } from '../utils/sessionEventCreate';
 import { webAuthnOrigin, webAuthnRpId } from '../utils/webAuthnUtils';
+
 import { sessionPrimaryAuthComplete } from './sessionPrimaryAuthComplete';
 
 export async function authPasskeyAuthenticateVerify(

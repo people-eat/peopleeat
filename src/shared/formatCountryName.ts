@@ -1,5 +1,5 @@
-import { languageTagFromLocale } from './locale';
 import type { Locale } from './locale';
+import { languageTagFromLocale } from './locale';
 
 /**
  * Resolves a Places `country` value (usually ISO 3166-1 alpha-2) to a localized

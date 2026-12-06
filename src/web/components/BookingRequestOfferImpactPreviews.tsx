@@ -2,6 +2,7 @@ import { t } from '../../i18n/t';
 import { formatCurrency } from '../../shared';
 import type { GqlCUserBookingRequestOfferPriceImpact, GqlCUserBookingRequestOfferTravelImpact } from '../graphql/generated';
 import type { Locale } from '../utils/locale';
+
 import { StatusAlert } from './base/status-alert';
 
 function signedKmLabel(deltaKm: number, locale: Locale): string {

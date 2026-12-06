@@ -1,5 +1,6 @@
-import { CATALOG_LOCALES, DEFAULT_LOCALE } from '../utils/locale';
 import type { Locale } from '../utils/locale';
+import { CATALOG_LOCALES, DEFAULT_LOCALE } from '../utils/locale';
+
 import { searchNoindexGet } from './searchNoindexGet';
 import { DEFAULT_SHARE_IMAGE, DEFAULT_SHARE_IMAGE_DIMENSIONS, OG_LOCALE, SITE_NAME } from './seoConstants';
 

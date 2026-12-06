@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { idCreate } from '../../shared/idCreate';
 import { chats } from '../db/schema';
 import { commandSetup, findLogsForSession, testDb, userMutationParent } from '../test/commandTestUtils';
+
 import { chatDelete } from './chatDelete';
 
 describe('chatDelete', () => {

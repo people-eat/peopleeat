@@ -4,6 +4,7 @@ import type { ChefSignUpFunnelInteraction } from '../../shared/chefSignUpFunnel'
 import type { CookBookingRequestOfferFunnelInteraction } from '../../shared/cookBookingRequestOfferFunnel';
 import type { GiftCardFunnelInteraction } from '../../shared/giftCardFunnel';
 import type { WebPageKey } from '../../shared/webPage';
+
 import type { AuthOauthProvider, AuthOauthSignInFailReason } from './authOauth';
 
 export type SessionEventWebPageVisitedPayload = {

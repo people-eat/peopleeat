@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { outboundEmails } from '../db/schema';
 import type { OutboundEmailCreate } from '../db/schema';
+import { outboundEmails } from '../db/schema';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { adminOutboundEmailCounts } from './adminOutboundEmailCounts';
 
 const ALL_PURPOSES = ['AUTH_EMAIL_OTP', 'GIFT_CARD_PURCHASED', 'EMAIL_ADDRESS_UPDATE_CONFIRM'] as const;

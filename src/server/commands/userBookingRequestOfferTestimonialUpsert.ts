@@ -3,8 +3,8 @@ import { and, eq } from 'drizzle-orm';
 import { idCreate } from '../../shared/idCreate';
 import { testimonialRatingAssertRequired } from '../../shared/testimonialRating';
 import { textNormalizeProseTitled } from '../../shared/textNormalize';
-import { bookingRequestOffers, bookingRequests, customerTestimonials, users } from '../db/schema';
 import type { CustomerTestimonialCreate } from '../db/schema';
+import { bookingRequestOffers, bookingRequests, customerTestimonials, users } from '../db/schema';
 import { bookingRequestOfferStatusDerive } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type {

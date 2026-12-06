@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { cooks } from '../db/schema';
 import { toGqlUser } from '../mappers/toGqlUser';
 import { commandSetup, testDb } from '../test/commandTestUtils';
+
 import { userCookFindOne } from './userCookFindOne';
 
 describe('userCookFindOne', () => {

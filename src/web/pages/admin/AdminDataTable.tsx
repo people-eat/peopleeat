@@ -1,6 +1,6 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { useTable } from '@tanstack/react-table';
 import type { OnChangeFn, RowData, SortingState } from '@tanstack/react-table';
+import { useTable } from '@tanstack/react-table';
 import { ChevronRightIcon } from 'lucide-react';
 import type { MouseEvent, ReactNode } from 'react';
 

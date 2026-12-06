@@ -1,9 +1,11 @@
 import { ChevronDownIcon, PencilIcon, PlusIcon, RefreshCwIcon, SparklesIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
+
 import { cookMenuCoursesAreComplete } from '../../shared/cookMenuCompleteness';
 import { useFeatureToggleActive } from '../hooks/useFeatureToggleActive';
 import { useT } from '../hooks/useT';
 import { cn } from '../utils/cn';
+
 import { Button } from './base/button';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from './base/card';
 import { Popover, PopoverContent, PopoverTrigger } from './base/popover';

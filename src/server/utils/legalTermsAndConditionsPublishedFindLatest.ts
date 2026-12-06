@@ -1,7 +1,7 @@
 import { desc, isNotNull } from 'drizzle-orm';
 
-import { adminLegalTermsAndConditions } from '../db/schema';
 import type { AdminLegalTermsAndConditions } from '../db/schema';
+import { adminLegalTermsAndConditions } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 
 export async function legalTermsAndConditionsPublishedFindLatest(

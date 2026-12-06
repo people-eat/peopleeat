@@ -1,8 +1,9 @@
 import { idCreate } from '../../shared/idCreate';
 import type { Locale } from '../../shared/locale';
 import type { ChatMessage, ChatMessageCreate, ChatTurn, ChatTurnCreate } from '../db/schema';
-import { chatMessageBodyEmpty } from './chatMessageBody';
+
 import type { ChatMessageBody, ChatTurnUsage } from './chatMessageBody';
+import { chatMessageBodyEmpty } from './chatMessageBody';
 
 export interface ChatTurnAggregate {
     turn: ChatTurn;

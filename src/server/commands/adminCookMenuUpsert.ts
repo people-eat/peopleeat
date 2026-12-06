@@ -9,7 +9,6 @@ import { textNormalizeProseTitled, textNormalizeTitled } from '../../shared/text
 import type { MenuCourseCreate, MenuCourseMealOptionCreate, MenuCreate } from '../db/schema';
 import { menuCourseMealOptions, menuCourses, menus, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
-import { GqlSCookMenuCourseInputSchema } from '../graphql/generated';
 import type {
     GqlSAdminCookMenuUpsert,
     GqlSAdminMutation,
@@ -18,6 +17,7 @@ import type {
     GqlSMutationResult,
     GqlSSession,
 } from '../graphql/generated';
+import { GqlSCookMenuCourseInputSchema } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
 import { cookMenuMealIdsAssertOwned } from '../utils/cookMenuHydrate';
 import { menuCoursePayloadsBuild } from '../utils/menuCoursePayloadsBuild';

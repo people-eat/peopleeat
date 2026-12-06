@@ -1,5 +1,5 @@
-import { lazy, Suspense, use, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { lazy, Suspense, use, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import { i18nResourcesLoadPromise } from '../../i18n/catalogCache';
@@ -7,6 +7,7 @@ import { t } from '../../i18n/t';
 import { uploadErrorMessage, uploadFile } from '../chat/fileUpload';
 import { useLocale } from '../hooks/useLocale';
 import { IMAGE_CROP_ACCEPT } from '../utils/imageCropCompress';
+
 import { Avatar, AvatarFallback, AvatarImage } from './base/avatar';
 import { Button } from './base/button';
 

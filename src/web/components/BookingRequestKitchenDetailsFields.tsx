@@ -3,6 +3,7 @@ import type { RefObject } from 'react';
 import { useRef, useState } from 'react';
 
 import { t } from '../../i18n/t';
+import type { BookingRequestKitchenDetailsDraft } from '../../shared';
 import {
     BOOKING_REQUEST_KITCHEN_DETAILS_PHOTO_MAX,
     bookingRequestKitchenDetailsAvailabilities,
@@ -13,10 +14,10 @@ import {
     bookingRequestKitchenDetailsSpaceLabel,
     bookingRequestKitchenDetailsSpaces,
 } from '../../shared';
-import type { BookingRequestKitchenDetailsDraft } from '../../shared';
 import { uploadErrorMessage, uploadFile } from '../chat/fileUpload';
 import { IMAGE_CROP_ACCEPT, IMAGE_CROP_PRESETS, imageCompress } from '../utils/imageCropCompress';
 import type { Locale } from '../utils/locale';
+
 import { AppImage } from './AppImage';
 import { Button } from './base/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from './base/card';

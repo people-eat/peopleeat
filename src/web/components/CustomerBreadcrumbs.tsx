@@ -11,8 +11,9 @@ import {
 } from '../pages/profile/profileCustomerBookingRequestOfferLabels';
 import { profileCustomerSupportRequestCreatePageTitle } from '../pages/profile/ProfileCustomerSupportRequestCreatePage';
 import { profileCustomerSupportRequestPageTitle } from '../pages/profile/profileCustomerSupportRequestLabels';
-import { DEFAULT_LOCALE } from '../utils/locale';
 import type { Locale } from '../utils/locale';
+import { DEFAULT_LOCALE } from '../utils/locale';
+
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from './base/breadcrumb';
 
 function pathWithoutLocale(pathname: string, locale: Locale): string {

@@ -6,8 +6,9 @@ import { CookAccessDenied } from '../../components/CookAccessDenied';
 import { CustomerBreadcrumbs } from '../../components/CustomerBreadcrumbs';
 import { CustomerSidebar } from '../../components/CustomerSidebar';
 import { useLocale } from '../../hooks/useLocale';
-import { DEFAULT_LOCALE } from '../../utils/locale';
 import type { Locale } from '../../utils/locale';
+import { DEFAULT_LOCALE } from '../../utils/locale';
+
 import { ProfileAssistantPane } from './ProfileAssistantPane';
 
 function pathWithoutLocale(pathname: string, locale: Locale): string {

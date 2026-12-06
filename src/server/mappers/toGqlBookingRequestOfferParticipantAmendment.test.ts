@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { BookingRequestOfferParticipantAmendment } from '../domain/bookingRequest';
+
 import { toGqlBookingRequestOfferParticipantAmendment } from './toGqlBookingRequestOfferParticipantAmendment';
 
 describe('toGqlBookingRequestOfferParticipantAmendment', () => {

@@ -1,8 +1,9 @@
-import { and, eq, ilike, inArray, isNotNull, isNull, or } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
+import { and, eq, ilike, inArray, isNotNull, isNull, or } from 'drizzle-orm';
 
 import { outboundEmails } from '../db/schema';
 import type { GqlSAdminOutboundEmailCriterion, GqlSAdminOutboundEmailLifecycleStatus } from '../graphql/generated';
+
 import { likeContainsPattern } from './likeContainsPattern';
 
 function lifecycleStatusClause(status: GqlSAdminOutboundEmailLifecycleStatus): SQL {

@@ -10,6 +10,7 @@ import type {
 } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
 import { cookMenuSuggestionDraftMaterialize } from '../utils/cookMenuSuggestionDraftMaterialize';
+
 import { cookMenuSuggestionFromInventoryGenerate } from './cookMenuSuggestionFromInventoryGenerate';
 
 /** Sync GraphQL: assemble a menu from meal inventory and insert NEW_MEAL drafts. */
