@@ -137,9 +137,9 @@ edits and cook travel-origin changes clear the affinity stamp so the next open /
 Full fee columns on the offer (`menuPriceCents`, travel, provider fee, platform fees both sides, cook payout, customer totals) plus
 `paymentStatus` / `paymentData` / pull & payout timestamps. Customer accept prepares SetupIntent / PaymentIntent / €0 transfer via
 `ServerRuntime.stripe`; checkout + webhook finalize; admin-gated cook bank payout after the event (see
-[stripe-payment.md](./stripe-payment.md)). A gift card on the request is debited when the offer becomes `PAYED`, not when the guest
-accepts and still has to check out. The guest can cancel while status is `DEPOSIT_PAYMENT_PENDING`. One open request can hold a given
-gift card or promo code. An admin event-date change on a `SETUP` offer moves `plannedPaymentPullDateTime` and re-enqueues the pull.
+[stripe-payment.md](./stripe-payment.md)). A gift card on the request is debited when the offer becomes `PAYED`, not when the guest accepts
+and still has to check out. The guest can cancel while status is `DEPOSIT_PAYMENT_PENDING`. One open request can hold a given gift card or
+promo code. An admin event-date change on a `SETUP` offer moves `plannedPaymentPullDateTime` and re-enqueues the pull.
 
 **Pricing contract** (shared `bookingRequestOfferPriceCalculate` — default 18% cook / 4% customer platform fee + Stripe-style 1.5%+25¢
 gross-up; fee **cents** always derived, never free-form):

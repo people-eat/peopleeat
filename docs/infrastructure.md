@@ -60,8 +60,9 @@ docker run -p 3000:3000 \
 - Debian-based `node:26.13.0-slim` (Chromium's prebuilt binaries need glibc; Alpine will not work)
 - npm pinned via `NPM_VERSION` build-arg (`package.json#packageManager`)
 - Allowlisted `node_modules` only (not a full `npm ci --omit=dev`): `playwright` (Chromium-bidi cannot be inlined), `pg` / `pg-pool`
-  (Nitro-external so OTel can patch queries), `sharp` (native image resize for OAuth avatars, also Nitro-external), and `@opentelemetry/api` + `@opentelemetry/instrumentation` + `instrumentation-http` +
-  `instrumentation-pg` for the `--import` preload in [`ops/observability/register.mjs`](../ops/observability/register.mjs). See
+  (Nitro-external so OTel can patch queries), `sharp` (native image resize for OAuth avatars, also Nitro-external), and
+  `@opentelemetry/api` + `@opentelemetry/instrumentation` + `instrumentation-http` + `instrumentation-pg` for the `--import` preload in
+  [`ops/observability/register.mjs`](../ops/observability/register.mjs). See
   [architecture/observability.md](./architecture/observability.md) and [architecture/browser-capture.md](./architecture/browser-capture.md).
 - `npx playwright install-deps chromium` + Chromium under `/ms-playwright` with `ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright`
 
@@ -342,8 +343,8 @@ Runs only on `push` to `main` or `production`, and only after every gate passes 
 failure; docs-only pushes do not need Vitest or Playwright to have run). A single non-matrix job picks secrets from the branch: `main` →
 test Coolify UUID + `WEB_APP_URL_TEST`, `production` → production Coolify UUID + `WEB_APP_URL_PROD`.
 
-The workflow concurrency group does not cancel an in-progress run. Deploys use a separate group (`deploy-test` /
-`deploy-production`, `cancel-in-progress: false`) so concurrent deploys to the same environment queue rather than abort.
+The workflow concurrency group does not cancel an in-progress run. Deploys use a separate group (`deploy-test` / `deploy-production`,
+`cancel-in-progress: false`) so concurrent deploys to the same environment queue rather than abort.
 
 1. Resolves allowlist versions via `scripts/runtimeBaseBuildArgs.mjs`, builds/pushes [`:runtime-base`](#runtime-base-image), then
    builds/pushes the app image to **GitHub Container Registry** (GHCR) with Docker layer caching (see
