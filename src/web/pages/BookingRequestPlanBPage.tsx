@@ -660,7 +660,7 @@ export function BookingRequestPlanBPage({
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/20" />
                     {venue ? (
-                        <div className="absolute top-4 right-4 left-4 flex max-w-full items-center overflow-hidden rounded-full bg-black/45 text-xs text-white shadow-sm backdrop-blur-sm @md:text-sm">
+                        <div className="absolute top-4 inset-x-4 flex max-w-full items-center overflow-hidden rounded-full bg-black/45 text-xs text-white shadow-sm backdrop-blur-sm @md:text-sm">
                             <span className="min-w-0 flex-1 truncate px-4 py-2">
                                 {tBooking('planB.hero.guestOf', { venue: venue.name })}
                             </span>
