@@ -367,8 +367,6 @@
         "createMessage": "Menurichting: {cuisine}.\n\n{notes}",
         "createMessageCuisineOnly": "Menurichting: {cuisine}.",
         "hero": {
-            "dismiss": "Beeld verbergen",
-            "show": "Beeld tonen",
             "guestOf": "Voor gasten van {venue}",
             "alt": "Privéchef schikt een gerecht met hazelnoten",
             "evening": {

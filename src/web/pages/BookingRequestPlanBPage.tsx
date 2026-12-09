@@ -1,6 +1,6 @@
 import { useForm, useSelector } from '@tanstack/react-form';
 import { useNavigate } from '@tanstack/react-router';
-import { ArrowLeftIcon, ArrowRightIcon, HelpCircleIcon, MinusIcon, PencilIcon, PlusIcon, XIcon } from 'lucide-react';
+import { ArrowLeftIcon, ArrowRightIcon, HelpCircleIcon, MinusIcon, PencilIcon, PlusIcon } from 'lucide-react';
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from 'urql';
@@ -249,7 +249,6 @@ export function BookingRequestPlanBPage({
     const venue = loaderData.publicPartnerVenue.findOne ?? null;
     const [startedSignedIn] = useState(() => sessionAuthPhase(loaderData.currentSession) === 'signedIn');
     const [step, setStep] = useState<BookingRequestPlanBStep>(() => search.step ?? 'evening');
-    const [heroDismissed, setHeroDismissed] = useState(false);
     const [menuDialogOpen, setMenuDialogOpen] = useState(false);
     const [questionsOpen, setQuestionsOpen] = useState(false);
     const [busy, setBusy] = useState(false);
@@ -560,17 +559,99 @@ export function BookingRequestPlanBPage({
         </div>
     );
 
+    const eveningDateTimeField = (
+        <form.Field
+            name="dateTime"
+            validators={{
+                onChange: ({ value }) => (value ? undefined : tBooking('planB.errors.dateTime')),
+                onSubmit: ({ value }) => (value ? undefined : tBooking('planB.errors.dateTime')),
+            }}
+        >
+            {(field) => {
+                const errorMessage = fieldErrorText(field.state.meta.errors);
+                const showError = errorMessage != null && (field.state.meta.isBlurred || submissionAttempts > 0);
+                const errorId = `${field.name}-error`;
+                return (
+                    <>
+                        <div className="flex items-center justify-between gap-4 py-4">
+                            <span className="text-sm font-medium">{tBooking('planB.evening.dinnerDate')}</span>
+                            <DatePicker
+                                value={field.state.value}
+                                onValueChange={(date) => {
+                                    if (!date) return;
+                                    selectDay(date);
+                                    field.handleBlur();
+                                }}
+                                placeholder={tBooking('plan.dateSection.pickDate')}
+                                locale={DATE_FNS_LOCALE[locale]}
+                                startMonth={bounds.minDateTime ?? new Date()}
+                                endMonth={bounds.maxDateTime}
+                                disabled={(date) => {
+                                    const startOfToday = new Date();
+                                    startOfToday.setHours(0, 0, 0, 0);
+                                    if (date.getTime() < startOfToday.getTime()) return true;
+                                    if (bounds.minDateTime) {
+                                        const minDay = new Date(bounds.minDateTime);
+                                        minDay.setHours(0, 0, 0, 0);
+                                        if (date.getTime() < minDay.getTime()) return true;
+                                    }
+                                    if (bounds.maxDateTime) {
+                                        const maxDay = new Date(bounds.maxDateTime);
+                                        maxDay.setHours(23, 59, 59, 999);
+                                        if (date.getTime() > maxDay.getTime()) return true;
+                                    }
+                                    return false;
+                                }}
+                                className="w-44"
+                                aria-invalid={showError || undefined}
+                            />
+                        </div>
+                        <div className="grid gap-2 py-4">
+                            <div className="flex items-center justify-between gap-4">
+                                <span className="text-sm font-medium">{tBooking('planB.evening.menuStart')}</span>
+                                <Select
+                                    value={menuTimeValue}
+                                    onValueChange={(next) => {
+                                        setMenuTime(next);
+                                        field.handleBlur();
+                                    }}
+                                >
+                                    <SelectTrigger
+                                        className="w-44"
+                                        aria-invalid={showError || undefined}
+                                        aria-describedby={showError ? errorId : undefined}
+                                    >
+                                        <SelectValue placeholder={menuStartLabel}>{menuStartLabel}</SelectValue>
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {dinnerTimeOptions.map((option) => {
+                                            const value = timeOptionValue(option.hour, option.minute);
+                                            const optionDate = new Date(field.state.value);
+                                            optionDate.setHours(option.hour, option.minute, 0, 0);
+                                            return (
+                                                <SelectItem key={value} value={value}>
+                                                    {formatTime(optionDate, { locale })}
+                                                </SelectItem>
+                                            );
+                                        })}
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            <FieldError id={errorId} message={errorMessage} show={showError} />
+                            <p className="text-sm text-muted-foreground">{tBooking('planB.evening.chefArrivalHint')}</p>
+                        </div>
+                    </>
+                );
+            }}
+        </form.Field>
+    );
+
     return (
         <main id="main-content" className="flex min-h-dvh flex-col bg-background @3xl:h-dvh @3xl:overflow-hidden">
             <Header user={session.user} bookingRequestCtaUrl="/booking-request/plan-b" />
 
             <div className="flex min-h-0 flex-1 flex-col @3xl:mx-auto @3xl:w-full @3xl:max-w-304 @3xl:flex-row @3xl:justify-center">
-                <aside
-                    className={cn(
-                        'relative isolate aspect-3/4 max-h-[min(70dvh,calc(100dvh-15rem))] w-full overflow-hidden bg-muted @3xl:aspect-auto @3xl:h-full @3xl:max-h-none @3xl:w-[min(42%,34rem)] @3xl:shrink-0',
-                        heroDismissed && 'hidden @3xl:block',
-                    )}
-                >
+                <aside className="relative isolate hidden overflow-hidden bg-muted @3xl:block @3xl:h-full @3xl:w-[min(42%,34rem)] @3xl:shrink-0">
                     <AppImage
                         priority
                         src={HERO_SRC}
@@ -579,23 +660,13 @@ export function BookingRequestPlanBPage({
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/20" />
                     {venue ? (
-                        <div className="absolute top-4 right-14 left-4 flex max-w-full items-center overflow-hidden rounded-full bg-black/45 text-xs text-white shadow-sm backdrop-blur-sm @md:text-sm @3xl:right-4">
+                        <div className="absolute top-4 right-4 left-4 flex max-w-full items-center overflow-hidden rounded-full bg-black/45 text-xs text-white shadow-sm backdrop-blur-sm @md:text-sm">
                             <span className="min-w-0 flex-1 truncate px-4 py-2">
                                 {tBooking('planB.hero.guestOf', { venue: venue.name })}
                             </span>
                             {venueCity ? <span className="shrink-0 border-l border-white/20 px-4 py-2">{venueCity}</span> : null}
                         </div>
                     ) : null}
-                    <Button
-                        type="button"
-                        variant="secondary"
-                        size="icon"
-                        className="absolute top-4 right-4 z-10 size-8 rounded-full bg-background/90 shadow-sm @3xl:hidden"
-                        aria-label={tBooking('planB.hero.dismiss')}
-                        onClick={() => setHeroDismissed(true)}
-                    >
-                        <XIcon className="size-4" />
-                    </Button>
                     <div className="absolute inset-x-0 bottom-0 grid gap-6 p-5 pb-6 text-white @md:p-8 @3xl:pb-40">
                         <div className="grid gap-2">
                             <p className="text-sm text-white/80">{stepCopy.kicker}</p>
@@ -630,18 +701,6 @@ export function BookingRequestPlanBPage({
                     id="booking-request-plan-b-form"
                     className="mx-auto flex w-full min-w-0 max-w-2xl flex-1 flex-col gap-8 px-4 pt-6 pb-40 @lg:px-10 @lg:pt-10 @3xl:mx-0 @3xl:max-w-2xl @3xl:overflow-y-auto"
                 >
-                    {heroDismissed ? (
-                        <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            className="w-fit @3xl:hidden"
-                            onClick={() => setHeroDismissed(false)}
-                        >
-                            {tBooking('planB.hero.show')}
-                        </Button>
-                    ) : null}
-
                     <Tabs value={step} onValueChange={onTabChange}>
                         <TabsList variant="line">
                             <TabsTrigger value="evening" className="flex-none px-3">
@@ -756,6 +815,7 @@ export function BookingRequestPlanBPage({
                                     />
                                 )}
                             </form.Field>
+                            {venue ? eveningDateTimeField : null}
                         </div>
 
                         <form.Field
@@ -855,92 +915,7 @@ export function BookingRequestPlanBPage({
                             }}
                         </form.Field>
 
-                        <form.Field
-                            name="dateTime"
-                            validators={{
-                                onChange: ({ value }) => (value ? undefined : tBooking('planB.errors.dateTime')),
-                                onSubmit: ({ value }) => (value ? undefined : tBooking('planB.errors.dateTime')),
-                            }}
-                        >
-                            {(field) => {
-                                const errorMessage = fieldErrorText(field.state.meta.errors);
-                                const showError = errorMessage != null && (field.state.meta.isBlurred || submissionAttempts > 0);
-                                const errorId = `${field.name}-error`;
-                                return (
-                                    <div className="grid gap-1">
-                                        <div className="divide-y divide-border border-y border-border">
-                                            <div className="flex items-center justify-between gap-4 py-4">
-                                                <span className="text-sm font-medium">{tBooking('planB.evening.dinnerDate')}</span>
-                                                <DatePicker
-                                                    value={field.state.value}
-                                                    onValueChange={(date) => {
-                                                        if (!date) return;
-                                                        selectDay(date);
-                                                        field.handleBlur();
-                                                    }}
-                                                    placeholder={tBooking('plan.dateSection.pickDate')}
-                                                    locale={DATE_FNS_LOCALE[locale]}
-                                                    startMonth={bounds.minDateTime ?? new Date()}
-                                                    endMonth={bounds.maxDateTime}
-                                                    disabled={(date) => {
-                                                        const startOfToday = new Date();
-                                                        startOfToday.setHours(0, 0, 0, 0);
-                                                        if (date.getTime() < startOfToday.getTime()) return true;
-                                                        if (bounds.minDateTime) {
-                                                            const minDay = new Date(bounds.minDateTime);
-                                                            minDay.setHours(0, 0, 0, 0);
-                                                            if (date.getTime() < minDay.getTime()) return true;
-                                                        }
-                                                        if (bounds.maxDateTime) {
-                                                            const maxDay = new Date(bounds.maxDateTime);
-                                                            maxDay.setHours(23, 59, 59, 999);
-                                                            if (date.getTime() > maxDay.getTime()) return true;
-                                                        }
-                                                        return false;
-                                                    }}
-                                                    className="w-44"
-                                                    aria-invalid={showError || undefined}
-                                                />
-                                            </div>
-                                            <div className="grid gap-2 py-4">
-                                                <div className="flex items-center justify-between gap-4">
-                                                    <span className="text-sm font-medium">{tBooking('planB.evening.menuStart')}</span>
-                                                    <Select
-                                                        value={menuTimeValue}
-                                                        onValueChange={(next) => {
-                                                            setMenuTime(next);
-                                                            field.handleBlur();
-                                                        }}
-                                                    >
-                                                        <SelectTrigger
-                                                            className="w-44"
-                                                            aria-invalid={showError || undefined}
-                                                            aria-describedby={showError ? errorId : undefined}
-                                                        >
-                                                            <SelectValue placeholder={menuStartLabel}>{menuStartLabel}</SelectValue>
-                                                        </SelectTrigger>
-                                                        <SelectContent>
-                                                            {dinnerTimeOptions.map((option) => {
-                                                                const value = timeOptionValue(option.hour, option.minute);
-                                                                const optionDate = new Date(field.state.value);
-                                                                optionDate.setHours(option.hour, option.minute, 0, 0);
-                                                                return (
-                                                                    <SelectItem key={value} value={value}>
-                                                                        {formatTime(optionDate, { locale })}
-                                                                    </SelectItem>
-                                                                );
-                                                            })}
-                                                        </SelectContent>
-                                                    </Select>
-                                                </div>
-                                                <FieldError id={errorId} message={errorMessage} show={showError} />
-                                                <p className="text-sm text-muted-foreground">{tBooking('planB.evening.chefArrivalHint')}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                );
-                            }}
-                        </form.Field>
+                        {venue ? null : <div className="divide-y divide-border border-y border-border">{eveningDateTimeField}</div>}
                     </div>
 
                     {step === 'taste' ? (
@@ -954,7 +929,7 @@ export function BookingRequestPlanBPage({
                                             <div
                                                 key={key}
                                                 className={cn(
-                                                    'grid gap-3 rounded-xl border bg-card p-4 text-card-foreground transition-shadow',
+                                                    'flex h-full flex-col gap-3 rounded-xl border bg-card p-4 text-card-foreground transition-shadow',
                                                     selected ? 'border-primary bg-muted/40 shadow-sm' : 'border-border',
                                                 )}
                                             >
@@ -975,19 +950,17 @@ export function BookingRequestPlanBPage({
                                                     </span>
                                                     <RadioMark selected={selected} />
                                                 </button>
-                                                <button
+                                                <Button
                                                     type="button"
-                                                    className={cn(
-                                                        'w-fit text-sm text-primary underline-offset-4 hover:underline',
-                                                        selectionControlClassName,
-                                                    )}
+                                                    variant="link"
+                                                    className="mt-auto h-auto w-fit px-0 text-accent"
                                                     onClick={() => {
                                                         form.setFieldValue('cuisine', key);
                                                         setMenuDialogOpen(true);
                                                     }}
                                                 >
                                                     {tBooking('plan.sampleMenu.link')}
-                                                </button>
+                                                </Button>
                                             </div>
                                         );
                                     })}

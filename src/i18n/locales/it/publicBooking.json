@@ -367,8 +367,6 @@
         "createMessage": "Direzione del menù: {cuisine}.\n\n{notes}",
         "createMessageCuisineOnly": "Direzione del menù: {cuisine}.",
         "hero": {
-            "dismiss": "Nascondi immagine",
-            "show": "Mostra immagine",
             "guestOf": "Per gli ospiti di {venue}",
             "alt": "Chef privato impiatta un piatto con nocciole",
             "evening": {

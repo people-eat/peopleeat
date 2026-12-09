@@ -3,8 +3,8 @@ import { PlayIcon } from 'lucide-react';
 import { t as translate } from '../../i18n/t';
 import type { Locale } from '../../shared/locale';
 import { AppImage } from '../components/AppImage';
-import { ContentSectionsRenderer } from '../components/ContentSectionsRenderer';
 import { contentSectionsFromGql } from '../components/contentSectionsMap';
+import { ContentSectionsRenderer } from '../components/ContentSectionsRenderer';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Reveal } from '../components/Reveal';
@@ -100,8 +100,6 @@ export function VenueBPage({ data, search }: { data: GqlCVenueBPageQuery; search
                     </Reveal>
                 </div>
 
-                <ContentSectionsRenderer sections={contentSectionsFromGql(venue.sections)} locale={locale} />
-
                 <div className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-16 @lg:gap-24 @lg:px-6 @lg:pb-24">
                     <Reveal>
                         <section className="grid gap-6">
@@ -151,6 +149,8 @@ export function VenueBPage({ data, search }: { data: GqlCVenueBPageQuery; search
                             />
                         </Reveal>
                     ) : null}
+
+                    <ContentSectionsRenderer sections={contentSectionsFromGql(venue.sections)} locale={locale} />
 
                     <Reveal>
                         <SectionQuestionsAndAnswers title={t('venuesB.faq.title')} faqs={venueBFaqs(locale)} inset={false} />

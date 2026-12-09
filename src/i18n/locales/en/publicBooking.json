@@ -367,8 +367,6 @@
         "createMessage": "Cuisine direction: {cuisine}.\n\n{notes}",
         "createMessageCuisineOnly": "Cuisine direction: {cuisine}.",
         "hero": {
-            "dismiss": "Hide image",
-            "show": "Show image",
             "guestOf": "For guests of {venue}",
             "alt": "Private chef plating a dish with hazelnuts",
             "evening": {

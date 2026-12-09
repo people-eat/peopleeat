@@ -367,8 +367,6 @@
         "createMessage": "Направление меню: {cuisine}.\n\n{notes}",
         "createMessageCuisineOnly": "Направление меню: {cuisine}.",
         "hero": {
-            "dismiss": "Скрыть изображение",
-            "show": "Показать изображение",
             "guestOf": "Для гостей {venue}",
             "alt": "Личный шеф раскладывает блюдо с фундуком",
             "evening": {

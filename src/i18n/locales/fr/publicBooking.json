@@ -367,8 +367,6 @@
         "createMessage": "Direction culinaire : {cuisine}.\n\n{notes}",
         "createMessageCuisineOnly": "Direction culinaire : {cuisine}.",
         "hero": {
-            "dismiss": "Masquer l’image",
-            "show": "Afficher l’image",
             "guestOf": "Pour les hôtes de {venue}",
             "alt": "Chef privé dresse un plat avec des noisettes",
             "evening": {

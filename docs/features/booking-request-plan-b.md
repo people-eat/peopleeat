@@ -9,14 +9,16 @@ banner, and a shorter path designed for venue deep-links.
    `maxDateTime`, guests, cuisine).
 2. **Chrome** — standard public `Header` (wordmark, nav, session, request CTA pointing at this funnel). No marketing footer.
 3. **Left photo** — `/booking-request/booking-request-plan-b.png` with a dark gradient, venue guest pill, step-specific kicker/title, and a
-   live summary of date, guests, menu start, and (from taste onward) cuisine. On viewports below 768px the photo sits above the form and can
-   be dismissed for the rest of the visit; a “Show image” control brings it back. From 768px the photo pane stays put while only the form
-   column scrolls. On wide screens the photo and form sit together as a centered pair instead of stretching to the viewport edges.
+   live summary of date, guests, menu start, and (from taste onward) cuisine. Shown only from `@3xl` (wide split): the photo pane stays put
+   while only the form column scrolls, and the pair is centered instead of stretching to the viewport edges. Below that breakpoint the page
+   is form-only (no stacked photo, no dismiss control).
 4. **Step 1 (evening)** — occasion chips (just enjoy, family, friends, time for two, celebrate, other + free text), adult and child
-   steppers, where (venue stays copy when a partner venue is locked, otherwise the address Combobox), dinner date, menu start (30-minute
-   slots, default 19:00) with the chef-arrival hint directly under the time. Questions sheet (plan FAQs + WhatsApp). Required-field problems
-   show as inline TanStack Form errors on the field, not toasts.
-5. **Step 2 (taste)** — four cuisine cards (same keys as plan, with sample-menu dialog) and optional allergies / notes.
+   steppers, dinner date, menu start (30-minute slots, default 19:00) with the chef-arrival hint directly under the time. Where sits after
+   that hint when a partner venue is locked (stays copy: accommodation name · city; guests and date/time share one divided list so the moved
+   address does not leave a double rule); without a venue it stays above the date as the address Combobox. Questions sheet (plan FAQs +
+   WhatsApp). Required-field problems show as inline TanStack Form errors on the field, not toasts.
+5. **Step 2 (taste)** — four cuisine cards (same keys as plan, with accent `link` sample-menu controls pinned to the bottom of each card)
+   and optional allergies / notes.
 6. **Step 3 (contact)** — `AuthIdentityGate` (visible email label, “Send code”, then profile / legal as today). `onReady` creates the
    booking request after sign-in or registration. Already signed-in visitors get an explicit send CTA.
 7. **Tabs** — visitors can open any step at any time. The sticky banner CTA validates evening fields (inline) before advancing from evening.
@@ -37,7 +39,7 @@ banner, and a shorter path designed for venue deep-links.
 | Expected menu-price range always on      | **Chosen** — no price-class cards; create omits `priceClassType`             |
 | Menu start is a concrete time            | **Chosen** — default 19:00; no “still open” until the end-to-end flow exists |
 | AuthIdentityGate before create           | **Chosen** — same create mutation as the form and plan                       |
-| Dismissible photo on small viewports     | **Chosen** — desktop keeps a non-scrolling split                             |
+| Photo pane only from `@3xl`              | **Chosen** — mobile is form-only; desktop keeps a non-scrolling split        |
 | Tabs are free to jump                    | **Chosen** — banner / submit own the required-field checks                   |
 
 ### Alternatives considered
@@ -54,7 +56,7 @@ banner, and a shorter path designed for venue deep-links.
 
 ## Ideas
 
-- Persist photo-dismissed in session storage across reloads.
+- Optional stacked photo on mid-width viewports if the split feels late.
 
 ## Implementation
 

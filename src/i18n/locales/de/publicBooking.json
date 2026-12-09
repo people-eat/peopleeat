@@ -367,8 +367,6 @@
         "createMessage": "Menürichtung: {cuisine}.\n\n{notes}",
         "createMessageCuisineOnly": "Menürichtung: {cuisine}.",
         "hero": {
-            "dismiss": "Bild ausblenden",
-            "show": "Bild anzeigen",
             "guestOf": "Für Gäste von {venue}",
             "alt": "Privatkoch richtet ein Gericht mit Haselnüssen an",
             "evening": {
