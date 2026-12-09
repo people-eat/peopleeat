@@ -76,7 +76,7 @@ describe('environmentVariablesCreate', () => {
             whatsappBusinessAccountId: undefined,
             whatsappAppSecret: undefined,
             whatsappWebhookVerifyToken: undefined,
-            chatDebugEnabled: true,
+            chatDebugEnabled: false,
             langfuseTransport: 'off',
             langfusePublicKey: undefined,
             langfuseSecretKey: undefined,
@@ -223,9 +223,20 @@ describe('environmentVariablesCreate', () => {
         ).toThrow(/Invalid WHATSAPP_TRANSPORT/);
     });
 
-    it('treats sessionCookieSecure other than "true" as false', () => {
-        const environmentVariables = environmentVariablesCreate(environmentVariablesTestSource());
+    it('treats sessionCookieSecure other than "true" as false on http', () => {
+        const environmentVariables = environmentVariablesCreate(environmentVariablesTestSource({ WEB_PAGE_URL: 'http://localhost:3000' }));
         expect(environmentVariables.sessionCookie.secure).toBe(false);
+    });
+
+    it('marks the session cookie Secure when WEB_PAGE_URL is https', () => {
+        const environmentVariables = environmentVariablesCreate(environmentVariablesTestSource());
+        expect(environmentVariables.sessionCookie.secure).toBe(true);
+    });
+
+    it('enables chat debug only when CHAT_DEBUG_ENABLED is true', () => {
+        expect(environmentVariablesCreate(environmentVariablesTestSource()).chatDebugEnabled).toBe(false);
+        expect(environmentVariablesCreate(environmentVariablesTestSource({ CHAT_DEBUG_ENABLED: 'true' })).chatDebugEnabled).toBe(true);
+        expect(environmentVariablesCreate(environmentVariablesTestSource({ NODE_ENV: 'development' })).chatDebugEnabled).toBe(false);
     });
 
     it('parses GOOGLE_OAUTH_PEOPLE_SCOPES', () => {

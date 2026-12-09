@@ -2,7 +2,7 @@ import { asc, eq } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { chatMessages, chatMessageUserAttachments, chats, chatTurns, fileUploads } from '../db/schema';
+import { admins, chatMessages, chatMessageUserAttachments, chats, chatTurns, fileUploads } from '../db/schema';
 import type { ChatMessagePart } from '../domain/chatMessageBody';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import { chatTurnRunDetached } from '../lib/chatTurnRunDetached';
@@ -135,7 +135,7 @@ describe('chatMessageCreate', () => {
             {
                 message: '  hello chef  ',
                 clientRequestId,
-                surface: 'admin',
+                surface: 'customer',
                 assistantOptions,
             },
             setup.requestingSession,
@@ -154,7 +154,7 @@ describe('chatMessageCreate', () => {
             .where(eq(chatMessageUserAttachments.chatMessageId, userMessage!.chatMessageId));
 
         expect(result).toEqual({ chatId: chat!.chatId, chatTurnId: turn!.chatTurnId });
-        expect(chat).toMatchObject({ userId: setup.user.userId, surface: 'admin', title: '', deletedAt: null });
+        expect(chat).toMatchObject({ userId: setup.user.userId, surface: 'customer', title: '', deletedAt: null });
         expect(turn).toMatchObject({ chatId: chat!.chatId, status: 'queued', revision: 0, clientRequestId });
         expect(userMessage).toMatchObject({ status: 'complete', revision: 0 });
         expect(userMessage!.body).toMatchObject({
@@ -174,7 +174,7 @@ describe('chatMessageCreate', () => {
         expect(vi.mocked(chatTurnRunDetached)).toHaveBeenCalledTimes(1);
         expect(vi.mocked(chatTurnRunDetached)).toHaveBeenCalledWith({
             chatTurnId: turn!.chatTurnId,
-            surface: 'admin',
+            surface: 'customer',
             assistantOptions,
             requestingSession: setup.requestingSession,
             serverRuntime: setup.serverRuntime,
@@ -418,6 +418,42 @@ describe('chatMessageCreate', () => {
         });
         expect(vi.mocked(chatTurnRunDetached)).not.toHaveBeenCalled();
         expectNoFanout(setup.serverRuntime);
+    });
+
+    it('rejects admin surface when the user is not an admin', async () => {
+        const setup = await commandSetup.withUser();
+
+        await expect(
+            chatMessageCreate(
+                userMutationParent(setup.user.userId),
+                { message: 'hello', clientRequestId: idCreate(), surface: 'admin', assistantOptions },
+                setup.requestingSession,
+                setup.serverRuntime,
+            ),
+        ).rejects.toThrow('chatMessageCreate: admin surface requires an admin');
+
+        const owned = await testDb.select().from(chats).where(eq(chats.userId, setup.user.userId));
+        expect(owned).toEqual([]);
+        expectRunnerNotStarted(setup.serverRuntime);
+    });
+
+    it('creates an admin-surface chat when the user is an admin', async () => {
+        const setup = await commandSetup.withUser();
+        await testDb.insert(admins).values({ adminId: setup.user.userId });
+        const clientRequestId = idCreate();
+
+        const result = await chatMessageCreate(
+            userMutationParent(setup.user.userId),
+            { message: 'hello', clientRequestId, surface: 'admin', assistantOptions },
+            setup.requestingSession,
+            setup.serverRuntime,
+        );
+
+        const [chat] = await testDb.select().from(chats).where(eq(chats.chatId, result!.chatId));
+        expect(chat).toMatchObject({ userId: setup.user.userId, surface: 'admin' });
+        expect(vi.mocked(chatTurnRunDetached)).toHaveBeenCalledWith(
+            expect.objectContaining({ surface: 'admin', chatTurnId: result!.chatTurnId }),
+        );
     });
 
     it('rejects an empty message before writing or publishing', async () => {
