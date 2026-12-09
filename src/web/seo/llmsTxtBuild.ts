@@ -20,7 +20,6 @@ export const LLMS_PAGE_BLURBS: Record<string, string> = {
         'Join among the first chefs in the Netherlands. Profile and menus now, guest requests from early 2027.',
     '/how-to-become-a-chef/switzerland':
         'Join among the first chefs in Switzerland. Profile and menus now, guest requests from early 2027.',
-    '/booking-request': 'Start a booking request for a private chef.',
     '/chef-sign-up': 'Create a cook account and set up a public profile.',
     '/imprint': 'Legal imprint for PeopleEat UG in Frankfurt am Main.',
     '/terms-and-conditions': 'Terms and conditions for using peopleeat.',

@@ -105,6 +105,7 @@ describe('adminBookingRequestOfferPayoutRelease', () => {
         expect(admin.serverRuntime.stripe.payoutCreate).toHaveBeenCalledWith({
             destinationAccountId: 'acct_test_payout',
             amount: 18_400,
+            idempotencyKey: `payout:${bookingRequestOfferId}`,
         });
 
         const [offer] = await testDb
