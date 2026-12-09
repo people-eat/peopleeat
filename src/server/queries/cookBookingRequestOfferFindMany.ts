@@ -5,6 +5,7 @@ import { bookingRequestOfferListBucketDerive } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSCook, GqlSCookBookingRequestOffer, GqlSCookBookingRequestOffersArgs, GqlSSession } from '../graphql/generated';
 import { cookBookingRequestOfferHydrate } from '../utils/cookBookingRequestOfferHydrate';
+import { findManyTake } from '../utils/findManyTake';
 import { userLocaleRequire } from '../utils/userLocaleRequire';
 
 const PAID_PAYMENT_STATUSES = ['PAYED', 'TRANSFERRED', 'PAYED_OUT_OF_SYSTEM'] as const;
@@ -30,7 +31,8 @@ export async function cookBookingRequestOfferFindMany(
             .from(bookingRequestOffers)
             .innerJoin(bookingRequests, eq(bookingRequests.bookingRequestId, bookingRequestOffers.bookingRequestId))
             .where(and(...filters))
-            .orderBy(paid ? desc(bookingRequests.dateTime) : desc(bookingRequestOffers.createdAt));
+            .orderBy(paid ? desc(bookingRequests.dateTime) : desc(bookingRequestOffers.createdAt))
+            .limit(findManyTake(100));
 
         const offers = await cookBookingRequestOfferHydrate(rows, serverRuntime, locale);
         const bucket = args.criterion?.bucket;

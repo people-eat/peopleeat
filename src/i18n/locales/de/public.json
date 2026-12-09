@@ -343,6 +343,7 @@
         "description": "Verschenke ein unvergessliches Dinner mit einem Privatkoch.",
         "createFailed": "Gutschein konnte nicht erstellt werden.",
         "paymentInProgress": "Offene Zahlung",
+        "paymentProcessing": "Die Zahlung wird verarbeitet. Der Einlösecode kommt, sobald die Bank sie bestätigt.",
         "preparedAmount": "Du hast einen Gutschein über {amount} vorbereitet.",
         "continueCheckout": "Zur Zahlung",
         "signInTitle": "Anmelden zum Kauf",

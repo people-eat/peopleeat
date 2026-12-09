@@ -19,6 +19,7 @@ export interface StripeCustomerInput {
 
 export interface StripeSetupIntentCreate {
     user: StripeCustomerInput;
+    idempotencyKey?: string;
 }
 
 export interface StripeSetupIntentCreateResult {
@@ -85,6 +86,7 @@ export interface StripePayoutCreate {
     destinationAccountId: string;
     // Amount to send from the Connect balance to the cook's bank (cents).
     amount: number;
+    idempotencyKey?: string;
 }
 
 export interface StripePayoutCreateResult {
@@ -219,6 +221,8 @@ export interface StripePayment {
         options: StripePaymentIntentCreateFromPaymentMethodWithSplit,
     ) => Promise<StripePaymentIntentCreateResult>;
     paymentIntentSucceededCheck: (paymentIntentId: string) => Promise<boolean>;
+    /** True only while Stripe reports `processing` (SEPA and similar). Not paid yet. */
+    paymentIntentProcessingCheck: (paymentIntentId: string) => Promise<boolean>;
     /** Billing details Stripe stored on the latest charge (Address Element). Undefined when no charge yet. */
     paymentIntentBillingAddressFindOne: (paymentIntentId: string) => Promise<StripePaymentIntentBillingAddress | undefined>;
     paymentIntentCancel: (paymentIntentId: string) => Promise<void>;

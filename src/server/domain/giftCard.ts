@@ -1,4 +1,4 @@
-export type GiftCardPaymentStatus = 'PREPARED' | 'PAYED';
+export type GiftCardPaymentStatus = 'PREPARED' | 'PROCESSING' | 'PAYED';
 
 export type GiftCardInvoiceAddress = {
     companyName?: string | null;

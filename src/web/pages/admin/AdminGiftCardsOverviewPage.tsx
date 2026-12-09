@@ -32,7 +32,7 @@ export function adminGiftCardsOverviewPageDescription(locale: Locale): string {
 
 /** Order matches `giftCardsCounts` indices on the overview query. */
 const ADMIN_GIFT_CARD_COUNT_CRITERIA: GqlCAdminGiftCardCriterion[] = [
-    { paymentStatuses: ['PREPARED', 'PAYED'] },
+    { paymentStatuses: ['PREPARED', 'PROCESSING', 'PAYED'] },
     { paymentStatuses: ['PAYED'] },
     { paymentStatuses: ['PREPARED'] },
 ];

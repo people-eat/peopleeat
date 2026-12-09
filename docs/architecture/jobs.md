@@ -80,7 +80,9 @@ src/server/jobs/
 pg-boss uses the **lazy start** pattern (matching Apollo Server's `ensureServerStarted()`):
 
 1. `ensureJobsStarted()` is called inside `ensureServerStarted()` in `src/server/graphql/server.ts`
-2. On first call: creates the pg-boss instance, calls `boss.start()`, registers all handlers, sets up cron schedules
+2. On first call: creates the pg-boss instance, calls `boss.start()`, registers all handlers, sets up cron schedules. Each definition's
+   `options` (`retryLimit`, `retryDelay`, `expireInSeconds`) is applied with `updateQueue` and sent with the job. Without that, pg-boss
+   keeps its defaults (2 immediate retries, 15-minute expiry) and the handler options do nothing.
 3. Concurrent callers share one in-flight promise (same pattern as `ensureBossStarted` / `ensureServerStarted`) so start and worker
    registration never run twice; later calls await that promise and return
 4. The singleton is stored on `globalThis` to survive Vite HMR in development

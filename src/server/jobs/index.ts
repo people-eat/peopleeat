@@ -18,6 +18,9 @@ export async function ensureJobsStarted(serverRuntime: ServerRuntime): Promise<v
         workersRegisteredPromise = (async () => {
             for (const definition of jobDefinitions) {
                 await boss.createQueue(definition.name);
+                if (definition.options && Object.keys(definition.options).length > 0) {
+                    await boss.updateQueue(definition.name, definition.options);
+                }
                 await boss.work(definition.name, async (jobs) => {
                     const job = jobs[0]!;
                     const startedAt = Date.now();
@@ -46,7 +49,7 @@ export async function ensureJobsStarted(serverRuntime: ServerRuntime): Promise<v
                 });
 
                 if (definition.kind === 'recurring') {
-                    await boss.schedule(definition.name, definition.cron);
+                    await boss.schedule(definition.name, definition.cron, undefined, definition.options);
                 }
             }
 

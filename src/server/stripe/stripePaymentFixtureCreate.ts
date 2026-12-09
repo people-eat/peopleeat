@@ -55,6 +55,7 @@ export function stripePaymentFixtureCreate(): StripePayment {
         paymentIntentCreateWithSplit: async () => paymentIntentResult(),
         paymentIntentCreateFromPaymentMethodWithSplit: async () => paymentIntentResult(),
         paymentIntentSucceededCheck: async () => true,
+        paymentIntentProcessingCheck: async () => false,
         paymentIntentCancel: async () => undefined,
         paymentIntentRefund: async () => ({ refundId: `re_fixture_${idCreate()}` }),
         paymentIntentRefundableCentsFindOne: async () => 0,

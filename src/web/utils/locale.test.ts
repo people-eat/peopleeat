@@ -48,6 +48,11 @@ describe('pathWithoutLocale', () => {
         expect(pathWithoutLocale('/admin/users', 'de')).toBe('/admin/users');
     });
 
+    it('strips an explicit German prefix so the switcher cannot nest it', () => {
+        expect(pathWithoutLocale('/de/about')).toBe('/about');
+        expect(pathWithoutLocale('/de')).toBe('/');
+    });
+
     it('strips french, italian, Russian, and Dutch prefixes', () => {
         expect(pathWithoutLocale('/fr/about')).toBe('/about');
         expect(pathWithoutLocale('/it/log-on')).toBe('/log-on');

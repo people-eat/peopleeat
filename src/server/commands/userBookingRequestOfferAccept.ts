@@ -1,4 +1,4 @@
-import { and, eq, not } from 'drizzle-orm';
+import { and, eq, isNull, not } from 'drizzle-orm';
 
 import { bookingRequestOfferPriceCalculate } from '../../shared/bookingRequestOfferPrice';
 import { bookingRequestPaidParticipants } from '../../shared/bookingRequestOfferPriceGuidance';
@@ -37,7 +37,8 @@ import { bookingRequestOfferPaymentSucceededSessionEventCreate } from '../utils/
 import { bookingRequestOfferPriceSnapshot } from '../utils/bookingRequestOfferPriceSnapshot';
 import { bookingRequestPoolCooksPublish } from '../utils/bookingRequestPoolCooksPublish';
 import { bookingRequestReactionReminderCancel } from '../utils/bookingRequestReactionReminderSchedule';
-import { giftCardCharge } from '../utils/giftCardCharge';
+import { STRIPE_MINIMUM_CHARGE_CENTS } from '../utils/bookingRequestOfferParticipantAmendmentPrice';
+import { giftCardChargeInTransaction } from '../utils/giftCardCharge';
 import { sessionEventCreate } from '../utils/sessionEventCreate';
 
 /**
@@ -93,7 +94,13 @@ export async function userBookingRequestOfferAccept(
             throw new Error('userBookingRequestOfferAccept: user is not active');
         }
 
-        bookingRequestOfferNegotiationAssert(row.offer);
+        const resumingUnpaidAccept = row.offer.userAccepted === true && row.offer.cookAccepted === true && !row.offer.paymentData;
+        if (row.offer.userAccepted === true && row.offer.cookAccepted === true && row.offer.paymentData) {
+            return { success: true, referenceId: bookingRequestOfferId };
+        }
+        if (!resumingUnpaidAccept) {
+            bookingRequestOfferNegotiationAssert(row.offer);
+        }
 
         if (row.offer.cookAccepted !== true) {
             throw new Error('userBookingRequestOfferAccept: cook has not accepted');
@@ -132,19 +139,14 @@ export async function userBookingRequestOfferAccept(
             priceBefore.payoutCentsCook !== priceAfter.payoutCentsCook;
 
         const discountCents = (row.giftCard?.balanceCents ?? 0) + (row.promoCode?.amountCents ?? 0);
-        const totalCentsCustomer = Math.max(0, price.totalWithoutDiscountsCentsCustomer - discountCents);
+        let totalCentsCustomer = Math.max(0, price.totalWithoutDiscountsCentsCustomer - discountCents);
+        let platformFeeCentsCustomer = price.platformFeeCentsCustomer;
+        if (totalCentsCustomer > 0 && totalCentsCustomer < STRIPE_MINIMUM_CHARGE_CENTS) {
+            const roundUpCents = STRIPE_MINIMUM_CHARGE_CENTS - totalCentsCustomer;
+            platformFeeCentsCustomer += roundUpCents;
+            totalCentsCustomer += roundUpCents;
+        }
         const giftCardAppliedCents = row.giftCard ? Math.min(row.giftCard.balanceCents, price.totalWithoutDiscountsCentsCustomer) : 0;
-
-        const payment = await bookingRequestOfferPaymentPrepare(serverRuntime, {
-            userId,
-            emailAddress: customer.emailAddress,
-            firstName: customer.firstName,
-            lastName: customer.lastName,
-            destinationAccountId: row.cook.stripeAccountId,
-            totalCentsCustomer,
-            payoutCentsCook: price.payoutCentsCook,
-            eventDateTime: row.bookingRequest.dateTime,
-        });
 
         const siblingOffers = await serverRuntime.db
             .select({ cookId: bookingRequestOffers.cookId })
@@ -156,66 +158,102 @@ export async function userBookingRequestOfferAccept(
                 ),
             );
 
+        if (!resumingUnpaidAccept) {
+            const claimed = await serverRuntime.db.transaction(async (transaction) => {
+                const [updated] = await transaction
+                    .update(bookingRequestOffers)
+                    .set({
+                        userAccepted: true,
+                        addonPriceCents: price.addonPriceCents,
+                        paymentProviderFeeCents: price.paymentProviderFeeCents,
+                        platformFeePercentCook: price.platformFeePercentCook,
+                        platformFeePercentCustomer: price.platformFeePercentCustomer,
+                        platformFeeCentsCook: price.platformFeeCentsCook,
+                        platformFeeCentsCustomer,
+                        payoutCentsCook: price.payoutCentsCook,
+                        totalWithoutDiscountsCentsCustomer: price.totalWithoutDiscountsCentsCustomer,
+                        totalCentsCustomer,
+                        giftCardAppliedCents,
+                        cookUnreadNotificationCount: row.offer.cookUnreadNotificationCount + 1,
+                    })
+                    .where(
+                        and(
+                            eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId),
+                            eq(bookingRequestOffers.cookAccepted, true),
+                            isNull(bookingRequestOffers.userAccepted),
+                        ),
+                    )
+                    .returning({ bookingRequestOfferId: bookingRequestOffers.bookingRequestOfferId });
+                if (!updated) return false;
+
+                await transaction
+                    .update(bookingRequests)
+                    .set({ expiresAt: null })
+                    .where(eq(bookingRequests.bookingRequestId, row.bookingRequest.bookingRequestId));
+
+                if (priceChanged) {
+                    await transaction.insert(bookingRequestOfferEvents).values({
+                        bookingRequestOfferEventId: idCreate(),
+                        bookingRequestOfferId,
+                        type: 'SYSTEM_CHANGED_PRICE',
+                        payload: { priceBefore, priceAfter },
+                    });
+                }
+
+                await transaction.insert(bookingRequestOfferEvents).values({
+                    bookingRequestOfferEventId: idCreate(),
+                    bookingRequestOfferId,
+                    type: 'USER_ACCEPTED',
+                    payload: {},
+                });
+
+                return true;
+            });
+            if (!claimed) {
+                throw new Error('userBookingRequestOfferAccept: offer already accepted');
+            }
+        }
+
+        const payment = await bookingRequestOfferPaymentPrepare(serverRuntime, {
+            userId,
+            emailAddress: customer.emailAddress,
+            firstName: customer.firstName,
+            lastName: customer.lastName,
+            destinationAccountId: row.cook.stripeAccountId,
+            totalCentsCustomer: resumingUnpaidAccept ? (row.offer.totalCentsCustomer ?? totalCentsCustomer) : totalCentsCustomer,
+            payoutCentsCook: resumingUnpaidAccept ? row.offer.payoutCentsCook : price.payoutCentsCook,
+            eventDateTime: row.bookingRequest.dateTime,
+            idempotencyKey: `offer-accept:${bookingRequestOfferId}`,
+        });
+
+        const appliedCents = resumingUnpaidAccept ? (row.offer.giftCardAppliedCents ?? 0) : giftCardAppliedCents;
         await serverRuntime.db.transaction(async (transaction) => {
-            await transaction
+            const [updated] = await transaction
                 .update(bookingRequestOffers)
                 .set({
-                    userAccepted: true,
-                    addonPriceCents: price.addonPriceCents,
-                    paymentProviderFeeCents: price.paymentProviderFeeCents,
-                    platformFeePercentCook: price.platformFeePercentCook,
-                    platformFeePercentCustomer: price.platformFeePercentCustomer,
-                    platformFeeCentsCook: price.platformFeeCentsCook,
-                    platformFeeCentsCustomer: price.platformFeeCentsCustomer,
-                    payoutCentsCook: price.payoutCentsCook,
-                    totalWithoutDiscountsCentsCustomer: price.totalWithoutDiscountsCentsCustomer,
-                    totalCentsCustomer,
-                    giftCardAppliedCents,
-                    cookUnreadNotificationCount: row.offer.cookUnreadNotificationCount + 1,
                     paymentStatus: payment.paymentStatus,
                     paymentData: payment.paymentData,
                     plannedPaymentPullDateTime: payment.plannedPaymentPullDateTime,
                     paymentDateTime: payment.paymentDateTime,
                     plannedPayoutDateTime: payment.plannedPayoutDateTime,
                 })
-                .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId));
-
-            await transaction
-                .update(bookingRequests)
-                .set({ expiresAt: null })
-                .where(eq(bookingRequests.bookingRequestId, row.bookingRequest.bookingRequestId));
-
-            if (priceChanged) {
-                await transaction.insert(bookingRequestOfferEvents).values({
-                    bookingRequestOfferEventId: idCreate(),
-                    bookingRequestOfferId,
-                    type: 'SYSTEM_CHANGED_PRICE',
-                    payload: { priceBefore, priceAfter },
-                });
+                .where(and(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId), isNull(bookingRequestOffers.paymentData)))
+                .returning({ bookingRequestOfferId: bookingRequestOffers.bookingRequestOfferId });
+            if (!updated || payment.paymentStatus !== 'PAYED') {
+                return;
             }
-
+            if (row.giftCard && appliedCents > 0) {
+                await giftCardChargeInTransaction(transaction, row.giftCard.giftCardId, appliedCents);
+            }
             await transaction.insert(bookingRequestOfferEvents).values({
                 bookingRequestOfferEventId: idCreate(),
                 bookingRequestOfferId,
-                type: 'USER_ACCEPTED',
-                payload: {},
+                type: 'SYSTEM_PAYMENT_SUCCEEDED',
+                payload: { amountCents: totalCentsCustomer, source: 'ACCEPT_ZERO' },
             });
-
-            if (payment.paymentStatus === 'PAYED') {
-                await transaction.insert(bookingRequestOfferEvents).values({
-                    bookingRequestOfferEventId: idCreate(),
-                    bookingRequestOfferId,
-                    type: 'SYSTEM_PAYMENT_SUCCEEDED',
-                    payload: { amountCents: totalCentsCustomer, source: 'ACCEPT_ZERO' },
-                });
-            }
         });
 
         await bookingRequestExpireNotifyCancel(serverRuntime, row.bookingRequest.bookingRequestId);
-
-        if (row.giftCard && giftCardAppliedCents > 0) {
-            await giftCardCharge(serverRuntime, row.giftCard, giftCardAppliedCents);
-        }
 
         const publishUserIds = new Set<string>([userId, row.offer.cookId, ...siblingOffers.map((sibling) => sibling.cookId)]);
 

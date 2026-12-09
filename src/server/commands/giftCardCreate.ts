@@ -143,7 +143,7 @@ export async function giftCardCreate(
 
         // Phase 2 — Transactional execution
         if (existing) {
-            await serverRuntime.db
+            const updated = await serverRuntime.db
                 .update(giftCards)
                 .set({
                     buyerUserId: values.buyerUserId,
@@ -160,7 +160,11 @@ export async function giftCardCreate(
                     cleanupJobId: null,
                     expiresAt: values.expiresAt,
                 })
-                .where(eq(giftCards.giftCardId, giftCardId));
+                .where(and(eq(giftCards.giftCardId, giftCardId), eq(giftCards.paymentStatus, 'PREPARED')))
+                .returning({ giftCardId: giftCards.giftCardId });
+            if (updated.length === 0) {
+                throw new Error('giftCardCreate: gift card is no longer unpaid');
+            }
         } else {
             await serverRuntime.db.insert(giftCards).values(values);
         }

@@ -1,4 +1,4 @@
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, eq, inArray, isNull } from 'drizzle-orm';
 
 import type { GiftCard } from '../db/schema';
 import { giftCards } from '../db/schema';
@@ -56,7 +56,7 @@ export async function giftCardPayFinalize(
             cleanupJobId: null,
             ...(invoiceAddress ? { invoiceAddress } : {}),
         })
-        .where(and(eq(giftCards.giftCardId, row.giftCardId), eq(giftCards.paymentStatus, 'PREPARED')))
+        .where(and(eq(giftCards.giftCardId, row.giftCardId), inArray(giftCards.paymentStatus, ['PREPARED', 'PROCESSING'])))
         .returning({ giftCardId: giftCards.giftCardId });
 
     if (!claimed) {

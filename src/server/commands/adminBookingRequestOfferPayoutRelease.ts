@@ -63,9 +63,10 @@ export async function adminBookingRequestOfferPayoutRelease(
         await serverRuntime.stripe.payoutCreate({
             destinationAccountId: cook.stripeAccountId,
             amount: offer.payoutCentsCook,
+            idempotencyKey: `payout:${bookingRequestOfferId}`,
         });
 
-        await serverRuntime.db.transaction(async (transaction) => {
+        const claimed = await serverRuntime.db.transaction(async (transaction) => {
             const [updated] = await transaction
                 .update(bookingRequestOffers)
                 .set({
@@ -88,7 +89,12 @@ export async function adminBookingRequestOfferPayoutRelease(
                     payload: { amountCents: offer.payoutCentsCook, source: 'RELEASE' },
                 });
             }
+            return updated != null;
         });
+
+        if (!claimed) {
+            return { success: true, referenceId: bookingRequestOfferId };
+        }
 
         await Promise.all([serverRuntime.publish.userUpdates({ userId: offer.cookId }), serverRuntime.publish.adminUpdates()]);
 

@@ -189,7 +189,7 @@
         "biography": "Biographie",
         "biographySummary": "Résumé de biographie",
         "otherProfiles": "Autre profiles",
-        "forReviewOnlyCustomersDoNotSeeTheseLinks": "Pour review only. Clients do pas see these links.",
+        "forReviewOnlyCustomersDoNotSeeTheseLinks": "Pour relecture uniquement. Les clients ne voient pas ces liens.",
         "approve": "Approuver",
         "publicVisibility": "Visibilité publique",
         "pleaseChooseACityCenter": "Choisis un centre-ville.",
@@ -325,15 +325,15 @@
         "preparationsAreLockedClearTheLockOnTheOfferTabThenSaveAgain": "Les préparatifs sont verrouillés. Lève le verrou dans l’onglet Offre, puis enregistre à nouveau.",
         "priceApplied": "Prix appliqué.",
         "priceChangeProposedToTheChef": "Changement de prix proposé au chef.",
-        "priceUpdated": "Prix updated.",
-        "priceEditBlocked": "Prix modifier blocked",
+        "priceUpdated": "Prix mis à jour.",
+        "priceEditBlocked": "Modification du prix bloquée",
         "publicationStatus": "Publication statut",
         "searchOccasionCustomerEmailOrLocation": "Rechercher occasion, client, e-mail, ou location…",
         "searchBookingRequests": "Rechercher réservation demandes",
         "openForReview": "Ouvrir pour review",
         "eventDateDescending": "Date d’événement décroissante",
         "eventDateAscending": "Date d’événement croissante",
-        "occasionAZ": "Occasion Un–Z",
+        "occasionAZ": "Occasion A–Z",
         "occasionZA": "Occasion Z–Un",
         "staleDirect": "Demandes directes inactives",
         "cardView": "Card voir",
@@ -470,7 +470,7 @@
         "openSession": "Ouvrir la session",
         "viewRequestsUsingThisCode": "Voir les demandes utilisant ce code",
         "filteredToCurrentlyAppliedPromo": "Demandes qui appliquent actuellement ce code promo.",
-        "titleAZ": "Titre Un–Z",
+        "titleAZ": "Titre A–Z",
         "titleZA": "Titre Z–Un",
         "recentlyPublished": "Zuletzt publié",
         "recentlyDeleted": "Zuletzt supprimé",
@@ -719,9 +719,9 @@
         "allOverrides": "Tous exceptions",
         "withOverrides": "Avec exceptions",
         "withoutOverrides": "Sans exceptions",
-        "nameAZ": "Nom Un–Z",
+        "nameAZ": "Nom A–Z",
         "nameZA": "Nom Z–A",
-        "keyAZ": "Key Un–Z",
+        "keyAZ": "Key A–Z",
         "recentlyUpdated": "Zuletzt mis à jour",
         "mostOverrides": "Most exceptions",
         "enabledFirst": "Actifs d’abord",
@@ -2454,6 +2454,7 @@
             "PAYED": "Payé",
             "TRANSFERRED": "Versé au chef",
             "FAILED": "Échoué",
+            "PROCESSING": "Paiement en cours",
             "PAYED_OUT_OF_SYSTEM": "Hors Stripe"
         },
         "descriptions": {
@@ -2463,6 +2464,7 @@
             "PAYED": "Le client a payé. La part chef est sur le solde Stripe Connect et attend le versement bancaire.",
             "TRANSFERRED": "Stripe a versé la part chef sur le compte bancaire. Les modifications de prix et les réaffectations sont bloquées.",
             "FAILED": "Le paiement a échoué ou a été annulé. Un paiement ou une nouvelle préparation est nécessaire.",
+            "PROCESSING": "Stripe a encaissé le paiement, il n’est pas encore réglé. La réservation n’est pas confirmée comme payée, un échec peut encore être enregistré.",
             "PAYED_OUT_OF_SYSTEM": "Marqué comme versé hors Stripe (par ex. virement). Optionnel : vérifier si Stripe a déjà versé."
         },
         "plannedPullPast": {
@@ -2591,6 +2593,7 @@
         },
         "status": {
             "PREPARED": "Préparé",
+            "PROCESSING": "En cours",
             "PAYED": "Payé"
         }
     },

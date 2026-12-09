@@ -6,6 +6,7 @@ import { pipe, subscribe } from 'wonka';
 
 import { t } from '../../../i18n/t';
 import { COOK_INVITE_LIVE_BOOKING_COUNT, COOK_INVITE_LIVE_PLATFORM_FEE_PERCENT_COOK } from '../../../shared';
+import { localePath } from '../../../shared/locale';
 import { AppImage } from '../../components/AppImage';
 import { Button } from '../../components/base/button';
 import { Card, CardContent } from '../../components/base/card';
@@ -122,10 +123,7 @@ export function ProfileCookInvitePage({ data }: { data: GqlCProfileCookInvitePag
 
     const inviteUrl = useMemo(() => {
         if (cook == null || typeof window === 'undefined') return '';
-        const url = new URL('/chef-sign-up', window.location.origin);
-        if (locale === 'en') {
-            url.pathname = '/en/chef-sign-up';
-        }
+        const url = new URL(localePath(locale, '/chef-sign-up'), window.location.origin);
         url.searchParams.set('invite', cook.cookId);
         return url.toString();
     }, [cook, locale]);

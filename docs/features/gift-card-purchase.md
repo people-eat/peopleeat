@@ -15,8 +15,9 @@ After configuration, checkout opens on a dedicated full-page Stripe flow. Succes
 printable voucher and a purchase receipt as PDFs, and emails the redeem code with both attachments. PDF generation is best-effort per file.
 Email still sends if one capture fails.
 
-Checkout and the Stripe `payment_intent.succeeded` / `payment_intent.processing` webhook share one finalize. The client sends the billing
-address from the Address Element. If the tab closes after Stripe has confirmed, the webhook mints the code from the PaymentIntent id and
+Checkout and the Stripe `payment_intent.succeeded` webhook share one finalize. `payment_intent.processing` only marks the card
+processing: no redeem code and no email until the bank confirms. The client sends the billing
+address from the Address Element. If the tab closes after Stripe has confirmed, the succeeded webhook mints the code from the PaymentIntent id and
 copies billing details off the latest charge (company name stays empty on that path; the receipt still generates when the address is
 complete). Only the first claim sends the email. A repeat event is a no-op.
 

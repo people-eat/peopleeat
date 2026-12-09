@@ -379,6 +379,7 @@
     "giftCardCard": {
         "statusPayed": "Pagata",
         "statusPrepared": "Aperta",
+        "statusProcessing": "In elaborazione",
         "codeCopied": "Codice di riscatto copiato",
         "copyFailed": "Copia non riuscita",
         "pdfFailed": "Impossibile generare i PDF.",

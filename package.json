@@ -193,7 +193,6 @@
         "yarn": "please-use-npm"
     },
     "allowScripts": {
-        "sharp@0.35.5": true,
-        "sharp@0.34.5": true
+        "sharp@0.35.6": true
     }
 }

@@ -439,6 +439,7 @@
     "giftCardCard": {
         "statusPayed": "Bezahlt",
         "statusPrepared": "Offen",
+        "statusProcessing": "Wird verarbeitet",
         "codeCopied": "Einlöscode kopiert",
         "copyFailed": "Kopieren fehlgeschlagen",
         "pdfFailed": "PDFs konnten nicht erzeugt werden.",

@@ -2454,6 +2454,7 @@
             "PAYED": "Betaald",
             "TRANSFERRED": "Uitbetaald aan chef",
             "FAILED": "Mislukt",
+            "PROCESSING": "Betaling wordt verwerkt",
             "PAYED_OUT_OF_SYSTEM": "Buiten systeem uitbetaald"
         },
         "descriptions": {
@@ -2463,6 +2464,7 @@
             "PAYED": "Klant heeft betaald. Het chefaandeel staat op het Stripe Connect-saldo en heeft nog een bankuitbetaling nodig.",
             "TRANSFERRED": "Stripe heeft het chefaandeel naar hun bank uitbetaald. Prijswijzigingen en overdrachten zijn geblokkeerd.",
             "FAILED": "Betaling mislukt of geannuleerd. Checkout of opnieuw voorbereiden is nodig.",
+            "PROCESSING": "Stripe heeft de betaling, maar die is nog niet afgerond. De boeking geldt nog niet als betaald. Een mislukking kan nog worden vastgelegd.",
             "PAYED_OUT_OF_SYSTEM": "Gemarkeerd als buiten Stripe betaald (bijvoorbeeld overboeking). Optioneel controleren of Stripe al heeft uitbetaald."
         },
         "plannedPullPast": {
@@ -2591,6 +2593,7 @@
         },
         "status": {
             "PREPARED": "Voorbereid",
+            "PROCESSING": "Wordt verwerkt",
             "PAYED": "Betaald"
         }
     },

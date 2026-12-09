@@ -1,8 +1,15 @@
 import { and, eq, sql } from 'drizzle-orm';
 
+import { bookingRequestPaidParticipants } from '../../shared/bookingRequestOfferPriceGuidance';
 import { idCreate } from '../../shared/idCreate';
 import type { BookingRequest, BookingRequestOffer, BookingRequestParticipant, Cook, GiftCard, PromoCode, User } from '../db/schema';
-import { bookingRequestOfferEvents, bookingRequestOffers, bookingRequestParticipants, bookingRequests } from '../db/schema';
+import {
+    bookingRequestOfferEvents,
+    bookingRequestOffers,
+    bookingRequestParticipants,
+    bookingRequests,
+    cookOfferAddons,
+} from '../db/schema';
 import type {
     BookingRequestExactEventAddress,
     BookingRequestOfferParticipantAmendment,
@@ -15,6 +22,7 @@ import { bookingRequestCookTravelDistanceKmClear } from './bookingRequestCookTra
 import { bookingRequestOfferEventTomorrowNotifySchedule } from './bookingRequestOfferEventTomorrowNotifySchedule';
 import { bookingRequestOfferExtraTransferMaybeCreate } from './bookingRequestOfferExtraTransferMaybeCreate';
 import { bookingRequestOfferHasPendingDeltaPayment } from './bookingRequestOfferParticipantAmendmentGates';
+import { bookingRequestOfferAddonPriceFromRows } from './bookingRequestOfferAddonPriceFromRows';
 import { bookingRequestOfferParticipantAmendmentPriceCalculate } from './bookingRequestOfferParticipantAmendmentPrice';
 import {
     cookPayoutDeltaReverse,
@@ -214,6 +222,15 @@ export async function bookingRequestOfferParticipantAmendmentApply(
         const travelDistanceKmAfter = input.travelDistanceKmAfter ?? offer.travelDistanceKm ?? null;
 
         const totalCentsCustomerBefore = offer.totalCentsCustomer ?? offer.totalWithoutDiscountsCentsCustomer;
+        const paidParticipantsAfter = bookingRequestPaidParticipants(
+            participantsAfter.filter((participant) => participant.type === 'ADULT').length,
+            participantsAfter.filter((participant) => participant.type === 'DISCOUNTED').length,
+        );
+        const addonRows = await serverRuntime.db
+            .select()
+            .from(cookOfferAddons)
+            .where(eq(cookOfferAddons.bookingRequestOfferId, offer.bookingRequestOfferId));
+        const addonPriceCents = bookingRequestOfferAddonPriceFromRows(addonRows, paidParticipantsAfter);
         const price = bookingRequestOfferParticipantAmendmentPriceCalculate(
             {
                 menuPriceCentsBefore: offer.menuPriceCents,
@@ -227,6 +244,7 @@ export async function bookingRequestOfferParticipantAmendmentApply(
                 participantsAfter,
                 scaleMenuByParticipants: headcountChanged && amendment.menuPriceCentsAfter == null,
                 menuPriceCentsOverride: amendment.menuPriceCentsAfter,
+                addonPriceCents,
                 platformFeePercentCook: amendment.platformFeePercentCookAfter ?? offer.platformFeePercentCook,
                 platformFeePercentCustomer: amendment.platformFeePercentCustomerAfter ?? offer.platformFeePercentCustomer,
                 enforceStripeMinimumCustomerCharge: offer.paymentStatus === 'PAYED',
@@ -284,6 +302,8 @@ export async function bookingRequestOfferParticipantAmendmentApply(
             nextPlannedPayoutDateTime = prepared.plannedPayoutDateTime;
         } else if (offer.paymentStatus === 'SETUP') {
             // Pull job reads updated columns; no Stripe money move yet.
+        } else if (offer.paymentStatus === 'PROCESSING') {
+            throw new Error('bookingRequestOfferParticipantAmendmentApply: payment is still processing');
         } else if (offer.paymentStatus === 'PAYED') {
             const customerDelta = price.customerDeltaCents;
             const cookDelta = price.cookPayoutDeltaCents;
@@ -323,7 +343,8 @@ export async function bookingRequestOfferParticipantAmendmentApply(
                     // PI exists (may be processing); do not clear the claim on later failure.
                     stripeMutationCompleted = true;
                     const succeeded = await serverRuntime.stripe.paymentIntentSucceededCheck(paymentIntentId);
-                    if (!succeeded) {
+                    const processing = await serverRuntime.stripe.paymentIntentProcessingCheck(paymentIntentId);
+                    if (!succeeded && !processing) {
                         throw new Error('bookingRequestOfferParticipantAmendmentApply: off-session delta payment intent not succeeded');
                     }
                     const extraTransferId = await bookingRequestOfferExtraTransferMaybeCreate(serverRuntime, {
@@ -428,6 +449,7 @@ export async function bookingRequestOfferParticipantAmendmentApply(
                 .update(bookingRequestOffers)
                 .set({
                     menuPriceCents: price.menuPriceCentsAfter,
+                    addonPriceCents,
                     travelExpensesCents: price.travelExpensesCents,
                     travelDistanceKm: travelDistanceKmAfter,
                     paymentProviderFeeCents: price.paymentProviderFeeCents,

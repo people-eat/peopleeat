@@ -2,9 +2,11 @@ import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { StripeWebhookEvent } from '../stripe/StripePayment';
 
 import { bookingRequestOfferPaymentFailedApply } from './bookingRequestOfferPaymentFailedApply';
+import { bookingRequestOfferPaymentIntentProcessingApply } from './bookingRequestOfferPaymentIntentProcessingApply';
 import { bookingRequestOfferPaymentIntentSucceededApply } from './bookingRequestOfferPaymentIntentSucceededApply';
 import { bookingRequestOfferSetupIntentSucceededApply } from './bookingRequestOfferSetupIntentSucceededApply';
 import { cookStripeAccountStatusApply } from './cookStripeAccountStatusApply';
+import { giftCardPaymentIntentFailedApply, giftCardPaymentIntentProcessingApply } from './giftCardPaymentIntentProcessingApply';
 import { giftCardPaymentIntentSucceededApply } from './giftCardPaymentIntentSucceededApply';
 
 /** Subscribed Dashboard events we ack without a DB write (see stripe-payment.md). */
@@ -50,8 +52,7 @@ export async function stripeWebhookApply(event: StripeWebhookEvent, serverRuntim
     const id = objectId(event.dataObject);
 
     switch (event.type) {
-        case 'payment_intent.succeeded':
-        case 'payment_intent.processing': {
+        case 'payment_intent.succeeded': {
             if (!id) {
                 serverRuntime.log.warn(`stripeWebhookApply: missing object id for type=${event.type}`);
                 return;
@@ -62,13 +63,32 @@ export async function stripeWebhookApply(event: StripeWebhookEvent, serverRuntim
             }
             return;
         }
+        case 'payment_intent.processing': {
+            if (!id) {
+                serverRuntime.log.warn(`stripeWebhookApply: missing object id for type=${event.type}`);
+                return;
+            }
+            const bookingApplied = await bookingRequestOfferPaymentIntentProcessingApply(id, serverRuntime);
+            if (!bookingApplied) {
+                await giftCardPaymentIntentProcessingApply(id, serverRuntime);
+            }
+            return;
+        }
         case 'payment_intent.payment_failed':
         case 'payment_intent.canceled': {
             if (!id) {
                 serverRuntime.log.warn(`stripeWebhookApply: missing object id for type=${event.type}`);
                 return;
             }
-            await bookingRequestOfferPaymentFailedApply(id, 'paymentIntentId', serverRuntime, stripeIntentFailureDetail(event));
+            const bookingApplied = await bookingRequestOfferPaymentFailedApply(
+                id,
+                'paymentIntentId',
+                serverRuntime,
+                stripeIntentFailureDetail(event),
+            );
+            if (!bookingApplied) {
+                await giftCardPaymentIntentFailedApply(id, serverRuntime);
+            }
             return;
         }
         case 'setup_intent.succeeded': {

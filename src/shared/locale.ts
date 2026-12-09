@@ -23,14 +23,15 @@ export function languageTagFromLocale(locale: CatalogLocale): (typeof LANGUAGE_T
     return LANGUAGE_TAGS[locale];
 }
 
-/** True when the first path segment is a non-default locale prefix (`en`, `fr`, …). */
+/** True when the first path segment is a catalog locale, including the default `de`. */
 function isLocalePrefixSegment(segment: string | undefined): segment is CatalogLocale {
-    return isLocale(segment) && segment !== DEFAULT_LOCALE;
+    return isLocale(segment);
 }
 
 /**
- * Strip every leading non-default locale prefix (`/en/…`, doubled `/en/en/…`).
- * Default locale stays unprefixed in URLs, so `de` is never treated as a prefix.
+ * Strip every leading locale prefix (`/en/…`, `/de/…`, doubled `/en/en/…`).
+ * Canonical German URLs stay unprefixed. A stray `/de` prefix is stripped so
+ * the language switcher cannot build `/en/de/…`.
  * The optional `locale` argument is kept for call-site clarity; stripping is
  * path-based so a mismatched claimed locale cannot leave `/en` in place.
  */

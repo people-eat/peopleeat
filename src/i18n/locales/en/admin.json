@@ -2454,6 +2454,7 @@
             "PAYED": "Paid",
             "TRANSFERRED": "Paid out to cook",
             "FAILED": "Failed",
+            "PROCESSING": "Payment processing",
             "PAYED_OUT_OF_SYSTEM": "Paid out of system"
         },
         "descriptions": {
@@ -2463,6 +2464,7 @@
             "PAYED": "Customer paid. The cook share sits on the Stripe Connect balance and still needs a bank payout.",
             "TRANSFERRED": "Stripe paid the cook share to their bank. Price changes and handovers are blocked.",
             "FAILED": "Payment failed or was canceled. Checkout or re-preparation is needed.",
+            "PROCESSING": "Stripe has the charge and it has not settled yet. The booking is not confirmed as paid, and a failure can still be recorded.",
             "PAYED_OUT_OF_SYSTEM": "Marked as paid outside Stripe (for example wire). Optionally check whether Stripe already paid out."
         },
         "plannedPullPast": {
@@ -2591,6 +2593,7 @@
         },
         "status": {
             "PREPARED": "Prepared",
+            "PROCESSING": "Processing",
             "PAYED": "Paid"
         }
     },

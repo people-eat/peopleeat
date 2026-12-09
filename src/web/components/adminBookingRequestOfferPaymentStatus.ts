@@ -38,6 +38,8 @@ export function adminBookingRequestOfferPaymentStatusTone(status: GqlCBookingReq
         case 'EMPTY':
         case 'SETUP':
             return 'info';
+        case 'PROCESSING':
+            return 'warning';
         case 'PAYED':
         case 'TRANSFERRED':
             return 'success';

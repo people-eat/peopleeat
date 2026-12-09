@@ -17,6 +17,8 @@ export type BookingRequestOfferPaymentPrepareInput = {
     totalCentsCustomer: number;
     payoutCentsCook: number;
     eventDateTime: Date;
+    /** Stable Stripe idempotency key for this accept or reprice. */
+    idempotencyKey?: string;
 };
 
 export type BookingRequestOfferPaymentPrepareResult = {
@@ -35,7 +37,17 @@ export async function bookingRequestOfferPaymentPrepare(
     serverRuntime: Pick<ServerRuntime, 'stripe'>,
     input: BookingRequestOfferPaymentPrepareInput,
 ): Promise<BookingRequestOfferPaymentPrepareResult> {
-    const { userId, emailAddress, firstName, lastName, destinationAccountId, totalCentsCustomer, payoutCentsCook, eventDateTime } = input;
+    const {
+        userId,
+        emailAddress,
+        firstName,
+        lastName,
+        destinationAccountId,
+        totalCentsCustomer,
+        payoutCentsCook,
+        eventDateTime,
+        idempotencyKey,
+    } = input;
 
     const stripeUser = { userId, emailAddress, firstName, lastName };
     const daysUntilEvent = dateDistanceInDaysToToday(eventDateTime, BOOKING_PAYMENT_TIME_ZONE);
@@ -44,6 +56,7 @@ export async function bookingRequestOfferPaymentPrepare(
         const { transferId } = await serverRuntime.stripe.transferCreate({
             destinationAccountId,
             payoutAmount: payoutCentsCook,
+            idempotencyKey,
         });
         return {
             paymentData: { transferId },
@@ -60,6 +73,7 @@ export async function bookingRequestOfferPaymentPrepare(
             destinationAccountId,
             pullAmount: totalCentsCustomer,
             payoutAmount: payoutCentsCook,
+            idempotencyKey,
         });
         return {
             paymentData: { clientSecret, paymentIntentId },
@@ -70,7 +84,7 @@ export async function bookingRequestOfferPaymentPrepare(
         };
     }
 
-    const { clientSecret, setupIntentId } = await serverRuntime.stripe.setupIntentCreate({ user: stripeUser });
+    const { clientSecret, setupIntentId } = await serverRuntime.stripe.setupIntentCreate({ user: stripeUser, idempotencyKey });
     return {
         paymentData: { clientSecret, setupIntentId },
         paymentStatus: 'EMPTY',

@@ -38,6 +38,7 @@ const args = {
     OTEL_INSTRUMENTATION_VERSION: ver('@opentelemetry/instrumentation'),
     OTEL_INSTRUMENTATION_HTTP_VERSION: ver('@opentelemetry/instrumentation-http'),
     OTEL_INSTRUMENTATION_PG_VERSION: ver('@opentelemetry/instrumentation-pg'),
+    SHARP_VERSION: ver('sharp'),
 };
 
 const format = process.argv[2] ?? 'env';

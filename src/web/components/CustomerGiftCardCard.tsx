@@ -38,6 +38,7 @@ export function CustomerGiftCardCard({ giftCard, className }: { giftCard: Custom
     const [, regeneratePdfs] = useMutation(ProfileGiftCardPdfsRegenerateDocument);
     const paid = giftCard.paymentStatus === 'PAYED';
     const prepared = giftCard.paymentStatus === 'PREPARED';
+    const processing = giftCard.paymentStatus === 'PROCESSING';
     const amount = formatCurrency(giftCard.originalBalanceCents, { locale });
     const createdLabel = formatDate(giftCard.createdAt, { locale, timeZone, dateStyle: 'medium' });
     const expiresLabel = formatDate(giftCard.expiresAt, { locale, timeZone, dateStyle: 'long' });
@@ -46,10 +47,12 @@ export function CustomerGiftCardCard({ giftCard, className }: { giftCard: Custom
     const statusLabel =
         giftCard.paymentStatus === 'PAYED'
             ? t('giftCardCard.statusPayed')
-            : giftCard.paymentStatus === 'PREPARED'
-              ? t('giftCardCard.statusPrepared')
-              : giftCard.paymentStatus;
-    const statusTone = paid ? 'success' : prepared ? 'warning' : 'info';
+            : giftCard.paymentStatus === 'PROCESSING'
+              ? t('giftCardCard.statusProcessing')
+              : giftCard.paymentStatus === 'PREPARED'
+                ? t('giftCardCard.statusPrepared')
+                : giftCard.paymentStatus;
+    const statusTone = paid ? 'success' : processing || prepared ? 'warning' : 'info';
 
     useEffect(() => {
         return () => {

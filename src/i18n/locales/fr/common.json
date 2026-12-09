@@ -379,6 +379,7 @@
     "giftCardCard": {
         "statusPayed": "Payée",
         "statusPrepared": "Ouverte",
+        "statusProcessing": "En cours",
         "codeCopied": "Code d’échange copié",
         "copyFailed": "Copie impossible",
         "pdfFailed": "Impossible de générer les PDF.",

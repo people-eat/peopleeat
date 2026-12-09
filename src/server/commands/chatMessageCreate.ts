@@ -2,7 +2,7 @@ import { and, eq, isNull } from 'drizzle-orm';
 
 import { idCreate } from '../../shared/idCreate';
 import type { ChatCreate, ChatMessageUserAttachmentCreate } from '../db/schema';
-import { chatMessages, chatMessageUserAttachments, chats, chatTurns, fileUploads } from '../db/schema';
+import { admins, chatMessages, chatMessageUserAttachments, chats, chatTurns, fileUploads } from '../db/schema';
 import type { ChatSurface } from '../domain/chatMessage';
 import { chatMessageBodyRead, chatTurnAggregateBuild } from '../domain/chatTurn';
 import type { ServerRuntime } from '../domain/ServerRuntime';
@@ -74,6 +74,16 @@ export async function chatMessageCreate(
     try {
         await serverRuntime.db.transaction(async (transaction) => {
             if (isNewChat) {
+                if (surface === 'admin') {
+                    const [admin] = await transaction
+                        .select({ adminId: admins.adminId })
+                        .from(admins)
+                        .where(eq(admins.adminId, userId))
+                        .limit(1);
+                    if (!admin) {
+                        throw new Error('chatMessageCreate: admin surface requires an admin');
+                    }
+                }
                 const chatInsert: ChatCreate = {
                     chatId,
                     userId,
@@ -96,6 +106,17 @@ export async function chatMessageCreate(
                     throw new Error(`Chat ${chatId} has no surface`);
                 }
                 resolvedSurface = existingChat.surface;
+
+                if (resolvedSurface === 'admin') {
+                    const [admin] = await transaction
+                        .select({ adminId: admins.adminId })
+                        .from(admins)
+                        .where(eq(admins.adminId, userId))
+                        .limit(1);
+                    if (!admin) {
+                        throw new Error('chatMessageCreate: admin surface requires an admin');
+                    }
+                }
 
                 // Free-text pivot: close open promptUserForInput on the active turn.
                 const [activeTurn] = await transaction

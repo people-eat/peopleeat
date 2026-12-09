@@ -1,6 +1,7 @@
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSPublicCook, GqlSPublicCookFindManyCriterion, GqlSPublicCookQueryFindManyArgs } from '../graphql/generated';
 import { cookIsInTravelRadius } from '../utils/cookIsInTravelRadius';
+import { findManyTake } from '../utils/findManyTake';
 import { publicCooksByIdFindMany } from '../utils/publicCookHydrate';
 import { publicVisibleCookIdsFindMany } from '../utils/publicVisibleCookIdsFindMany';
 
@@ -17,11 +18,12 @@ export async function publicCookFindMany(
         ? rows.filter((row) => cookIsInTravelRadius(row.cook, { latitude: geo.latitude, longitude: geo.longitude }))
         : rows;
 
+    const listed = filtered.slice(0, findManyTake(100));
     const byId = await publicCooksByIdFindMany(
         serverRuntime.db,
-        filtered.map((row) => row.cookId),
+        listed.map((row) => row.cookId),
     );
-    return filtered.flatMap((row) => {
+    return listed.flatMap((row) => {
         const cook = byId.get(row.cookId);
         return cook ? [cook] : [];
     });

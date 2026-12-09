@@ -70,10 +70,10 @@ Ship a stable brand, auth, and content foundation first; deliver booking and mar
   Footer `@4xl:`, header center nav `@6xl:`, sections `@md:` / `@lg:`. Public marketing / content shells cap at `max-w-7xl` (80rem) with
   `px-4 @lg:px-6` (list indexes, free-form section bodies, blog article hero, curated testimonials).
 - Deploy topology: `.github/workflows/pipeline.yml`, `docs/infrastructure.md`
-- Public route stubs (SEO + sitemap; page bodies still placeholders): `/gift-card` (purchase live), `/booking-request`, `/chef-sign-up`,
-  `/imprint`, `/terms-and-conditions`, `/privacy-policy`. Content pages live: `/cities`, `/venues`, `/occasions`, `/blog-posts` (+
-  `$pathName` details), `/chefs` (+ `$pathName` detail — see [public-chefs.md](./public-chefs.md)), `/about-us`, `/how-to-become-a-chef`.
-  See [cities.md](./cities.md), [partners.md](./partners.md), [occasions.md](./occasions.md), [blog-posts.md](./blog-posts.md),
-  [about-us.md](./about-us.md), [how-to-become-a-chef.md](./how-to-become-a-chef.md). Transactional stubs with `noindex`:
-  `/booking-request/form`, `/booking-request/chat`
+- Public routes that are live: `/gift-card`, `/chef-sign-up`, `/imprint`, `/terms-and-conditions`, `/privacy-policy`, `/cities`,
+  `/venues`, `/occasions`, `/blog-posts` (+ `$pathName` details), `/chefs` (+ `$pathName` detail — see [public-chefs.md](./public-chefs.md)),
+  `/about-us`, `/how-to-become-a-chef`. See [cities.md](./cities.md), [partners.md](./partners.md), [occasions.md](./occasions.md),
+  [blog-posts.md](./blog-posts.md), [about-us.md](./about-us.md), [how-to-become-a-chef.md](./how-to-become-a-chef.md).
+  `/booking-request` redirects to the form. `/booking-request/chat` is still the deferred intake stub. `/booking-request/form` is
+  `noindex`.
 - Cook inventory: [cook-meals.md](./cook-meals.md), [cook-menus.md](./cook-menus.md)

@@ -233,14 +233,17 @@ export function stripePaymentCreate({
             });
         },
 
-        async setupIntentCreate({ user }: StripeSetupIntentCreate): Promise<StripeSetupIntentCreateResult> {
+        async setupIntentCreate({ user, idempotencyKey }: StripeSetupIntentCreate): Promise<StripeSetupIntentCreateResult> {
             const stripe = clientRequire();
             const customerId = await customerEnsure(user);
-            const setupIntent = await stripe.setupIntents.create({
-                usage: 'off_session',
-                automatic_payment_methods: { enabled: true, allow_redirects: 'never' },
-                customer: customerId,
-            });
+            const setupIntent = await stripe.setupIntents.create(
+                {
+                    usage: 'off_session',
+                    automatic_payment_methods: { enabled: true, allow_redirects: 'never' },
+                    customer: customerId,
+                },
+                idempotencyKey ? { idempotencyKey } : undefined,
+            );
             return {
                 setupIntentId: setupIntent.id,
                 clientSecret: clientSecretRequire(setupIntent.client_secret, 'setupIntentCreate'),
@@ -322,9 +325,13 @@ export function stripePaymentCreate({
         async paymentIntentSucceededCheck(paymentIntentId) {
             const stripe = clientRequire();
             const { status } = await stripe.paymentIntents.retrieve(paymentIntentId);
-            // `processing` counts as success for async methods (SEPA, …) so
-            // booking confirmation can proceed while settlement finishes.
-            return status === 'succeeded' || status === 'processing';
+            return status === 'succeeded';
+        },
+
+        async paymentIntentProcessingCheck(paymentIntentId) {
+            const stripe = clientRequire();
+            const { status } = await stripe.paymentIntents.retrieve(paymentIntentId);
+            return status === 'processing';
         },
 
         async paymentIntentBillingAddressFindOne(paymentIntentId) {
@@ -648,9 +655,12 @@ export function stripePaymentCreate({
             );
         },
 
-        async payoutCreate({ destinationAccountId, amount }: StripePayoutCreate): Promise<StripePayoutCreateResult> {
+        async payoutCreate({ destinationAccountId, amount, idempotencyKey }: StripePayoutCreate): Promise<StripePayoutCreateResult> {
             const stripe = clientRequire();
-            const payout = await stripe.payouts.create({ amount, currency }, { stripeAccount: destinationAccountId });
+            const payout = await stripe.payouts.create(
+                { amount, currency },
+                { stripeAccount: destinationAccountId, ...(idempotencyKey ? { idempotencyKey } : {}) },
+            );
             return { payoutId: payout.id };
         },
 

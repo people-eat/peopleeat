@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
 import { i18nResourcesLoad } from '../../i18n/catalogCache';
 import { BookingRequestPageDocument } from '../../web/graphql/generated';
@@ -8,10 +8,14 @@ import { seoMeta } from '../../web/seo/seoMeta';
 import { webPageSeoText } from '../../web/seo/webPageSeoText';
 import { webPageUrlGet } from '../../web/seo/webPageUrlGet';
 import { localeFromParam } from '../../web/utils/locale';
+import { localePath } from '../../shared/locale';
 
 const PUBLIC_BOOKING_I18N_NAMESPACES = ['common', 'public', 'publicBooking'] as const;
 
 export const Route = createFileRoute('/{-$locale}/booking-request')({
+    beforeLoad: ({ params }) => {
+        throw redirect({ href: localePath(localeFromParam(params), '/booking-request/form') });
+    },
     loader: async ({ params }) => {
         const locale = localeFromParam(params);
         const [data] = await Promise.all([

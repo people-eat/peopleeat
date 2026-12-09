@@ -189,6 +189,7 @@ function GiftCardPageInner({
     }, [debouncedDraftKey, navigate, search]);
 
     const preparedGiftCard = session.giftCard?.paymentStatus === 'PREPARED' && session.giftCard.payment ? session.giftCard : null;
+    const processingGiftCard = session.giftCard?.paymentStatus === 'PROCESSING' ? session.giftCard : null;
 
     const balanceCents = giftCardFormBalanceCents(values);
     const formValid = balanceCents >= MIN_BALANCE_CENTS && values.occasion.trim().length > 0 && values.recipientName.trim().length > 0;
@@ -247,6 +248,12 @@ function GiftCardPageInner({
                         <h1 className="font-serif text-3xl tracking-tight sm:text-4xl">{t('giftCard.title')}</h1>
                         <p className="text-muted-foreground">{t('giftCard.description')}</p>
                     </div>
+
+                    {processingGiftCard ? (
+                        <div className="grid gap-2 rounded-xl border border-border bg-secondary p-6">
+                            <p className="font-serif text-xl tracking-tight">{t('giftCard.paymentProcessing')}</p>
+                        </div>
+                    ) : null}
 
                     {preparedGiftCard ? (
                         <div className="grid gap-4 rounded-xl border border-border bg-secondary p-6">

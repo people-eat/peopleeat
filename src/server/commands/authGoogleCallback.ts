@@ -71,6 +71,10 @@ export async function authGoogleCallback(
     }
 
     const returnTo = authGoogleReturnToSafe(stateRow.returnTo) ?? fallbackReturnTo;
+    if (!args.cookieSessionId || args.cookieSessionId !== stateRow.sessionId) {
+        await serverRuntime.db.delete(authOauthStates).where(eq(authOauthStates.authOauthStateId, stateRow.authOauthStateId));
+        return fail(serverRuntime, args.cookieSessionId, returnTo, 'invalid_state');
+    }
     const sessionId = stateRow.sessionId;
 
     const [session] = await serverRuntime.db.select().from(sessions).where(eq(sessions.sessionId, sessionId)).limit(1);

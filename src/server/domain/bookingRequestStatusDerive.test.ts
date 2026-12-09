@@ -81,6 +81,17 @@ describe('bookingRequestStatusDerive', () => {
         expect(
             bookingRequestStatusDerive({
                 offerCount: 1,
+                acceptedOfferPaymentStatus: 'PROCESSING',
+                canceledAt: null,
+                expiresAt: null,
+                eventDate,
+                now,
+            }),
+        ).toBe('PAYMENT_PULL_PENDING');
+
+        expect(
+            bookingRequestStatusDerive({
+                offerCount: 1,
                 acceptedOfferPaymentStatus: 'PAYED',
                 canceledAt: null,
                 expiresAt: null,

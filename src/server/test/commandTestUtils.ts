@@ -243,6 +243,7 @@ function stripePaymentStubCreate(): StripePayment {
         paymentIntentCreateWithSplit: vi.fn(unused('paymentIntentCreateWithSplit')),
         paymentIntentCreateFromPaymentMethodWithSplit: vi.fn(unused('paymentIntentCreateFromPaymentMethodWithSplit')),
         paymentIntentSucceededCheck: vi.fn(unused('paymentIntentSucceededCheck')),
+        paymentIntentProcessingCheck: vi.fn(async () => false),
         paymentIntentBillingAddressFindOne: vi.fn(unused('paymentIntentBillingAddressFindOne')),
         paymentIntentCancel: vi.fn(unused('paymentIntentCancel')),
         paymentIntentRefund: vi.fn(unused('paymentIntentRefund')),

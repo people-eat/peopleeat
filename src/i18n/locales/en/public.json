@@ -343,6 +343,7 @@
         "description": "Gift an unforgettable dinner with a private chef.",
         "createFailed": "Could not create the gift card.",
         "paymentInProgress": "Payment in progress",
+        "paymentProcessing": "Your payment is processing. The redeem code is sent once the bank confirms it.",
         "preparedAmount": "You have a prepared gift card for {amount}.",
         "continueCheckout": "Continue to checkout",
         "signInTitle": "Sign in to purchase",

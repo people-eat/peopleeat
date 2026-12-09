@@ -34,8 +34,13 @@ export const bookingRequestOfferCallRoomsSweep: RecurringJobDefinition = {
             try {
                 const participants = await roomService.listParticipants(room.livekitRoomName);
                 livekitEmpty = participants.length === 0;
-            } catch {
-                // Room missing / unreachable — treat as empty.
+            } catch (error) {
+                const message = error instanceof Error ? error.message.toLowerCase() : '';
+                const roomGone = message.includes('not_found') || message.includes('not found') || message.includes('404');
+                if (!roomGone) {
+                    serverRuntime.log.error(error, null);
+                    continue;
+                }
                 livekitEmpty = true;
             }
 

@@ -343,6 +343,7 @@
         "description": "Regala una cena indimenticabile con uno chef privato.",
         "createFailed": "Impossibile creare la carta regalo.",
         "paymentInProgress": "Pagamento in corso",
+        "paymentProcessing": "Il pagamento è in elaborazione. Il codice viene inviato quando la banca lo conferma.",
         "preparedAmount": "Hai preparato una carta regalo da {amount}.",
         "continueCheckout": "Vai al pagamento",
         "signInTitle": "Accedi per acquistare",

@@ -439,6 +439,7 @@
     "giftCardCard": {
         "statusPayed": "Betaald",
         "statusPrepared": "Open",
+        "statusProcessing": "Wordt verwerkt",
         "codeCopied": "Inwisselcode gekopieerd",
         "copyFailed": "Kopiëren is niet gelukt",
         "pdfFailed": "Pdf's konden niet worden gemaakt.",

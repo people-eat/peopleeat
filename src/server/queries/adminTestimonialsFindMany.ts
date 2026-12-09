@@ -35,17 +35,12 @@ export async function adminTestimonialsFindMany(
     const includeCook = kinds.length === 0 || kinds.includes('COOK');
     const cookIds = criterion?.cookIds?.filter(Boolean) ?? [];
 
-    // Full catalog (list + curation pickers): no criterion → unbounded per table.
-    // Scoped / paged: load each included kind (cap at findManyTake max), merge by
-    // createdAt desc, then apply combined skip/take.
-    const perKindCriterion =
-        criterion == null
-            ? null
-            : {
-                  skip: 0,
-                  take: findManyTake(100),
-                  cookIds: cookIds.length > 0 ? cookIds : undefined,
-              };
+    // Each catalog is capped, including the unfiltered admin list.
+    const perKindCriterion = {
+        skip: 0,
+        take: findManyTake(100),
+        cookIds: cookIds.length > 0 ? cookIds : undefined,
+    };
 
     const [customerRows, cookRows] = await Promise.all([
         includeCustomer ? adminCustomerTestimonialsFindMany(requestingSession, serverRuntime, perKindCriterion) : Promise.resolve([]),

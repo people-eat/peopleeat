@@ -189,7 +189,7 @@
         "biography": "Biografia",
         "biographySummary": "Riassunto biografia",
         "otherProfiles": "Altro profiles",
-        "forReviewOnlyCustomersDoNotSeeTheseLinks": "Per review only. Clienti do non see these links.",
+        "forReviewOnlyCustomersDoNotSeeTheseLinks": "Solo per la revisione. I clienti non vedono questi link.",
         "approve": "Approva",
         "publicVisibility": "Pubblico visibility",
         "pleaseChooseACityCenter": "Scegli un centro città.",
@@ -325,15 +325,15 @@
         "preparationsAreLockedClearTheLockOnTheOfferTabThenSaveAgain": "I preparativi sono bloccati. Togli il blocco nella scheda Offerta, poi salva di nuovo.",
         "priceApplied": "Prezzo applicato.",
         "priceChangeProposedToTheChef": "Modifica di prezzo proposta al cuoco.",
-        "priceUpdated": "Prezzo updated.",
-        "priceEditBlocked": "Prezzo modifica blocked",
+        "priceUpdated": "Prezzo aggiornato.",
+        "priceEditBlocked": "Modifica del prezzo bloccata",
         "publicationStatus": "Publication stato",
         "searchOccasionCustomerEmailOrLocation": "Cerca occasion, cliente, email, o location…",
         "searchBookingRequests": "Cerca prenotazione richieste",
         "openForReview": "Apri per review",
         "eventDateDescending": "Event data descending",
         "eventDateAscending": "Event data ascending",
-        "occasionAZ": "Occasion Un–Z",
+        "occasionAZ": "Occasion A–Z",
         "occasionZA": "Occasion Z–Un",
         "staleDirect": "Richieste dirette silenti",
         "cardView": "Card vedi",
@@ -470,7 +470,7 @@
         "openSession": "Apri sessione",
         "viewRequestsUsingThisCode": "Vedi le richieste che usano questo codice",
         "filteredToCurrentlyAppliedPromo": "Richieste che applicano attualmente questo promo.",
-        "titleAZ": "Titolo Un–Z",
+        "titleAZ": "Titolo A–Z",
         "titleZA": "Titolo Z–Un",
         "recentlyPublished": "Zuletzt pubblicato",
         "recentlyDeleted": "Zuletzt eliminato",
@@ -719,9 +719,9 @@
         "allOverrides": "Tutti eccezioni",
         "withOverrides": "Con eccezioni",
         "withoutOverrides": "Senza eccezioni",
-        "nameAZ": "Nome Un–Z",
+        "nameAZ": "Nome A–Z",
         "nameZA": "Nome Z–A",
-        "keyAZ": "Key Un–Z",
+        "keyAZ": "Key A–Z",
         "recentlyUpdated": "Zuletzt aggiornato",
         "mostOverrides": "Most eccezioni",
         "enabledFirst": "Attivi prima",
@@ -2454,6 +2454,7 @@
             "PAYED": "Pagato",
             "TRANSFERRED": "Versato al cuoco",
             "FAILED": "Non riuscito",
+            "PROCESSING": "Pagamento in elaborazione",
             "PAYED_OUT_OF_SYSTEM": "Fuori da Stripe"
         },
         "descriptions": {
@@ -2463,6 +2464,7 @@
             "PAYED": "Il cliente ha pagato. La quota del cuoco è sul saldo Stripe Connect e attende il bonifico bancario.",
             "TRANSFERRED": "Stripe ha versato la quota del cuoco sul conto bancario. Modifiche di prezzo e passaggi sono bloccati.",
             "FAILED": "Il pagamento non è riuscito o è stato annullato. Serve il checkout o una nuova preparazione.",
+            "PROCESSING": "Stripe ha il pagamento, ma non è ancora regolato. La prenotazione non è confermata come pagata, un errore può ancora essere registrato.",
             "PAYED_OUT_OF_SYSTEM": "Segnato come pagato fuori da Stripe (ad esempio bonifico). Controlla eventualmente se Stripe ha già versato."
         },
         "plannedPullPast": {
@@ -2591,6 +2593,7 @@
         },
         "status": {
             "PREPARED": "Preparato",
+            "PROCESSING": "In elaborazione",
             "PAYED": "Pagato"
         }
     },

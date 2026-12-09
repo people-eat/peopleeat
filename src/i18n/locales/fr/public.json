@@ -343,6 +343,7 @@
         "description": "Offre un dîner inoubliable avec un chef privé.",
         "createFailed": "Impossible de créer la carte cadeau.",
         "paymentInProgress": "Paiement en cours",
+        "paymentProcessing": "Le paiement est en cours. Le code d’utilisation est envoyé dès que la banque le confirme.",
         "preparedAmount": "Tu as préparé une carte cadeau de {amount}.",
         "continueCheckout": "Aller au paiement",
         "signInTitle": "Se connecter pour acheter",

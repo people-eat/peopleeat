@@ -249,7 +249,7 @@ describe('authFacebookCallback', () => {
         expect(events.some((event) => event.type === 'AUTH_OAUTH_SIGN_IN_FAILED')).toBe(true);
     });
 
-    it('rejects missing Facebook email and restores the session from state when the cookie is missing', async () => {
+    it('rejects missing Facebook email on the session that started the flow', async () => {
         await signInFacebookEnable();
         const { serverRuntime, requestingSession } = await commandSetup();
         const { state } = await oauthStateInsert(requestingSession.sessionId, { returnTo: '/gift-card' });
@@ -259,7 +259,7 @@ describe('authFacebookCallback', () => {
                 code: 'code',
                 state,
                 error: null,
-                cookieSessionId: null,
+                cookieSessionId: requestingSession.sessionId,
                 fetchImpl: facebookFetchMock({ subject: `fb-${idCreate()}`, email: null }),
                 env: testEnv,
             },

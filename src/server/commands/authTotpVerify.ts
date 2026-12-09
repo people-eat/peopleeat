@@ -1,6 +1,6 @@
-import { and, eq, isNotNull } from 'drizzle-orm';
+import { and, count, eq, gte, isNotNull } from 'drizzle-orm';
 
-import { authTimeBasedOneTimePasswords, sessions, users } from '../db/schema';
+import { authTimeBasedOneTimePasswords, sessionEvents, sessions, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSMutationAuthTotpVerifyArgs, GqlSMutationResult, GqlSSession } from '../graphql/generated';
 import {
@@ -13,6 +13,31 @@ import {
 import { sessionEventCreate } from '../utils/sessionEventCreate';
 
 import { sessionUserBind } from './sessionUserBind';
+
+const TOTP_ATTEMPT_LIMIT = 5;
+const TOTP_ATTEMPT_WINDOW_MS = 15 * 60 * 1000;
+
+async function totpRecentFailureCount(serverRuntime: ServerRuntime, sessionId: string, now: Date): Promise<number> {
+    const [row] = await serverRuntime.db
+        .select({ value: count() })
+        .from(sessionEvents)
+        .where(
+            and(
+                eq(sessionEvents.sessionId, sessionId),
+                eq(sessionEvents.type, 'AUTH_TOTP_VERIFY_FAILED'),
+                gte(sessionEvents.createdAt, new Date(now.getTime() - TOTP_ATTEMPT_WINDOW_MS)),
+            ),
+        );
+    return row?.value ?? 0;
+}
+
+async function totpChallengeClear(serverRuntime: ServerRuntime, sessionId: string): Promise<void> {
+    await serverRuntime.db
+        .update(sessions)
+        .set({ pendingTotpUserId: null, pendingTotpExpiresAt: null })
+        .where(eq(sessions.sessionId, sessionId));
+    await serverRuntime.publish.sessionUpdates({ sessionId });
+}
 
 export async function authTotpVerify(
     args: GqlSMutationAuthTotpVerifyArgs,
@@ -58,6 +83,13 @@ export async function authTotpVerify(
                 type: 'AUTH_TOTP_VERIFY_FAILED',
                 payload: {},
             });
+            return { success: false };
+        }
+
+        const recentFailures = await totpRecentFailureCount(serverRuntime, requestingSession.sessionId, now);
+        if (recentFailures >= TOTP_ATTEMPT_LIMIT) {
+            await totpChallengeClear(serverRuntime, requestingSession.sessionId);
+            serverRuntime.log.warn('authTotpVerify: attempt limit reached', requestingSession);
             return { success: false };
         }
 
@@ -118,6 +150,9 @@ export async function authTotpVerify(
                 type: 'AUTH_TOTP_VERIFY_FAILED',
                 payload: {},
             });
+            if (recentFailures + 1 >= TOTP_ATTEMPT_LIMIT) {
+                await totpChallengeClear(serverRuntime, requestingSession.sessionId);
+            }
             return { success: false };
         }
 

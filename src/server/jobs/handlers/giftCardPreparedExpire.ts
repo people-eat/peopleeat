@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 
 import { giftCards } from '../../db/schema';
 import type { QueuedJobDefinition } from '../types';
@@ -23,19 +23,27 @@ export const giftCardPreparedExpire: QueuedJobDefinition<GiftCardPreparedExpireD
         // If Stripe already collected funds (or settlement is in flight) but
         // `giftCardPay` never ran, keep the row so a retry / future webhook
         // can finalize. Never delete a paid PI's gift card.
-        const paidOrProcessing = await serverRuntime.stripe.paymentIntentSucceededCheck(row.paymentIntentId);
-        if (paidOrProcessing) {
+        const paid = await serverRuntime.stripe.paymentIntentSucceededCheck(row.paymentIntentId);
+        const processing = await serverRuntime.stripe.paymentIntentProcessingCheck(row.paymentIntentId);
+        if (paid || processing) {
             return;
         }
 
         try {
             await serverRuntime.stripe.paymentIntentCancel(row.paymentIntentId);
         } catch (error) {
-            // PI may already be canceled/expired — still remove the unpaid row.
             serverRuntime.log.error(error, null);
         }
 
-        await serverRuntime.db.delete(giftCards).where(eq(giftCards.giftCardId, row.giftCardId));
+        const paidAfterCancel = await serverRuntime.stripe.paymentIntentSucceededCheck(row.paymentIntentId);
+        const processingAfterCancel = await serverRuntime.stripe.paymentIntentProcessingCheck(row.paymentIntentId);
+        if (paidAfterCancel || processingAfterCancel) {
+            return;
+        }
+
+        await serverRuntime.db
+            .delete(giftCards)
+            .where(and(eq(giftCards.giftCardId, row.giftCardId), eq(giftCards.paymentStatus, 'PREPARED')));
         await serverRuntime.publish.sessionUpdates({ sessionId: row.sessionId });
         await serverRuntime.publish.adminUpdates();
     },

@@ -343,6 +343,7 @@
         "description": "Geef een onvergetelijk diner met een privéchef cadeau.",
         "createFailed": "De cadeaubon kon niet worden aangemaakt.",
         "paymentInProgress": "Betaling bezig",
+        "paymentProcessing": "De betaling wordt verwerkt. De code volgt zodra de bank deze bevestigt.",
         "preparedAmount": "Je hebt een voorbereide cadeaubon van {amount}.",
         "continueCheckout": "Verder naar afrekenen",
         "signInTitle": "Log in om te kopen",

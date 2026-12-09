@@ -177,7 +177,7 @@ export function environmentVariablesCreate(source: NodeJS.ProcessEnv = process.e
         databaseUrl: source.DATABASE_URL!,
         sessionCookie: {
             name: source.sessionCookieName!,
-            secure: source.sessionCookieSecure === 'true',
+            secure: source.sessionCookieSecure === 'true' || source.WEB_PAGE_URL!.startsWith('https://'),
             domainScope: source.sessionCookieDomainScope,
         },
         buildSha: source.BUILD_SHA ?? 'unknown',
@@ -232,7 +232,7 @@ export function environmentVariablesCreate(source: NodeJS.ProcessEnv = process.e
         whatsappBusinessAccountId: source.WHATSAPP_BUSINESS_ACCOUNT_ID,
         whatsappAppSecret: source.WHATSAPP_APP_SECRET,
         whatsappWebhookVerifyToken: source.WHATSAPP_WEBHOOK_VERIFY_TOKEN,
-        chatDebugEnabled: source.CHAT_DEBUG_ENABLED === 'true' || source.NODE_ENV !== 'production',
+        chatDebugEnabled: source.CHAT_DEBUG_ENABLED === 'true',
         langfuseTransport,
         langfusePublicKey: source.LANGFUSE_PUBLIC_KEY,
         langfuseSecretKey: source.LANGFUSE_SECRET_KEY,

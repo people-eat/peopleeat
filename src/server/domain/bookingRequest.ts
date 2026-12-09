@@ -103,7 +103,15 @@ export function bookingRequestKitchenDetailsIsEmpty(details: BookingRequestKitch
     );
 }
 
-const bookingRequestOfferPaymentStatuses = ['EMPTY', 'SETUP', 'PAYED', 'TRANSFERRED', 'FAILED', 'PAYED_OUT_OF_SYSTEM'] as const;
+const bookingRequestOfferPaymentStatuses = [
+    'EMPTY',
+    'SETUP',
+    'PROCESSING',
+    'PAYED',
+    'TRANSFERRED',
+    'FAILED',
+    'PAYED_OUT_OF_SYSTEM',
+] as const;
 export type BookingRequestOfferPaymentStatus = (typeof bookingRequestOfferPaymentStatuses)[number];
 
 /**
@@ -129,6 +137,8 @@ export const bookingRequestCancelableStatuses: ReadonlySet<BookingRequestStatus>
     'WAITING_FOR_OFFERS',
     'OFFERS_WAITING_FOR_REVIEW',
     'EXPIRED',
+    // Accepted, but checkout has not collected money yet. Leaving here frees the voucher.
+    'DEPOSIT_PAYMENT_PENDING',
 ]);
 
 export type BookingRequestStatusDeriveInput = {
@@ -168,7 +178,7 @@ export function bookingRequestStatusDerive(input: BookingRequestStatusDeriveInpu
         return 'DEPOSIT_PAYMENT_PENDING';
     }
 
-    if (acceptedOfferPaymentStatus === 'SETUP') {
+    if (acceptedOfferPaymentStatus === 'SETUP' || acceptedOfferPaymentStatus === 'PROCESSING') {
         return 'PAYMENT_PULL_PENDING';
     }
 
@@ -229,7 +239,9 @@ export function bookingRequestOfferStatusDerive(input: BookingRequestOfferStatus
         dualAccepted &&
         input.paymentDataPresent === false &&
         input.paymentStatus !== 'PAYED_OUT_OF_SYSTEM' &&
-        input.paymentStatus !== 'PAYED'
+        input.paymentStatus !== 'PAYED' &&
+        input.paymentStatus !== 'PROCESSING' &&
+        input.paymentStatus !== 'SETUP'
     ) {
         return 'USER_NEEDS_DEPOSIT_PAYMENT';
     }
@@ -238,7 +250,7 @@ export function bookingRequestOfferStatusDerive(input: BookingRequestOfferStatus
         return 'USER_NEEDS_DEPOSIT_PAYMENT';
     }
 
-    if (dualAccepted && input.paymentDataPresent && input.paymentStatus === 'SETUP') {
+    if (dualAccepted && (input.paymentStatus === 'SETUP' || input.paymentStatus === 'PROCESSING')) {
         return 'PAYMENT_PULL_PENDING';
     }
 

@@ -35,7 +35,6 @@ export const SITEMAP_PATHS: ReadonlyArray<SitemapPath> = [
     { path: '/coming-to/switzerland', changefreq: 'monthly', priority: 0.6 },
     { path: '/how-to-become-a-chef/netherlands', changefreq: 'monthly', priority: 0.7 },
     { path: '/how-to-become-a-chef/switzerland', changefreq: 'monthly', priority: 0.7 },
-    { path: '/booking-request', changefreq: 'monthly', priority: 0.7 },
     { path: '/chef-sign-up', changefreq: 'monthly', priority: 0.6 },
     { path: '/imprint', changefreq: 'yearly', priority: 0.3 },
     { path: '/terms-and-conditions', changefreq: 'yearly', priority: 0.3 },

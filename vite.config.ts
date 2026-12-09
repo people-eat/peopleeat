@@ -94,12 +94,15 @@ const config = defineConfig({
     // installs it as a real `node_modules` dependency. See
     // `docs/architecture/browser-capture.md`.
     //
+    // `sharp` stays external so OAuth avatar resize uses the native binary
+    // installed in the runtime image (`Dockerfile.runtime-base`).
+    //
     // `pg` / `pg-pool` must also stay external so `@opentelemetry/instrumentation-pg`
     // can patch `Client.prototype.query` at runtime. Nitro would otherwise inline
     // them into the drizzle chunk and SQL child spans never appear under GraphQL.
     // See `docs/architecture/observability.md`.
     optimizeDeps: {
-        exclude: ['playwright', 'playwright-core', 'pg', 'pg-pool'],
+        exclude: ['playwright', 'playwright-core', 'pg', 'pg-pool', 'sharp'],
     },
     plugins: [
         apiSecFetchDestStrip(),
@@ -111,7 +114,7 @@ const config = defineConfig({
             // See [architecture/observability.md](docs/architecture/observability.md#client-connection-aborts).
             plugins: ['./src/server/nitro/clientConnectionAbortPlugin.ts'],
             rollupConfig: {
-                external: ['playwright', 'playwright-core', 'pg', 'pg-pool'],
+                external: ['playwright', 'playwright-core', 'pg', 'pg-pool', 'sharp'],
                 // Nitro's server rollup does not always see root Vite plugins
                 // for vendored chunks — register the polyfill transform here
                 // too. See [architecture/authentication.md](docs/architecture/authentication.md#passkeys-webauthn).

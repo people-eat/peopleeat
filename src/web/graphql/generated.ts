@@ -3161,7 +3161,8 @@ export interface GqlCBookingRequestOfferPayment {
 
 export type GqlCBookingRequestOfferPaymentDataType = 'PAYMENT_INTENT' | 'SETUP_INTENT';
 
-export type GqlCBookingRequestOfferPaymentStatus = 'EMPTY' | 'FAILED' | 'PAYED' | 'PAYED_OUT_OF_SYSTEM' | 'SETUP' | 'TRANSFERRED';
+export type GqlCBookingRequestOfferPaymentStatus =
+    'EMPTY' | 'FAILED' | 'PAYED' | 'PAYED_OUT_OF_SYSTEM' | 'PROCESSING' | 'SETUP' | 'TRANSFERRED';
 
 export type GqlCBookingRequestOfferPriceAutoAdjustReason = 'PARTICIPANTS' | 'PARTICIPANTS_AND_TRAVEL' | 'TRAVEL' | 'UNKNOWN';
 
@@ -4872,7 +4873,7 @@ export interface GqlCGiftCardPayment {
     publishableKey: Scalars['String']['output'];
 }
 
-export type GqlCGiftCardPaymentStatus = 'PAYED' | 'PREPARED';
+export type GqlCGiftCardPaymentStatus = 'PAYED' | 'PREPARED' | 'PROCESSING';
 
 export interface GqlCGiftCardPurchaseError {
     __typename?: 'GiftCardPurchaseError';

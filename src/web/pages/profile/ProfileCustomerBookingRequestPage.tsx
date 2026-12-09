@@ -78,7 +78,7 @@ export function profileCustomerBookingRequestPageDescription(locale: Locale): st
     return t(locale, 'profileCustomer', 'bookingRequest.description');
 }
 
-const CANCELABLE_STATUSES = new Set(['WAITING_FOR_OFFERS', 'OFFERS_WAITING_FOR_REVIEW', 'EXPIRED']);
+const CANCELABLE_STATUSES = new Set(['WAITING_FOR_OFFERS', 'OFFERS_WAITING_FOR_REVIEW', 'EXPIRED', 'DEPOSIT_PAYMENT_PENDING']);
 const UPDATABLE_STATUSES = new Set(['WAITING_FOR_OFFERS', 'OFFERS_WAITING_FOR_REVIEW']);
 
 type RequestedCookSnapshot = NonNullable<

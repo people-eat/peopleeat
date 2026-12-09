@@ -439,6 +439,7 @@
     "giftCardCard": {
         "statusPayed": "Оплачено",
         "statusPrepared": "Открыто",
+        "statusProcessing": "Обрабатывается",
         "codeCopied": "Код для активации скопирован",
         "copyFailed": "Не удалось скопировать",
         "pdfFailed": "Не удалось создать PDF.",

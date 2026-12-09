@@ -40,7 +40,7 @@ export function adminGiftCardsPageDescription(locale: Locale): string {
     return t(locale, 'admin', 'pages.giftCards.description');
 }
 
-const ADMIN_GIFT_CARDS_ALL_STATUSES: GqlCGiftCardPaymentStatus[] = ['PREPARED', 'PAYED'];
+const ADMIN_GIFT_CARDS_ALL_STATUSES: GqlCGiftCardPaymentStatus[] = ['PREPARED', 'PROCESSING', 'PAYED'];
 
 export type AdminGiftCardsSearch = {
     q?: string;
@@ -62,7 +62,7 @@ function adminGiftCardsSearchForUrl(search: AdminGiftCardsSearch) {
 
 export function parseAdminGiftCardsSearch(search: Record<string, unknown>): AdminGiftCardsSearch {
     const q = typeof search.q === 'string' && search.q.trim().length > 0 ? search.q.trim() : undefined;
-    const status = search.status === 'PREPARED' || search.status === 'PAYED' ? search.status : undefined;
+    const status = search.status === 'PREPARED' || search.status === 'PROCESSING' || search.status === 'PAYED' ? search.status : undefined;
     const page = parseAdminListPage(search);
     const pageSize = parseAdminListPageSize(search);
     const { sort, dir } = parseAdminListSortSearch(search, ADMIN_GIFT_CARDS_SORT_FIELDS);

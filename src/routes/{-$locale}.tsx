@@ -37,6 +37,12 @@ export const Route = createFileRoute('/{-$locale}')({
         if (params.locale && !isLocale(params.locale)) {
             throw notFound();
         }
+        if (params.locale === DEFAULT_LOCALE) {
+            const stripped = pathWithoutLocale(location.pathname);
+            const search = 'searchStr' in location && typeof location.searchStr === 'string' ? location.searchStr : '';
+            const hash = 'hash' in location && typeof location.hash === 'string' ? location.hash : '';
+            throw redirect({ href: `${stripped}${search}${hash}` });
+        }
         if (!params.locale) {
             const detected = detectLocale();
             if (detected !== DEFAULT_LOCALE) {

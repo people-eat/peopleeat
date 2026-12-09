@@ -230,6 +230,9 @@ export async function adminBookingRequestOfferHandover(
             throw new Error('adminBookingRequestOfferHandover: cannot offer on own request');
         }
 
+        if (sourceOffer.paymentStatus === 'PROCESSING') {
+            throw new Error('adminBookingRequestOfferHandover: payment is still processing');
+        }
         if (sourceOffer.paymentStatus === 'TRANSFERRED') {
             throw new Error(
                 'adminBookingRequestOfferHandover: cannot hand over after bank payout (TRANSFERRED); reverse payout in Stripe first',

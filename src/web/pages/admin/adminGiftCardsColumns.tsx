@@ -28,6 +28,7 @@ const columnHelper = createColumnHelper<AdminGiftCardsDataTableFeatures, AdminGi
 export function adminGiftCardPaymentStatusLabel(status: GqlCGiftCardPaymentStatus, locale: Locale) {
     const labels = {
         PREPARED: t(locale, 'admin', 'giftCards.status.PREPARED'),
+        PROCESSING: t(locale, 'admin', 'giftCards.status.PROCESSING'),
         PAYED: t(locale, 'admin', 'giftCards.status.PAYED'),
     } satisfies Record<GqlCGiftCardPaymentStatus, string>;
     return labels[status];

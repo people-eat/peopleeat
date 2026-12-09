@@ -1,4 +1,4 @@
-import { and, eq } from 'drizzle-orm';
+import { and, eq, isNull, ne } from 'drizzle-orm';
 
 import type { GiftCard, PromoCode } from '../db/schema';
 import { bookingRequestOffers, bookingRequests, giftCards, promoCodes, users } from '../db/schema';
@@ -48,7 +48,8 @@ async function applyPromoCode(
     const [bookingRequestWithPromoCode] = await serverRuntime.db
         .select()
         .from(bookingRequests)
-        .where(and(eq(bookingRequests.promoCodeId, promoCode.promoCodeId), eq(bookingRequests.userId, userId)));
+        .where(and(eq(bookingRequests.promoCodeId, promoCode.promoCodeId), eq(bookingRequests.userId, userId)))
+        .limit(1);
 
     if (bookingRequestWithPromoCode) {
         const [acceptedOffer] = await serverRuntime.db
@@ -75,7 +76,11 @@ async function applyPromoCode(
     };
 }
 
-function applyGiftCard(giftCard: GiftCard): BookingRequestDiscountUpdateResult {
+async function applyGiftCard(
+    serverRuntime: ServerRuntime,
+    bookingRequestId: string,
+    giftCard: GiftCard,
+): Promise<BookingRequestDiscountUpdateResult> {
     if (new Date(giftCard.expiresAt) <= new Date()) {
         return {
             status: 'EXPIRED',
@@ -88,6 +93,36 @@ function applyGiftCard(giftCard: GiftCard): BookingRequestDiscountUpdateResult {
             status: 'BALANCE_EMPTY',
             update: { giftCardId: null, promoCodeId: null },
         };
+    }
+
+    const [other] = await serverRuntime.db
+        .select({ bookingRequestId: bookingRequests.bookingRequestId })
+        .from(bookingRequests)
+        .where(
+            and(
+                eq(bookingRequests.giftCardId, giftCard.giftCardId),
+                isNull(bookingRequests.canceledAt),
+                ne(bookingRequests.bookingRequestId, bookingRequestId),
+            ),
+        )
+        .limit(1);
+
+    if (other) {
+        const [acceptedOffer] = await serverRuntime.db
+            .select({ bookingRequestOfferId: bookingRequestOffers.bookingRequestOfferId })
+            .from(bookingRequestOffers)
+            .where(acceptedOfferConditions(other.bookingRequestId))
+            .limit(1);
+        if (acceptedOffer) {
+            return {
+                status: 'FAILED',
+                update: { giftCardId: null, promoCodeId: null },
+            };
+        }
+        await serverRuntime.db
+            .update(bookingRequests)
+            .set({ giftCardId: null })
+            .where(eq(bookingRequests.bookingRequestId, other.bookingRequestId));
     }
 
     return {
@@ -131,7 +166,7 @@ export async function applyDiscountToBookingRequest(
     if (row.promoCode) {
         result = await applyPromoCode(serverRuntime, userId, bookingRequestId, row.promoCode);
     } else if (row.giftCard) {
-        result = applyGiftCard(row.giftCard);
+        result = await applyGiftCard(serverRuntime, bookingRequestId, row.giftCard);
     } else {
         return false;
     }

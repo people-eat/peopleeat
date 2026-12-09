@@ -2454,6 +2454,7 @@
             "PAYED": "Bezahlt",
             "TRANSFERRED": "An Koch ausgezahlt",
             "FAILED": "Fehlgeschlagen",
+            "PROCESSING": "Zahlung wird verarbeitet",
             "PAYED_OUT_OF_SYSTEM": "Außerhalb von Stripe"
         },
         "descriptions": {
@@ -2463,6 +2464,7 @@
             "PAYED": "Kunde hat bezahlt. Der Koch-Anteil liegt auf dem Stripe-Connect-Guthaben und wartet auf die Bank-Auszahlung.",
             "TRANSFERRED": "Stripe hat den Koch-Anteil aufs Bankkonto ausgezahlt. Preisänderungen und Übergaben sind blockiert.",
             "FAILED": "Zahlung ist fehlgeschlagen oder wurde abgebrochen. Checkout oder erneute Vorbereitung ist nötig.",
+            "PROCESSING": "Stripe hat die Zahlung, sie ist aber noch nicht abgeschlossen. Die Buchung gilt noch nicht als bezahlt, ein Fehlschlag kann noch erfasst werden.",
             "PAYED_OUT_OF_SYSTEM": "Als außerhalb von Stripe ausgezahlt markiert (z. B. Überweisung). Optional prüfen, ob Stripe doch schon ausgezahlt hat."
         },
         "plannedPullPast": {
@@ -2591,6 +2593,7 @@
         },
         "status": {
             "PREPARED": "Vorbereitet",
+            "PROCESSING": "Wird verarbeitet",
             "PAYED": "Bezahlt"
         }
     },

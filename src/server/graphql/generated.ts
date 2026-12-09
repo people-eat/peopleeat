@@ -3162,7 +3162,8 @@ export interface GqlSBookingRequestOfferPayment {
 
 export type GqlSBookingRequestOfferPaymentDataType = 'PAYMENT_INTENT' | 'SETUP_INTENT';
 
-export type GqlSBookingRequestOfferPaymentStatus = 'EMPTY' | 'FAILED' | 'PAYED' | 'PAYED_OUT_OF_SYSTEM' | 'SETUP' | 'TRANSFERRED';
+export type GqlSBookingRequestOfferPaymentStatus =
+    'EMPTY' | 'FAILED' | 'PAYED' | 'PAYED_OUT_OF_SYSTEM' | 'PROCESSING' | 'SETUP' | 'TRANSFERRED';
 
 export type GqlSBookingRequestOfferPriceAutoAdjustReason = 'PARTICIPANTS' | 'PARTICIPANTS_AND_TRAVEL' | 'TRAVEL' | 'UNKNOWN';
 
@@ -4873,7 +4874,7 @@ export interface GqlSGiftCardPayment {
     publishableKey: Scalars['String']['output'];
 }
 
-export type GqlSGiftCardPaymentStatus = 'PAYED' | 'PREPARED';
+export type GqlSGiftCardPaymentStatus = 'PAYED' | 'PREPARED' | 'PROCESSING';
 
 export interface GqlSGiftCardPurchaseError {
     __typename?: 'GiftCardPurchaseError';
@@ -14073,9 +14074,9 @@ export const GqlSBookingRequestOfferPaymentDataTypeSchema: z.ZodType<'PAYMENT_IN
     z.enum(['PAYMENT_INTENT', 'SETUP_INTENT']);
 
 export const GqlSBookingRequestOfferPaymentStatusSchema: z.ZodType<
-    'EMPTY' | 'FAILED' | 'PAYED' | 'PAYED_OUT_OF_SYSTEM' | 'SETUP' | 'TRANSFERRED',
-    'EMPTY' | 'FAILED' | 'PAYED' | 'PAYED_OUT_OF_SYSTEM' | 'SETUP' | 'TRANSFERRED'
-> = z.enum(['EMPTY', 'FAILED', 'PAYED', 'PAYED_OUT_OF_SYSTEM', 'SETUP', 'TRANSFERRED']);
+    'EMPTY' | 'FAILED' | 'PAYED' | 'PAYED_OUT_OF_SYSTEM' | 'PROCESSING' | 'SETUP' | 'TRANSFERRED',
+    'EMPTY' | 'FAILED' | 'PAYED' | 'PAYED_OUT_OF_SYSTEM' | 'PROCESSING' | 'SETUP' | 'TRANSFERRED'
+> = z.enum(['EMPTY', 'FAILED', 'PAYED', 'PAYED_OUT_OF_SYSTEM', 'PROCESSING', 'SETUP', 'TRANSFERRED']);
 
 export const GqlSBookingRequestOfferPriceAutoAdjustReasonSchema: z.ZodType<
     'PARTICIPANTS' | 'PARTICIPANTS_AND_TRAVEL' | 'TRAVEL' | 'UNKNOWN',
@@ -14608,7 +14609,11 @@ export const GqlSFeatureToggleKeySchema: z.ZodType<
     'VENUE_PAGE_VENUES_EXPLORE',
 ]);
 
-export const GqlSGiftCardPaymentStatusSchema: z.ZodType<'PAYED' | 'PREPARED', 'PAYED' | 'PREPARED'> = z.enum(['PAYED', 'PREPARED']);
+export const GqlSGiftCardPaymentStatusSchema: z.ZodType<'PAYED' | 'PREPARED' | 'PROCESSING', 'PAYED' | 'PREPARED' | 'PROCESSING'> = z.enum([
+    'PAYED',
+    'PREPARED',
+    'PROCESSING',
+]);
 
 export const GqlSGiftCardPurchaseErrorCodeSchema: z.ZodType<'RECAPTCHA_FAILED', 'RECAPTCHA_FAILED'> = z.enum(['RECAPTCHA_FAILED']);
 

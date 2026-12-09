@@ -1,8 +1,10 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 
 import { idCreate } from '../../../shared/idCreate';
 import { bookingRequestOfferEvents, bookingRequestOffers, bookingRequests, cooks, users } from '../../db/schema';
 import type { BookingRequestOfferPaymentData } from '../../domain/bookingRequest';
+import { bookingRequestOfferPaymentConfirmedEmailSend } from '../../utils/bookingRequestLifecycleEmails';
+import { giftCardChargeInTransaction } from '../../utils/giftCardCharge';
 import { bookingRequestOfferExtraTransferMaybeCreate } from '../../utils/bookingRequestOfferExtraTransferMaybeCreate';
 import { paymentDataWithExtraTransfer } from '../../utils/bookingRequestOfferPaymentDataTransfers';
 import {
@@ -81,7 +83,34 @@ export const bookingRequestOfferPullPayment: QueuedJobDefinition<BookingRequestO
                     paymentMethodId,
                     pullAmount: totalCentsCustomer,
                     payoutAmount: offer.payoutCentsCook,
+                    idempotencyKey: `pull-payment:${data.bookingRequestOfferId}`,
                 });
+
+                const processing = await serverRuntime.stripe.paymentIntentProcessingCheck(paymentIntentId);
+                if (processing) {
+                    await serverRuntime.db
+                        .update(bookingRequestOffers)
+                        .set({
+                            paymentData: {
+                                setupIntentId,
+                                paymentIntentId,
+                                clientSecret: clientSecret || existingClientSecret,
+                            },
+                            paymentStatus: 'PROCESSING',
+                        })
+                        .where(
+                            and(
+                                eq(bookingRequestOffers.bookingRequestOfferId, data.bookingRequestOfferId),
+                                inArray(bookingRequestOffers.paymentStatus, ['SETUP', 'EMPTY', 'FAILED']),
+                            ),
+                        );
+                    await Promise.all([
+                        serverRuntime.publish.userUpdates({ userId: customer.userId }),
+                        serverRuntime.publish.userUpdates({ userId: cook.cookId }),
+                        serverRuntime.publish.adminUpdates(),
+                    ]);
+                    return;
+                }
 
                 const succeeded = await serverRuntime.stripe.paymentIntentSucceededCheck(paymentIntentId);
                 if (!succeeded) {
@@ -117,6 +146,10 @@ export const bookingRequestOfferPullPayment: QueuedJobDefinition<BookingRequestO
                             paymentDateTime: new Date(),
                         })
                         .where(eq(bookingRequestOffers.bookingRequestOfferId, data.bookingRequestOfferId));
+                    const giftCardAppliedCents = offer.giftCardAppliedCents ?? 0;
+                    if (bookingRequest.giftCardId && giftCardAppliedCents > 0) {
+                        await giftCardChargeInTransaction(transaction, bookingRequest.giftCardId, giftCardAppliedCents);
+                    }
                     await transaction.insert(bookingRequestOfferEvents).values({
                         bookingRequestOfferEventId: idCreate(),
                         bookingRequestOfferId: data.bookingRequestOfferId,
@@ -128,6 +161,7 @@ export const bookingRequestOfferPullPayment: QueuedJobDefinition<BookingRequestO
                 const { transferId } = await serverRuntime.stripe.transferCreate({
                     destinationAccountId: cook.stripeAccountId,
                     payoutAmount: offer.payoutCentsCook,
+                    idempotencyKey: `pull-payment:${data.bookingRequestOfferId}:transfer`,
                 });
                 await serverRuntime.db.transaction(async (transaction) => {
                     await transaction
@@ -138,6 +172,10 @@ export const bookingRequestOfferPullPayment: QueuedJobDefinition<BookingRequestO
                             paymentDateTime: new Date(),
                         })
                         .where(eq(bookingRequestOffers.bookingRequestOfferId, data.bookingRequestOfferId));
+                    const giftCardAppliedCents = offer.giftCardAppliedCents ?? 0;
+                    if (bookingRequest.giftCardId && giftCardAppliedCents > 0) {
+                        await giftCardChargeInTransaction(transaction, bookingRequest.giftCardId, giftCardAppliedCents);
+                    }
                     await transaction.insert(bookingRequestOfferEvents).values({
                         bookingRequestOfferEventId: idCreate(),
                         bookingRequestOfferId: data.bookingRequestOfferId,
@@ -146,6 +184,11 @@ export const bookingRequestOfferPullPayment: QueuedJobDefinition<BookingRequestO
                     });
                 });
             }
+
+            await bookingRequestOfferPaymentConfirmedEmailSend(serverRuntime, {
+                offer,
+                bookingRequest,
+            });
 
             await Promise.all([
                 serverRuntime.publish.userUpdates({ userId: customer.userId }),
@@ -180,6 +223,21 @@ export const bookingRequestOfferPullPayment: QueuedJobDefinition<BookingRequestO
                 amountCents: totalCentsCustomer,
             });
         } catch (error) {
+            const [fresh] = await serverRuntime.db
+                .select({ paymentStatus: bookingRequestOffers.paymentStatus })
+                .from(bookingRequestOffers)
+                .where(eq(bookingRequestOffers.bookingRequestOfferId, data.bookingRequestOfferId))
+                .limit(1);
+            if (
+                fresh?.paymentStatus === 'PAYED' ||
+                fresh?.paymentStatus === 'PAYED_OUT_OF_SYSTEM' ||
+                fresh?.paymentStatus === 'TRANSFERRED' ||
+                fresh?.paymentStatus === 'PROCESSING'
+            ) {
+                serverRuntime.log.error(error, null);
+                return;
+            }
+
             const failDetail = error instanceof Error ? error.message : undefined;
             await serverRuntime.db.transaction(async (transaction) => {
                 await transaction

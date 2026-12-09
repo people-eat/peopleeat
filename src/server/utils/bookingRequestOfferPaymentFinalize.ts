@@ -13,6 +13,7 @@ import { bookingRequestOfferPullPayment } from '../jobs/handlers/bookingRequestO
 import { bookingRequestOfferPullPaymentAnnouncement } from '../jobs/handlers/bookingRequestOfferPullPaymentAnnouncement';
 
 import { bookingRequestOfferPaymentConfirmedEmailSend } from './bookingRequestLifecycleEmails';
+import { giftCardChargeInTransaction } from './giftCardCharge';
 import { bookingRequestOfferExtraTransferMaybeCreate } from './bookingRequestOfferExtraTransferMaybeCreate';
 import { paymentDataWithExtraTransfer } from './bookingRequestOfferPaymentDataTransfers';
 import {
@@ -24,6 +25,15 @@ import { bookingRequestOfferPaymentSucceededSessionEventCreate } from './booking
 
 /** Statuses that already mean PI / €0 finalize has won — further PI claims no-op. */
 const PAYED_CLAIM_BLOCKING_STATUSES: BookingRequestOfferPaymentStatus[] = ['PAYED', 'PAYED_OUT_OF_SYSTEM', 'TRANSFERRED'];
+
+/** In-flight settlement. A later succeeded event must still be able to claim PAYED. */
+const PROCESSING_CLAIM_BLOCKING_STATUSES: BookingRequestOfferPaymentStatus[] = [
+    'PROCESSING',
+    'SETUP',
+    'PAYED',
+    'PAYED_OUT_OF_SYSTEM',
+    'TRANSFERRED',
+];
 
 /** Statuses that already mean SI finalize has won (or payment already completed). */
 const SETUP_CLAIM_BLOCKING_STATUSES: BookingRequestOfferPaymentStatus[] = ['SETUP', 'PAYED', 'PAYED_OUT_OF_SYSTEM', 'TRANSFERRED'];
@@ -73,7 +83,9 @@ function paymentFinalizeIdentityMatches(
     const statusOk =
         expected.nextPaymentStatus === 'SETUP'
             ? SETUP_CLAIM_BLOCKING_STATUSES.includes(stored.paymentStatus)
-            : PAYED_CLAIM_BLOCKING_STATUSES.includes(stored.paymentStatus);
+            : expected.nextPaymentStatus === 'PROCESSING'
+              ? PROCESSING_CLAIM_BLOCKING_STATUSES.includes(stored.paymentStatus)
+              : PAYED_CLAIM_BLOCKING_STATUSES.includes(stored.paymentStatus);
     if (!statusOk) {
         return false;
     }
@@ -178,6 +190,10 @@ export async function bookingRequestOfferPaymentFinalize(
     const pendingDelta = 'pendingDeltaPayment' in offer.paymentData ? offer.paymentData.pendingDeltaPayment : undefined;
 
     if (offer.paymentStatus === 'PAYED' && pendingDelta) {
+        const processing = await serverRuntime.stripe.paymentIntentProcessingCheck(pendingDelta.paymentIntentId);
+        if (processing) {
+            return { advanced: false };
+        }
         const succeeded = await serverRuntime.stripe.paymentIntentSucceededCheck(pendingDelta.paymentIntentId);
         if (!succeeded) {
             throw new Error('bookingRequestOfferPaymentFinalize: pending delta payment intent not succeeded');
@@ -251,23 +267,30 @@ export async function bookingRequestOfferPaymentFinalize(
 
     if ('paymentIntentId' in offer.paymentData && offer.paymentData.paymentIntentId) {
         expectedPaymentIntentId = offer.paymentData.paymentIntentId;
-        const succeeded = await serverRuntime.stripe.paymentIntentSucceededCheck(offer.paymentData.paymentIntentId);
-        if (!succeeded) {
-            throw new Error('bookingRequestOfferPaymentFinalize: payment intent not succeeded');
+        const processing = await serverRuntime.stripe.paymentIntentProcessingCheck(offer.paymentData.paymentIntentId);
+        if (!processing) {
+            const succeeded = await serverRuntime.stripe.paymentIntentSucceededCheck(offer.paymentData.paymentIntentId);
+            if (!succeeded) {
+                throw new Error('bookingRequestOfferPaymentFinalize: payment intent not succeeded');
+            }
         }
-        const extraTransferId = await bookingRequestOfferExtraTransferMaybeCreate(serverRuntime, {
-            destinationAccountId: cookStripeAccountId,
-            userId: customerUserId,
-            totalCentsCustomer: offer.totalCentsCustomer ?? 0,
-            payoutCentsCook: offer.payoutCentsCook,
-            idempotencyKey: `offer-payment:${offer.paymentData.paymentIntentId}:extra-transfer`,
-        });
-        nextPaymentData = await paymentDataWithTransferId(serverRuntime, offer.paymentData);
-        if (extraTransferId) {
-            nextPaymentData = paymentDataWithExtraTransfer(nextPaymentData, extraTransferId);
+        if (processing) {
+            nextPaymentStatus = 'PROCESSING';
+        } else {
+            const extraTransferId = await bookingRequestOfferExtraTransferMaybeCreate(serverRuntime, {
+                destinationAccountId: cookStripeAccountId,
+                userId: customerUserId,
+                totalCentsCustomer: offer.totalCentsCustomer ?? 0,
+                payoutCentsCook: offer.payoutCentsCook,
+                idempotencyKey: `offer-payment:${offer.paymentData.paymentIntentId}:extra-transfer`,
+            });
+            nextPaymentData = await paymentDataWithTransferId(serverRuntime, offer.paymentData);
+            if (extraTransferId) {
+                nextPaymentData = paymentDataWithExtraTransfer(nextPaymentData, extraTransferId);
+            }
+            nextPaymentStatus = 'PAYED';
+            nextPaymentDateTime = new Date();
         }
-        nextPaymentStatus = 'PAYED';
-        nextPaymentDateTime = new Date();
     } else if ('setupIntentId' in offer.paymentData && offer.paymentData.setupIntentId) {
         expectedSetupIntentId = offer.paymentData.setupIntentId;
         if (offer.paymentStatus === 'SETUP') {
@@ -295,7 +318,12 @@ export async function bookingRequestOfferPaymentFinalize(
         throw new Error('bookingRequestOfferPaymentFinalize: unrecognized paymentData');
     }
 
-    const claimBlockingStatuses = nextPaymentStatus === 'SETUP' ? SETUP_CLAIM_BLOCKING_STATUSES : PAYED_CLAIM_BLOCKING_STATUSES;
+    const claimBlockingStatuses =
+        nextPaymentStatus === 'SETUP'
+            ? SETUP_CLAIM_BLOCKING_STATUSES
+            : nextPaymentStatus === 'PROCESSING'
+              ? PROCESSING_CLAIM_BLOCKING_STATUSES
+              : PAYED_CLAIM_BLOCKING_STATUSES;
 
     const claimed = await serverRuntime.db.transaction(async (transaction) => {
         const [row] = await transaction
@@ -324,7 +352,11 @@ export async function bookingRequestOfferPaymentFinalize(
                 type: 'SYSTEM_PAYMENT_SETUP',
                 payload: { amountCents },
             });
-        } else {
+        } else if (nextPaymentStatus === 'PAYED') {
+            const giftCardAppliedCents = offer.giftCardAppliedCents ?? 0;
+            if (bookingRequest.giftCardId && giftCardAppliedCents > 0) {
+                await giftCardChargeInTransaction(transaction, bookingRequest.giftCardId, giftCardAppliedCents);
+            }
             await transaction.insert(bookingRequestOfferEvents).values({
                 bookingRequestOfferEventId: idCreate(),
                 bookingRequestOfferId: offer.bookingRequestOfferId,

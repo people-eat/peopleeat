@@ -1659,6 +1659,8 @@ enum BookingRequestOfferStatus {
 enum BookingRequestOfferPaymentStatus {
     EMPTY
     SETUP
+    # Stripe has the charge (SEPA and similar) but it has not settled. Not paid yet.
+    PROCESSING
     PAYED
     TRANSFERRED
     FAILED
@@ -3169,6 +3171,8 @@ type AdminSignInMethodStats {
 
 enum GiftCardPaymentStatus {
     PREPARED
+    # Stripe has the charge but it has not settled. No redeem code yet.
+    PROCESSING
     PAYED
 }
 

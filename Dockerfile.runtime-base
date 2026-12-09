@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 #
 # Prebaked production runtime base: Node + allowlisted node_modules (playwright,
-# pg, OTel instrumentation) + Chromium. Rebuilt from version build-args so an
+# pg, sharp, OTel instrumentation) + Chromium. Rebuilt from version build-args so an
 # unrelated lockfile bump does not re-download Chromium. The app `Dockerfile`
 # does `FROM` this image and only copies `.output` + the OTel preload.
 # See docs/infrastructure.md § Runtime base image.
@@ -22,6 +22,7 @@ ARG OTEL_API_VERSION
 ARG OTEL_INSTRUMENTATION_VERSION
 ARG OTEL_INSTRUMENTATION_HTTP_VERSION
 ARG OTEL_INSTRUMENTATION_PG_VERSION
+ARG SHARP_VERSION
 
 RUN test -n "$NPM_VERSION" \
     && test -n "$PLAYWRIGHT_VERSION" \
@@ -29,7 +30,8 @@ RUN test -n "$NPM_VERSION" \
     && test -n "$OTEL_API_VERSION" \
     && test -n "$OTEL_INSTRUMENTATION_VERSION" \
     && test -n "$OTEL_INSTRUMENTATION_HTTP_VERSION" \
-    && test -n "$OTEL_INSTRUMENTATION_PG_VERSION"
+    && test -n "$OTEL_INSTRUMENTATION_PG_VERSION" \
+    && test -n "$SHARP_VERSION"
 
 RUN npm install -g "npm@${NPM_VERSION}"
 
@@ -42,7 +44,8 @@ RUN --mount=type=cache,target=/root/.npm \
         "@opentelemetry/api@${OTEL_API_VERSION}" \
         "@opentelemetry/instrumentation@${OTEL_INSTRUMENTATION_VERSION}" \
         "@opentelemetry/instrumentation-http@${OTEL_INSTRUMENTATION_HTTP_VERSION}" \
-        "@opentelemetry/instrumentation-pg@${OTEL_INSTRUMENTATION_PG_VERSION}"
+        "@opentelemetry/instrumentation-pg@${OTEL_INSTRUMENTATION_PG_VERSION}" \
+        "sharp@${SHARP_VERSION}"
 
 RUN npx playwright install-deps chromium
 

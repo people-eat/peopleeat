@@ -1902,6 +1902,13 @@ export const bookingRequests = pgTable(
         index('BookingRequests_canceledAt_idx').on(table.canceledAt),
         index('BookingRequests_giftCardId_idx').on(table.giftCardId),
         index('BookingRequests_promoCodeId_idx').on(table.promoCodeId),
+        // One open request per voucher or promo. Canceled rows keep the id for history.
+        uniqueIndex('BookingRequests_giftCardId_open_uidx')
+            .on(table.giftCardId)
+            .where(sql`${table.giftCardId} is not null and ${table.canceledAt} is null`),
+        uniqueIndex('BookingRequests_promoCodeId_open_uidx')
+            .on(table.promoCodeId)
+            .where(sql`${table.promoCodeId} is not null and ${table.canceledAt} is null`),
         index('BookingRequests_requestedCookId_idx').on(table.requestedCookId),
         index('BookingRequests_createdAt_idx').on(table.createdAt),
     ],

@@ -350,7 +350,7 @@ describe('authGoogleCallback', () => {
         expect(ticket?.birthDate).toBeNull();
     });
 
-    it('rejects unverified Google email and restores the session from state when the cookie is missing', async () => {
+    it('rejects unverified Google email on the session that started the flow', async () => {
         await signInGoogleEnable();
         const { serverRuntime, requestingSession } = await commandSetup();
         const { state, nonce } = await oauthStateInsert(requestingSession.sessionId, { returnTo: '/gift-card' });
@@ -360,7 +360,7 @@ describe('authGoogleCallback', () => {
                 code: 'code',
                 state,
                 error: null,
-                cookieSessionId: null,
+                cookieSessionId: requestingSession.sessionId,
                 fetchImpl: googleFetchMock({
                     nonce,
                     subject: `sub-${idCreate()}`,

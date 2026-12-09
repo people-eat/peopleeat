@@ -7,6 +7,7 @@ import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSMutationResult, GqlSSession, GqlSUserMutation, GqlSUserMutationGiftCardPayArgs } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
 import { giftCardPayFinalize } from '../utils/giftCardPayFinalize';
+import { giftCardPaymentIntentProcessingApply } from './giftCardPaymentIntentProcessingApply';
 
 export async function giftCardPay(
     { userId }: GqlSUserMutation,
@@ -38,6 +39,12 @@ export async function giftCardPay(
 
         if (row.paymentStatus === 'PAYED') {
             await giftCardPayFinalize(serverRuntime, row, invoiceAddress);
+            return { success: true, referenceId: row.giftCardId };
+        }
+
+        const processing = await serverRuntime.stripe.paymentIntentProcessingCheck(row.paymentIntentId);
+        if (processing) {
+            await giftCardPaymentIntentProcessingApply(row.paymentIntentId, serverRuntime);
             return { success: true, referenceId: row.giftCardId };
         }
 

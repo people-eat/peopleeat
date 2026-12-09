@@ -439,6 +439,7 @@
     "giftCardCard": {
         "statusPayed": "Paid",
         "statusPrepared": "Open",
+        "statusProcessing": "Processing",
         "codeCopied": "Redeem code copied",
         "copyFailed": "Could not copy",
         "pdfFailed": "Could not generate PDFs.",

@@ -41,6 +41,7 @@ export async function jobEnqueue<TData>(
 ): Promise<string | null> {
     const boss = await ensureBossStarted();
     return boss.send(definition.name, data as object, {
+        ...definition.options,
         startAfter: options?.startAfter,
         id: options?.id,
         singletonKey: options?.singletonKey,
@@ -59,10 +60,13 @@ export async function jobsActiveCount<TData>(definition: QueuedJobDefinition<TDa
     return rows.length;
 }
 
+const LIVE_JOB_STATES = new Set(['created', 'retry', 'active']);
+
 /**
  * Find jobs whose payload contains `data` (pg-boss object containment match).
- * Default `queued: true` returns created | retry | active only — the pending
- * work ops care about for a booking offer / request.
+ * The default returns created, retry, and active. pg-boss's `queued: true`
+ * filter stops before `active`, so a specific payload is loaded without that
+ * filter and then narrowed. Pass `queued: false` for every state.
  */
 export async function jobsFindByData<TData>(
     definition: QueuedJobDefinition<TData>,
@@ -70,10 +74,11 @@ export async function jobsFindByData<TData>(
     options?: { queued?: boolean },
 ): Promise<JobWithMetadata<TData>[]> {
     const boss = await ensureBossStarted();
-    return boss.findJobs<TData>(definition.name, {
-        data,
-        queued: options?.queued ?? true,
-    });
+    if (options?.queued === false) {
+        return boss.findJobs<TData>(definition.name, { data, queued: false });
+    }
+    const rows = await boss.findJobs<TData>(definition.name, { data, queued: false, limit: 100 });
+    return rows.filter((job) => LIVE_JOB_STATES.has(job.state));
 }
 
 /**
