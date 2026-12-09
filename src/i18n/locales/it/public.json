@@ -328,6 +328,65 @@
         "exploreTitle": "Scopri altri luoghi",
         "seeAll": "Vedi tutti i luoghi"
     },
+    "venuesB": {
+        "hero": {
+            "headline": "Questa serata\nè vostra.",
+            "headlineNamed": "{name},\nquesta serata\nè vostra.",
+            "body": "Una serata indimenticabile durante la vostra vacanza.\nPerché vi siete guadagnati del tempo l’uno per l’altro.",
+            "addOn": "Prenotabile in aggiunta al soggiorno.",
+            "alt": "Una coppia è seduta a un tavolo apparecchiato mentre uno chef serve la cena."
+        },
+        "included": {
+            "eyebrow": "Incluso nella vostra cena",
+            "title": "Voi gustate.\nNoi ci pensiamo.",
+            "menu": {
+                "title": "Il vostro menu personale",
+                "body": "Concordato insieme con il vostro chef."
+            },
+            "groceries": {
+                "title": "Spesa e ingredienti",
+                "body": "Il vostro chef porta tutto per il vostro menu."
+            },
+            "cook": {
+                "title": "Cucina e servizio",
+                "body": "Tre portate, preparate fresche e servite a tavola."
+            },
+            "clean": {
+                "title": "Una cucina pulita",
+                "body": "Il vostro chef sistema. Voi restate seduti, rilassati."
+            }
+        },
+        "foretaste": {
+            "title": "Un assaggio della vostra serata.",
+            "subtitle": "Cucinato fresco. Servito con cura. Gustato insieme.",
+            "item1": "Un inizio goloso.",
+            "item2": "Impiattato fresco per voi.",
+            "item3": "Con amore per il dettaglio.",
+            "item4": "Una dolce conclusione.",
+            "item1Alt": "Burrata con pomodorini, basilico e pane tostato",
+            "item2Alt": "Antipasto impiattato con insalata e salsa, servito a un tavolo con candele",
+            "item3Alt": "Chef privato impiatta un piatto sotto le lampade riscaldanti",
+            "item4Alt": "Crostata di mele con gelato alla vaniglia e caramello"
+        },
+        "testimonials": {
+            "title": "Sere che restano."
+        },
+        "faq": {
+            "title": "Domande frequenti",
+            "after": {
+                "question": "Cosa succede dopo la nostra richiesta?",
+                "answer": "Uno chef vi contatta con una proposta di menu personale e un’offerta. Concordate i dettagli e solo dopo decidete se prenotare."
+            },
+            "allergies": {
+                "question": "Si possono considerare allergie e richieste alimentari?",
+                "answer": "Sì. Aggiungete i vostri desideri nella richiesta. Il vostro chef concorda personalmente con voi allergie e opzioni vegetariane o vegane prima della prenotazione."
+            },
+            "arrival": {
+                "question": "Quando arriva il nostro chef?",
+                "answer": "Di solito circa 1,5 ore prima dell’inizio del menu. L’arrivo esatto e il resto li concordate di persona."
+            }
+        }
+    },
     "blog": {
         "title": "Blog",
         "description": "Consigli, storie e novità sulla cena a domicilio.",

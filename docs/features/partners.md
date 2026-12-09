@@ -8,6 +8,22 @@ venues. Admins manage companies; visitors only see venues.
 Public visitors open `/venues` and `/venues/$pathName`. Drafts stay unpublished until an admin sets a publish time. `/partners` and
 `/partners/$pathName` (including locale prefixes) 301 to the matching `/venues` URL. The partner company name is not shown on public pages.
 
+An alternative campaign landing lives at `/venues-b/$pathName` (`VenueBPage`, `noindex`). Previous slugs 301 to the current path, same as
+`/venues/$pathName`. Optional `?firstName=` (or the signed-in first name) personalizes the hero. The header booking CTA goes to
+`/booking-request/plan?venueId=…` and keeps `firstName` when set. Hero media is the stock `/dinner-venue-b.webp` photo; the venue chip uses
+the venue’s first-section or hero image when present.
+
+Alternative landing section order:
+
+1. **Hero** — full-bleed stock dinner photo, left-aligned “this evening is yours” headline, holiday body copy, add-on-to-stay line, venue
+   name and city chip.
+2. **Included** — two-line “You enjoy. We take care.” heading, then a 2×2 with per-column top rules (personal menu, shopping, cooking and
+   serving, clean kitchen).
+3. **Dynamic content sections** — the venue’s shared section stack (`ContentSectionsRenderer`), same as `/venues/$pathName`.
+4. **Foretaste** — four smartphone 9:16 stills from the plan-funnel reel set (`/booking-request/plan/foretaste-*`).
+5. **Testimonials** — curated venue assignments; hidden when empty — [testimonials.md](./testimonials.md).
+6. **Q&A** — request follow-up, allergies / diet, chef arrival.
+
 Public venue detail section order:
 
 1. **Hero** — bilingual headline/subheadline. Admins can turn off the dark image overlay when the photo already reads dark enough
@@ -70,11 +86,11 @@ Partner is identity only (`name`). PartnerVenue owns the content page, address, 
 stack with venue-specific chrome: single display name, curated cooks (optional city-on-card toggle), fixed first-section slot, optional
 promo link, image overlay toggles, How it works alternative media, and landing chrome (How it works / Known from).
 
-Dedicated co-branded landings such as a former Amex route are **not** rebuilt. Venue pages (`/venues/$pathName`) are the product home for
-campaigns and CTAs. Historic Amex triage is **current-apply promo only** (a still-applied Amex promo on the booking request, via promo
-Usage). Admin Origin does not recover predecessor visit `params.referrer = amex`. Partner `?venueId=` is URL-only and is not stored on the
-request; Origin may show `landingPath` `/venues/…` only when that was first-touch of the **creating** session. A durable partner FK is
-deferred.
+Dedicated co-branded landings such as a former Amex route are **not** rebuilt. Venue pages (`/venues/$pathName`) stay the canonical product
+home. Campaign A/B landings may use `/venues-b/$pathName` (`noindex`) without replacing that page. Historic Amex triage is **current-apply
+promo only** (a still-applied Amex promo on the booking request, via promo Usage). Admin Origin does not recover predecessor visit
+`params.referrer = amex`. Partner `?venueId=` is URL-only and is not stored on the request; Origin may show `landingPath` `/venues/…` only
+when that was first-touch of the **creating** session. A durable partner FK is deferred.
 
 ## Next steps
 
@@ -137,6 +153,8 @@ Direction: self-serve builder on the public venues surface, admins remain sole p
   via `contentPageTestimonialsForPreview`, HowItWorks with `hideCta` / alternative media, sections, `SectionVenuesExplore` → `/venues`
   (gated by `VENUE_PAGE_VENUES_EXPLORE` on the public page; admin preview always shows it), KnownFrom); sitemap `/sitemap-venues.xml`;
   legacy `/sitemap-partners.xml` 301s
+- Alternative landing: `VenueBPage` at `/venues-b/$pathName` (`publicPartnerVenue.findOneByPathName`, previous-slug 301, `noindex`, copy in
+  `public.json` `venuesB`)
 - Booking plan search: `venueId` with optional legacy `partnerId` alias
 - Alternative HowItWorks assets: `public/home/how-it-works-section/*.alternative.*`
 - Draft flag: unified `publishedAt` (null = draft)

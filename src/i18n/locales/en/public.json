@@ -328,6 +328,65 @@
         "exploreTitle": "Discover more venues",
         "seeAll": "See all venues"
     },
+    "venuesB": {
+        "hero": {
+            "headline": "This evening\nis yours.",
+            "headlineNamed": "{name},\nthis evening\nis yours.",
+            "body": "An unforgettable evening on your holiday.\nBecause you have earned time for each other.",
+            "addOn": "Can be added to your stay.",
+            "alt": "A couple sits at a set table while a chef serves dinner."
+        },
+        "included": {
+            "eyebrow": "Included in your dinner",
+            "title": "You enjoy.\nWe take care.",
+            "menu": {
+                "title": "Your personal menu",
+                "body": "Agreed together with your chef."
+            },
+            "groceries": {
+                "title": "Shopping and ingredients",
+                "body": "Your chef brings everything for your menu."
+            },
+            "cook": {
+                "title": "Cooking and serving",
+                "body": "Three courses, freshly prepared and served at the table."
+            },
+            "clean": {
+                "title": "A clean kitchen",
+                "body": "Your chef tidies up. You stay seated and relaxed."
+            }
+        },
+        "foretaste": {
+            "title": "A taste of your evening.",
+            "subtitle": "Freshly cooked. Served with love. Enjoyed together.",
+            "item1": "A delicious opening.",
+            "item2": "Freshly plated for you.",
+            "item3": "With love for the detail.",
+            "item4": "A sweet finish.",
+            "item1Alt": "Burrata with cherry tomatoes, basil, and toasted bread",
+            "item2Alt": "Plated starter with greens and sauce being served at a candlelit table",
+            "item3Alt": "Private chef plating a dish under kitchen heat lamps",
+            "item4Alt": "Apple tart with vanilla ice cream and caramel"
+        },
+        "testimonials": {
+            "title": "Evenings that stay with you."
+        },
+        "faq": {
+            "title": "Frequently asked questions",
+            "after": {
+                "question": "What happens after our request?",
+                "answer": "A chef gets in touch with a personal menu proposal and offer. You agree the details and only then decide whether you want to book."
+            },
+            "allergies": {
+                "question": "Can allergies and dietary wishes be taken into account?",
+                "answer": "Yes. Add your wishes in the request. Your chef personally agrees allergies and vegetarian or vegan options with you before the booking."
+            },
+            "arrival": {
+                "question": "When does our chef arrive?",
+                "answer": "Usually around 1.5 hours before the menu starts. You agree the exact arrival and everything else in person."
+            }
+        }
+    },
     "blog": {
         "title": "Blog",
         "description": "Tips, stories, and news about private dining experiences.",

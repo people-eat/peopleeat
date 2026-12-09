@@ -1,0 +1,13 @@
+query VenueBPage($pathName: String!) {
+    currentSession {
+        user {
+            firstName
+            ...PublicHeaderUser
+        }
+    }
+    publicPartnerVenue {
+        findOneByPathName(pathName: $pathName) {
+            ...PublicPartnerVenueFields
+        }
+    }
+}

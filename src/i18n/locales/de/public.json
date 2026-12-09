@@ -328,6 +328,65 @@
         "exploreTitle": "Weitere Locations entdecken",
         "seeAll": "Alle Locations ansehen"
     },
+    "venuesB": {
+        "hero": {
+            "headline": "Dieser Abend\ngehört euch.",
+            "headlineNamed": "{name},\ndieser Abend\ngehört euch.",
+            "body": "Ein unvergesslicher Abend in eurem Urlaub.\nWeil ihr euch Zeit füreinander verdient habt.",
+            "addOn": "Zu eurem Aufenthalt hinzubuchbar.",
+            "alt": "Ein Paar sitzt am gedeckten Tisch, während ein Koch das Dinner serviert."
+        },
+        "included": {
+            "eyebrow": "In eurem Dinner inklusive",
+            "title": "Ihr genießt.\nWir kümmern uns.",
+            "menu": {
+                "title": "Euer persönliches Menü",
+                "body": "Gemeinsam mit eurem Koch abgestimmt."
+            },
+            "groceries": {
+                "title": "Einkauf & Zutaten",
+                "body": "Euer Koch bringt alles für euer Menü mit."
+            },
+            "cook": {
+                "title": "Kochen & Servieren",
+                "body": "Drei Gänge, frisch zubereitet und am Tisch serviert."
+            },
+            "clean": {
+                "title": "Eine saubere Küche",
+                "body": "Euer Koch räumt auf. Ihr bleibt entspannt sitzen."
+            }
+        },
+        "foretaste": {
+            "title": "Ein Vorgeschmack auf euren Abend.",
+            "subtitle": "Frisch gekocht. Mit Liebe serviert. Gemeinsam genossen.",
+            "item1": "Ein genussvoller Auftakt.",
+            "item2": "Frisch für euch angerichtet.",
+            "item3": "Mit Liebe zum Detail.",
+            "item4": "Ein süßer Abschluss.",
+            "item1Alt": "Burrata mit Kirschtomaten, Basilikum und geröstetem Brot",
+            "item2Alt": "Angerichtete Vorspeise mit Salat und Sauce, serviert an einem festlich gedeckten Tisch",
+            "item3Alt": "Privatkoch richtet ein Gericht unter Wärmelampen an",
+            "item4Alt": "Apfeltarte mit Vanilleeis und Karamell"
+        },
+        "testimonials": {
+            "title": "Abende, die bleiben."
+        },
+        "faq": {
+            "title": "Häufige Fragen",
+            "after": {
+                "question": "Was passiert nach unserer Anfrage?",
+                "answer": "Ein Koch meldet sich mit einem persönlichen Menüvorschlag und Angebot. Ihr stimmt die Details ab und entscheidet erst danach, ob ihr buchen möchtet."
+            },
+            "allergies": {
+                "question": "Können Allergien und Ernährungswünsche berücksichtigt werden?",
+                "answer": "Ja. Ergänzt eure Wünsche in der Anfrage. Euer Koch stimmt Allergien sowie vegetarische oder vegane Optionen vor der Buchung persönlich mit euch ab."
+            },
+            "arrival": {
+                "question": "Wann kommt unser Koch?",
+                "answer": "In der Regel rund 1,5 Stunden vor Menübeginn. Die genaue Ankunft und alles Weitere stimmt ihr persönlich ab."
+            }
+        }
+    },
     "blog": {
         "title": "Blog",
         "description": "Tipps, Geschichten und Neuigkeiten rund um private Dining-Erlebnisse.",

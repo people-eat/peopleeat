@@ -328,6 +328,65 @@
         "exploreTitle": "Découvrir d’autres lieux",
         "seeAll": "Voir tous les lieux"
     },
+    "venuesB": {
+        "hero": {
+            "headline": "Cette soirée\nvous appartient.",
+            "headlineNamed": "{name},\ncette soirée\nvous appartient.",
+            "body": "Une soirée inoubliable pendant vos vacances.\nParce que vous avez mérité du temps l’un pour l’autre.",
+            "addOn": "Réservable en plus de votre séjour.",
+            "alt": "Un couple est assis à une table dressée pendant qu’un chef sert le dîner."
+        },
+        "included": {
+            "eyebrow": "Inclus dans votre dîner",
+            "title": "Vous savourez.\nOn s’occupe du reste.",
+            "menu": {
+                "title": "Votre menu personnel",
+                "body": "Décidé ensemble avec votre chef."
+            },
+            "groceries": {
+                "title": "Courses et ingrédients",
+                "body": "Votre chef apporte tout pour votre menu."
+            },
+            "cook": {
+                "title": "Cuisine et service",
+                "body": "Trois plats, préparés frais et servis à table."
+            },
+            "clean": {
+                "title": "Une cuisine propre",
+                "body": "Votre chef range. Vous restez assis, détendus."
+            }
+        },
+        "foretaste": {
+            "title": "Un avant-goût de votre soirée.",
+            "subtitle": "Cuisiné frais. Servi avec amour. Dégusté ensemble.",
+            "item1": "Une ouverture gourmande.",
+            "item2": "Dressé frais pour vous.",
+            "item3": "Avec amour du détail.",
+            "item4": "Une douce conclusion.",
+            "item1Alt": "Burrata avec tomates cerises, basilic et pain grillé",
+            "item2Alt": "Entrée dressée avec salade et sauce, servie à une table aux bougies",
+            "item3Alt": "Chef privé dresse un plat sous les lampes chauffantes",
+            "item4Alt": "Tarte aux pommes avec glace vanille et caramel"
+        },
+        "testimonials": {
+            "title": "Des soirées qui restent."
+        },
+        "faq": {
+            "title": "Questions fréquentes",
+            "after": {
+                "question": "Que se passe-t-il après notre demande ?",
+                "answer": "Un chef vous contacte avec une proposition de menu personnelle et une offre. Vous convenez des détails et décidez seulement ensuite si vous souhaitez réserver."
+            },
+            "allergies": {
+                "question": "Peut-on tenir compte des allergies et des souhaits alimentaires ?",
+                "answer": "Oui. Ajoutez vos souhaits dans la demande. Votre chef convient personnellement avec vous des allergies et des options végétariennes ou véganes avant la réservation."
+            },
+            "arrival": {
+                "question": "Quand arrive notre chef ?",
+                "answer": "En général environ 1,5 heure avant le début du menu. L’arrivée exacte et le reste se conviennent personnellement."
+            }
+        }
+    },
     "blog": {
         "title": "Blog",
         "description": "Conseils, récits et actualités autour des dîners privés.",

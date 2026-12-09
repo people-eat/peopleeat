@@ -10850,6 +10850,148 @@ export type GqlCPublicLegalDocumentsQuery = {
     };
 };
 
+export type GqlCVenueBPageQueryVariables = Exact<{
+    pathName: string;
+}>;
+
+export type GqlCVenueBPageQuery = {
+    currentSession: { user: { firstName: string; admin: { adminId: string } | null; cook: { cookId: string } | null } | null };
+    publicPartnerVenue: {
+        findOneByPathName: {
+            partnerVenueId: string;
+            pathName: string;
+            previousPathNames: Array<string>;
+            name: string;
+            titleDe: string;
+            titleEn: string;
+            descriptionDe: string;
+            descriptionEn: string;
+            headlineDe: string;
+            headlineEn: string;
+            subHeadlineDe: string;
+            subHeadlineEn: string;
+            heroImageFileUploadId: string | null;
+            heroImageUrl: string | null;
+            firstSectionHeadlineDe: string;
+            firstSectionHeadlineEn: string;
+            firstSectionBodyDe: string;
+            firstSectionBodyEn: string;
+            firstSectionImageFileUploadId: string | null;
+            firstSectionImageUrl: string | null;
+            firstSectionCtaUrl: string | null;
+            heroImageOverlay: boolean;
+            firstSectionImageOverlay: boolean;
+            howItWorksAlternativeMedia: boolean;
+            featuredCooksShowCity: boolean;
+            publishedAt: string | null;
+            createdAt: string;
+            updatedAt: string;
+            locationAddress: {
+                displayText: string;
+                latitude: number;
+                longitude: number;
+                addressLine1: string;
+                addressLine2: string;
+                city: string;
+                postCode: string;
+                state: string;
+                country: string;
+            } | null;
+            promo: { redeemCode: string; amountCents: number } | null;
+            sections: Array<
+                | {
+                      __typename: 'ContentSectionContent';
+                      sectionId: string;
+                      titleDe: string | null;
+                      titleEn: string | null;
+                      subtitleDe: string | null;
+                      subtitleEn: string | null;
+                      imageFirst: boolean | null;
+                      contentBodyDe: string;
+                      contentBodyEn: string;
+                      contentImageFileUploadId: string | null;
+                      contentImageUrl: string | null;
+                  }
+                | {
+                      __typename: 'ContentSectionCta';
+                      sectionId: string;
+                      headlineDe: string;
+                      headlineEn: string;
+                      buttonLabelDe: string;
+                      buttonLabelEn: string;
+                      href: string;
+                      ctaBodyDe: string | null;
+                      ctaBodyEn: string | null;
+                  }
+                | { __typename: 'ContentSectionImage'; sectionId: string; imageImageFileUploadId: string; imageImageUrl: string }
+                | {
+                      __typename: 'ContentSectionList';
+                      sectionId: string;
+                      titleDe: string | null;
+                      titleEn: string | null;
+                      style: Schema.GqlCContentListStyle;
+                      itemsDe: Array<string>;
+                      itemsEn: Array<string>;
+                  }
+                | {
+                      __typename: 'ContentSectionQa';
+                      sectionId: string;
+                      titleDe: string | null;
+                      titleEn: string | null;
+                      entries: Array<{ entryId: string; questionDe: string; questionEn: string; answerDe: string; answerEn: string }>;
+                  }
+                | {
+                      __typename: 'ContentSectionQuote';
+                      sectionId: string;
+                      quoteDe: string;
+                      quoteEn: string;
+                      attributionDe: string | null;
+                      attributionEn: string | null;
+                  }
+            >;
+            featuredCooks: Array<{
+                cookId: string;
+                pathName: string;
+                cuisineStyle: string | null;
+                cookingPhilosophy: string | null;
+                city: string | null;
+                rating: { averageRating: number | null; reviewCount: number };
+                user: { display: string; profilePicture: { url: string } | null };
+            }>;
+            testimonials: Array<{
+                index: number;
+                testimonial:
+                    | {
+                          __typename: 'CookTestimonial';
+                          cookTestimonialId: string;
+                          authorName: string;
+                          location: string | null;
+                          occasion: string | null;
+                          imageUrls: Array<string>;
+                          rating: number | null;
+                          publishedAt: string | null;
+                          createdAt: string;
+                          cookBody: string | null;
+                          authorProfilePicture: { url: string } | null;
+                      }
+                    | {
+                          __typename: 'CustomerTestimonial';
+                          customerTestimonialId: string;
+                          authorName: string;
+                          location: string | null;
+                          occasion: string | null;
+                          body: string;
+                          imageUrls: Array<string>;
+                          rating: number | null;
+                          publishedAt: string | null;
+                          createdAt: string;
+                          authorProfilePicture: { url: string } | null;
+                      };
+            }>;
+        } | null;
+    };
+};
+
 export type GqlCPublicVenuePageQueryVariables = Exact<{
     pathName: string;
 }>;
@@ -51676,6 +51818,436 @@ export const PublicLegalDocumentsDocument = {
         },
     ],
 } as unknown as DocumentNode<GqlCPublicLegalDocumentsQuery, GqlCPublicLegalDocumentsQueryVariables>;
+export const VenueBPageDocument = {
+    kind: 'Document',
+    definitions: [
+        {
+            kind: 'OperationDefinition',
+            operation: 'query',
+            name: { kind: 'Name', value: 'VenueBPage' },
+            variableDefinitions: [
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'pathName' } },
+                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } } },
+                },
+            ],
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'currentSession' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'user' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                                            { kind: 'FragmentSpread', name: { kind: 'Name', value: 'PublicHeaderUser' } },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'publicPartnerVenue' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'findOneByPathName' },
+                                    arguments: [
+                                        {
+                                            kind: 'Argument',
+                                            name: { kind: 'Name', value: 'pathName' },
+                                            value: { kind: 'Variable', name: { kind: 'Name', value: 'pathName' } },
+                                        },
+                                    ],
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'PublicPartnerVenueFields' } }],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'ContentSectionFields' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'ContentSection' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: '__typename' } },
+                    {
+                        kind: 'InlineFragment',
+                        typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'ContentSectionContent' } },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'sectionId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'titleDe' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'titleEn' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'subtitleDe' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'subtitleEn' } },
+                                { kind: 'Field', alias: { kind: 'Name', value: 'contentBodyDe' }, name: { kind: 'Name', value: 'bodyDe' } },
+                                { kind: 'Field', alias: { kind: 'Name', value: 'contentBodyEn' }, name: { kind: 'Name', value: 'bodyEn' } },
+                                {
+                                    kind: 'Field',
+                                    alias: { kind: 'Name', value: 'contentImageFileUploadId' },
+                                    name: { kind: 'Name', value: 'imageFileUploadId' },
+                                },
+                                {
+                                    kind: 'Field',
+                                    alias: { kind: 'Name', value: 'contentImageUrl' },
+                                    name: { kind: 'Name', value: 'imageUrl' },
+                                },
+                                { kind: 'Field', name: { kind: 'Name', value: 'imageFirst' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'InlineFragment',
+                        typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'ContentSectionImage' } },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'sectionId' } },
+                                {
+                                    kind: 'Field',
+                                    alias: { kind: 'Name', value: 'imageImageFileUploadId' },
+                                    name: { kind: 'Name', value: 'imageFileUploadId' },
+                                },
+                                {
+                                    kind: 'Field',
+                                    alias: { kind: 'Name', value: 'imageImageUrl' },
+                                    name: { kind: 'Name', value: 'imageUrl' },
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'InlineFragment',
+                        typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'ContentSectionQuote' } },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'sectionId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'quoteDe' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'quoteEn' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'attributionDe' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'attributionEn' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'InlineFragment',
+                        typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'ContentSectionList' } },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'sectionId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'titleDe' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'titleEn' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'style' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'itemsDe' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'itemsEn' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'InlineFragment',
+                        typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'ContentSectionCta' } },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'sectionId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'headlineDe' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'headlineEn' } },
+                                { kind: 'Field', alias: { kind: 'Name', value: 'ctaBodyDe' }, name: { kind: 'Name', value: 'bodyDe' } },
+                                { kind: 'Field', alias: { kind: 'Name', value: 'ctaBodyEn' }, name: { kind: 'Name', value: 'bodyEn' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'buttonLabelDe' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'buttonLabelEn' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'href' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'InlineFragment',
+                        typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'ContentSectionQa' } },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'sectionId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'titleDe' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'titleEn' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'entries' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'entryId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'questionDe' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'questionEn' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'answerDe' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'answerEn' } },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'PublicCookCardFields' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'PublicCook' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: 'cookId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'pathName' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'cuisineStyle' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'cookingPhilosophy' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'city' } },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'rating' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'averageRating' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'reviewCount' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'user' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'display' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'profilePicture' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'url' } }],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'CustomerTestimonialCardFields' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'CustomerTestimonial' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: 'customerTestimonialId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'authorName' } },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'authorProfilePicture' },
+                        selectionSet: { kind: 'SelectionSet', selections: [{ kind: 'Field', name: { kind: 'Name', value: 'url' } }] },
+                    },
+                    { kind: 'Field', name: { kind: 'Name', value: 'location' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'body' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'imageUrls' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'rating' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'publishedAt' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'createdAt' } },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'TestimonialCardFields' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Testimonial' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: '__typename' } },
+                    {
+                        kind: 'InlineFragment',
+                        typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'CustomerTestimonial' } },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'CustomerTestimonialCardFields' } }],
+                        },
+                    },
+                    {
+                        kind: 'InlineFragment',
+                        typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'CookTestimonial' } },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'cookTestimonialId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'authorName' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'authorProfilePicture' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'url' } }],
+                                    },
+                                },
+                                { kind: 'Field', name: { kind: 'Name', value: 'location' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                { kind: 'Field', alias: { kind: 'Name', value: 'cookBody' }, name: { kind: 'Name', value: 'body' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'imageUrls' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'rating' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'publishedAt' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'createdAt' } },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'PublicHeaderUser' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'User' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'admin' },
+                        selectionSet: { kind: 'SelectionSet', selections: [{ kind: 'Field', name: { kind: 'Name', value: 'adminId' } }] },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'cook' },
+                        selectionSet: { kind: 'SelectionSet', selections: [{ kind: 'Field', name: { kind: 'Name', value: 'cookId' } }] },
+                    },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'PublicPartnerVenueFields' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'PublicPartnerVenue' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: 'partnerVenueId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'pathName' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'previousPathNames' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'titleDe' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'titleEn' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'descriptionDe' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'descriptionEn' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'headlineDe' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'headlineEn' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'subHeadlineDe' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'subHeadlineEn' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'heroImageFileUploadId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'heroImageUrl' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'firstSectionHeadlineDe' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'firstSectionHeadlineEn' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'firstSectionBodyDe' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'firstSectionBodyEn' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'firstSectionImageFileUploadId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'firstSectionImageUrl' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'firstSectionCtaUrl' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'heroImageOverlay' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'firstSectionImageOverlay' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'howItWorksAlternativeMedia' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'featuredCooksShowCity' } },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'locationAddress' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'displayText' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'latitude' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'longitude' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'addressLine1' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'addressLine2' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'city' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'postCode' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'state' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'promo' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'redeemCode' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'amountCents' } },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'sections' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'ContentSectionFields' } }],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'featuredCooks' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'PublicCookCardFields' } }],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'testimonials' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'index' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'testimonial' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'TestimonialCardFields' } }],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                    { kind: 'Field', name: { kind: 'Name', value: 'publishedAt' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'createdAt' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'updatedAt' } },
+                ],
+            },
+        },
+    ],
+} as unknown as DocumentNode<GqlCVenueBPageQuery, GqlCVenueBPageQueryVariables>;
 export const PublicVenuePageDocument = {
     kind: 'Document',
     definitions: [

@@ -328,6 +328,65 @@
         "exploreTitle": "Ontdek meer locaties",
         "seeAll": "Alle locaties bekijken"
     },
+    "venuesB": {
+        "hero": {
+            "headline": "Deze avond\nis van jullie.",
+            "headlineNamed": "{name},\ndeze avond\nis van jullie.",
+            "body": "Een onvergetelijke avond in jullie vakantie.\nOmdat jullie tijd voor elkaar hebben verdiend.",
+            "addOn": "Bij te boeken bij jullie verblijf.",
+            "alt": "Een stel zit aan een gedekte tafel terwijl een chef het diner serveert."
+        },
+        "included": {
+            "eyebrow": "Inbegrepen in jullie diner",
+            "title": "Jullie genieten.\nWij zorgen.",
+            "menu": {
+                "title": "Jullie persoonlijke menu",
+                "body": "Samen met jullie chef afgestemd."
+            },
+            "groceries": {
+                "title": "Boodschappen en ingrediënten",
+                "body": "Jullie chef neemt alles voor jullie menu mee."
+            },
+            "cook": {
+                "title": "Koken en serveren",
+                "body": "Drie gangen, vers bereid en aan tafel geserveerd."
+            },
+            "clean": {
+                "title": "Een schone keuken",
+                "body": "Jullie chef ruimt op. Jullie blijven ontspannen zitten."
+            }
+        },
+        "foretaste": {
+            "title": "Een voorproefje van jullie avond.",
+            "subtitle": "Vers gekookt. Met liefde geserveerd. Samen genoten.",
+            "item1": "Een heerlijk begin.",
+            "item2": "Vers voor jullie opgemaakt.",
+            "item3": "Met liefde voor het detail.",
+            "item4": "Een zoet slot.",
+            "item1Alt": "Burrata met kerstomaatjes, basilicum en geroosterd brood",
+            "item2Alt": "Opgemaakt voorgerecht met sla en saus, geserveerd aan een feestelijk gedekte tafel",
+            "item3Alt": "Privéchef maakt een gerecht op onder warmtelampen",
+            "item4Alt": "Appeltaart met vanille-ijs en karamel"
+        },
+        "testimonials": {
+            "title": "Avonden die blijven."
+        },
+        "faq": {
+            "title": "Veelgestelde vragen",
+            "after": {
+                "question": "Wat gebeurt er na onze aanvraag?",
+                "answer": "Een chef meldt zich met een persoonlijk menuvoorstel en aanbod. Jullie stemmen de details af en beslissen pas daarna of jullie willen boeken."
+            },
+            "allergies": {
+                "question": "Kunnen allergieën en dieetwensen meegenomen worden?",
+                "answer": "Ja. Vul jullie wensen in bij de aanvraag. Jullie chef stemt allergieën en vegetarische of veganistische opties persoonlijk met jullie af vóór de boeking."
+            },
+            "arrival": {
+                "question": "Wanneer komt onze chef?",
+                "answer": "Meestal ongeveer 1,5 uur voor het begin van het menu. De exacte aankomst en de rest stemmen jullie persoonlijk af."
+            }
+        }
+    },
     "blog": {
         "title": "Blog",
         "description": "Tips, verhalen en nieuws over private-diningbelevingen.",

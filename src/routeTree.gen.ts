@@ -115,6 +115,7 @@ import { Route as Char123LocaleChar125ProfilePublicRouteImport } from './routes/
 import { Route as Char123LocaleChar125ProfileSupportRequestsRouteImport } from './routes/{-$locale}/profile/support-requests'
 import { Route as Char123LocaleChar125ProfileTravelRouteImport } from './routes/{-$locale}/profile/travel'
 import { Route as Char123LocaleChar125ProfileWalletRouteImport } from './routes/{-$locale}/profile/wallet'
+import { Route as Char123LocaleChar125VenuesBPathNameRouteImport } from './routes/{-$locale}/venues-b_.$pathName'
 import { Route as Char123LocaleChar125VenuesPathNameRouteImport } from './routes/{-$locale}/venues_.$pathName'
 import { Route as ApiAuthFacebookCallbackRouteImport } from './routes/api/auth/facebook.callback'
 import { Route as ApiAuthGoogleCallbackRouteImport } from './routes/api/auth/google.callback'
@@ -809,6 +810,12 @@ const Char123LocaleChar125ProfileWalletRoute =
     path: '/wallet',
     getParentRoute: () => Char123LocaleChar125ProfileRoute,
   } as any)
+const Char123LocaleChar125VenuesBPathNameRoute =
+  Char123LocaleChar125VenuesBPathNameRouteImport.update({
+    id: '/venues-b_/$pathName',
+    path: '/venues-b/$pathName',
+    getParentRoute: () => Char123LocaleChar125Route,
+  } as any)
 const Char123LocaleChar125VenuesPathNameRoute =
   Char123LocaleChar125VenuesPathNameRouteImport.update({
     id: '/venues_/$pathName',
@@ -1430,6 +1437,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/profile/support-requests': typeof Char123LocaleChar125ProfileSupportRequestsRoute
   '/{-$locale}/profile/travel': typeof Char123LocaleChar125ProfileTravelRoute
   '/{-$locale}/profile/wallet': typeof Char123LocaleChar125ProfileWalletRoute
+  '/{-$locale}/venues-b/$pathName': typeof Char123LocaleChar125VenuesBPathNameRoute
   '/{-$locale}/venues/$pathName': typeof Char123LocaleChar125VenuesPathNameRoute
   '/{-$locale}/admin/': typeof Char123LocaleChar125AdminIndexRoute
   '/{-$locale}/profile/': typeof Char123LocaleChar125ProfileIndexRoute
@@ -1614,6 +1622,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/profile/support-requests': typeof Char123LocaleChar125ProfileSupportRequestsRoute
   '/{-$locale}/profile/travel': typeof Char123LocaleChar125ProfileTravelRoute
   '/{-$locale}/profile/wallet': typeof Char123LocaleChar125ProfileWalletRoute
+  '/{-$locale}/venues-b/$pathName': typeof Char123LocaleChar125VenuesBPathNameRoute
   '/{-$locale}/venues/$pathName': typeof Char123LocaleChar125VenuesPathNameRoute
   '/{-$locale}/admin': typeof Char123LocaleChar125AdminIndexRoute
   '/{-$locale}/profile': typeof Char123LocaleChar125ProfileIndexRoute
@@ -1802,6 +1811,7 @@ export interface FileRoutesById {
   '/{-$locale}/profile/support-requests': typeof Char123LocaleChar125ProfileSupportRequestsRoute
   '/{-$locale}/profile/travel': typeof Char123LocaleChar125ProfileTravelRoute
   '/{-$locale}/profile/wallet': typeof Char123LocaleChar125ProfileWalletRoute
+  '/{-$locale}/venues-b_/$pathName': typeof Char123LocaleChar125VenuesBPathNameRoute
   '/{-$locale}/venues_/$pathName': typeof Char123LocaleChar125VenuesPathNameRoute
   '/{-$locale}/admin/': typeof Char123LocaleChar125AdminIndexRoute
   '/{-$locale}/profile/': typeof Char123LocaleChar125ProfileIndexRoute
@@ -1991,6 +2001,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/profile/support-requests'
     | '/{-$locale}/profile/travel'
     | '/{-$locale}/profile/wallet'
+    | '/{-$locale}/venues-b/$pathName'
     | '/{-$locale}/venues/$pathName'
     | '/{-$locale}/admin/'
     | '/{-$locale}/profile/'
@@ -2175,6 +2186,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/profile/support-requests'
     | '/{-$locale}/profile/travel'
     | '/{-$locale}/profile/wallet'
+    | '/{-$locale}/venues-b/$pathName'
     | '/{-$locale}/venues/$pathName'
     | '/{-$locale}/admin'
     | '/{-$locale}/profile'
@@ -2362,6 +2374,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/profile/support-requests'
     | '/{-$locale}/profile/travel'
     | '/{-$locale}/profile/wallet'
+    | '/{-$locale}/venues-b_/$pathName'
     | '/{-$locale}/venues_/$pathName'
     | '/{-$locale}/admin/'
     | '/{-$locale}/profile/'
@@ -3220,6 +3233,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/{-$locale}/profile/wallet'
       preLoaderRoute: typeof Char123LocaleChar125ProfileWalletRouteImport
       parentRoute: typeof Char123LocaleChar125ProfileRoute
+    }
+    '/{-$locale}/venues-b_/$pathName': {
+      id: '/{-$locale}/venues-b_/$pathName'
+      path: '/venues-b/$pathName'
+      fullPath: '/{-$locale}/venues-b/$pathName'
+      preLoaderRoute: typeof Char123LocaleChar125VenuesBPathNameRouteImport
+      parentRoute: typeof Char123LocaleChar125Route
     }
     '/{-$locale}/venues_/$pathName': {
       id: '/{-$locale}/venues_/$pathName'
@@ -4184,6 +4204,7 @@ interface Char123LocaleChar125RouteChildren {
   Char123LocaleChar125HowToBecomeAChefCountryRoute: typeof Char123LocaleChar125HowToBecomeAChefCountryRoute
   Char123LocaleChar125OccasionsPathNameRoute: typeof Char123LocaleChar125OccasionsPathNameRoute
   Char123LocaleChar125PartnersPathNameRoute: typeof Char123LocaleChar125PartnersPathNameRoute
+  Char123LocaleChar125VenuesBPathNameRoute: typeof Char123LocaleChar125VenuesBPathNameRoute
   Char123LocaleChar125VenuesPathNameRoute: typeof Char123LocaleChar125VenuesPathNameRoute
   Char123LocaleChar125BookingRequestBookingRequestIdSubmittedRoute: typeof Char123LocaleChar125BookingRequestBookingRequestIdSubmittedRoute
   Char123LocaleChar125GiftCardGiftCardIdCheckoutRoute: typeof Char123LocaleChar125GiftCardGiftCardIdCheckoutRoute
@@ -4236,6 +4257,8 @@ const Char123LocaleChar125RouteChildren: Char123LocaleChar125RouteChildren = {
     Char123LocaleChar125OccasionsPathNameRoute,
   Char123LocaleChar125PartnersPathNameRoute:
     Char123LocaleChar125PartnersPathNameRoute,
+  Char123LocaleChar125VenuesBPathNameRoute:
+    Char123LocaleChar125VenuesBPathNameRoute,
   Char123LocaleChar125VenuesPathNameRoute:
     Char123LocaleChar125VenuesPathNameRoute,
   Char123LocaleChar125BookingRequestBookingRequestIdSubmittedRoute:
