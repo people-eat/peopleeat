@@ -8,7 +8,7 @@ import type { ServerRuntime } from '../domain/ServerRuntime';
  * Deducts `amountCents` from a gift card’s remaining balance.
  * Fails closed when the balance is insufficient (no silent floor-at-0).
  */
-export async function giftCardCharge(serverRuntime: Pick<ServerRuntime, 'db'>, giftCard: GiftCard, amountCents: number): Promise<void> {
+async function giftCardCharge(serverRuntime: Pick<ServerRuntime, 'db'>, giftCard: GiftCard, amountCents: number): Promise<void> {
     if (amountCents <= 0) return;
     await giftCardChargeInTransaction(serverRuntime.db, giftCard.giftCardId, amountCents);
 }
