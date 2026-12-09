@@ -32,12 +32,12 @@ import {
 import { bookingRequestOfferAddonPriceFromRows } from '../utils/bookingRequestOfferAddonPriceFromRows';
 import { bookingRequestOfferEventTomorrowNotifySchedule } from '../utils/bookingRequestOfferEventTomorrowNotifySchedule';
 import { bookingRequestOfferNegotiationAssert } from '../utils/bookingRequestOfferNegotiationAssert';
+import { STRIPE_MINIMUM_CHARGE_CENTS } from '../utils/bookingRequestOfferParticipantAmendmentPrice';
 import { bookingRequestOfferPaymentPrepare } from '../utils/bookingRequestOfferPaymentPrepare';
 import { bookingRequestOfferPaymentSucceededSessionEventCreate } from '../utils/bookingRequestOfferPaymentSessionEventCreate';
 import { bookingRequestOfferPriceSnapshot } from '../utils/bookingRequestOfferPriceSnapshot';
 import { bookingRequestPoolCooksPublish } from '../utils/bookingRequestPoolCooksPublish';
 import { bookingRequestReactionReminderCancel } from '../utils/bookingRequestReactionReminderSchedule';
-import { STRIPE_MINIMUM_CHARGE_CENTS } from '../utils/bookingRequestOfferParticipantAmendmentPrice';
 import { giftCardChargeInTransaction } from '../utils/giftCardCharge';
 import { sessionEventCreate } from '../utils/sessionEventCreate';
 
@@ -226,7 +226,7 @@ export async function userBookingRequestOfferAccept(
             idempotencyKey: `offer-accept:${bookingRequestOfferId}`,
         });
 
-        const appliedCents = resumingUnpaidAccept ? (row.offer.giftCardAppliedCents ?? 0) : giftCardAppliedCents;
+        const appliedCents = resumingUnpaidAccept ? row.offer.giftCardAppliedCents : giftCardAppliedCents;
         await serverRuntime.db.transaction(async (transaction) => {
             const [updated] = await transaction
                 .update(bookingRequestOffers)

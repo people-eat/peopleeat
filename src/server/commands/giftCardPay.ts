@@ -7,6 +7,7 @@ import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSMutationResult, GqlSSession, GqlSUserMutation, GqlSUserMutationGiftCardPayArgs } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
 import { giftCardPayFinalize } from '../utils/giftCardPayFinalize';
+
 import { giftCardPaymentIntentProcessingApply } from './giftCardPaymentIntentProcessingApply';
 
 export async function giftCardPay(

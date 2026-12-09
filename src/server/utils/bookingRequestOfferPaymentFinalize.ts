@@ -13,7 +13,6 @@ import { bookingRequestOfferPullPayment } from '../jobs/handlers/bookingRequestO
 import { bookingRequestOfferPullPaymentAnnouncement } from '../jobs/handlers/bookingRequestOfferPullPaymentAnnouncement';
 
 import { bookingRequestOfferPaymentConfirmedEmailSend } from './bookingRequestLifecycleEmails';
-import { giftCardChargeInTransaction } from './giftCardCharge';
 import { bookingRequestOfferExtraTransferMaybeCreate } from './bookingRequestOfferExtraTransferMaybeCreate';
 import { paymentDataWithExtraTransfer } from './bookingRequestOfferPaymentDataTransfers';
 import {
@@ -22,6 +21,7 @@ import {
     bookingRequestOfferShouldAnnouncePull,
 } from './bookingRequestOfferPaymentPrepare';
 import { bookingRequestOfferPaymentSucceededSessionEventCreate } from './bookingRequestOfferPaymentSessionEventCreate';
+import { giftCardChargeInTransaction } from './giftCardCharge';
 
 /** Statuses that already mean PI / €0 finalize has won — further PI claims no-op. */
 const PAYED_CLAIM_BLOCKING_STATUSES: BookingRequestOfferPaymentStatus[] = ['PAYED', 'PAYED_OUT_OF_SYSTEM', 'TRANSFERRED'];
@@ -353,7 +353,7 @@ export async function bookingRequestOfferPaymentFinalize(
                 payload: { amountCents },
             });
         } else if (nextPaymentStatus === 'PAYED') {
-            const giftCardAppliedCents = offer.giftCardAppliedCents ?? 0;
+            const giftCardAppliedCents = offer.giftCardAppliedCents;
             if (bookingRequest.giftCardId && giftCardAppliedCents > 0) {
                 await giftCardChargeInTransaction(transaction, bookingRequest.giftCardId, giftCardAppliedCents);
             }

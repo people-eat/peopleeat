@@ -4,13 +4,13 @@ import { idCreate } from '../../../shared/idCreate';
 import { bookingRequestOfferEvents, bookingRequestOffers, bookingRequests, cooks, users } from '../../db/schema';
 import type { BookingRequestOfferPaymentData } from '../../domain/bookingRequest';
 import { bookingRequestOfferPaymentConfirmedEmailSend } from '../../utils/bookingRequestLifecycleEmails';
-import { giftCardChargeInTransaction } from '../../utils/giftCardCharge';
 import { bookingRequestOfferExtraTransferMaybeCreate } from '../../utils/bookingRequestOfferExtraTransferMaybeCreate';
 import { paymentDataWithExtraTransfer } from '../../utils/bookingRequestOfferPaymentDataTransfers';
 import {
     bookingRequestOfferPaymentFailedSessionEventCreate,
     bookingRequestOfferPaymentSucceededSessionEventCreate,
 } from '../../utils/bookingRequestOfferPaymentSessionEventCreate';
+import { giftCardChargeInTransaction } from '../../utils/giftCardCharge';
 import type { QueuedJobDefinition } from '../types';
 
 interface BookingRequestOfferPullPaymentData {
@@ -146,7 +146,7 @@ export const bookingRequestOfferPullPayment: QueuedJobDefinition<BookingRequestO
                             paymentDateTime: new Date(),
                         })
                         .where(eq(bookingRequestOffers.bookingRequestOfferId, data.bookingRequestOfferId));
-                    const giftCardAppliedCents = offer.giftCardAppliedCents ?? 0;
+                    const giftCardAppliedCents = offer.giftCardAppliedCents;
                     if (bookingRequest.giftCardId && giftCardAppliedCents > 0) {
                         await giftCardChargeInTransaction(transaction, bookingRequest.giftCardId, giftCardAppliedCents);
                     }
@@ -172,7 +172,7 @@ export const bookingRequestOfferPullPayment: QueuedJobDefinition<BookingRequestO
                             paymentDateTime: new Date(),
                         })
                         .where(eq(bookingRequestOffers.bookingRequestOfferId, data.bookingRequestOfferId));
-                    const giftCardAppliedCents = offer.giftCardAppliedCents ?? 0;
+                    const giftCardAppliedCents = offer.giftCardAppliedCents;
                     if (bookingRequest.giftCardId && giftCardAppliedCents > 0) {
                         await giftCardChargeInTransaction(transaction, bookingRequest.giftCardId, giftCardAppliedCents);
                     }

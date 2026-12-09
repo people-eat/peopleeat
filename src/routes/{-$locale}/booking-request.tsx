@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 
 import { i18nResourcesLoad } from '../../i18n/catalogCache';
+import { localePath } from '../../shared/locale';
 import { BookingRequestPageDocument } from '../../web/graphql/generated';
 import { routeLoaderGraphqlClient } from '../../web/graphql/routeLoaderGraphqlClient';
 import { BookingRequestPage } from '../../web/pages/BookingRequestPage';
@@ -8,7 +9,6 @@ import { seoMeta } from '../../web/seo/seoMeta';
 import { webPageSeoText } from '../../web/seo/webPageSeoText';
 import { webPageUrlGet } from '../../web/seo/webPageUrlGet';
 import { localeFromParam } from '../../web/utils/locale';
-import { localePath } from '../../shared/locale';
 
 const PUBLIC_BOOKING_I18N_NAMESPACES = ['common', 'public', 'publicBooking'] as const;
 
