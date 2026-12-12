@@ -1,8 +1,10 @@
+import { Link } from '@tanstack/react-router';
 import { PlayIcon } from 'lucide-react';
 
 import { t as translate } from '../../i18n/t';
 import type { Locale } from '../../shared/locale';
 import { AppImage } from '../components/AppImage';
+import { Button } from '../components/base/button';
 import { contentSectionsFromGql } from '../components/contentSectionsMap';
 import { ContentSectionsRenderer } from '../components/ContentSectionsRenderer';
 import { Footer } from '../components/Footer';
@@ -53,7 +55,7 @@ function venueBFaqs(locale: Locale): ReadonlyArray<QuestionsAndAnswersEntry> {
 function venueBPlanHref(venueId: string, firstName?: string): string {
     const params = new URLSearchParams({ venueId });
     if (firstName) params.set('firstName', firstName);
-    return `/booking-request/plan?${params.toString()}`;
+    return `/booking-request/plan-b?${params.toString()}`;
 }
 
 export function VenueBPage({ data, search }: { data: GqlCVenueBPageQuery; search: VenueBSearch }) {
@@ -67,7 +69,7 @@ export function VenueBPage({ data, search }: { data: GqlCVenueBPageQuery; search
     const headline = greetingName ? t('venuesB.hero.headlineNamed', { name: greetingName }) : t('venuesB.hero.headline');
 
     return (
-        <div className="@container">
+        <div className="@container pb-40">
             <Header user={data.currentSession.user} overMedia bookingRequestCtaUrl={bookingRequestCtaUrl} />
             <main id="main-content">
                 <VenueBHero
@@ -158,6 +160,32 @@ export function VenueBPage({ data, search }: { data: GqlCVenueBPageQuery; search
                 </div>
             </main>
             <Footer />
+            <VenueBPriceBanner venueId={venue.partnerVenueId} firstName={greetingName || undefined} />
+        </div>
+    );
+}
+
+function VenueBPriceBanner({ venueId, firstName }: { venueId: string; firstName?: string }) {
+    const { t } = useT('public');
+    const search = firstName ? { venueId, firstName } : { venueId };
+
+    return (
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-3 @lg:px-6">
+            <div className="pointer-events-auto mx-auto flex w-full max-w-7xl flex-col gap-4 rounded-2xl border border-border bg-secondary/95 p-4 shadow-lg backdrop-blur @md:flex-row @md:items-center @md:justify-between">
+                <div className="min-w-0 flex-1">
+                    <p className="text-xs text-muted-foreground">{t('venuesB.banner.priceOrientation')}</p>
+                    <p className="mt-0.5 font-medium">{t('venuesB.banner.price')}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{t('venuesB.banner.included')}</p>
+                </div>
+                <div className="grid shrink-0 gap-1 @md:w-64">
+                    <Button asChild size="lg" className="w-full">
+                        <Link to="/{-$locale}/booking-request/plan-b" search={search}>
+                            {t('venuesB.banner.cta')}
+                        </Link>
+                    </Button>
+                    <p className="text-center text-xs text-muted-foreground">{t('venuesB.banner.nonBinding')}</p>
+                </div>
+            </div>
         </div>
     );
 }
@@ -185,7 +213,7 @@ function VenueBHero({
         <section className="relative h-dvh w-full overflow-hidden" data-over-media="">
             <AppImage priority src={HERO_FALLBACK_SRC} alt={heroAlt} className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-linear-to-r from-black/75 via-black/40 to-black/15" aria-hidden />
-            <div className="absolute inset-0 mx-auto flex w-full max-w-7xl flex-col justify-center px-4 pb-28 @lg:px-6">
+            <div className="absolute inset-0 mx-auto flex w-full max-w-7xl flex-col justify-center px-4 pb-40 @lg:px-6">
                 <div className="grid max-w-xl gap-5 text-white">
                     <h1 className="font-serif text-4xl font-light tracking-tight whitespace-pre-line @md:text-6xl @lg:text-7xl">
                         {headline}
@@ -194,7 +222,7 @@ function VenueBHero({
                     <p className="text-sm font-light text-white/90">{addOn}</p>
                 </div>
             </div>
-            <div className="absolute inset-x-0 bottom-8 mx-auto flex w-full max-w-7xl px-4 @lg:px-6">
+            <div className="absolute inset-x-0 bottom-36 mx-auto flex w-full max-w-7xl px-4 @lg:px-6">
                 <div className="flex max-w-full items-center gap-3 text-white">
                     <AppImage src={chipImageUrl} alt={chipImageAlt} className="size-11 shrink-0 rounded-lg object-cover" />
                     <div className="min-w-0">

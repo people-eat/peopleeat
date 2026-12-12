@@ -52,7 +52,8 @@ banner, and a shorter path designed for venue deep-links.
 
 - Optional DB partial index on `BOOKING_REQUEST_PLAN_B` × `partnerVenueId` if venue ranking on this key becomes hot.
 - Optional funnel session events for plan-b steps (mirror form instrumentation).
-- Venue CTA defaults may point at `/booking-request/plan-b?venueId=…` instead of plan or the multi-step form.
+- Other public venue CTAs may point at `/booking-request/plan-b?venueId=…` instead of plan or the multi-step form. `/venues-b/$pathName`
+  already does.
 
 ## Ideas
 
