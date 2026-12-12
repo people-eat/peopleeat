@@ -280,18 +280,21 @@ export async function seedBookingRequestOffer(input: {
     cookId: string;
     menuPriceCents?: number;
     travelExpensesCents?: number;
+    paymentStatus?: 'EMPTY' | 'PAYED';
 }): Promise<{ bookingRequestOfferId: string }> {
     const menuPriceCents = input.menuPriceCents ?? 20_000;
     const travelExpensesCents = input.travelExpensesCents ?? 2_500;
     const price = bookingRequestOfferPriceCalculate({ menuPriceCents, travelExpensesCents });
     const bookingRequestOfferId = idCreate();
+    const paymentStatus = input.paymentStatus ?? 'EMPTY';
+    const paid = paymentStatus === 'PAYED';
 
     await e2eDb.insert(bookingRequestOffers).values({
         bookingRequestOfferId,
         bookingRequestId: input.bookingRequestId,
         cookId: input.cookId,
         cookAccepted: true,
-        userAccepted: null,
+        userAccepted: paid ? true : null,
         userUnreadNotificationCount: 1,
         cookUnreadNotificationCount: 0,
         travelDistanceKm: 5,
@@ -304,7 +307,8 @@ export async function seedBookingRequestOffer(input: {
         platformFeeCentsCustomer: price.platformFeeCentsCustomer,
         payoutCentsCook: price.payoutCentsCook,
         totalWithoutDiscountsCentsCustomer: price.totalWithoutDiscountsCentsCustomer,
-        paymentStatus: 'EMPTY',
+        totalCentsCustomer: paid ? price.totalWithoutDiscountsCentsCustomer : null,
+        paymentStatus,
     });
 
     return { bookingRequestOfferId };
