@@ -143,6 +143,10 @@
             "title": "Boekingsaanvragen",
             "description": "Je verstuurde boekingsaanvragen."
         },
+        "invoices": {
+            "title": "Facturen",
+            "description": "Je peopleeat-facturen voor je evenementen. De catering factureert de kok apart."
+        },
         "giftCards": {
             "title": "Cadeaubonnen",
             "description": "Geef peopleeat cadeau en beheer je aankopen."
@@ -325,6 +329,19 @@
         "anotherQuestionBody": "Start een nieuwe aanvraag over je boeking, betaling of evenement. Ons team antwoordt in de chat.",
         "start": "Start een supportaanvraag",
         "new": "Nieuwe supportaanvraag"
+    },
+    "invoices": {
+        "emptyTitle": "Nog geen facturen",
+        "emptyBody": "Zodra een evenement is betaald, verschijnen je peopleeat-facturen hier.",
+        "emptyYear": "Geen facturen in dit jaar.",
+        "yearFilter": "Kalenderjaar",
+        "yearAll": "Alle jaren",
+        "event": "Evenement",
+        "amount": "Bedrag",
+        "invoice": "Factuur",
+        "open": "Aanbod openen",
+        "invoiceRequested": "Aangevraagd",
+        "goToRequests": "Naar boekingsaanvragen"
     },
     "giftCards": {
         "buy": "Koop een cadeaubon",

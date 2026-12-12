@@ -9,9 +9,10 @@ Public visitors open `/venues` and `/venues/$pathName`. Drafts stay unpublished 
 `/partners/$pathName` (including locale prefixes) 301 to the matching `/venues` URL. The partner company name is not shown on public pages.
 
 An alternative campaign landing lives at `/venues-b/$pathName` (`VenueBPage`, `noindex`). Previous slugs 301 to the current path, same as
-`/venues/$pathName`. Optional `?firstName=` (or the signed-in first name) personalizes the hero. The header booking CTA goes to
-`/booking-request/plan?venueId=…` and keeps `firstName` when set. Hero media is the stock `/dinner-venue-b.webp` photo; the venue chip uses
-the venue’s first-section or hero image when present.
+`/venues/$pathName`. Optional `?firstName=` (or the signed-in first name) personalizes the hero. The header booking CTA and a sticky bottom
+price banner go to `/booking-request/plan-b?venueId=…` and keep `firstName` when set. The banner shows a hardcoded 400–440 € orientation for
+up to 3 guests. Hero media is the stock `/dinner-venue-b.webp` photo; the venue chip uses the venue’s first-section or hero image when
+present.
 
 Alternative landing section order:
 
@@ -23,6 +24,8 @@ Alternative landing section order:
 4. **Foretaste** — four smartphone 9:16 stills from the plan-funnel reel set (`/booking-request/plan/foretaste-*`).
 5. **Testimonials** — curated venue assignments; hidden when empty — [testimonials.md](./testimonials.md).
 6. **Q&A** — request follow-up, allergies / diet, chef arrival.
+7. **Sticky price banner** — fixed at the bottom: price orientation, hardcoded range for up to 3 guests, what’s included, and “plan this
+   evening” into the plan-b funnel.
 
 Public venue detail section order:
 
@@ -154,7 +157,7 @@ Direction: self-serve builder on the public venues surface, admins remain sole p
   (gated by `VENUE_PAGE_VENUES_EXPLORE` on the public page; admin preview always shows it), KnownFrom); sitemap `/sitemap-venues.xml`;
   legacy `/sitemap-partners.xml` 301s
 - Alternative landing: `VenueBPage` at `/venues-b/$pathName` (`publicPartnerVenue.findOneByPathName`, previous-slug 301, `noindex`, copy in
-  `public.json` `venuesB`)
+  `public.json` `venuesB`, sticky banner CTA to `/booking-request/plan-b`)
 - Booking plan search: `venueId` with optional legacy `partnerId` alias
 - Alternative HowItWorks assets: `public/home/how-it-works-section/*.alternative.*`
 - Draft flag: unified `publishedAt` (null = draft)

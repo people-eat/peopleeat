@@ -143,6 +143,10 @@
             "title": "Demandes de réservation",
             "description": "Tes demandes de réservation envoyées."
         },
+        "invoices": {
+            "title": "Factures",
+            "description": "Tes factures peopleeat pour tes événements. Le cuisinier te facture la restauration à part."
+        },
         "giftCards": {
             "title": "Cartes cadeaux",
             "description": "Offre peopleeat et gère tes achats."
@@ -325,6 +329,19 @@
         "anotherQuestionBody": "Ouvre une nouvelle demande sur la réservation, le paiement ou ton événement. Notre équipe répond dans le chat.",
         "start": "Démarrer une demande de support",
         "new": "Nouvelle demande de support"
+    },
+    "invoices": {
+        "emptyTitle": "Pas encore de factures",
+        "emptyBody": "Une fois un événement payé, tes factures peopleeat apparaissent ici.",
+        "emptyYear": "Pas de factures pour cette année.",
+        "yearFilter": "Année",
+        "yearAll": "Toutes les années",
+        "event": "Événement",
+        "amount": "Montant",
+        "invoice": "Facture",
+        "open": "Ouvrir l'offre",
+        "invoiceRequested": "Demandée",
+        "goToRequests": "Aller aux demandes"
     },
     "giftCards": {
         "buy": "Acheter une carte cadeau",

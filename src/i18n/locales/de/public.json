@@ -385,6 +385,13 @@
                 "question": "Wann kommt unser Koch?",
                 "answer": "In der Regel rund 1,5 Stunden vor Menübeginn. Die genaue Ankunft und alles Weitere stimmt ihr persönlich ab."
             }
+        },
+        "banner": {
+            "priceOrientation": "Preisorientierung",
+            "price": "400–440 € für bis zu 3 Gäste",
+            "included": "Mehrgangmenü, Zutaten, Service & Anfahrt inklusive",
+            "cta": "Jetzt Abend planen",
+            "nonBinding": "Unverbindliche Anfrage"
         }
     },
     "blog": {

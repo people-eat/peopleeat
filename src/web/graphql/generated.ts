@@ -25269,6 +25269,78 @@ export type GqlCProfileCustomerBookingRequestsPageUpdatesSubscription = {
     };
 };
 
+export type GqlCProfileCustomerInvoicesPageUserFragment = {
+    userId: string;
+    bookingRequests: Array<{
+        bookingRequestId: string;
+        occasion: string;
+        dateTime: string;
+        exactEventAddress: { city: string };
+        offers: Array<{
+            bookingRequestOfferId: string;
+            paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+            totalCentsCustomer: number | null;
+            customerInvoiceRequestedAt: string | null;
+            customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+            cook: { cookId: string; user: { display: string } };
+        }>;
+    }> | null;
+};
+
+export type GqlCProfileCustomerInvoicesPageQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GqlCProfileCustomerInvoicesPageQuery = {
+    currentSession: {
+        user: {
+            userId: string;
+            bookingRequests: Array<{
+                bookingRequestId: string;
+                occasion: string;
+                dateTime: string;
+                exactEventAddress: { city: string };
+                offers: Array<{
+                    bookingRequestOfferId: string;
+                    paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+                    totalCentsCustomer: number | null;
+                    customerInvoiceRequestedAt: string | null;
+                    customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+                    cook: { cookId: string; user: { display: string } };
+                }>;
+            }> | null;
+        } | null;
+    };
+};
+
+export type GqlCProfileCustomerInvoicesPageUpdatesSubscriptionVariables = Exact<{ [key: string]: never }>;
+
+export type GqlCProfileCustomerInvoicesPageUpdatesSubscription = {
+    userUpdates: {
+        userId: string;
+        bookingRequests: Array<{
+            bookingRequestId: string;
+            occasion: string;
+            dateTime: string;
+            exactEventAddress: { city: string };
+            offers: Array<{
+                bookingRequestOfferId: string;
+                paymentStatus: Schema.GqlCBookingRequestOfferPaymentStatus;
+                totalCentsCustomer: number | null;
+                customerInvoiceRequestedAt: string | null;
+                customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
+                cook: { cookId: string; user: { display: string } };
+            }>;
+        }> | null;
+    };
+};
+
+export type GqlCProfileCustomerInvoicesInvoiceRequestMutationVariables = Exact<{
+    bookingRequestOfferId: string;
+}>;
+
+export type GqlCProfileCustomerInvoicesInvoiceRequestMutation = {
+    user: { bookingRequestOfferInvoiceRequest: { success: boolean; referenceId: string | null } };
+};
+
 export type GqlCProfileCustomerSupportRequestPageUserFragment = {
     userId: string;
     supportRequest: {
@@ -40109,6 +40181,85 @@ export const ProfileCustomerBookingRequestsPageUserFragmentDoc = {
         },
     ],
 } as unknown as DocumentNode<GqlCProfileCustomerBookingRequestsPageUserFragment, unknown>;
+export const ProfileCustomerInvoicesPageUserFragmentDoc = {
+    kind: 'Document',
+    definitions: [
+        {
+            kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'ProfileCustomerInvoicesPageUser' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'User' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequests' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'dateTime' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'exactEventAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'city' } }],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'offers' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'totalCentsCustomer' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                                    ],
+                                                },
+                                            },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'cook' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'cookId' } },
+                                                        {
+                                                            kind: 'Field',
+                                                            name: { kind: 'Name', value: 'user' },
+                                                            selectionSet: {
+                                                                kind: 'SelectionSet',
+                                                                selections: [{ kind: 'Field', name: { kind: 'Name', value: 'display' } }],
+                                                            },
+                                                        },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+    ],
+} as unknown as DocumentNode<GqlCProfileCustomerInvoicesPageUserFragment, unknown>;
 export const ProfileCustomerSupportRequestPageUserFragmentDoc = {
     kind: 'Document',
     definitions: [
@@ -98953,6 +99104,263 @@ export const ProfileCustomerBookingRequestsPageUpdatesDocument = {
     GqlCProfileCustomerBookingRequestsPageUpdatesSubscription,
     GqlCProfileCustomerBookingRequestsPageUpdatesSubscriptionVariables
 >;
+export const ProfileCustomerInvoicesPageDocument = {
+    kind: 'Document',
+    definitions: [
+        {
+            kind: 'OperationDefinition',
+            operation: 'query',
+            name: { kind: 'Name', value: 'ProfileCustomerInvoicesPage' },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'currentSession' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'user' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'FragmentSpread', name: { kind: 'Name', value: 'ProfileCustomerInvoicesPageUser' } },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'ProfileCustomerInvoicesPageUser' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'User' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequests' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'dateTime' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'exactEventAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'city' } }],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'offers' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'totalCentsCustomer' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                                    ],
+                                                },
+                                            },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'cook' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'cookId' } },
+                                                        {
+                                                            kind: 'Field',
+                                                            name: { kind: 'Name', value: 'user' },
+                                                            selectionSet: {
+                                                                kind: 'SelectionSet',
+                                                                selections: [{ kind: 'Field', name: { kind: 'Name', value: 'display' } }],
+                                                            },
+                                                        },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+    ],
+} as unknown as DocumentNode<GqlCProfileCustomerInvoicesPageQuery, GqlCProfileCustomerInvoicesPageQueryVariables>;
+export const ProfileCustomerInvoicesPageUpdatesDocument = {
+    kind: 'Document',
+    definitions: [
+        {
+            kind: 'OperationDefinition',
+            operation: 'subscription',
+            name: { kind: 'Name', value: 'ProfileCustomerInvoicesPageUpdates' },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'userUpdates' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'ProfileCustomerInvoicesPageUser' } }],
+                        },
+                    },
+                ],
+            },
+        },
+        {
+            kind: 'FragmentDefinition',
+            name: { kind: 'Name', value: 'ProfileCustomerInvoicesPageUser' },
+            typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'User' } },
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'bookingRequests' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestId' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'occasion' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'dateTime' } },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'exactEventAddress' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [{ kind: 'Field', name: { kind: 'Name', value: 'city' } }],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'offers' },
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'totalCentsCustomer' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                                    ],
+                                                },
+                                            },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'cook' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'cookId' } },
+                                                        {
+                                                            kind: 'Field',
+                                                            name: { kind: 'Name', value: 'user' },
+                                                            selectionSet: {
+                                                                kind: 'SelectionSet',
+                                                                selections: [{ kind: 'Field', name: { kind: 'Name', value: 'display' } }],
+                                                            },
+                                                        },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+    ],
+} as unknown as DocumentNode<
+    GqlCProfileCustomerInvoicesPageUpdatesSubscription,
+    GqlCProfileCustomerInvoicesPageUpdatesSubscriptionVariables
+>;
+export const ProfileCustomerInvoicesInvoiceRequestDocument = {
+    kind: 'Document',
+    definitions: [
+        {
+            kind: 'OperationDefinition',
+            operation: 'mutation',
+            name: { kind: 'Name', value: 'ProfileCustomerInvoicesInvoiceRequest' },
+            variableDefinitions: [
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'ID' } } },
+                },
+            ],
+            selectionSet: {
+                kind: 'SelectionSet',
+                selections: [
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'user' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'bookingRequestOfferInvoiceRequest' },
+                                    arguments: [
+                                        {
+                                            kind: 'Argument',
+                                            name: { kind: 'Name', value: 'bookingRequestOfferId' },
+                                            value: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
+                                        },
+                                    ],
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'success' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'referenceId' } },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+        },
+    ],
+} as unknown as DocumentNode<GqlCProfileCustomerInvoicesInvoiceRequestMutation, GqlCProfileCustomerInvoicesInvoiceRequestMutationVariables>;
 export const ProfileCustomerSupportRequestPageDocument = {
     kind: 'Document',
     definitions: [

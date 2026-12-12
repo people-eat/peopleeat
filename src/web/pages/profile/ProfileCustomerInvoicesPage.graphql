@@ -1,0 +1,55 @@
+# Customer peopleeat invoices list. Loaded by `/profile/invoices`.
+# Seed-and-subscribe via `userUpdates`. See docs/architecture/state-synchronization.md
+# and docs/features/booking-payment-receipts.md.
+
+fragment ProfileCustomerInvoicesPageUser on User {
+    userId
+    bookingRequests {
+        bookingRequestId
+        occasion
+        dateTime
+        exactEventAddress {
+            city
+        }
+        offers {
+            bookingRequestOfferId
+            paymentStatus
+            totalCentsCustomer
+            customerInvoiceRequestedAt
+            customerInvoiceFileUpload {
+                fileUploadId
+                filename
+                url
+            }
+            cook {
+                cookId
+                user {
+                    display
+                }
+            }
+        }
+    }
+}
+
+query ProfileCustomerInvoicesPage {
+    currentSession {
+        user {
+            ...ProfileCustomerInvoicesPageUser
+        }
+    }
+}
+
+subscription ProfileCustomerInvoicesPageUpdates {
+    userUpdates {
+        ...ProfileCustomerInvoicesPageUser
+    }
+}
+
+mutation ProfileCustomerInvoicesInvoiceRequest($bookingRequestOfferId: ID!) {
+    user {
+        bookingRequestOfferInvoiceRequest(bookingRequestOfferId: $bookingRequestOfferId) {
+            success
+            referenceId
+        }
+    }
+}

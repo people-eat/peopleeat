@@ -4,12 +4,12 @@ Signed-in customers get a persistent floating-sidebar workspace for account, boo
 
 ## Behavior
 
-Visiting `/profile`, `/profile/booking-requests`, nested booking-request and offer routes (including checkout), `/profile/gift-cards`,
-`/profile/support-requests`, or `/profile/account` as a customer shows:
+Visiting `/profile`, `/profile/booking-requests`, nested booking-request and offer routes (including checkout), `/profile/invoices`,
+`/profile/gift-cards`, `/profile/support-requests`, or `/profile/account` as a customer shows:
 
 - **Header:** peopleeat logo linking to the public landing page.
-- **Nav:** Overview at `/profile`, Booking requests, Gift cards, Support (with a `NotificationBadge` when support chat is unread — see
-  [status-messaging.md](../styles/status-messaging.md)).
+- **Nav:** Overview at `/profile`, Booking requests, Invoices, Gift cards, Support (with a `NotificationBadge` when support chat is unread —
+  see [status-messaging.md](../styles/status-messaging.md)).
 - **Footer:** Account at `/profile/account`. When the user is also an admin, an Admin link appears above Account.
 - **Main pane header:** sidebar trigger + path breadcrumbs (no leading “Profile”) + accent assistant trigger on the right (soft orange pill,
   one-shot border orbit on mount; closed by default). Compact on mobile (`h-12` / tighter content `pt`) so the trail sits close to the body
@@ -53,6 +53,7 @@ Breadcrumbs answer “where within the customer profile?”, not “are you in p
 - `/profile/booking-requests/<id>/edit` → Booking requests › {occasion} › Edit
 - `/profile/booking-requests/<id>/offers/<offerId>` → Booking requests › {occasion} › {cook display name}
 - `/profile/booking-requests/<id>/offers/<offerId>/checkout` → Booking requests › {occasion} › {cook display name} › Checkout
+- `/profile/invoices` → Invoices
 - `/profile/gift-cards` → Gift cards
 - `/profile/support-requests` → Support
 - `/profile/support-requests/create` → Support › New support request
@@ -71,7 +72,8 @@ Breadcrumbs answer “where within the customer profile?”, not “are you in p
 ### Chosen
 
 Floating sidebar + nested assistant pane in profile layout when the account has no cook membership. Allowed customer routes include account,
-booking requests (full subtree), gift cards, and support. Other `/profile/*` paths stay cook-gated. Child pages own only main content.
+booking requests (full subtree), invoices, gift cards, and support. Other `/profile/*` paths stay cook-gated. Child pages own only main
+content.
 
 ## Implementation
 
@@ -103,6 +105,6 @@ booking requests (full subtree), gift cards, and support. Other `/profile/*` pat
   [i18n.md](../architecture/i18n.md).
 - Key files: `src/web/pages/profile/ProfileLayout.tsx` (`CustomerShell`, `ProfileAssistantPane`), `src/web/components/CustomerSidebar.tsx`,
   `CustomerBreadcrumbs.tsx`, `CustomerBookingRequestCard.tsx`, `AssistantTriggerButton.tsx`, `ProfileAssistantSidebar.tsx`,
-  `ProfilePinnedFooterLayout.tsx`, `customerCatalog.ts`, `ProfilePageCustomer.tsx`.
+  `ProfilePinnedFooterLayout.tsx`, `customerCatalog.ts`, `ProfilePageCustomer.tsx`, `ProfileCustomerInvoicesPage.tsx`.
 
 See also [profile.md](./profile.md), [account.md](./account.md), [cook-shell.md](./cook-shell.md), and [admin-shell.md](./admin-shell.md).

@@ -38,6 +38,7 @@ export function ProfileCustomerShell({
     const isCustomerBookingRequestPath = /^\/profile\/booking-requests(\/[^/]+(\/(edit|offers\/[^/]+(\/checkout)?))?)?$/.test(path);
     const isCustomerSupportPath = /^\/profile\/support-requests(\/[^/]+)?$/.test(path);
     const isCustomerGiftCardsPath = path === '/profile/gift-cards';
+    const isCustomerInvoicesPath = path === '/profile/invoices';
     const isCustomerAssistantPath = /^\/profile\/assistant(\/[^/]+)?$/.test(path);
     const isCustomerPath =
         path === '/profile' ||
@@ -45,6 +46,7 @@ export function ProfileCustomerShell({
         isCustomerBookingRequestPath ||
         isCustomerSupportPath ||
         isCustomerGiftCardsPath ||
+        isCustomerInvoicesPath ||
         isCustomerAssistantPath;
 
     if (!isCustomerPath) {

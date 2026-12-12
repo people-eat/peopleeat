@@ -385,6 +385,13 @@
                 "question": "Quando arriva il nostro chef?",
                 "answer": "Di solito circa 1,5 ore prima dell’inizio del menu. L’arrivo esatto e il resto li concordate di persona."
             }
+        },
+        "banner": {
+            "priceOrientation": "Orientamento di prezzo",
+            "price": "400–440 € per un massimo di 3 ospiti",
+            "included": "Menu a più portate, ingredienti, servizio e trasferimento inclusi",
+            "cta": "Pianifica la serata",
+            "nonBinding": "Richiesta senza impegno"
         }
     },
     "blog": {

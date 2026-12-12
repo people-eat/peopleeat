@@ -5,7 +5,7 @@ Signed-in users land on `/profile`, which routes customers and cooks into the ri
 ## Behavior
 
 1. Open `/profile` (or `/en/profile`). Unsigned sessions redirect to sign-in.
-2. **Customers** (no cook membership) see the customer shell: overview, booking requests, gift cards, account —
+2. **Customers** (no cook membership) see the customer shell: overview, booking requests, invoices, gift cards, account —
    [customer-shell.md](./customer-shell.md).
 3. **Cooks** see the cook shell: overview, meals, menus, chef profile, finances, call scheduling, account —
    [cook-shell.md](./cook-shell.md), [cook-meals.md](./cook-meals.md), [cook-menus.md](./cook-menus.md),

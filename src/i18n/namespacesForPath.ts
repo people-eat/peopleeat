@@ -64,7 +64,7 @@ function isProfileSharedPath(path: string): boolean {
 
 /** Customer-only profile URLs (`ProfileCustomerShell`). Cooks use a different tree. */
 function isProfileCustomerOnlyPath(path: string): boolean {
-    return /^\/profile\/booking-requests(?:\/|$)/.test(path) || path === '/profile/gift-cards';
+    return /^\/profile\/booking-requests(?:\/|$)/.test(path) || path === '/profile/gift-cards' || path === '/profile/invoices';
 }
 
 /** Offer surfaces that render the other role’s cards (cook menu cards on guest offer, guest offer card on cook create). */

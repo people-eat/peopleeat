@@ -385,6 +385,13 @@
                 "question": "When does our chef arrive?",
                 "answer": "Usually around 1.5 hours before the menu starts. You agree the exact arrival and everything else in person."
             }
+        },
+        "banner": {
+            "priceOrientation": "Price guide",
+            "price": "400–440 € for up to 3 guests",
+            "included": "Multi-course menu, ingredients, service and travel included",
+            "cta": "Plan your evening now",
+            "nonBinding": "Non-binding request"
         }
     },
     "blog": {

@@ -75,6 +75,8 @@ describe('namespacesForPath', () => {
             'profileCustomer',
         ]);
         expect(namespacesLoadedForPath('/profile/meals')).toEqual(['common', 'public', 'profile', 'profileCook']);
+        expect(namespacesLoadedForPath('/profile/gift-cards')).toEqual(['common', 'public', 'profile', 'profileCustomer']);
+        expect(namespacesLoadedForPath('/profile/invoices')).toEqual(['common', 'public', 'profile', 'profileCustomer']);
         expect(namespacesLoadedForPath('/admin/users')).toEqual(['common', 'public', 'admin', 'profileCook']);
     });
 

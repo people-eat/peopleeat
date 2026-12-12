@@ -143,6 +143,10 @@
             "title": "Booking requests",
             "description": "Your sent booking requests."
         },
+        "invoices": {
+            "title": "Invoices",
+            "description": "peopleeat invoices for your events. The cook invoices you separately for catering."
+        },
         "giftCards": {
             "title": "Gift cards",
             "description": "Gift peopleeat and manage your purchases."
@@ -325,6 +329,19 @@
         "anotherQuestionBody": "Start a new request about booking, payment, or your event. Our team replies in chat.",
         "start": "Start a support request",
         "new": "New support request"
+    },
+    "invoices": {
+        "emptyTitle": "No invoices yet",
+        "emptyBody": "After an event is paid, peopleeat invoices appear here.",
+        "emptyYear": "No invoices in this year.",
+        "yearFilter": "Calendar year",
+        "yearAll": "All years",
+        "event": "Event",
+        "amount": "Amount",
+        "invoice": "Invoice",
+        "open": "Open offer",
+        "invoiceRequested": "Requested",
+        "goToRequests": "Go to booking requests"
     },
     "giftCards": {
         "buy": "Buy a gift card",

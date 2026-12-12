@@ -143,6 +143,10 @@
             "title": "Buchungsanfragen",
             "description": "Deine gesendeten Buchungsanfragen."
         },
+        "invoices": {
+            "title": "Rechnungen",
+            "description": "peopleeat-Rechnungen für deine Events. Die Bewirtung rechnet der Koch direkt mit dir ab."
+        },
         "giftCards": {
             "title": "Geschenkkarten",
             "description": "Verschenke peopleeat und verwalte deine Käufe."
@@ -325,6 +329,19 @@
         "anotherQuestionBody": "Stelle eine neue Anfrage zu Buchung, Zahlung oder deinem Event. Unser Team antwortet im Chat.",
         "start": "Support-Anfrage starten",
         "new": "Neue Support-Anfrage"
+    },
+    "invoices": {
+        "emptyTitle": "Noch keine Rechnungen",
+        "emptyBody": "Sobald ein Event bezahlt ist, erscheinen die peopleeat-Rechnungen hier.",
+        "emptyYear": "Keine Rechnungen in diesem Jahr.",
+        "yearFilter": "Kalenderjahr",
+        "yearAll": "Alle Jahre",
+        "event": "Event",
+        "amount": "Betrag",
+        "invoice": "Rechnung",
+        "open": "Angebot öffnen",
+        "invoiceRequested": "Angefordert",
+        "goToRequests": "Zu den Buchungsanfragen"
     },
     "giftCards": {
         "buy": "Geschenkkarte kaufen",

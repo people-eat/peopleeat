@@ -385,6 +385,13 @@
                 "question": "Wanneer komt onze chef?",
                 "answer": "Meestal ongeveer 1,5 uur voor het begin van het menu. De exacte aankomst en de rest stemmen jullie persoonlijk af."
             }
+        },
+        "banner": {
+            "priceOrientation": "Prijsindicatie",
+            "price": "400–440 € voor maximaal 3 gasten",
+            "included": "Driegangenmenu, ingrediënten, service en reiskosten inbegrepen",
+            "cta": "Plan nu de avond",
+            "nonBinding": "Vrijblijvende aanvraag"
         }
     },
     "blog": {
