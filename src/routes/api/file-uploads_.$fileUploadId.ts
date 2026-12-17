@@ -7,6 +7,7 @@ import { clientIpFromRequest } from '../../server/utils/clientIpFromRequest';
 import {
     fileUploadAccessibleViaBookingRequestKitchenDetails,
     fileUploadAccessibleViaBookingRequestOfferMeal,
+    fileUploadAccessibleViaCookGuestInvoice,
     fileUploadAccessibleViaOfferChat,
     fileUploadAccessibleViaSupportRequest,
     fileUploadReferencedAsCookLogo,
@@ -46,11 +47,13 @@ const log = loggerCreate(db);
 //   7. signed-in peer on an offer / support chat that attaches the upload,
 //      or the request owner / pool cook / admin on kitchen-details photos,
 //      or a customer / cook / admin on an offer whose menus or configuredMenu
-//      reference the meal image (draft meals included)
+//      reference the meal image (draft meals included), or the guest / cook on
+//      a cook-to-guest catering invoice
 //   8. signed-in admin + referenced by any draft/published content page or any meal
 //   9. signed-in admin + referenced by any customer/cook testimonial `imageUrls`
 //  10. signed-in admin + gift-card receipt/voucher PDF, booking-offer receipt /
-//      statement / invoice PDF, outbound-email attachment, or WhatsApp attachment
+//      statement / peopleeat or cook-guest invoice PDF, outbound-email attachment,
+//      or WhatsApp attachment
 //  11. this session's unconsumed OAuth registration ticket picture (private)
 //
 // Same-origin only — `FileUpload.url` resolves to a server-rooted path,
@@ -107,7 +110,8 @@ export const Route = createFileRoute('/api/file-uploads_/$fileUploadId')({
                         (await fileUploadAccessibleViaOfferChat(db, fileUpload.fileUploadId, session.userId)) ||
                         (await fileUploadAccessibleViaSupportRequest(db, fileUpload.fileUploadId, session.userId)) ||
                         (await fileUploadAccessibleViaBookingRequestKitchenDetails(db, fileUpload.fileUploadId, session.userId)) ||
-                        (await fileUploadAccessibleViaBookingRequestOfferMeal(db, fileUpload.fileUploadId, session.userId));
+                        (await fileUploadAccessibleViaBookingRequestOfferMeal(db, fileUpload.fileUploadId, session.userId)) ||
+                        (await fileUploadAccessibleViaCookGuestInvoice(db, fileUpload.fileUploadId, session.userId));
                     allowed = isChatPeerAccess;
                 }
                 if (!allowed) {

@@ -166,6 +166,30 @@
             "cta": "Review proposal",
             "subject": "Participant change proposed"
         },
+        "cookGuestInvoiceRequested": {
+            "preview": "{customerFirstName} asked for your invoice",
+            "body": "{customerFirstName} asked you to upload your invoice for the event. Upload a PDF on Finances so they can download it.",
+            "cta": "Upload invoice",
+            "subject": "Guest asked for your invoice"
+        },
+        "customerInvoiceUploaded": {
+            "preview": "Your peopleeat invoice is ready to download",
+            "body": "The peopleeat invoice for your event is ready. You can download it on Invoices.",
+            "cta": "Open invoices",
+            "subject": "Your peopleeat invoice is ready"
+        },
+        "cookGuestInvoiceUploaded": {
+            "preview": "Your cook invoice is ready to download",
+            "body": "The cook's invoice for your event is ready. You can download it on Invoices.",
+            "cta": "Open invoices",
+            "subject": "Your cook invoice is ready"
+        },
+        "cookInvoiceUploaded": {
+            "preview": "Your peopleeat invoice is ready to download",
+            "body": "The peopleeat invoice for this event is ready. You can download it on Finances.",
+            "cta": "Open finances",
+            "subject": "Your peopleeat invoice is ready"
+        },
         "amendmentAccept": {
             "preview": "{cookFirstName} accepted the change",
             "giftCardCredit": " Unused credit was restored to your gift card.",
@@ -190,13 +214,14 @@
             "preview": "Your booking with {cookFirstName} is confirmed. Here's what's next",
             "heading": "Your booking with {cookFirstName} is confirmed!",
             "intro": "Great choice on {cookFirstName}'s menu! It will be an unforgettable experience. We're glad you're in. You can now discuss all remaining details directly with the chef.",
-            "receiptNote": "A payment receipt is also attached. It is not an invoice. The cook invoices you directly for the catering.",
+            "previewNote": "Invoice previews are attached. They are not tax invoices. The numbered invoices will follow.",
             "subject": "Booking confirmation"
         },
         "statement": {
-            "preview": "Your payout amount and the peopleeat fee we withheld",
-            "body": "The booking ({occasion}) is paid. Your statement is attached, with the menu, travel, the peopleeat fee, and the payout. It is not an invoice. Please invoice the guest for the menu and travel.",
-            "subject": "Statement for your booking"
+            "preview": "Invoice preview and worksheet for this paid booking",
+            "body": "The booking ({occasion}) is paid. Attached: the peopleeat fee preview and a worksheet for your invoice to the guest. Neither is a tax invoice. Add your tax ID, invoice number, and VAT, then upload the finished PDF on Finances.",
+            "cta": "Open finances",
+            "subject": "Invoice preview for your booking"
         },
         "pullAnnouncement": {
             "preview": "Your event is coming up: {amount} will be charged on {when}",

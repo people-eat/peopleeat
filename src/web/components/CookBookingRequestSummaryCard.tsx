@@ -4,6 +4,7 @@ import type { BookingRequestSetting } from '../../shared';
 import {
     bookingRequestSettingLabel,
     formatBookingEventWhen,
+    formatCountryName,
     formatCurrency,
     formatParticipants,
     languageTagFromLocale,
@@ -184,7 +185,7 @@ export function CookBookingRequestSummaryCard({
                                 <span>
                                     {invoiceAddress.postalCode} {invoiceAddress.city}
                                 </span>
-                                <span>{invoiceAddress.country}</span>
+                                <span>{formatCountryName(invoiceAddress.country, { locale }) || invoiceAddress.country}</span>
                             </div>
                         }
                     />

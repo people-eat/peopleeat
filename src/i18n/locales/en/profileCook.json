@@ -78,6 +78,11 @@
                 "title": "Upcoming call",
                 "body": "{who} · {when}",
                 "action": "Open offer"
+            },
+            "GUEST_INVOICE_REQUESTED": {
+                "title": "{count, plural, one {Guest asked for an invoice} other {# guests asked for invoices}}",
+                "body": "Upload your catering invoice so the guest can download it.",
+                "action": "Upload invoice"
             }
         },
         "onboarding": {
@@ -811,6 +816,7 @@
         "viewCall": "View call",
         "sections": "Offer sections",
         "reviewOutstanding": "Review outstanding",
+        "invoiceRequestedBadge": "Invoice requested",
         "callInProgress": "Call in progress",
         "goToCall": "Go to call",
         "videoCallActive": "A video call for this offer is active.",
@@ -838,16 +844,12 @@
         "priceAdjustedGuestsAndTravel": "Menu price and travel costs were adjusted automatically. You can still edit them before confirming above.",
         "travelAdjusted": "Travel costs were adjusted automatically after the address change. You can still edit them before confirming above.",
         "priceAdjusted": "The price was adjusted automatically. You can still edit it before confirming above.",
-        "invoiceTitle": "Issue your invoice",
-        "invoiceBefore": "Please issue your invoice for the amount ",
-        "invoiceMiddle": ". This corresponds to your service before deduction of our fee. Our peopleeat fee of ",
-        "invoiceAfter": " was already automatically deducted at payout.",
-        "statementHint": "Once the booking is paid, we email you the statement. You can also download it here.",
-        "statement": "Payout statement",
-        "statementBody": "Payout amount and the fee we withheld. Not an invoice. You still invoice the guest yourself.",
-        "statementFailed": "The payout statement could not be created.",
+        "allFinances": "Finances",
         "peopleeatInvoice": "peopleeat invoice",
-        "peopleeatInvoiceBody": "Invoice from peopleeat for the platform fee. Download it here when our team has uploaded it.",
+        "peopleeatInvoiceBody": "peopleeat fee of {amount} withheld from your payout. Download a preview now, then the numbered invoice when it is uploaded.",
+        "guestInvoice": "Guest invoice",
+        "guestInvoiceBody": "Download the worksheet, then upload the finished PDF.",
+        "guestInvoiceRequested": "The guest asked for this invoice.",
         "adjustPrice": "Adjust price",
         "exactAddressHint": "The exact address is shared after both sides accept. We already use it for travel expense calculations.",
         "payoutAmount": "Payout amount",
@@ -943,7 +945,7 @@
         "whereYouDine": "Where you dine",
         "estimatedTravelDistance": "Estimated travel distance",
         "estimatedTravelExpenses": "Estimated travel expenses",
-        "invoiceAddress": "Invoice address",
+        "invoiceAddress": "Guest billing address",
         "travelOriginAddress": "Travel origin address",
         "searchAddress": "Search address…",
         "searching": "Searching…",
@@ -1312,6 +1314,19 @@
         "saving": "Saving…",
         "remove": "Remove picture"
     },
+    "guestInvoice": {
+        "amountLabel": "Invoice amount",
+        "amountHint": "Menu, extras, and travel. Do not invoice your payout. The peopleeat fee is billed separately.",
+        "billingAddress": "Guest billing address",
+        "billingAddressMissing": "The guest has not saved a billing address yet.",
+        "copyAmount": "Copy amount",
+        "copyAddress": "Copy address",
+        "copied": "Copied",
+        "copiedToast": "Copied to clipboard",
+        "copyFailed": "Could not copy",
+        "dialogTitle": "Billing details",
+        "dialogBody": "Use this amount and address on your invoice to the guest."
+    },
     "finances": {
         "statusRefreshFailed": "Could not refresh status.",
         "statusUpdated": "Finances status updated.",
@@ -1380,7 +1395,7 @@
         "trafficStatus": "Status",
         "trafficWalletOff": "Live balance is not shown here. Open your payout account to review movements in Stripe.",
         "eventsTitle": "Events",
-        "eventsBody": "Paid bookings, payouts, and peopleeat invoices.",
+        "eventsBody": "Paid bookings, payouts, invoice previews, and uploaded invoices.",
         "eventsEmpty": "No paid events yet. They appear here after a guest pays.",
         "eventsEmptyYear": "No paid events in this year.",
         "yearFilter": "Calendar year",
@@ -1389,11 +1404,22 @@
         "eventsDate": "Date",
         "eventsOccasion": "Occasion",
         "eventsGuest": "Guest",
+        "eventsInvoiceAmount": "Invoice amount",
+        "eventsBillingDetails": "Billing details",
         "eventsPayout": "Payout",
+        "help": {
+            "invoiceAmountLabel": "About invoice amount",
+            "invoiceAmountBody": "Amount for your invoice to the guest: menu, extras, and travel, before the peopleeat fee.",
+            "payoutLabel": "About payout",
+            "payoutBody": "What you receive after the peopleeat fee is withheld."
+        },
         "eventsInvoice": "Invoice",
+        "eventsPeopleeatInvoice": "peopleeat invoice",
+        "eventsGuestInvoice": "Guest invoice",
         "eventsOpen": "Open offer",
         "invoicePending": "Not uploaded yet",
         "invoiceRequested": "Requested",
+        "guestInvoiceRequested": "Guest requested",
         "addFinances": "Set up finances",
         "updateFinances": "Update finances"
     }

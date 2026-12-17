@@ -96,8 +96,8 @@ Routes intended for server-side capture live under `src/routes/server.*` (matche
 **First shipped consumers:** gift-card purchase receipt at `/server/gift-cards/$giftCardId/receipt` and printable voucher at
 `/server/gift-cards/$giftCardId/voucher` (HMAC subject = `giftCardId`), rendered by `GiftCardReceiptPage` / `GiftCardVoucherPage` and
 captured via `browser.capturePdf` from `giftCardPay`. See [gift-card-purchase.md](../features/gift-card-purchase.md). Paid booking offers
-use the same path for a customer receipt at `/server/booking-request-offers/$bookingRequestOfferId/customer-receipt` and a cook statement at
-`/server/booking-request-offers/$bookingRequestOfferId/cook-statement` (HMAC subject = `bookingRequestOfferId`). See
+use the same path for invoice previews at `/server/booking-request-offers/$bookingRequestOfferId/$kind` (`peopleeat-guest-preview`,
+`peopleeat-cook-preview`, `catering-guest-preview`, `catering-cook-worksheet`; HMAC subject = `bookingRequestOfferId`). See
 [booking-payment-receipts.md](../features/booking-payment-receipts.md).
 
 `RootDocument` (`src/web/components/RootDocument.tsx`) detects `/server/*` and **omits site chrome** (navigation progress, toasters,

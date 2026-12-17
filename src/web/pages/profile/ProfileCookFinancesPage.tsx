@@ -1,11 +1,11 @@
 import { Link, useNavigate, useRouterState } from '@tanstack/react-router';
-import { BadgeCheckIcon, ExternalLinkIcon } from 'lucide-react';
+import { BadgeCheckIcon, ExternalLinkIcon, InfoIcon, SquareArrowOutUpRightIcon } from 'lucide-react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useClient, useMutation } from 'urql';
 
 import { t } from '../../../i18n/t';
-import { formatCountryName, formatCurrency, formatDate } from '../../../shared';
+import { bookingRequestOfferCateringTotalCents, formatCountryName, formatCurrency, formatDate } from '../../../shared';
 import {
     cookStripeAccountDetailsCategories,
     cookStripeAccountDetailsHasActionableContent,
@@ -19,13 +19,15 @@ import {
     cookStripeStatusLabel,
     cookStripeStatusTone,
 } from '../../../shared/cookStripe';
+import { uploadErrorMessage, uploadFile } from '../../chat/fileUpload';
 import { Button } from '../../components/base/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../../components/base/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/base/select';
 import { StatusAlert } from '../../components/base/status-alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../components/base/table';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/base/tooltip';
-import { BookingRequestOfferInvoiceDownloadButton } from '../../components/BookingRequestOfferPaymentDocumentPanel';
+import { BookingRequestOfferInvoiceListCell } from '../../components/BookingRequestOfferPaymentDocumentPanel';
+import { CookGuestInvoiceFactsDialog } from '../../components/CookGuestInvoiceFacts';
 import { CookInvoiceAddressDialog } from '../../components/CookInvoiceAddressDialog';
 import { CookStripeBanner } from '../../components/CookStripeBanner';
 import type {
@@ -35,6 +37,7 @@ import type {
     GqlCProfileCookFinancesPageQuery,
 } from '../../graphql/generated';
 import {
+    ProfileCookFinancesCookGuestInvoiceFileUploadUpdateDocument,
     ProfileCookFinancesInvoiceRequestDocument,
     ProfileCookFinancesPageUpdatesDocument,
     ProfileCookFinancesStripeDetailsDocument,
@@ -129,9 +132,12 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
     const [, syncStatus] = useMutation(ProfileCookStripeStatusSyncDocument);
     const [, dashboardUrlCreate] = useMutation(ProfileCookStripeDashboardUrlCreateDocument);
     const [, requestInvoice] = useMutation(ProfileCookFinancesInvoiceRequestDocument);
+    const [, attachGuestInvoice] = useMutation(ProfileCookFinancesCookGuestInvoiceFileUploadUpdateDocument);
     const [busy, setBusy] = useState(false);
     const [requestingOfferId, setRequestingOfferId] = useState<string | null>(null);
+    const [uploadingOfferId, setUploadingOfferId] = useState<string | null>(null);
     const [invoiceDialogOpen, setInvoiceDialogOpen] = useState(false);
+    const [guestInvoiceDetailsOfferId, setGuestInvoiceDetailsOfferId] = useState<string | null>(null);
     const [trafficDialogOpen, setTrafficDialogOpen] = useState(false);
     const [stripeDetails, setStripeDetails] = useState<GqlCCookStripeAccountDetails | null>(seedDetails);
     const [stripeWallet, setStripeWallet] = useState<GqlCCookStripeWallet | null>(seedWallet);
@@ -245,6 +251,29 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
         }
     }
 
+    async function onUploadGuestInvoice(bookingRequestOfferId: string, file: File) {
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isPdf) {
+            toast.error(t(locale, 'common', 'paymentDocument.invoicePdfOnly'));
+            return;
+        }
+        setUploadingOfferId(bookingRequestOfferId);
+        try {
+            const uploaded = await uploadFile(file);
+            const result = await attachGuestInvoice({
+                bookingRequestOfferId,
+                fileUploadId: uploaded.fileUploadId,
+            });
+            if (result.error || !result.data?.user.cook.bookingRequestOfferCookGuestInvoiceFileUploadUpdate.success) {
+                toast.error(t(locale, 'common', 'paymentDocument.invoiceUploadFailed'));
+            }
+        } catch (error) {
+            toast.error(uploadErrorMessage(error, locale));
+        } finally {
+            setUploadingOfferId(null);
+        }
+    }
+
     async function onRequestInvoice(bookingRequestOfferId: string) {
         setRequestingOfferId(bookingRequestOfferId);
         try {
@@ -310,6 +339,10 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
         </Button>
     );
     const payoutAccountConnected = cook.stripeStatus === 'COMPLETED';
+    const guestInvoiceDetailsOffer =
+        guestInvoiceDetailsOfferId == null
+            ? null
+            : (paidOffers.find((offer) => offer.bookingRequestOfferId === guestInvoiceDetailsOfferId) ?? null);
 
     return (
         <main id="main-content" className="@container grid w-full min-w-0 content-start gap-6">
@@ -495,9 +528,19 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
                         <TableHeader>
                             <TableRow>
                                 <TableHead>{t(locale, 'profileCook', 'finances.eventsEvent')}</TableHead>
-                                <TableHead className="text-right">{t(locale, 'profileCook', 'finances.eventsPayout')}</TableHead>
-                                <TableHead>{t(locale, 'profileCook', 'finances.eventsInvoice')}</TableHead>
-                                <TableHead className="text-right">
+                                <InvoiceTableHead
+                                    title={t(locale, 'profileCook', 'finances.eventsInvoiceAmount')}
+                                    helpLabel={t(locale, 'profileCook', 'finances.help.invoiceAmountLabel')}
+                                    helpBody={t(locale, 'profileCook', 'finances.help.invoiceAmountBody')}
+                                />
+                                <InvoiceTableHead
+                                    title={t(locale, 'profileCook', 'finances.eventsPayout')}
+                                    helpLabel={t(locale, 'profileCook', 'finances.help.payoutLabel')}
+                                    helpBody={t(locale, 'profileCook', 'finances.help.payoutBody')}
+                                />
+                                <TableHead>{t(locale, 'profileCook', 'finances.eventsPeopleeatInvoice')}</TableHead>
+                                <TableHead>{t(locale, 'profileCook', 'finances.eventsGuestInvoice')}</TableHead>
+                                <TableHead>
                                     <span className="sr-only">{t(locale, 'profileCook', 'finances.eventsOpen')}</span>
                                 </TableHead>
                             </TableRow>
@@ -512,53 +555,71 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
                                     .filter(Boolean)
                                     .join(' · ');
                                 return (
-                                    <TableRow key={offer.bookingRequestOfferId} className="[&>td]:align-top">
+                                    <TableRow key={offer.bookingRequestOfferId}>
                                         <TableCell>
                                             <div className="grid gap-0.5">
                                                 <span>{offer.bookingRequest.occasion}</span>
                                                 <span className="text-xs text-muted-foreground">{eventMeta}</span>
                                             </div>
                                         </TableCell>
-                                        <TableCell className="text-right tabular-nums">
-                                            {formatCurrency(offer.payoutCentsCook, { locale })}
+                                        <TableCell className="tabular-nums">
+                                            {formatCurrency(bookingRequestOfferCateringTotalCents(offer), { locale })}
+                                        </TableCell>
+                                        <TableCell className="tabular-nums">{formatCurrency(offer.payoutCentsCook, { locale })}</TableCell>
+                                        <TableCell>
+                                            <BookingRequestOfferInvoiceListCell
+                                                locale={locale}
+                                                timeZone={timeZone}
+                                                file={offer.cookInvoiceFileUpload}
+                                                previewFile={offer.cookStatementFileUpload}
+                                                requestedAt={offer.cookInvoiceRequestedAt}
+                                                kind="peopleeat"
+                                                bookingRequestId={offer.bookingRequest.bookingRequestId}
+                                                requestedLabel={t(locale, 'profileCook', 'finances.invoiceRequested')}
+                                                busy={requestingOfferId === offer.bookingRequestOfferId}
+                                                onRequestPrepare={() => {
+                                                    if (invoiceAddress == null) {
+                                                        setInvoiceDialogOpen(true);
+                                                        return false;
+                                                    }
+                                                    return true;
+                                                }}
+                                                onRequest={() => void onRequestInvoice(offer.bookingRequestOfferId)}
+                                            />
                                         </TableCell>
                                         <TableCell>
-                                            {offer.cookInvoiceFileUpload ? (
-                                                <BookingRequestOfferInvoiceDownloadButton
-                                                    locale={locale}
-                                                    href={offer.cookInvoiceFileUpload.url}
-                                                />
-                                            ) : offer.cookInvoiceRequestedAt ? (
-                                                <span className="text-sm text-muted-foreground">
-                                                    {t(locale, 'profileCook', 'finances.invoiceRequested')}
-                                                </span>
-                                            ) : (
+                                            <div className="grid justify-items-start gap-1">
                                                 <Button
                                                     type="button"
                                                     variant="outline"
                                                     size="sm"
-                                                    disabled={requestingOfferId === offer.bookingRequestOfferId}
-                                                    onClick={() => {
-                                                        if (invoiceAddress == null) {
-                                                            setInvoiceDialogOpen(true);
-                                                            return;
-                                                        }
-                                                        void onRequestInvoice(offer.bookingRequestOfferId);
-                                                    }}
+                                                    onClick={() => setGuestInvoiceDetailsOfferId(offer.bookingRequestOfferId)}
                                                 >
-                                                    {requestingOfferId === offer.bookingRequestOfferId
-                                                        ? t(locale, 'common', 'paymentDocument.requestingInvoice')
-                                                        : t(locale, 'common', 'paymentDocument.requestInvoice')}
+                                                    {t(locale, 'profileCook', 'finances.eventsBillingDetails')}
                                                 </Button>
-                                            )}
+                                                <BookingRequestOfferInvoiceListCell
+                                                    locale={locale}
+                                                    timeZone={timeZone}
+                                                    file={offer.cookGuestInvoiceFileUpload}
+                                                    previewFile={offer.cookGuestInvoiceWorksheetFileUpload}
+                                                    worksheetPreview
+                                                    requestedAt={offer.cookGuestInvoiceRequestedAt}
+                                                    kind="cookGuest"
+                                                    bookingRequestId={offer.bookingRequest.bookingRequestId}
+                                                    requestedLabel={t(locale, 'profileCook', 'finances.guestInvoiceRequested')}
+                                                    busy={uploadingOfferId === offer.bookingRequestOfferId}
+                                                    onUpload={(file) => void onUploadGuestInvoice(offer.bookingRequestOfferId, file)}
+                                                />
+                                            </div>
                                         </TableCell>
-                                        <TableCell className="text-right">
+                                        <TableCell>
                                             <Button type="button" variant="outline" size="sm" asChild>
                                                 <Link
                                                     to="/{-$locale}/profile/booking-request-offers/$bookingRequestOfferId"
                                                     params={{ bookingRequestOfferId: offer.bookingRequestOfferId }}
                                                 >
                                                     {t(locale, 'profileCook', 'finances.eventsOpen')}
+                                                    <SquareArrowOutUpRightIcon aria-hidden />
                                                 </Link>
                                             </Button>
                                         </TableCell>
@@ -661,7 +722,42 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
                 travelOrigin={cook.exactTravelOriginAddress ?? null}
                 seed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '' }}
             />
+            <CookGuestInvoiceFactsDialog
+                open={guestInvoiceDetailsOffer != null}
+                onOpenChange={(open) => {
+                    if (!open) setGuestInvoiceDetailsOfferId(null);
+                }}
+                locale={locale}
+                amountCents={guestInvoiceDetailsOffer != null ? bookingRequestOfferCateringTotalCents(guestInvoiceDetailsOffer) : 0}
+                invoiceAddress={guestInvoiceDetailsOffer?.bookingRequest.invoiceAddress ?? null}
+            />
         </main>
+    );
+}
+
+function InvoiceColumnHelp({ label, body }: { label: string; body: string }) {
+    return (
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <Button type="button" variant="ghost" size="icon-xs" className="size-5 text-muted-foreground" aria-label={label}>
+                    <InfoIcon className="size-3.5" />
+                </Button>
+            </TooltipTrigger>
+            <TooltipContent side="top" className="max-w-64 text-left text-xs/snug text-balance">
+                {body}
+            </TooltipContent>
+        </Tooltip>
+    );
+}
+
+function InvoiceTableHead({ title, helpLabel, helpBody }: { title: string; helpLabel: string; helpBody: string }) {
+    return (
+        <TableHead>
+            <span className="inline-flex items-center gap-1">
+                {title}
+                <InvoiceColumnHelp label={helpLabel} body={helpBody} />
+            </span>
+        </TableHead>
     );
 }
 

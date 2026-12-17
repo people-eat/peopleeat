@@ -27,6 +27,8 @@ export async function cookAttentionFindMany(
                 .select({
                     bookingRequestOfferId: bookingRequestOffers.bookingRequestOfferId,
                     cookUnreadNotificationCount: bookingRequestOffers.cookUnreadNotificationCount,
+                    cookGuestInvoiceFileUploadId: bookingRequestOffers.cookGuestInvoiceFileUploadId,
+                    cookGuestInvoiceRequestedAt: bookingRequestOffers.cookGuestInvoiceRequestedAt,
                 })
                 .from(bookingRequestOffers)
                 .where(eq(bookingRequestOffers.cookId, parent.cookId))
@@ -43,6 +45,10 @@ export async function cookAttentionFindMany(
             .map((row) => ({ bookingRequestId: row.bookingRequest.bookingRequestId }));
 
         const nextCall = upcomingCalls[0];
+        const pendingGuestInvoices = offers
+            .filter((offer) => offer.cookGuestInvoiceRequestedAt != null && offer.cookGuestInvoiceFileUploadId == null)
+            .sort((a, b) => (a.cookGuestInvoiceRequestedAt?.getTime() ?? 0) - (b.cookGuestInvoiceRequestedAt?.getTime() ?? 0))
+            .map((offer) => ({ bookingRequestOfferId: offer.bookingRequestOfferId }));
         return cookAttentionDerive({
             isApprovedByAdmin: cook.isApprovedByAdmin,
             stripeStatus: cookStripeStatusDerive(cook),
@@ -55,6 +61,7 @@ export async function cookAttentionFindMany(
                       customerDisplay: nextCall.customer.display,
                   }
                 : null,
+            pendingGuestInvoices,
         });
     } catch (error) {
         serverRuntime.log.error(error, requestingSession);

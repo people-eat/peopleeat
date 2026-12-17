@@ -4,12 +4,14 @@ import { bookingRequestOffers, bookingRequests, fileUploads } from '../db/schema
 import { bookingRequestOfferPaymentIsPaid } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type {
+    GqlSAdminBookingRequestOfferInvoiceKind,
     GqlSAdminMutation,
     GqlSAdminMutationBookingRequestOfferInvoiceFileUploadUpdateArgs,
     GqlSMutationResult,
     GqlSSession,
 } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
+import { bookingRequestOfferInvoiceUploadedEmailSend } from '../utils/bookingRequestLifecycleEmails';
 import { fileUploadAssertOwned } from '../utils/fileUploadAssertOwned';
 import { fileUploadReferencedByOutboundEmailAttachment, fileUploadReferencedByWhatsAppAttachment } from '../utils/fileUploadContentAccess';
 
@@ -23,16 +25,18 @@ export async function adminBookingRequestOfferInvoiceFileUploadUpdate(
 ): Promise<GqlSMutationResult> {
     await assertLegalAcceptanceCurrent(adminId, requestingSession, serverRuntime);
 
-    const column = kind === 'COOK' ? 'cookInvoiceFileUploadId' : 'customerInvoiceFileUploadId';
+    const { column, owner } = invoiceKindTarget(kind);
 
     try {
         const [row] = await serverRuntime.db
             .select({
+                bookingRequestId: bookingRequestOffers.bookingRequestId,
                 paymentStatus: bookingRequestOffers.paymentStatus,
                 cookId: bookingRequestOffers.cookId,
                 customerUserId: bookingRequests.userId,
                 cookInvoiceFileUploadId: bookingRequestOffers.cookInvoiceFileUploadId,
                 customerInvoiceFileUploadId: bookingRequestOffers.customerInvoiceFileUploadId,
+                cookGuestInvoiceFileUploadId: bookingRequestOffers.cookGuestInvoiceFileUploadId,
             })
             .from(bookingRequestOffers)
             .innerJoin(bookingRequests, eq(bookingRequests.bookingRequestId, bookingRequestOffers.bookingRequestId))
@@ -52,8 +56,13 @@ export async function adminBookingRequestOfferInvoiceFileUploadUpdate(
             });
         }
 
-        const previousFileUploadId = kind === 'COOK' ? row.cookInvoiceFileUploadId : row.customerInvoiceFileUploadId;
-        const ownerUserId = kind === 'COOK' ? row.cookId : row.customerUserId;
+        const previousFileUploadId =
+            kind === 'COOK'
+                ? row.cookInvoiceFileUploadId
+                : kind === 'CUSTOMER'
+                  ? row.customerInvoiceFileUploadId
+                  : row.cookGuestInvoiceFileUploadId;
+        const ownerUserId = owner === 'cook' ? row.cookId : row.customerUserId;
 
         await serverRuntime.db.transaction(async (transaction) => {
             await transaction
@@ -73,6 +82,16 @@ export async function adminBookingRequestOfferInvoiceFileUploadUpdate(
             await invoiceFileObsoleteDelete(serverRuntime, previousFileUploadId);
         }
 
+        if (fileUploadId != null && fileUploadId !== previousFileUploadId) {
+            await bookingRequestOfferInvoiceUploadedEmailSend(serverRuntime, {
+                bookingRequestId: row.bookingRequestId,
+                bookingRequestOfferId,
+                kind,
+                customerUserId: row.customerUserId,
+                cookUserId: row.cookId,
+            });
+        }
+
         await Promise.all([
             serverRuntime.publish.userUpdates({ userId: row.customerUserId }),
             serverRuntime.publish.userUpdates({ userId: row.cookId }),
@@ -82,6 +101,20 @@ export async function adminBookingRequestOfferInvoiceFileUploadUpdate(
     } catch (error) {
         serverRuntime.log.error(error, requestingSession);
         throw error;
+    }
+}
+
+function invoiceKindTarget(kind: GqlSAdminBookingRequestOfferInvoiceKind): {
+    column: 'cookInvoiceFileUploadId' | 'customerInvoiceFileUploadId' | 'cookGuestInvoiceFileUploadId';
+    owner: 'cook' | 'customer';
+} {
+    switch (kind) {
+        case 'COOK':
+            return { column: 'cookInvoiceFileUploadId', owner: 'cook' };
+        case 'CUSTOMER':
+            return { column: 'customerInvoiceFileUploadId', owner: 'customer' };
+        case 'COOK_GUEST':
+            return { column: 'cookGuestInvoiceFileUploadId', owner: 'cook' };
     }
 }
 

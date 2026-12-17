@@ -78,6 +78,8 @@ async function offerDocuments(bookingRequestOfferId: string) {
             paymentStatus: bookingRequestOffers.paymentStatus,
             customerReceiptFileUploadId: bookingRequestOffers.customerReceiptFileUploadId,
             cookStatementFileUploadId: bookingRequestOffers.cookStatementFileUploadId,
+            customerCookInvoicePreviewFileUploadId: bookingRequestOffers.customerCookInvoicePreviewFileUploadId,
+            cookGuestInvoiceWorksheetFileUploadId: bookingRequestOffers.cookGuestInvoiceWorksheetFileUploadId,
         })
         .from(bookingRequestOffers)
         .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId))
@@ -182,11 +184,13 @@ describe('adminBookingRequestOfferPaymentDocumentsRegenerate', () => {
         const after = await offerDocuments(bookingRequestOfferId);
         expect(after?.customerReceiptFileUploadId).toEqual(expect.any(String));
         expect(after?.cookStatementFileUploadId).toEqual(expect.any(String));
+        expect(after?.customerCookInvoicePreviewFileUploadId).toEqual(expect.any(String));
+        expect(after?.cookGuestInvoiceWorksheetFileUploadId).toEqual(expect.any(String));
         expect(after?.customerReceiptFileUploadId).not.toBe(before?.customerReceiptFileUploadId);
         expect(after?.cookStatementFileUploadId).not.toBe(before?.cookStatementFileUploadId);
         expect(after?.customerReceiptFileUploadId).not.toBe(after?.cookStatementFileUploadId);
         expect(after?.paymentStatus).toBe('PAYED');
-        expect(admin.serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(2);
+        expect(admin.serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(4);
         expect(admin.serverRuntime.publish.userUpdates).toHaveBeenNthCalledWith(1, { userId: customer.user.userId });
         expect(admin.serverRuntime.publish.userUpdates).toHaveBeenNthCalledWith(2, { userId: cook.user.userId });
         expect(admin.serverRuntime.publish.adminUpdates).toHaveBeenCalledTimes(1);

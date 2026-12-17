@@ -10,7 +10,10 @@ import type {
     GqlSSession,
 } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
-import { bookingRequestOfferPaymentPdfsCreate } from '../utils/bookingRequestOfferPaymentPdfsCreate';
+import {
+    bookingRequestOfferPaymentPdfsCookPresent,
+    bookingRequestOfferPaymentPdfsCreate,
+} from '../utils/bookingRequestOfferPaymentPdfsCreate';
 import { featureToggleIsEnabled } from '../utils/featureToggleIsEnabled';
 
 export async function bookingRequestOfferCookStatementRegenerate(
@@ -40,7 +43,7 @@ export async function bookingRequestOfferCookStatementRegenerate(
 
         const pdfs = await bookingRequestOfferPaymentPdfsCreate(bookingRequestOfferId, serverRuntime, { audience: 'cook' });
         await Promise.all([serverRuntime.publish.userUpdates({ userId: cookId }), serverRuntime.publish.adminUpdates()]);
-        return pdfs.cookStatement ? { success: true, referenceId: bookingRequestOfferId } : { success: false };
+        return bookingRequestOfferPaymentPdfsCookPresent(pdfs) ? { success: true, referenceId: bookingRequestOfferId } : { success: false };
     } catch (error) {
         serverRuntime.log.error(error, requestingSession);
         throw error;

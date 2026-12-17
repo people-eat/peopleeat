@@ -1,6 +1,7 @@
 import { eq } from 'drizzle-orm';
 
-import { bookingRequestOffers, bookingRequests, cooks } from '../db/schema';
+import { idCreate } from '../../shared/idCreate';
+import { bookingRequestOfferEvents, bookingRequestOffers, bookingRequests, cooks } from '../db/schema';
 import { bookingRequestOfferPaymentIsPaid } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type {
@@ -41,6 +42,7 @@ async function bookingRequestOfferInvoiceRequestRun(
                 customerUserId: bookingRequests.userId,
                 paymentStatus: bookingRequestOffers.paymentStatus,
                 cookInvoiceAddress: cooks.invoiceAddress,
+                customerInvoiceAddress: bookingRequests.invoiceAddress,
                 cookInvoiceFileUploadId: bookingRequestOffers.cookInvoiceFileUploadId,
                 customerInvoiceFileUploadId: bookingRequestOffers.customerInvoiceFileUploadId,
                 cookInvoiceRequestedAt: bookingRequestOffers.cookInvoiceRequestedAt,
@@ -60,6 +62,9 @@ async function bookingRequestOfferInvoiceRequestRun(
         if (kind === 'COOK' && row.cookInvoiceAddress == null) {
             return { success: false };
         }
+        if (kind === 'CUSTOMER' && row.customerInvoiceAddress == null) {
+            return { success: false };
+        }
 
         const fileUploadId = kind === 'COOK' ? row.cookInvoiceFileUploadId : row.customerInvoiceFileUploadId;
         if (fileUploadId != null) {
@@ -68,10 +73,19 @@ async function bookingRequestOfferInvoiceRequestRun(
 
         const alreadyRequestedAt = kind === 'COOK' ? row.cookInvoiceRequestedAt : row.customerInvoiceRequestedAt;
         if (alreadyRequestedAt == null) {
-            await serverRuntime.db
-                .update(bookingRequestOffers)
-                .set({ [requestedAtColumn]: now })
-                .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId));
+            const eventType = kind === 'COOK' ? 'COOK_INVOICE_REQUESTED' : 'USER_CUSTOMER_INVOICE_REQUESTED';
+            await serverRuntime.db.transaction(async (transaction) => {
+                await transaction
+                    .update(bookingRequestOffers)
+                    .set({ [requestedAtColumn]: now })
+                    .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId));
+                await transaction.insert(bookingRequestOfferEvents).values({
+                    bookingRequestOfferEventId: idCreate(),
+                    bookingRequestOfferId,
+                    type: eventType,
+                    payload: {},
+                });
+            });
 
             await slackNotifyInvoiceRequested(serverRuntime, {
                 bookingRequestId: row.bookingRequestId,

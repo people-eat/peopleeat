@@ -24,7 +24,9 @@ export function toGqlUserBookingRequestOffer(input: ToGqlUserBookingRequestOffer
         suggestedMenus,
         addons,
         customerReceiptFileUpload: null,
+        customerCookInvoicePreviewFileUpload: null,
         customerInvoiceFileUpload: null,
+        cookGuestInvoiceFileUpload: null,
         messages: [],
         // Field resolvers populate the review and its eligibility flag.
         customerTestimonial: null,

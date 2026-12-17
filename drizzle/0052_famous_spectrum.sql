@@ -1,0 +1,6 @@
+ALTER TABLE "BookingRequestOffers" ADD COLUMN "customerCookInvoicePreviewFileUploadId" varchar(20);--> statement-breakpoint
+ALTER TABLE "BookingRequestOffers" ADD COLUMN "cookGuestInvoiceWorksheetFileUploadId" varchar(20);--> statement-breakpoint
+ALTER TABLE "BookingRequestOffers" ADD CONSTRAINT "BookingRequestOffers_customerCookInvoicePreviewFileUploadId_FileUploads_fileUploadId_fk" FOREIGN KEY ("customerCookInvoicePreviewFileUploadId") REFERENCES "public"."FileUploads"("fileUploadId") ON DELETE set null ON UPDATE cascade;--> statement-breakpoint
+ALTER TABLE "BookingRequestOffers" ADD CONSTRAINT "BookingRequestOffers_cookGuestInvoiceWorksheetFileUploadId_FileUploads_fileUploadId_fk" FOREIGN KEY ("cookGuestInvoiceWorksheetFileUploadId") REFERENCES "public"."FileUploads"("fileUploadId") ON DELETE set null ON UPDATE cascade;--> statement-breakpoint
+CREATE INDEX "BookingRequestOffers_customerCookInvoicePreviewFileUploadId_idx" ON "BookingRequestOffers" USING btree ("customerCookInvoicePreviewFileUploadId");--> statement-breakpoint
+CREATE INDEX "BookingRequestOffers_cookGuestInvoiceWorksheetFileUploadId_idx" ON "BookingRequestOffers" USING btree ("cookGuestInvoiceWorksheetFileUploadId");

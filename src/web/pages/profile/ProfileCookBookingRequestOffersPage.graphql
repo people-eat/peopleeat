@@ -7,6 +7,10 @@ fragment ProfileCookBookingRequestOfferCard on CookBookingRequestOffer {
     cookAccepted
     userAccepted
     cookUnreadNotificationCount
+    cookGuestInvoiceRequestedAt
+    cookGuestInvoiceFileUpload {
+        fileUploadId
+    }
     menuPriceCents
     totalWithoutDiscountsCentsCustomer
     payoutCentsCook

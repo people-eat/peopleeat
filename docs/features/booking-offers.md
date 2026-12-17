@@ -66,8 +66,9 @@ create / negotiate and for customer booking / accept / pay paths; a ban auto-dec
    (`?view=completed` / `?view=archived`; default Active omits `view`). The inbox opens with an info `StatusAlert` (**Create a new offer**)
    and a **Create offer** CTA to `/profile/booking-request-pool`. Inbox cards show event date only; while negotiating, amount row is
    **Auftragswert** / **Order value** from `totalWithoutDiscountsCentsCustomer`; after mutual accept, **Auszahlungsbetrag** / **Payout
-   amount** from `payoutCentsCook`. Detail stays at `/profile/booking-request-offers/$offerId` (tabs: offer / chat / request / call; default
-   Offer) regardless of list tab. The **Request** tab reuses the pool-detail summary card (occasion, participants / restrictions, date with
+   amount** from `payoutCentsCook`. A corner `NotificationBadge` is unread chat, or a pending guest-invoice request when unread is 0 (opens
+   the Offer tab). Detail stays at `/profile/booking-request-offers/$offerId` (tabs: offer / chat / request / call; default Offer)
+   regardless of list tab. The **Request** tab reuses the pool-detail summary card (occasion, participants / restrictions, date with
    relative day, preferences, venue, kitchen details then indoor/outdoor, estimated travel distance / expenses, and invoice address after
    checkout) without the guest’s initial message; venue is post code, city, and country while negotiating and the exact address after mutual
    accept; invoice address appears once the offer is dual-accepted and the customer has paid (same reveal gate as the street). On the Offer
@@ -77,11 +78,11 @@ create / negotiate and for customer booking / accept / pay paths; a ban auto-dec
    **Edit** as offer create, with `?menus=` for the selection draft). Suggested menus use a 1–2 column `CookMenuCard` grid that opens
    `/profile/menus/$menuId` (view-first detail with edit). Auto-adjusted prices show an info banner above the cost overview (copy
    distinguishes guest-count vs travel vs both via `priceAutoAdjustReason`). After the event (`COMPLETED`), an info banner under the cost
-   overview tells the cook which amount to invoice (menu + travel, before the peopleeat fee) and that the fee was deducted at payout. When
-   payment receipts are on for that cook, the banner also points at the emailed payout statement. When peopleeat has uploaded the cook
-   invoice PDF, it is downloadable on the offer as **Download invoice** (and listed on `/profile/finances` events). If it is still missing,
-   the cook can request it (Slack thread + admin-home queue) after they have saved an invoice address. The guest invoice address stays on
-   the Request tab. They can also re-accept or withdraw.
+   overview tells the cook which amount to invoice (menu + extras + travel, before the peopleeat fee) and that the fee was deducted at
+   payout. When invoice previews are on for that cook, the banner also points at the emailed worksheet on Finances. When peopleeat has
+   uploaded the cook invoice PDF, it is downloadable on the offer as **Download invoice** (and listed on `/profile/finances` events). If it
+   is still missing, the cook can request it (Slack thread + admin-home queue) after they have saved an invoice address. The guest invoice
+   address stays on the Request tab. They can also re-accept or withdraw.
 4. Negotiation continues until both sides accept (at most one dual-accepted offer per request) or someone declines / the request is canceled
    / expires. Declining an offer (or a cook ban that auto-declines open offers) also declines PENDING discovery-call requests on that offer;
    request cancel / expiry cancel those PENDING slots. Customer request edits can clear cook acceptance and email cooks; paid-headcount

@@ -20,7 +20,7 @@ interface BookingRequestOfferPaymentFinalizeForCustomerEmailProps {
     startAt: Date;
     bookingRequestId: string;
     chatUrl: string;
-    receiptAttached?: boolean;
+    previewsAttached?: boolean;
 }
 
 export function BookingRequestOfferPaymentFinalizeForCustomerEmail({
@@ -34,7 +34,7 @@ export function BookingRequestOfferPaymentFinalizeForCustomerEmail({
     startAt,
     bookingRequestId,
     chatUrl,
-    receiptAttached = false,
+    previewsAttached = false,
 }: BookingRequestOfferPaymentFinalizeForCustomerEmailProps) {
     const subject = bookingRequestOfferPaymentFinalizeForCustomerEmailSubject(locale);
     const when = formatBookingWhenJoined(
@@ -62,7 +62,7 @@ export function BookingRequestOfferPaymentFinalizeForCustomerEmail({
             <EmailText>{tEmail(locale, 'payment.finalize.intro', { cookFirstName })}</EmailText>
             <EmailText>{when}</EmailText>
             <EmailText>{tEmail(locale, 'common.calendarFileDayBefore')}</EmailText>
-            {receiptAttached ? <EmailText>{tEmail(locale, 'payment.finalize.receiptNote')}</EmailText> : null}
+            {previewsAttached ? <EmailText>{tEmail(locale, 'payment.finalize.previewNote')}</EmailText> : null}
             <EmailButton href={chatUrl}>{tEmail(locale, 'common.ctaChat')}</EmailButton>
             <BookingRequestEmailBookingNumber locale={locale} bookingRequestId={bookingRequestId} />
             <BookingRequestEmailCancellationPolicy locale={locale} webPageUrl={webPageUrl} />

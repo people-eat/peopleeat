@@ -78,6 +78,8 @@ async function offerDocuments(bookingRequestOfferId: string) {
             paymentStatus: bookingRequestOffers.paymentStatus,
             customerReceiptFileUploadId: bookingRequestOffers.customerReceiptFileUploadId,
             cookStatementFileUploadId: bookingRequestOffers.cookStatementFileUploadId,
+            customerCookInvoicePreviewFileUploadId: bookingRequestOffers.customerCookInvoicePreviewFileUploadId,
+            cookGuestInvoiceWorksheetFileUploadId: bookingRequestOffers.cookGuestInvoiceWorksheetFileUploadId,
         })
         .from(bookingRequestOffers)
         .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId))
@@ -196,9 +198,11 @@ describe('bookingRequestOfferCookStatementRegenerate', () => {
         const after = await offerDocuments(bookingRequestOfferId);
         expect(after?.cookStatementFileUploadId).toEqual(expect.any(String));
         expect(after?.cookStatementFileUploadId).not.toBe(before?.cookStatementFileUploadId);
+        expect(after?.cookGuestInvoiceWorksheetFileUploadId).toEqual(expect.any(String));
         expect(after?.customerReceiptFileUploadId).toBeNull();
+        expect(after?.customerCookInvoicePreviewFileUploadId).toBeNull();
         expect(after?.paymentStatus).toBe('PAYED');
-        expect(cook.serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(1);
+        expect(cook.serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(2);
         expect(cook.serverRuntime.publish.userUpdates).toHaveBeenCalledTimes(1);
         expect(cook.serverRuntime.publish.userUpdates).toHaveBeenCalledWith({ userId: cook.user.userId });
         expect(cook.serverRuntime.publish.adminUpdates).toHaveBeenCalledTimes(1);
@@ -222,7 +226,7 @@ describe('bookingRequestOfferCookStatementRegenerate', () => {
         // Assert
         expect(result).toEqual({ success: false });
         expect(await offerDocuments(bookingRequestOfferId)).toEqual(before);
-        expect(cook.serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(1);
+        expect(cook.serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(2);
         expect(cook.serverRuntime.publish.userUpdates).toHaveBeenCalledTimes(1);
         expect(cook.serverRuntime.publish.userUpdates).toHaveBeenCalledWith({ userId: cook.user.userId });
         expect(cook.serverRuntime.publish.adminUpdates).toHaveBeenCalledTimes(1);

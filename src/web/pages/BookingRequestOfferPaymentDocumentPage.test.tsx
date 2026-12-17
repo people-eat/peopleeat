@@ -25,60 +25,81 @@ beforeAll(async () => {
 });
 
 describe('BookingRequestOfferPaymentDocumentPage', () => {
-    it('renders a German customer receipt that is not an invoice', () => {
+    it('renders a German peopleeat guest proforma without a fee breakdown', () => {
         render(
             <BookingRequestOfferPaymentDocumentPage
-                kind="customer-receipt"
+                kind="peopleeat-guest-preview"
                 locale="de"
                 timeZone="Europe/Berlin"
                 paidAt={paidAt}
                 eventAt={eventAt}
                 bookingRequestId="br-receipt-1"
                 occasion="Geburtstag"
-                invoiceAddress={invoiceAddress}
-                cookName="Marie"
-                menuPriceCents={20_000}
-                travelExpensesCents={2_500}
-                platformFeeCentsCustomer={800}
-                paymentProviderFeeCents={500}
-                giftCardAppliedCents={1_000}
-                promoDiscountCents={0}
-                totalCentsCustomer={22_800}
+                counterpartyName="Marie"
+                feeCents={1_300}
+                billTo={invoiceAddress}
             />,
         );
 
-        expect(screen.getByRole('heading', { name: 'Zahlungsbeleg' })).toBeTruthy();
+        expect(screen.getByRole('heading', { name: 'Proformarechnung' })).toBeTruthy();
         expect(screen.getByText('Marie')).toBeTruthy();
         expect(screen.getByText('br-receipt-1')).toBeTruthy();
-        expect(screen.getByText(/Keine Rechnung/)).toBeTruthy();
+        expect(screen.getByText(/Keine Steuerrechnung/)).toBeTruthy();
         expect(screen.getByText('Deutschland')).toBeTruthy();
-        expect(screen.getByText(/200,00/)).toBeTruthy();
-        expect(screen.getByText(/228,00/)).toBeTruthy();
+        expect(screen.getByText(/13,00/)).toBeTruthy();
+        expect(screen.queryByText(/200,00/)).toBeNull();
     });
 
-    it('renders an English cook statement that is not an invoice', () => {
+    it('renders an English catering guest preview that is not the cook invoice', () => {
         render(
             <BookingRequestOfferPaymentDocumentPage
-                kind="cook-statement"
+                kind="catering-guest-preview"
                 locale="en"
                 timeZone="Europe/Berlin"
                 paidAt={paidAt}
                 eventAt={eventAt}
                 bookingRequestId="br-receipt-1"
                 occasion="Birthday"
-                invoiceAddress={invoiceAddress}
+                cookName="Marie"
                 guestName="Ada Lovelace"
                 menuPriceCents={20_000}
+                addonPriceCents={0}
                 travelExpensesCents={2_500}
-                platformFeeCentsCook={3_600}
-                payoutCentsCook={18_900}
+                invoiceAddress={invoiceAddress}
             />,
         );
 
-        expect(screen.getByRole('heading', { name: 'Payout statement' })).toBeTruthy();
+        expect(screen.getByRole('heading', { name: 'Catering invoice preview' })).toBeTruthy();
         expect(screen.getAllByText('Ada Lovelace').length).toBeGreaterThan(0);
-        expect(screen.getByText(/Not an invoice/)).toBeTruthy();
+        expect(screen.getByText(/not the cook's invoice/i)).toBeTruthy();
         expect(screen.getByText('Germany')).toBeTruthy();
-        expect(screen.getByText(/189,00|189.00/)).toBeTruthy();
+        expect(screen.getByText(/200.00|200,00/)).toBeTruthy();
+        expect(screen.getByText(/225.00|225,00/)).toBeTruthy();
+    });
+
+    it('renders a cook worksheet with tax blanks', () => {
+        render(
+            <BookingRequestOfferPaymentDocumentPage
+                kind="catering-cook-worksheet"
+                locale="en"
+                timeZone="Europe/Berlin"
+                paidAt={paidAt}
+                eventAt={eventAt}
+                bookingRequestId="br-receipt-1"
+                occasion="Birthday"
+                cookName="Marie"
+                guestName="Ada Lovelace"
+                menuPriceCents={20_000}
+                addonPriceCents={1_000}
+                travelExpensesCents={2_500}
+                invoiceAddress={invoiceAddress}
+            />,
+        );
+
+        expect(screen.getByRole('heading', { name: 'Invoice worksheet' })).toBeTruthy();
+        expect(screen.getByText('Tax ID')).toBeTruthy();
+        expect(screen.getByText('Invoice number')).toBeTruthy();
+        expect(screen.getByText('VAT')).toBeTruthy();
+        expect(screen.getByText(/Extras/)).toBeTruthy();
     });
 });

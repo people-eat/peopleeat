@@ -41,6 +41,9 @@ describe('notificationSettings', () => {
         expect(notificationEmailAllowed(allOff, 'BOOKING_REQUEST_OFFER_PAYMENT_CONFIRMED')).toBe(true);
         expect(notificationEmailAllowed(allOff, 'BOOKING_REQUEST_OFFER_PAYMENT_STATEMENT')).toBe(true);
         expect(notificationEmailAllowed(allOff, 'BOOKING_REQUEST_OFFER_PULL_PAYMENT_ANNOUNCEMENT')).toBe(true);
+        expect(notificationEmailAllowed(allOff, 'BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED')).toBe(true);
+        expect(notificationEmailAllowed(allOff, 'BOOKING_REQUEST_OFFER_COOK_GUEST_INVOICE_UPLOADED')).toBe(true);
+        expect(notificationEmailAllowed(allOff, 'BOOKING_REQUEST_OFFER_COOK_INVOICE_UPLOADED')).toBe(true);
         expect(notificationEmailAllowed(allOff, 'SUPPORT_REQUEST_MESSAGE_FROM_ADMIN')).toBe(true);
         expect(notificationEmailAllowed(allOff, 'COOK_APPROVED_BY_ADMIN')).toBe(true);
         expect(notificationWhatsAppAllowed(allOff, 'BOOKING_REQUEST_OFFER_PAYMENT_CONFIRMED')).toBe(true);

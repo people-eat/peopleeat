@@ -1,0 +1,22 @@
+# Places search for the shared invoice-address editor.
+# Used by cook finances and guest invoice-request collection.
+
+query InvoiceAddressEditorLocationSuggestions($searchText: String!, $onlyFullAddresses: Boolean! = true) {
+    currentSession {
+        locationSuggestions(searchText: $searchText, onlyFullAddresses: $onlyFullAddresses) {
+            displayText
+            latitude
+            longitude
+            structuredAddress {
+                addressLine1
+                addressLine2
+                city
+                postCode
+                country
+                latitude
+                longitude
+                state
+            }
+        }
+    }
+}

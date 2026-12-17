@@ -72,6 +72,24 @@ describe('profilePageCookOverview', () => {
         expect(overview.attention[1]?.body).toMatch(/^Ada · /);
     });
 
+    it('links a guest invoice request to the offer', () => {
+        const cook = cookFixture({
+            attention: [attentionItem({ kind: 'GUEST_INVOICE_REQUESTED', count: 2, bookingRequestOfferId: 'offer-3' })],
+        });
+
+        const overview = profilePageCookOverview(cook, 'en', DEFAULT_TIME_ZONE);
+
+        expect(overview.attention[0]).toMatchObject({
+            tone: 'warning',
+            title: '2 guests asked for invoices',
+            action: {
+                to: '/{-$locale}/profile/booking-request-offers/$bookingRequestOfferId',
+                bookingRequestOfferId: 'offer-3',
+                label: 'Upload invoice',
+            },
+        });
+    });
+
     it('shows pending approval without an action and finances reset with one', () => {
         // Arrange
         const cook = cookFixture({ attention: [attentionItem({ kind: 'APPROVAL_PENDING' }), attentionItem({ kind: 'WALLET_RESET' })] });

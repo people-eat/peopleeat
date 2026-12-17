@@ -79,14 +79,15 @@ GraphQL **does** project the timeline onto the shared `ChatMessage` wire union:
 Exposed as lazy `messages: [ChatMessage!]!` on `UserBookingRequestOffer` / `CookBookingRequestOffer` / `AdminBookingRequestOffer`. Peer
 viewers omit soft-hidden messages and **admin-only ops milestones** (`ADMIN_CHANGED_PRICE`, `ADMIN_CHANGED_ADDONS`,
 `ADMIN_ACCEPTANCE_UPDATED`, `ADMIN_PAYMENT_SCHEDULE_UPDATED`, `ADMIN_CONFIGURED_MENU_UPDATED` — see
-`bookingRequestOfferEventTypesAdminOnly`); public admin milestones (handover, amendments, preparations, call start) remain. Sends go through
-role-scoped `bookingRequestOfferChatMessageCreate` mutations (optional `fileUploadIds` → `BookingRequestOfferEventAttachments` →
-`FileUploads`; peers download via GET peer-access). Admins may also `bookingRequestOfferChatMessageUpdate` to replace `payload.messageBody`
-on any `*_MESSAGE_SIMPLE` event (attachments unchanged; allowed after send is closed). Chat writes use
-`bookingRequestOfferChatWritableAssert` (blocks decline or request cancel only — dual-accept stays writable). Negotiation commands keep
-`bookingRequestOfferNegotiationAssert` (blocks decline **and** dual-accept). UI `canSend` mirrors that via shared
-`bookingRequestOfferChatCanSend(status)` (closed: `USER_DECLINED` / `COOK_DECLINED` / `CANCELED`). Day grouping stays client-side
-(`groupMessagesByDate`).
+`bookingRequestOfferEventTypesAdminOnly`); public admin milestones (handover, amendments, preparations, call start) remain. peopleeat
+invoice-request events are requester + admin only (`USER_CUSTOMER_INVOICE_REQUESTED`, `COOK_INVOICE_REQUESTED`); guest→cook invoice requests
+(`USER_COOK_GUEST_INVOICE_REQUESTED`) stay public (`bookingRequestOfferEventVisibleToViewer`). Sends go through role-scoped
+`bookingRequestOfferChatMessageCreate` mutations (optional `fileUploadIds` → `BookingRequestOfferEventAttachments` → `FileUploads`; peers
+download via GET peer-access). Admins may also `bookingRequestOfferChatMessageUpdate` to replace `payload.messageBody` on any
+`*_MESSAGE_SIMPLE` event (attachments unchanged; allowed after send is closed). Chat writes use `bookingRequestOfferChatWritableAssert`
+(blocks decline or request cancel only — dual-accept stays writable). Negotiation commands keep `bookingRequestOfferNegotiationAssert`
+(blocks decline **and** dual-accept). UI `canSend` mirrors that via shared `bookingRequestOfferChatCanSend(status)` (closed: `USER_DECLINED`
+/ `COOK_DECLINED` / `CANCELED`). Day grouping stays client-side (`groupMessagesByDate`).
 
 Offer create (`cookBookingRequestOfferCreate` / `adminBookingRequestOfferCreate`) seeds the booking-request message (`adjustedMessage` ??
 `originalMessage`, when non-empty) as the first timeline event (`USER_MESSAGE_SIMPLE`, authored as the customer) immediately before

@@ -14,6 +14,7 @@ export { capitalizeFirstLetter } from './capitalizeFirstLetter';
 export { containsPhoneNumber } from './containsPhoneNumber';
 export { cookBiographyContactContains, cookBiographyContactStrip, cookBiographyNormalize } from './cookBiographyContact';
 export { emailNormalize } from './emailNormalize';
+export { invoiceAddressFormatLines, invoiceAddressFormatPlainText } from './invoiceAddressFormat';
 export { invoiceAddressNormalize } from './invoiceAddressNormalize';
 export type { InvoiceAddressInput, InvoiceAddressNormalized } from './invoiceAddressNormalize';
 export { phoneNumberAssert, phoneNumberForWhatsAppApi, phoneNumberNormalize } from './phoneNumber';
@@ -58,6 +59,7 @@ export {
     BOOKING_REQUEST_OFFER_PLATFORM_FEE_PERCENT_COOK,
     BOOKING_REQUEST_OFFER_PLATFORM_FEE_PERCENT_CUSTOMER,
     bookingRequestOfferAddonPriceCentsCalculate,
+    bookingRequestOfferCateringTotalCents,
     bookingRequestOfferMenuPriceScaleByPaidParticipants,
     bookingRequestOfferPriceCalculate,
     bookingRequestSuggestedCookPayoutCents,

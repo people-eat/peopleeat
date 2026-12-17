@@ -4,19 +4,51 @@
 
 fragment ProfileCustomerInvoicesPageUser on User {
     userId
+    firstName
+    lastName
     bookingRequests {
         bookingRequestId
         occasion
         dateTime
-        exactEventAddress {
+        invoiceAddress {
+            companyName
+            firstName
+            lastName
+            country
             city
+            postalCode
+            line1
+            line2
+        }
+        exactEventAddress {
+            addressLine1
+            addressLine2
+            city
+            postCode
+            country
         }
         offers {
             bookingRequestOfferId
             paymentStatus
             totalCentsCustomer
             customerInvoiceRequestedAt
+            customerReceiptFileUpload {
+                fileUploadId
+                filename
+                url
+            }
+            customerCookInvoicePreviewFileUpload {
+                fileUploadId
+                filename
+                url
+            }
             customerInvoiceFileUpload {
+                fileUploadId
+                filename
+                url
+            }
+            cookGuestInvoiceRequestedAt
+            cookGuestInvoiceFileUpload {
                 fileUploadId
                 filename
                 url
@@ -48,6 +80,15 @@ subscription ProfileCustomerInvoicesPageUpdates {
 mutation ProfileCustomerInvoicesInvoiceRequest($bookingRequestOfferId: ID!) {
     user {
         bookingRequestOfferInvoiceRequest(bookingRequestOfferId: $bookingRequestOfferId) {
+            success
+            referenceId
+        }
+    }
+}
+
+mutation ProfileCustomerInvoicesCookGuestInvoiceRequest($bookingRequestOfferId: ID!) {
+    user {
+        bookingRequestOfferCookGuestInvoiceRequest(bookingRequestOfferId: $bookingRequestOfferId) {
             success
             referenceId
         }

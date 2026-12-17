@@ -25,19 +25,42 @@ fragment ProfileFinancesTravelOrigin on CookTravelOriginAddress {
 fragment ProfileFinancesPaidOffer on CookBookingRequestOffer {
     bookingRequestOfferId
     paymentStatus
+    menuPriceCents
+    addonPriceCents
+    travelExpensesCents
     payoutCentsCook
     payoutDateTime
     cookInvoiceRequestedAt
+    cookStatementFileUpload {
+        fileUploadId
+        filename
+        url
+    }
+    cookGuestInvoiceWorksheetFileUpload {
+        fileUploadId
+        filename
+        url
+    }
     cookInvoiceFileUpload {
         fileUploadId
         filename
         url
     }
+    cookGuestInvoiceRequestedAt
+    cookGuestInvoiceFileUpload {
+        fileUploadId
+        filename
+        url
+    }
     bookingRequest {
+        bookingRequestId
         occasion
         dateTime
         exactEventAddress {
             city
+        }
+        invoiceAddress {
+            ...ProfileFinancesInvoiceAddress
         }
         user {
             display
@@ -133,22 +156,6 @@ subscription ProfileCookFinancesPageUpdates {
     }
 }
 
-query ProfileCookFinancesLocationSuggestions($searchText: String!, $onlyFullAddresses: Boolean! = true) {
-    currentSession {
-        locationSuggestions(searchText: $searchText, onlyFullAddresses: $onlyFullAddresses) {
-            displayText
-            latitude
-            longitude
-            structuredAddress {
-                ...ProfileFinancesTravelOrigin
-                latitude
-                longitude
-                state
-            }
-        }
-    }
-}
-
 mutation ProfileCookStripeOnboardingStart($returnUrl: String!, $refreshUrl: String!) {
     user {
         cook {
@@ -196,6 +203,20 @@ mutation ProfileCookFinancesInvoiceRequest($bookingRequestOfferId: ID!) {
     user {
         cook {
             bookingRequestOfferInvoiceRequest(bookingRequestOfferId: $bookingRequestOfferId) {
+                success
+                referenceId
+            }
+        }
+    }
+}
+
+mutation ProfileCookFinancesCookGuestInvoiceFileUploadUpdate($bookingRequestOfferId: ID!, $fileUploadId: ID!) {
+    user {
+        cook {
+            bookingRequestOfferCookGuestInvoiceFileUploadUpdate(
+                bookingRequestOfferId: $bookingRequestOfferId
+                fileUploadId: $fileUploadId
+            ) {
                 success
                 referenceId
             }

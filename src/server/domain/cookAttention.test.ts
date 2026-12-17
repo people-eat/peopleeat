@@ -12,6 +12,7 @@ function attentionInput(overrides: Partial<AttentionInput> = {}): AttentionInput
         offers: [{ bookingRequestOfferId: 'offer-1', cookUnreadNotificationCount: 0 }],
         directRequests: [],
         nextCall: null,
+        pendingGuestInvoices: [],
         ...overrides,
     };
 }
@@ -106,6 +107,19 @@ describe('cookAttentionDerive', () => {
         // Assert
         expect(approved.map((item) => item.kind)).toEqual(['WALLET_RESET']);
         expect(unapproved.map((item) => item.kind)).toEqual(['APPROVAL_PENDING']);
+    });
+
+    it('surfaces guest invoice requests after the next call', () => {
+        const startAt = new Date('2026-10-01T10:00:00.000Z');
+        const items = cookAttentionDerive(
+            attentionInput({
+                nextCall: { bookingRequestOfferId: 'offer-call', startAt, customerDisplay: 'Ada' },
+                pendingGuestInvoices: [{ bookingRequestOfferId: 'offer-invoice-1' }, { bookingRequestOfferId: 'offer-invoice-2' }],
+            }),
+        );
+
+        expect(items.map((item) => item.kind)).toEqual(['CALL_UPCOMING', 'GUEST_INVOICE_REQUESTED']);
+        expect(items[1]).toMatchObject({ count: 2, bookingRequestOfferId: 'offer-invoice-1' });
     });
 });
 

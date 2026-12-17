@@ -41,17 +41,12 @@ function useDocumentLocale(): Locale {
         shouldThrow: false,
         select: (match) => match.loaderData?.giftCard.locale,
     });
-    const customerReceiptLocale = useMatch({
-        from: '/server/booking-request-offers/$bookingRequestOfferId/customer-receipt',
+    const paymentDocumentLocale = useMatch({
+        from: '/server/booking-request-offers/$bookingRequestOfferId/$kind',
         shouldThrow: false,
         select: (match) => match.loaderData?.locale,
     });
-    const cookStatementLocale = useMatch({
-        from: '/server/booking-request-offers/$bookingRequestOfferId/cook-statement',
-        shouldThrow: false,
-        select: (match) => match.loaderData?.locale,
-    });
-    return receiptLocale ?? voucherLocale ?? customerReceiptLocale ?? cookStatementLocale ?? routeLocale;
+    return receiptLocale ?? voucherLocale ?? paymentDocumentLocale ?? routeLocale;
 }
 
 export function RootDocument({ children }: PropsWithChildren) {

@@ -2,7 +2,7 @@ import { bookingRequestOfferChatMessageAuthorCanDelete } from '../../shared';
 import type { FileUploadMetadata } from '../db/fileUploadMetadata';
 import type { BookingRequestOfferEvent, BookingRequestOfferEventReaction } from '../db/schema';
 import type { BookingRequestOfferChatReactorRole, BookingRequestOfferEventType } from '../domain/bookingRequest';
-import { bookingRequestOfferEventTypeAdminOnlySet } from '../domain/bookingRequest';
+import { bookingRequestOfferEventVisibleToViewer } from '../domain/bookingRequest';
 import type {
     GqlSChatMessageBookingRequestOfferEventType,
     GqlSChatMessageReaction,
@@ -54,10 +54,8 @@ function messageSimpleIsHiddenFromParticipants(event: BookingRequestOfferEvent):
 /** Project offer timeline events onto the human chat message union. */
 export function toGqlOfferChatMessages(input: ToGqlOfferChatMessagesInput): GqlSHumanChatMessage[] {
     return input.events.flatMap((event) => {
-        if (input.viewerRole !== 'admin') {
-            if (messageSimpleIsHiddenFromParticipants(event)) return [];
-            if (bookingRequestOfferEventTypeAdminOnlySet.has(event.type)) return [];
-        }
+        if (input.viewerRole !== 'admin' && messageSimpleIsHiddenFromParticipants(event)) return [];
+        if (!bookingRequestOfferEventVisibleToViewer(event.type, input.viewerRole)) return [];
         return [toGqlOfferChatMessage(event, input)];
     });
 }

@@ -105,6 +105,41 @@ describe('adminBookingRequestOfferInvoiceFileUploadUpdate', () => {
         expect(admin.serverRuntime.publish.userUpdates).toHaveBeenCalledWith({ userId: customer.user.userId });
         expect(admin.serverRuntime.publish.userUpdates).toHaveBeenCalledWith({ userId: cook.user.userId });
         expect(admin.serverRuntime.publish.adminUpdates).toHaveBeenCalled();
+        expect(admin.serverRuntime.email.send).toHaveBeenCalledWith(
+            expect.objectContaining({
+                purpose: 'BOOKING_REQUEST_OFFER_COOK_INVOICE_UPLOADED',
+                userId: cook.user.userId,
+            }),
+        );
+    });
+
+    it('attaches a cook-guest invoice and reassigns ownership to the cook', async () => {
+        const { admin, customer, cook, bookingRequestOfferId } = await seedOffer('PAYED');
+        const upload = await pdfUpload(admin.user.userId, 'cook-guest.pdf');
+
+        const result = await adminBookingRequestOfferInvoiceFileUploadUpdate(
+            adminMutationParent(admin.user.userId),
+            { bookingRequestOfferId, kind: 'COOK_GUEST', fileUploadId: upload.fileUploadId },
+            admin.requestingSession,
+            admin.serverRuntime,
+        );
+
+        expect(result.success).toBe(true);
+        const [offer] = await testDb
+            .select({ cookGuestInvoiceFileUploadId: bookingRequestOffers.cookGuestInvoiceFileUploadId })
+            .from(bookingRequestOffers)
+            .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId));
+        expect(offer?.cookGuestInvoiceFileUploadId).toBe(upload.fileUploadId);
+        const [file] = await testDb.select().from(fileUploads).where(eq(fileUploads.fileUploadId, upload.fileUploadId));
+        expect(file?.userId).toBe(cook.user.userId);
+        expect(await fileUploadReferencedByBookingRequestOfferPaymentPdf(testDb, upload.fileUploadId)).toBe(true);
+        expect(admin.serverRuntime.publish.userUpdates).toHaveBeenCalledWith({ userId: customer.user.userId });
+        expect(admin.serverRuntime.email.send).toHaveBeenCalledWith(
+            expect.objectContaining({
+                purpose: 'BOOKING_REQUEST_OFFER_COOK_GUEST_INVOICE_UPLOADED',
+                userId: customer.user.userId,
+            }),
+        );
     });
 
     it('attaches a guest invoice to the customer', async () => {
@@ -126,6 +161,12 @@ describe('adminBookingRequestOfferInvoiceFileUploadUpdate', () => {
         expect(offer?.customerInvoiceFileUploadId).toBe(upload.fileUploadId);
         const [file] = await testDb.select().from(fileUploads).where(eq(fileUploads.fileUploadId, upload.fileUploadId));
         expect(file?.userId).toBe(customer.user.userId);
+        expect(admin.serverRuntime.email.send).toHaveBeenCalledWith(
+            expect.objectContaining({
+                purpose: 'BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED',
+                userId: customer.user.userId,
+            }),
+        );
     });
 
     it('replaces a previous cook invoice and deletes the unused file', async () => {

@@ -10,6 +10,7 @@ import {
     MapPinIcon,
     PackagePlusIcon,
     PhoneIcon,
+    ReceiptIcon,
     SlidersHorizontalIcon,
     UsersIcon,
     UtensilsIcon,
@@ -174,6 +175,10 @@ function offerEventIcon(type: GqlCChatMessageBookingRequestOfferEventType): Luci
             return UtensilsIcon;
         case 'USER_LOCATION_UPDATED':
             return MapPinIcon;
+        case 'USER_CUSTOMER_INVOICE_REQUESTED':
+        case 'COOK_INVOICE_REQUESTED':
+        case 'USER_COOK_GUEST_INVOICE_REQUESTED':
+            return ReceiptIcon;
         case 'USER_DATE_UPDATED':
             return CalendarIcon;
         case 'USER_TIME_UPDATED':

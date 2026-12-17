@@ -145,7 +145,7 @@
         },
         "invoices": {
             "title": "Facturen",
-            "description": "Je peopleeat-facturen voor je evenementen. De catering factureert de kok apart."
+            "description": "Factuurvoorbeelden en facturen voor je evenementen."
         },
         "giftCards": {
             "title": "Cadeaubonnen",
@@ -254,11 +254,11 @@
         "proposalWithdrawn": "Voorstel ingetrokken.",
         "acceptTitle": "Offerte accepteren",
         "acceptBody": "Als je de offerte accepteert, worden je gekozen menu en gerechten opgeslagen en word je doorgestuurd naar de betaling.",
-        "receipt": "Betaalbewijs",
-        "receiptHint": "Bewijs van het bedrag dat je hebt betaald. Geen factuur. De kok factureert je rechtstreeks voor de catering.",
         "peopleeatInvoice": "peopleeat-factuur",
-        "peopleeatInvoiceBody": "Factuur van peopleeat voor onze vergoeding. Download hem hier zodra hij klaar is.",
-        "receiptFailed": "Het betaalbewijs kon niet worden aangemaakt.",
+        "peopleeatInvoiceBody": "peopleeat-kosten. Download nu een voorbeeld, daarna de genummerde factuur zodra die is geüpload.",
+        "cookInvoice": "Factuur van de kok",
+        "cookInvoiceBody": "Menu, extra’s en reiskosten. Download een voorbeeld van het bedrag, daarna de factuur van de kok zodra die is geüpload.",
+        "allInvoices": "Alle facturen",
         "menu": "Menu",
         "suggestedMenus": "Voorgestelde menu's",
         "sentBy": "Deze offerte is naar je gestuurd door:",
@@ -332,16 +332,35 @@
     },
     "invoices": {
         "emptyTitle": "Nog geen facturen",
-        "emptyBody": "Zodra een evenement is betaald, verschijnen je peopleeat-facturen hier.",
+        "emptyBody": "Zodra een evenement is betaald, verschijnen hier factuurvoorbeelden. Genummerde facturen volgen zodra ze zijn geüpload.",
         "emptyYear": "Geen facturen in dit jaar.",
         "yearFilter": "Kalenderjaar",
         "yearAll": "Alle jaren",
         "event": "Evenement",
-        "amount": "Bedrag",
+        "amount": "Totaalprijs",
         "invoice": "Factuur",
+        "peopleeat": "peopleeat",
+        "cook": "Kok",
         "open": "Aanbod openen",
+        "help": {
+            "eventLabel": "Over het evenement",
+            "eventBody": "Gelegenheid, datum, kok en plaats van het betaalde evenement.",
+            "amountLabel": "Over de totaalprijs",
+            "amountBody": "Wat je in totaal voor dit evenement hebt betaald: menu, extra’s, reiskosten en peopleeat-kosten.",
+            "peopleeatLabel": "Over de peopleeat-factuur",
+            "peopleeatBody": "peopleeat factureert je de service- en betalingskosten. Hier vind je eerst de preview en later de genummerde factuur.",
+            "cookLabel": "Over de koksfactuur",
+            "cookBody": "De kok factureert je menu, extra’s en reiskosten. Hier vind je eerst de preview en later de genummerde factuur van de kok."
+        },
         "invoiceRequested": "Aangevraagd",
-        "goToRequests": "Naar boekingsaanvragen"
+        "goToRequests": "Naar boekingsaanvragen",
+        "invoiceAddress": {
+            "addTitle": "Factuuradres toevoegen",
+            "dialogBody": "We hebben een factuuradres nodig voordat we de factuur kunnen aanvragen. Het verschijnt op de factuur.",
+            "reuseEvent": "Adres van het evenement gebruiken",
+            "reuseEventHint": "Vult de straatvelden met het adres van het evenement. Je kunt ze daarna nog aanpassen.",
+            "eventApplied": "Adres van het evenement gekopieerd naar het formulier."
+        }
     },
     "giftCards": {
         "buy": "Koop een cadeaubon",

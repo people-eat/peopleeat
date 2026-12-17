@@ -3,30 +3,35 @@ import { eq } from 'drizzle-orm';
 
 import { DEFAULT_TIME_ZONE } from '../../shared';
 import type {
-    BookingRequestOfferCookStatementPageProps,
-    BookingRequestOfferCustomerReceiptPageProps,
+    BookingRequestOfferCateringDocumentPageProps,
     BookingRequestOfferPaymentDocumentAddress,
+    BookingRequestOfferPaymentDocumentKind,
+    BookingRequestOfferPaymentDocumentPageProps,
+    BookingRequestOfferPeopleeatPreviewPageProps,
 } from '../../web/pages/BookingRequestOfferPaymentDocumentPage';
 import { db } from '../db';
-import { bookingRequestOffers, bookingRequests, users } from '../db/schema';
+import { bookingRequestOffers, bookingRequests, cooks, users } from '../db/schema';
 import { bookingRequestOfferPaymentIsPaid } from '../domain/bookingRequest';
 import { serverI18nBootstrap } from '../i18nBootstrap';
 
 import { verifyServerToken } from './serverToken';
 
-// Server-only loader for `/server/booking-request-offers/:id/customer-receipt`
-// and `.../cook-statement`. Imported from `createIsomorphicFn().server` so the
-// route module does not pull `pg` into the client route tree.
+// Server-only loader for `/server/booking-request-offers/:id/$kind`.
+// Imported from `createIsomorphicFn().server` so the route module does not pull
+// `pg` into the client route tree.
 
-type LoadedDocument = {
-    customer: BookingRequestOfferCustomerReceiptPageProps;
-    cook: BookingRequestOfferCookStatementPageProps;
+type LoadedDocuments = {
+    'peopleeat-guest-preview': BookingRequestOfferPeopleeatPreviewPageProps;
+    'peopleeat-cook-preview': BookingRequestOfferPeopleeatPreviewPageProps;
+    'catering-guest-preview': BookingRequestOfferCateringDocumentPageProps;
+    'catering-cook-worksheet': BookingRequestOfferCateringDocumentPageProps;
 };
 
 export async function bookingRequestOfferPaymentDocumentLoadServer(input: {
     bookingRequestOfferId: string;
     token: string;
-}): Promise<LoadedDocument> {
+    kind: BookingRequestOfferPaymentDocumentKind;
+}): Promise<BookingRequestOfferPaymentDocumentPageProps> {
     serverI18nBootstrap();
     if (!verifyServerToken(input.token, input.bookingRequestOfferId)) {
         throw notFound();
@@ -59,8 +64,10 @@ export async function bookingRequestOfferPaymentDocumentLoadServer(input: {
             firstName: users.firstName,
             locale: users.locale,
             timeZone: users.timeZone,
+            invoiceAddress: cooks.invoiceAddress,
         })
         .from(users)
+        .leftJoin(cooks, eq(cooks.cookId, users.userId))
         .where(eq(users.userId, row.offer.cookId))
         .limit(1);
 
@@ -68,55 +75,67 @@ export async function bookingRequestOfferPaymentDocumentLoadServer(input: {
         throw notFound();
     }
 
-    const collectedCents = row.offer.totalCentsCustomer ?? row.offer.totalWithoutDiscountsCentsCustomer;
-    const discountCents = Math.max(0, row.offer.totalWithoutDiscountsCentsCustomer - collectedCents);
-    const giftCardAppliedCents = Math.min(Math.max(0, row.offer.giftCardAppliedCents), discountCents);
-    const promoDiscountCents = discountCents - giftCardAppliedCents;
-    const invoiceAddress = addressFromInvoice(row.invoiceAddress);
-    const guestName = invoiceAddress
-        ? `${invoiceAddress.firstName} ${invoiceAddress.lastName}`.trim()
+    const guestBillTo = addressFromInvoice(row.invoiceAddress);
+    const cookBillTo = addressFromInvoice(cook.invoiceAddress ?? null);
+    const guestName = guestBillTo
+        ? `${guestBillTo.firstName} ${guestBillTo.lastName}`.trim()
         : `${row.customerFirstName} ${row.customerLastName}`.trim();
     const paidAt = row.offer.paymentDateTime ?? row.offer.createdAt;
-
-    return {
-        customer: {
-            kind: 'customer-receipt',
-            locale: row.customerLocale,
-            timeZone: row.customerTimeZone || DEFAULT_TIME_ZONE,
-            paidAt,
-            eventAt: row.eventAt,
-            bookingRequestId: row.offer.bookingRequestId,
-            occasion: row.occasion,
-            venueCountry: row.exactEventAddress.country,
-            venueCity: row.exactEventAddress.city,
-            invoiceAddress,
-            cookName: cook.firstName,
-            menuPriceCents: row.offer.menuPriceCents,
-            travelExpensesCents: row.offer.travelExpensesCents,
-            platformFeeCentsCustomer: row.offer.platformFeeCentsCustomer,
-            paymentProviderFeeCents: row.offer.paymentProviderFeeCents,
-            giftCardAppliedCents,
-            promoDiscountCents,
-            totalCentsCustomer: collectedCents,
+    const guestBase = {
+        locale: row.customerLocale,
+        timeZone: row.customerTimeZone || DEFAULT_TIME_ZONE,
+        paidAt,
+        eventAt: row.eventAt,
+        bookingRequestId: row.offer.bookingRequestId,
+        occasion: row.occasion,
+        venueCountry: row.exactEventAddress.country,
+        venueCity: row.exactEventAddress.city,
+    };
+    const cookBase = {
+        locale: cook.locale,
+        timeZone: cook.timeZone || DEFAULT_TIME_ZONE,
+        paidAt,
+        eventAt: row.eventAt,
+        bookingRequestId: row.offer.bookingRequestId,
+        occasion: row.occasion,
+        venueCountry: row.exactEventAddress.country,
+        venueCity: row.exactEventAddress.city,
+    };
+    const cateringShared = {
+        cookName: cook.firstName,
+        guestName,
+        menuPriceCents: row.offer.menuPriceCents,
+        addonPriceCents: row.offer.addonPriceCents,
+        travelExpensesCents: row.offer.travelExpensesCents,
+        invoiceAddress: guestBillTo,
+    };
+    const loaded: LoadedDocuments = {
+        'peopleeat-guest-preview': {
+            kind: 'peopleeat-guest-preview',
+            ...guestBase,
+            counterpartyName: cook.firstName,
+            feeCents: row.offer.platformFeeCentsCustomer + row.offer.paymentProviderFeeCents,
+            billTo: guestBillTo,
         },
-        cook: {
-            kind: 'cook-statement',
-            locale: cook.locale,
-            timeZone: cook.timeZone || DEFAULT_TIME_ZONE,
-            paidAt,
-            eventAt: row.eventAt,
-            bookingRequestId: row.offer.bookingRequestId,
-            occasion: row.occasion,
-            venueCountry: row.exactEventAddress.country,
-            venueCity: row.exactEventAddress.city,
-            invoiceAddress,
-            guestName,
-            menuPriceCents: row.offer.menuPriceCents,
-            travelExpensesCents: row.offer.travelExpensesCents,
-            platformFeeCentsCook: row.offer.platformFeeCentsCook,
-            payoutCentsCook: row.offer.payoutCentsCook,
+        'peopleeat-cook-preview': {
+            kind: 'peopleeat-cook-preview',
+            ...cookBase,
+            counterpartyName: guestName,
+            feeCents: row.offer.platformFeeCentsCook,
+            billTo: cookBillTo,
+        },
+        'catering-guest-preview': {
+            kind: 'catering-guest-preview',
+            ...guestBase,
+            ...cateringShared,
+        },
+        'catering-cook-worksheet': {
+            kind: 'catering-cook-worksheet',
+            ...cookBase,
+            ...cateringShared,
         },
     };
+    return loaded[input.kind];
 }
 
 function addressFromInvoice(

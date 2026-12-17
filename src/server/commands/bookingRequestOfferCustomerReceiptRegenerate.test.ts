@@ -78,6 +78,8 @@ async function offerDocuments(bookingRequestOfferId: string) {
             paymentStatus: bookingRequestOffers.paymentStatus,
             customerReceiptFileUploadId: bookingRequestOffers.customerReceiptFileUploadId,
             cookStatementFileUploadId: bookingRequestOffers.cookStatementFileUploadId,
+            customerCookInvoicePreviewFileUploadId: bookingRequestOffers.customerCookInvoicePreviewFileUploadId,
+            cookGuestInvoiceWorksheetFileUploadId: bookingRequestOffers.cookGuestInvoiceWorksheetFileUploadId,
         })
         .from(bookingRequestOffers)
         .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId))
@@ -196,9 +198,11 @@ describe('bookingRequestOfferCustomerReceiptRegenerate', () => {
         const after = await offerDocuments(bookingRequestOfferId);
         expect(after?.customerReceiptFileUploadId).toEqual(expect.any(String));
         expect(after?.customerReceiptFileUploadId).not.toBe(before?.customerReceiptFileUploadId);
+        expect(after?.customerCookInvoicePreviewFileUploadId).toEqual(expect.any(String));
         expect(after?.cookStatementFileUploadId).toBeNull();
+        expect(after?.cookGuestInvoiceWorksheetFileUploadId).toBeNull();
         expect(after?.paymentStatus).toBe('PAYED');
-        expect(customer.serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(1);
+        expect(customer.serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(2);
         expect(customer.serverRuntime.publish.userUpdates).toHaveBeenCalledTimes(1);
         expect(customer.serverRuntime.publish.userUpdates).toHaveBeenCalledWith({ userId: customer.user.userId });
         expect(customer.serverRuntime.publish.adminUpdates).toHaveBeenCalledTimes(1);
@@ -222,7 +226,7 @@ describe('bookingRequestOfferCustomerReceiptRegenerate', () => {
         // Assert
         expect(result).toEqual({ success: false });
         expect(await offerDocuments(bookingRequestOfferId)).toEqual(before);
-        expect(customer.serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(1);
+        expect(customer.serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(2);
         expect(customer.serverRuntime.publish.userUpdates).toHaveBeenCalledTimes(1);
         expect(customer.serverRuntime.publish.userUpdates).toHaveBeenCalledWith({ userId: customer.user.userId });
         expect(customer.serverRuntime.publish.adminUpdates).toHaveBeenCalledTimes(1);

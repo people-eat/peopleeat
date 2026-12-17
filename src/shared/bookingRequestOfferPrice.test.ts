@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
     bookingRequestOfferAddonPriceCentsCalculate,
+    bookingRequestOfferCateringTotalCents,
     bookingRequestOfferMenuPriceScaleByPaidParticipants,
     bookingRequestOfferPriceCalculate,
     bookingRequestSuggestedCookPayoutCents,
@@ -113,6 +114,27 @@ describe('bookingRequestSuggestedCookPayoutCents', () => {
                 estimatedTravelExpensesCents: 2_500,
             }),
         ).toBe(41_040);
+    });
+});
+
+describe('bookingRequestOfferCateringTotalCents', () => {
+    it('sums menu, extras, and travel', () => {
+        expect(
+            bookingRequestOfferCateringTotalCents({
+                menuPriceCents: 20_000,
+                addonPriceCents: 5_000,
+                travelExpensesCents: 2_500,
+            }),
+        ).toBe(27_500);
+    });
+
+    it('treats omitted extras as zero', () => {
+        expect(
+            bookingRequestOfferCateringTotalCents({
+                menuPriceCents: 20_000,
+                travelExpensesCents: 2_500,
+            }),
+        ).toBe(22_500);
     });
 });
 

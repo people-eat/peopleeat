@@ -42,7 +42,7 @@
         "whereYouDine": "Dove sedete",
         "estimatedTravelDistance": "Distanza di viaggio stimata",
         "estimatedTravelExpenses": "Spese di viaggio stimate",
-        "invoiceAddress": "Indirizzo di fatturazione",
+        "invoiceAddress": "Indirizzo di fatturazione dell’ospite",
         "travelOriginAddress": "Indirizzo di origine del viaggio",
         "searchAddress": "Cerca indirizzo…",
         "searching": "Ricerca…",
@@ -473,6 +473,11 @@
                 "title": "Chiamata in arrivo",
                 "body": "{who} · {when}",
                 "action": "Apri offerta"
+            },
+            "GUEST_INVOICE_REQUESTED": {
+                "title": "{count, plural, one {L’ospite ha chiesto una fattura} other {# ospiti hanno chiesto una fattura}}",
+                "body": "Carica la fattura di ristorazione così l’ospite può scaricarla.",
+                "action": "Carica fattura"
             }
         },
         "onboarding": {
@@ -1206,6 +1211,7 @@
         "viewCall": "Vedi chiamata",
         "sections": "Sezioni offerta",
         "reviewOutstanding": "Recensione in sospeso",
+        "invoiceRequestedBadge": "Fattura richiesta",
         "callInProgress": "Chiamata in corso",
         "goToCall": "Vai alla chiamata",
         "videoCallActive": "Una videochiamata per questa offerta è attiva.",
@@ -1233,16 +1239,12 @@
         "priceAdjustedGuestsAndTravel": "Prezzo del menu e spese di viaggio sono stati adeguati automaticamente. Puoi ancora modificarli prima di confermare sopra.",
         "travelAdjusted": "Le spese di viaggio sono state adeguate automaticamente dopo il cambio di indirizzo. Puoi ancora modificarle prima di confermare sopra.",
         "priceAdjusted": "Il prezzo è stato adeguato automaticamente. Puoi ancora modificarlo prima di confermare sopra.",
-        "invoiceTitle": "Emetti la tua fattura",
-        "invoiceBefore": "Emetti la fattura per l’importo ",
-        "invoiceMiddle": ". Corrisponde al tuo servizio prima della detrazione della nostra commissione. La nostra commissione peopleeat di ",
-        "invoiceAfter": " è già stata detratta automaticamente al pagamento.",
-        "statementHint": "Quando la prenotazione è pagata, ti inviamo il rendiconto via e-mail. Puoi anche scaricarlo qui.",
-        "statement": "Rendiconto pagamento",
-        "statementBody": "Importo versato e commissione trattenuta. Non è una fattura. Fatturi ancora tu l’ospite.",
-        "statementFailed": "Il rendiconto non è stato creato.",
+        "allFinances": "Finanze",
         "peopleeatInvoice": "Fattura peopleeat",
-        "peopleeatInvoiceBody": "Fattura di peopleeat per la commissione di piattaforma. Scaricala qui quando il nostro team l’ha caricata.",
+        "peopleeatInvoiceBody": "Commissione peopleeat di {amount} trattenuta dal versamento. Scarica ora un’anteprima, poi la fattura numerata quando viene caricata.",
+        "guestInvoice": "Fattura ospite",
+        "guestInvoiceBody": "Scarica il modello, poi carica il PDF finito.",
+        "guestInvoiceRequested": "L’ospite ha chiesto questa fattura.",
         "adjustPrice": "Regola prezzo",
         "exactAddressHint": "L’indirizzo esatto viene condiviso dopo l’accettazione di entrambe le parti. Lo usiamo già per le spese di viaggio.",
         "payoutAmount": "Importo del versamento",
@@ -1312,6 +1314,19 @@
         "saving": "Salvataggio…",
         "remove": "Rimuovi immagine"
     },
+    "guestInvoice": {
+        "amountLabel": "Importo da fatturare",
+        "amountHint": "Menu, extra e viaggio. Non fatturare il tuo pagamento. La commissione peopleeat è fatturata a parte.",
+        "billingAddress": "Indirizzo di fatturazione dell’ospite",
+        "billingAddressMissing": "L’ospite non ha ancora salvato un indirizzo di fatturazione.",
+        "copyAmount": "Copia importo",
+        "copyAddress": "Copia indirizzo",
+        "copied": "Copiato",
+        "copiedToast": "Copiato negli appunti",
+        "copyFailed": "Copia non riuscita",
+        "dialogTitle": "Dati di fatturazione",
+        "dialogBody": "Usa questo importo e questo indirizzo sulla fattura all’ospite."
+    },
     "finances": {
         "statusRefreshFailed": "Impossibile aggiornare lo stato.",
         "statusUpdated": "Stato finanze aggiornato.",
@@ -1380,7 +1395,7 @@
         "trafficStatus": "Stato",
         "trafficWalletOff": "Il saldo in tempo reale non è mostrato qui. Apri il conto per i pagamenti per vedere i movimenti in Stripe.",
         "eventsTitle": "Eventi",
-        "eventsBody": "Prenotazioni pagate, pagamenti e fatture peopleeat.",
+        "eventsBody": "Prenotazioni pagate, pagamenti, anteprime e fatture caricate.",
         "eventsEmpty": "Nessun evento pagato. Compariranno qui quando un ospite paga.",
         "eventsEmptyYear": "Nessun evento pagato in questo anno.",
         "yearFilter": "Anno solare",
@@ -1389,11 +1404,22 @@
         "eventsDate": "Data",
         "eventsOccasion": "Occasione",
         "eventsGuest": "Ospite",
+        "eventsInvoiceAmount": "Importo da fatturare",
+        "eventsBillingDetails": "Dati di fatturazione",
         "eventsPayout": "Pagamento",
+        "help": {
+            "invoiceAmountLabel": "Sulla fattura ospite",
+            "invoiceAmountBody": "Importo della fattura all’ospite: menu, extra e viaggio, prima della commissione peopleeat.",
+            "payoutLabel": "Sul pagamento",
+            "payoutBody": "Quanto ricevi dopo la trattenuta della commissione peopleeat."
+        },
         "eventsInvoice": "Fattura",
+        "eventsPeopleeatInvoice": "Fattura peopleeat",
+        "eventsGuestInvoice": "Fattura ospite",
         "eventsOpen": "Apri offerta",
         "invoicePending": "Non ancora caricata",
         "invoiceRequested": "Richiesta",
+        "guestInvoiceRequested": "Richiesta ospite",
         "addFinances": "Configura le finanze",
         "updateFinances": "Aggiorna le finanze"
     }

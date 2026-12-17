@@ -78,6 +78,11 @@
                 "title": "Bevorstehender Call",
                 "body": "{who} · {when}",
                 "action": "Zum Angebot"
+            },
+            "GUEST_INVOICE_REQUESTED": {
+                "title": "{count, plural, one {Gast hat eine Rechnung angefordert} other {# Gäste haben Rechnungen angefordert}}",
+                "body": "Lade deine Bewirtungsrechnung hoch, damit der Gast sie herunterladen kann.",
+                "action": "Rechnung hochladen"
             }
         },
         "onboarding": {
@@ -811,6 +816,7 @@
         "viewCall": "Zum Anruf",
         "sections": "Angebotsbereiche",
         "reviewOutstanding": "Bewertung ausstehend",
+        "invoiceRequestedBadge": "Rechnung angefordert",
         "callInProgress": "Anruf läuft",
         "goToCall": "Zum Anruf",
         "videoCallActive": "Ein Videoanruf für dieses Angebot ist aktiv.",
@@ -838,16 +844,12 @@
         "priceAdjustedGuestsAndTravel": "Menüpreis und Fahrtkosten wurden automatisch angepasst. Du kannst sie noch ändern, bevor du oben bestätigst.",
         "travelAdjusted": "Die Fahrtkosten wurden automatisch angepasst (nach Adressänderung). Du kannst sie noch ändern, bevor du oben bestätigst.",
         "priceAdjusted": "Der Preis wurde automatisch angepasst. Du kannst ihn noch ändern, bevor du oben bestätigst.",
-        "invoiceTitle": "Rechnung stellen",
-        "invoiceBefore": "Bitte stelle deine Rechnung über den Betrag ",
-        "invoiceMiddle": " aus. Dies entspricht deiner Leistung vor Abzug unserer Gebühr. Unsere peopleeat-Gebühr in Höhe von ",
-        "invoiceAfter": " wurde bereits bei der Auszahlung automatisch abgezogen.",
-        "statementHint": "Wenn die Buchung bezahlt ist, schicken wir dir die Abrechnung per Email. Du kannst sie auch hier herunterladen.",
-        "statement": "Abrechnung",
-        "statementBody": "Auszahlungsbetrag und einbehaltene Gebühr. Keine Rechnung. Die Rechnung an den Gast stellst du selbst.",
-        "statementFailed": "Die Abrechnung konnte nicht erstellt werden.",
+        "allFinances": "Finanzen",
         "peopleeatInvoice": "peopleeat-Rechnung",
-        "peopleeatInvoiceBody": "Rechnung von peopleeat über die Plattformgebühr. Du kannst sie hier herunterladen, sobald unser Team sie hochgeladen hat.",
+        "peopleeatInvoiceBody": "peopleeat-Gebühr von {amount}, einbehalten von deiner Auszahlung. Lade jetzt eine Vorschau herunter, danach die nummerierte Rechnung, sobald sie hochgeladen ist.",
+        "guestInvoice": "Gastrechnung",
+        "guestInvoiceBody": "Lade die Vorlage herunter und danach die fertige PDF hoch.",
+        "guestInvoiceRequested": "Der Gast hat diese Rechnung angefordert.",
         "adjustPrice": "Preis anpassen",
         "exactAddressHint": "Die genaue Adresse wird nach gemeinsamer Zusage freigegeben. Für die Reisekosten nutzen wir sie bereits.",
         "payoutAmount": "Auszahlungsbetrag",
@@ -943,7 +945,7 @@
         "whereYouDine": "Wo sitzt ihr",
         "estimatedTravelDistance": "Geschätzte Reiseentfernung",
         "estimatedTravelExpenses": "Geschätzte Reisekosten",
-        "invoiceAddress": "Rechnungsadresse",
+        "invoiceAddress": "Rechnungsadresse des Gastes",
         "travelOriginAddress": "Startadresse für die Reisestrecke",
         "searchAddress": "Adresse suchen…",
         "searching": "Suche…",
@@ -1312,6 +1314,19 @@
         "saving": "Speichert…",
         "remove": "Bild entfernen"
     },
+    "guestInvoice": {
+        "amountLabel": "Rechnungsbetrag",
+        "amountHint": "Menü, Extras und Fahrtkosten. Stelle nicht deine Auszahlung in Rechnung. Die peopleeat-Gebühr wird separat abgerechnet.",
+        "billingAddress": "Rechnungsadresse des Gastes",
+        "billingAddressMissing": "Der Gast hat noch keine Rechnungsadresse hinterlegt.",
+        "copyAmount": "Betrag kopieren",
+        "copyAddress": "Adresse kopieren",
+        "copied": "Kopiert",
+        "copiedToast": "In die Zwischenablage kopiert",
+        "copyFailed": "Kopieren fehlgeschlagen",
+        "dialogTitle": "Rechnungsdaten",
+        "dialogBody": "Diesen Betrag und diese Adresse nimmst du auf deine Rechnung an den Gast."
+    },
     "finances": {
         "statusRefreshFailed": "Status konnte nicht aktualisiert werden.",
         "statusUpdated": "Finanzstatus aktualisiert.",
@@ -1380,7 +1395,7 @@
         "trafficStatus": "Status",
         "trafficWalletOff": "Das Live-Guthaben wird hier nicht angezeigt. Öffne dein Auszahlungskonto, um die Bewegungen in Stripe zu sehen.",
         "eventsTitle": "Events",
-        "eventsBody": "Bezahlte Buchungen, Auszahlungen und peopleeat-Rechnungen.",
+        "eventsBody": "Bezahlte Buchungen, Auszahlungen, Rechnungsvorschauen und hochgeladene Rechnungen.",
         "eventsEmpty": "Noch keine bezahlten Events. Sie erscheinen hier, sobald ein Gast bezahlt.",
         "eventsEmptyYear": "Keine bezahlten Events in diesem Jahr.",
         "yearFilter": "Kalenderjahr",
@@ -1389,11 +1404,22 @@
         "eventsDate": "Datum",
         "eventsOccasion": "Anlass",
         "eventsGuest": "Gast",
+        "eventsInvoiceAmount": "Rechnungsbetrag",
+        "eventsBillingDetails": "Rechnungsdaten",
         "eventsPayout": "Auszahlung",
+        "help": {
+            "invoiceAmountLabel": "Zum Rechnungsbetrag",
+            "invoiceAmountBody": "Betrag für deine Rechnung an den Gast: Menü, Extras und Fahrtkosten, vor der peopleeat-Gebühr.",
+            "payoutLabel": "Zur Auszahlung",
+            "payoutBody": "Was du nach Abzug der peopleeat-Gebühr erhältst."
+        },
         "eventsInvoice": "Rechnung",
+        "eventsPeopleeatInvoice": "peopleeat-Rechnung",
+        "eventsGuestInvoice": "Gastrechnung",
         "eventsOpen": "Angebot öffnen",
         "invoicePending": "Noch nicht hochgeladen",
         "invoiceRequested": "Angefordert",
+        "guestInvoiceRequested": "Vom Gast angefordert",
         "addFinances": "Finanzen einrichten",
         "updateFinances": "Finanzen aktualisieren"
     }

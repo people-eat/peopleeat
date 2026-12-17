@@ -2,7 +2,7 @@ import { eq } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 
 import { idCreate } from '../../shared/idCreate';
-import { bookingRequestOffers, bookingRequests, cooks } from '../db/schema';
+import { bookingRequestOfferEvents, bookingRequestOffers, bookingRequests, cooks } from '../db/schema';
 import type { BookingRequestOfferPaymentStatus } from '../domain/bookingRequest';
 import { slackNotifyInvoiceRequested } from '../slack/slackNotifyBooking';
 import { commandSetup, cookMutationParent, testDb, userMutationParent } from '../test/commandTestUtils';
@@ -54,6 +54,16 @@ async function seedOffer(paymentStatus: BookingRequestOfferPaymentStatus) {
         originalMessage: 'Looking for a chef',
         publicationStatus: 'PUBLICATION_AUTO_APPROVED',
         preferences: [],
+        invoiceAddress: {
+            companyName: '',
+            firstName: 'Customer',
+            lastName: 'Guest',
+            country: 'DE',
+            city: 'Berlin',
+            postalCode: '10115',
+            line1: 'Street 1',
+            line2: '',
+        },
     });
     await testDb.insert(bookingRequestOffers).values({
         bookingRequestOfferId,
@@ -103,6 +113,11 @@ describe('bookingRequestOfferInvoiceRequest', () => {
             .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId));
         expect(offer?.cookInvoiceRequestedAt).toBeInstanceOf(Date);
         expect(offer?.customerInvoiceRequestedAt).toBeNull();
+        const cookEvents = await testDb
+            .select({ type: bookingRequestOfferEvents.type })
+            .from(bookingRequestOfferEvents)
+            .where(eq(bookingRequestOfferEvents.bookingRequestOfferId, bookingRequestOfferId));
+        expect(cookEvents.map((event) => event.type)).toContain('COOK_INVOICE_REQUESTED');
         expect(slackNotifyInvoiceRequested).toHaveBeenCalledWith(cook.serverRuntime, {
             bookingRequestId,
             bookingRequestOfferId,
@@ -130,6 +145,11 @@ describe('bookingRequestOfferInvoiceRequest', () => {
             .from(bookingRequestOffers)
             .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId));
         expect(offer?.customerInvoiceRequestedAt).toBeInstanceOf(Date);
+        const guestEvents = await testDb
+            .select({ type: bookingRequestOfferEvents.type })
+            .from(bookingRequestOfferEvents)
+            .where(eq(bookingRequestOfferEvents.bookingRequestOfferId, bookingRequestOfferId));
+        expect(guestEvents.map((event) => event.type)).toContain('USER_CUSTOMER_INVOICE_REQUESTED');
         expect(slackNotifyInvoiceRequested).toHaveBeenCalledWith(customer.serverRuntime, {
             bookingRequestId,
             bookingRequestOfferId,
@@ -164,6 +184,32 @@ describe('bookingRequestOfferInvoiceRequest', () => {
             .from(bookingRequestOffers)
             .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId));
         expect(second?.cookInvoiceRequestedAt?.getTime()).toBe(first?.cookInvoiceRequestedAt?.getTime());
+        const cookEvents = await testDb
+            .select({ type: bookingRequestOfferEvents.type })
+            .from(bookingRequestOfferEvents)
+            .where(eq(bookingRequestOfferEvents.bookingRequestOfferId, bookingRequestOfferId));
+        expect(cookEvents.filter((event) => event.type === 'COOK_INVOICE_REQUESTED')).toHaveLength(1);
+        expect(slackNotifyInvoiceRequested).not.toHaveBeenCalled();
+    });
+
+    it('rejects a guest request when the booking invoice address is missing', async () => {
+        const { customer, bookingRequestId, bookingRequestOfferId } = await seedOffer('PAYED');
+        vi.mocked(slackNotifyInvoiceRequested).mockClear();
+        await testDb.update(bookingRequests).set({ invoiceAddress: null }).where(eq(bookingRequests.bookingRequestId, bookingRequestId));
+
+        const result = await userBookingRequestOfferInvoiceRequest(
+            userMutationParent(customer.user.userId),
+            { bookingRequestOfferId },
+            customer.requestingSession,
+            customer.serverRuntime,
+        );
+
+        expect(result).toEqual({ success: false });
+        const [offer] = await testDb
+            .select({ customerInvoiceRequestedAt: bookingRequestOffers.customerInvoiceRequestedAt })
+            .from(bookingRequestOffers)
+            .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId));
+        expect(offer?.customerInvoiceRequestedAt).toBeNull();
         expect(slackNotifyInvoiceRequested).not.toHaveBeenCalled();
     });
 

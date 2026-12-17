@@ -68,12 +68,14 @@ The upload and download routes are likewise consumer-agnostic:
      `SupportRequestMessageAttachments` — customer, cook, or admin for offers; owning customer or admin for support), or the request owner /
      a pool-eligible cook / an admin on `BookingRequestKitchenDetailsPhotos`, or a **customer / cook / admin** on an offer whose
      offer-scoped menus (meal options) or frozen `configuredMenu` snapshot reference the id as a meal image — including **draft** meals
-     (public publish is not required for offer peers; see [booking.md](./booking.md) and [cook-meals.md](../features/cook-meals.md)), or
+     (public publish is not required for offer peers; see [booking.md](./booking.md) and [cook-meals.md](../features/cook-meals.md)), or the
+     guest or cook on an offer whose `cookGuestInvoiceFileUploadId` matches, or
   8. the session user is an **admin** and any content page (draft or published) or any meal (including drafts / soft-deleted) references the
      id (see [`content-sections.md`](./content-sections.md)), or
   9. the session user is an **admin** and any customer or cook testimonial (including `PENDING_REVIEW`) lists the URL in `imageUrls`, or
   10. the session user is an **admin** and the id is a gift-card `invoiceFileUploadId`, a booking-offer `customerReceiptFileUploadId` /
-      `cookStatementFileUploadId` / `cookInvoiceFileUploadId` / `customerInvoiceFileUploadId`, an `OutboundEmailAttachments` row, or a
+      `cookStatementFileUploadId` / `customerCookInvoicePreviewFileUploadId` / `cookGuestInvoiceWorksheetFileUploadId` /
+      `cookInvoiceFileUploadId` / `customerInvoiceFileUploadId` / `cookGuestInvoiceFileUploadId`, an `OutboundEmailAttachments` row, or a
       `WhatsAppMessageAttachments` row (Concierge inbound media), or
   11. the cookie session’s unconsumed `AuthOauthTickets.profilePictureFileUploadId` matches (registration preview; private cache).
       Unauthenticated public pages rely on (2), (3), (4), (5), and (6).

@@ -1483,51 +1483,60 @@ function OfferPaymentDocuments({ offer, locale }: { offer: GqlCAdminBookingReque
         })();
     };
     return (
-        <div className="grid gap-4 @3xl:grid-cols-2">
-            <BookingRequestOfferPaymentDocumentPanel
-                locale={locale}
-                title={t(locale, 'admin', 'copy.paymentReceiptGuest')}
-                description={t(locale, 'admin', 'copy.onlyWhenTheFeatureIsOnForTheGuestNotAnInvoice')}
-                file={offer.customerReceiptFileUpload}
-                busy={regenerating}
-                onRegenerate={onRegenerate}
-            />
-            <BookingRequestOfferPaymentDocumentPanel
-                locale={locale}
-                title={t(locale, 'admin', 'copy.payoutStatementCook')}
-                description={t(locale, 'admin', 'copy.onlyWhenTheFeatureIsOnForTheCookNotAnInvoice')}
-                file={offer.cookStatementFileUpload}
-                busy={regenerating}
-                onRegenerate={onRegenerate}
-            />
-            <BookingRequestOfferPaymentDocumentPanel
-                locale={locale}
-                title={t(locale, 'admin', 'copy.invoiceGuest')}
-                description={t(locale, 'admin', 'copy.invoiceGuestBody')}
-                file={offer.customerInvoiceFileUpload}
-                requested={offer.customerInvoiceRequestedAt != null}
-                notice={
-                    offer.customerInvoiceRequestedAt != null && offer.customerInvoiceFileUpload == null
-                        ? t(locale, 'admin', 'copy.invoiceRequestedByGuest')
-                        : undefined
-                }
-                busy={attaching && uploadingKind === 'CUSTOMER'}
-                onUpload={(file) => onUploadInvoice('CUSTOMER', file)}
-            />
-            <BookingRequestOfferPaymentDocumentPanel
-                locale={locale}
-                title={t(locale, 'admin', 'copy.invoiceCook')}
-                description={t(locale, 'admin', 'copy.invoiceCookBody')}
-                file={offer.cookInvoiceFileUpload}
-                requested={offer.cookInvoiceRequestedAt != null}
-                notice={
-                    offer.cookInvoiceRequestedAt != null && offer.cookInvoiceFileUpload == null
-                        ? t(locale, 'admin', 'copy.invoiceRequestedByCook')
-                        : undefined
-                }
-                busy={attaching && uploadingKind === 'COOK'}
-                onUpload={(file) => onUploadInvoice('COOK', file)}
-            />
+        <div className="grid gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-muted-foreground">{t(locale, 'admin', 'copy.invoicePreviewsHint')}</p>
+                <Button type="button" variant="outline" size="sm" disabled={regenerating} onClick={onRegenerate}>
+                    {regenerating
+                        ? t(locale, 'common', 'paymentDocument.generating')
+                        : t(locale, 'common', 'paymentDocument.regeneratePdf')}
+                </Button>
+            </div>
+            <div className="grid gap-4 @3xl:grid-cols-2">
+                <BookingRequestOfferPaymentDocumentPanel
+                    locale={locale}
+                    title={t(locale, 'admin', 'copy.invoiceGuest')}
+                    description={t(locale, 'admin', 'copy.invoiceGuestBody')}
+                    file={offer.customerInvoiceFileUpload}
+                    previewFile={offer.customerReceiptFileUpload}
+                    notice={
+                        offer.customerInvoiceRequestedAt != null && offer.customerInvoiceFileUpload == null
+                            ? t(locale, 'admin', 'copy.invoiceRequestedByGuest')
+                            : undefined
+                    }
+                    busy={attaching && uploadingKind === 'CUSTOMER'}
+                    onUpload={(file) => onUploadInvoice('CUSTOMER', file)}
+                />
+                <BookingRequestOfferPaymentDocumentPanel
+                    locale={locale}
+                    title={t(locale, 'admin', 'copy.invoiceCook')}
+                    description={t(locale, 'admin', 'copy.invoiceCookBody')}
+                    file={offer.cookInvoiceFileUpload}
+                    previewFile={offer.cookStatementFileUpload}
+                    notice={
+                        offer.cookInvoiceRequestedAt != null && offer.cookInvoiceFileUpload == null
+                            ? t(locale, 'admin', 'copy.invoiceRequestedByCook')
+                            : undefined
+                    }
+                    busy={attaching && uploadingKind === 'COOK'}
+                    onUpload={(file) => onUploadInvoice('COOK', file)}
+                />
+                <BookingRequestOfferPaymentDocumentPanel
+                    locale={locale}
+                    title={t(locale, 'admin', 'copy.invoiceCookGuest')}
+                    description={t(locale, 'admin', 'copy.invoiceCookGuestBody')}
+                    file={offer.cookGuestInvoiceFileUpload}
+                    previewFile={offer.cookGuestInvoiceWorksheetFileUpload}
+                    worksheetPreview
+                    notice={
+                        offer.cookGuestInvoiceRequestedAt != null && offer.cookGuestInvoiceFileUpload == null
+                            ? t(locale, 'admin', 'copy.invoiceRequestedByGuestFromCook')
+                            : undefined
+                    }
+                    busy={attaching && uploadingKind === 'COOK_GUEST'}
+                    onUpload={(file) => onUploadInvoice('COOK_GUEST', file)}
+                />
+            </div>
         </div>
     );
 }

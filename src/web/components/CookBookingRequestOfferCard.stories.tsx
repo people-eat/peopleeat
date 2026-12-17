@@ -37,3 +37,17 @@ export const MutuallyAcceptedPayout: Story = {
         },
     },
 };
+
+export const GuestInvoiceRequested: Story = {
+    args: {
+        offer: {
+            ...fixtureCookOffer,
+            status: 'COMPLETED',
+            cookAccepted: true,
+            userAccepted: true,
+            cookUnreadNotificationCount: 0,
+            cookGuestInvoiceRequestedAt: '2026-12-17T15:40:00.000Z',
+            cookGuestInvoiceFileUpload: null,
+        },
+    },
+};

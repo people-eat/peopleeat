@@ -1,4 +1,5 @@
 import { Link, useNavigate } from '@tanstack/react-router';
+import { InfoIcon, SquareArrowOutUpRightIcon } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useMutation } from 'urql';
@@ -9,12 +10,18 @@ import { Button } from '../../components/base/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/base/select';
 import { StatusAlert } from '../../components/base/status-alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../components/base/table';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/base/tooltip';
+import { BookingRequestInvoiceAddressDialog } from '../../components/BookingRequestInvoiceAddressDialog';
 import {
-    BookingRequestOfferInvoiceDownloadButton,
+    BookingRequestOfferInvoiceListCell,
     bookingRequestOfferPaymentDocumentVisible,
 } from '../../components/BookingRequestOfferPaymentDocumentPanel';
 import type { GqlCProfileCustomerInvoicesPageQuery } from '../../graphql/generated';
-import { ProfileCustomerInvoicesInvoiceRequestDocument, ProfileCustomerInvoicesPageUpdatesDocument } from '../../graphql/generated';
+import {
+    ProfileCustomerInvoicesCookGuestInvoiceRequestDocument,
+    ProfileCustomerInvoicesInvoiceRequestDocument,
+    ProfileCustomerInvoicesPageUpdatesDocument,
+} from '../../graphql/generated';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
@@ -64,6 +71,32 @@ function invoicesCalendarYears(eventYears: number[], selectedYear: number | unde
     return list;
 }
 
+function InvoiceColumnHelp({ label, body }: { label: string; body: string }) {
+    return (
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <Button type="button" variant="ghost" size="icon-xs" className="size-5 text-muted-foreground" aria-label={label}>
+                    <InfoIcon className="size-3.5" />
+                </Button>
+            </TooltipTrigger>
+            <TooltipContent side="top" className="max-w-64 text-left text-xs/snug text-balance">
+                {body}
+            </TooltipContent>
+        </Tooltip>
+    );
+}
+
+function InvoiceTableHead({ title, helpLabel, helpBody }: { title: string; helpLabel: string; helpBody: string }) {
+    return (
+        <TableHead>
+            <span className="inline-flex items-center gap-1">
+                {title}
+                <InvoiceColumnHelp label={helpLabel} body={helpBody} />
+            </span>
+        </TableHead>
+    );
+}
+
 export function ProfileCustomerInvoicesPage({
     data,
     search,
@@ -77,7 +110,13 @@ export function ProfileCustomerInvoicesPage({
     const seedUser = data.currentSession.user ?? null;
     const user = useUserUpdatesSeed(seedUser, ProfileCustomerInvoicesPageUpdatesDocument);
     const [, requestInvoice] = useMutation(ProfileCustomerInvoicesInvoiceRequestDocument);
-    const [requestingOfferId, setRequestingOfferId] = useState<string | null>(null);
+    const [, requestCookInvoice] = useMutation(ProfileCustomerInvoicesCookGuestInvoiceRequestDocument);
+    const [requesting, setRequesting] = useState<{ kind: 'peopleeat' | 'cook'; bookingRequestOfferId: string } | null>(null);
+    const [invoiceAddressDialog, setInvoiceAddressDialog] = useState<{
+        bookingRequestId: string;
+        bookingRequestOfferId: string;
+        kind: 'peopleeat' | 'cook';
+    } | null>(null);
 
     const paidOffers = (user?.bookingRequests ?? [])
         .flatMap((bookingRequest) =>
@@ -97,8 +136,21 @@ export function ProfileCustomerInvoicesPage({
             ? paidOffers
             : paidOffers.filter((row) => calendarYearInTimeZone(row.bookingRequest.dateTime, timeZone) === search.year);
 
-    async function onRequestInvoice(bookingRequestOfferId: string) {
-        setRequestingOfferId(bookingRequestOfferId);
+    function prepareInvoiceRequest(
+        kind: 'peopleeat' | 'cook',
+        bookingRequestId: string,
+        bookingRequestOfferId: string,
+        invoiceAddress: unknown,
+    ): boolean {
+        if (invoiceAddress == null) {
+            setInvoiceAddressDialog({ bookingRequestId, bookingRequestOfferId, kind });
+            return false;
+        }
+        return true;
+    }
+
+    async function onRequestPeopleeatInvoice(bookingRequestOfferId: string) {
+        setRequesting({ kind: 'peopleeat', bookingRequestOfferId });
         try {
             const result = await requestInvoice({ bookingRequestOfferId });
             if (result.error || !result.data?.user.bookingRequestOfferInvoiceRequest.success) {
@@ -107,9 +159,27 @@ export function ProfileCustomerInvoicesPage({
             }
             toast.success(t(locale, 'common', 'paymentDocument.invoiceRequested'));
         } finally {
-            setRequestingOfferId(null);
+            setRequesting(null);
         }
     }
+
+    async function onRequestCookInvoice(bookingRequestOfferId: string) {
+        setRequesting({ kind: 'cook', bookingRequestOfferId });
+        try {
+            const result = await requestCookInvoice({ bookingRequestOfferId });
+            if (result.error || !result.data?.user.bookingRequestOfferCookGuestInvoiceRequest.success) {
+                toast.error(t(locale, 'common', 'paymentDocument.invoiceRequestFailed'));
+                return;
+            }
+            toast.success(t(locale, 'common', 'paymentDocument.cookGuestInvoiceRequested'));
+        } finally {
+            setRequesting(null);
+        }
+    }
+
+    const invoiceDialogRequest = invoiceAddressDialog
+        ? paidOffers.find(({ bookingRequest }) => bookingRequest.bookingRequestId === invoiceAddressDialog.bookingRequestId)
+        : null;
 
     return (
         <main id="main-content" className="@container grid w-full min-w-0 content-start gap-6">
@@ -161,10 +231,27 @@ export function ProfileCustomerInvoicesPage({
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>{t(locale, 'profileCustomer', 'invoices.event')}</TableHead>
-                            <TableHead className="text-right">{t(locale, 'profileCustomer', 'invoices.amount')}</TableHead>
-                            <TableHead>{t(locale, 'profileCustomer', 'invoices.invoice')}</TableHead>
-                            <TableHead className="text-right">
+                            <InvoiceTableHead
+                                title={t(locale, 'profileCustomer', 'invoices.event')}
+                                helpLabel={t(locale, 'profileCustomer', 'invoices.help.eventLabel')}
+                                helpBody={t(locale, 'profileCustomer', 'invoices.help.eventBody')}
+                            />
+                            <InvoiceTableHead
+                                title={t(locale, 'profileCustomer', 'invoices.amount')}
+                                helpLabel={t(locale, 'profileCustomer', 'invoices.help.amountLabel')}
+                                helpBody={t(locale, 'profileCustomer', 'invoices.help.amountBody')}
+                            />
+                            <InvoiceTableHead
+                                title={t(locale, 'profileCustomer', 'invoices.peopleeat')}
+                                helpLabel={t(locale, 'profileCustomer', 'invoices.help.peopleeatLabel')}
+                                helpBody={t(locale, 'profileCustomer', 'invoices.help.peopleeatBody')}
+                            />
+                            <InvoiceTableHead
+                                title={t(locale, 'profileCustomer', 'invoices.cook')}
+                                helpLabel={t(locale, 'profileCustomer', 'invoices.help.cookLabel')}
+                                helpBody={t(locale, 'profileCustomer', 'invoices.help.cookBody')}
+                            />
+                            <TableHead>
                                 <span className="sr-only">{t(locale, 'profileCustomer', 'invoices.open')}</span>
                             </TableHead>
                         </TableRow>
@@ -179,41 +266,69 @@ export function ProfileCustomerInvoicesPage({
                                 .filter(Boolean)
                                 .join(' · ');
                             return (
-                                <TableRow key={offer.bookingRequestOfferId} className="[&>td]:align-top">
+                                <TableRow key={offer.bookingRequestOfferId}>
                                     <TableCell>
                                         <div className="grid gap-0.5">
                                             <span>{bookingRequest.occasion}</span>
                                             <span className="text-xs text-muted-foreground">{eventMeta}</span>
                                         </div>
                                     </TableCell>
-                                    <TableCell className="text-right tabular-nums">
+                                    <TableCell className="tabular-nums">
                                         {offer.totalCentsCustomer != null ? formatCurrency(offer.totalCentsCustomer, { locale }) : null}
                                     </TableCell>
                                     <TableCell>
-                                        {offer.customerInvoiceFileUpload ? (
-                                            <BookingRequestOfferInvoiceDownloadButton
-                                                locale={locale}
-                                                href={offer.customerInvoiceFileUpload.url}
-                                            />
-                                        ) : offer.customerInvoiceRequestedAt ? (
-                                            <span className="text-sm text-muted-foreground">
-                                                {t(locale, 'profileCustomer', 'invoices.invoiceRequested')}
-                                            </span>
-                                        ) : (
-                                            <Button
-                                                type="button"
-                                                variant="outline"
-                                                size="sm"
-                                                disabled={requestingOfferId === offer.bookingRequestOfferId}
-                                                onClick={() => void onRequestInvoice(offer.bookingRequestOfferId)}
-                                            >
-                                                {requestingOfferId === offer.bookingRequestOfferId
-                                                    ? t(locale, 'common', 'paymentDocument.requestingInvoice')
-                                                    : t(locale, 'common', 'paymentDocument.requestInvoice')}
-                                            </Button>
-                                        )}
+                                        <BookingRequestOfferInvoiceListCell
+                                            locale={locale}
+                                            timeZone={timeZone}
+                                            file={offer.customerInvoiceFileUpload}
+                                            previewFile={offer.customerReceiptFileUpload}
+                                            requestedAt={offer.customerInvoiceRequestedAt}
+                                            kind="peopleeat"
+                                            bookingRequestId={bookingRequest.bookingRequestId}
+                                            requestedLabel={t(locale, 'profileCustomer', 'invoices.invoiceRequested')}
+                                            requestLabel={t(locale, 'common', 'paymentDocument.requestPeopleeatInvoice')}
+                                            busy={
+                                                requesting?.kind === 'peopleeat' &&
+                                                requesting.bookingRequestOfferId === offer.bookingRequestOfferId
+                                            }
+                                            onRequestPrepare={() =>
+                                                prepareInvoiceRequest(
+                                                    'peopleeat',
+                                                    bookingRequest.bookingRequestId,
+                                                    offer.bookingRequestOfferId,
+                                                    bookingRequest.invoiceAddress,
+                                                )
+                                            }
+                                            onRequest={() => void onRequestPeopleeatInvoice(offer.bookingRequestOfferId)}
+                                        />
                                     </TableCell>
-                                    <TableCell className="text-right">
+                                    <TableCell>
+                                        <BookingRequestOfferInvoiceListCell
+                                            locale={locale}
+                                            timeZone={timeZone}
+                                            file={offer.cookGuestInvoiceFileUpload}
+                                            previewFile={offer.customerCookInvoicePreviewFileUpload}
+                                            requestedAt={offer.cookGuestInvoiceRequestedAt}
+                                            kind="cookGuest"
+                                            bookingRequestId={bookingRequest.bookingRequestId}
+                                            requestedLabel={t(locale, 'profileCustomer', 'invoices.invoiceRequested')}
+                                            requestLabel={t(locale, 'common', 'paymentDocument.requestCookInvoice')}
+                                            busy={
+                                                requesting?.kind === 'cook' &&
+                                                requesting.bookingRequestOfferId === offer.bookingRequestOfferId
+                                            }
+                                            onRequestPrepare={() =>
+                                                prepareInvoiceRequest(
+                                                    'cook',
+                                                    bookingRequest.bookingRequestId,
+                                                    offer.bookingRequestOfferId,
+                                                    bookingRequest.invoiceAddress,
+                                                )
+                                            }
+                                            onRequest={() => void onRequestCookInvoice(offer.bookingRequestOfferId)}
+                                        />
+                                    </TableCell>
+                                    <TableCell>
                                         <Button type="button" variant="outline" size="sm" asChild>
                                             <Link
                                                 to="/{-$locale}/profile/booking-requests/$bookingRequestId/offers/$bookingRequestOfferId"
@@ -223,6 +338,7 @@ export function ProfileCustomerInvoicesPage({
                                                 }}
                                             >
                                                 {t(locale, 'profileCustomer', 'invoices.open')}
+                                                <SquareArrowOutUpRightIcon aria-hidden />
                                             </Link>
                                         </Button>
                                     </TableCell>
@@ -232,6 +348,23 @@ export function ProfileCustomerInvoicesPage({
                     </TableBody>
                 </Table>
             )}
+            <BookingRequestInvoiceAddressDialog
+                open={invoiceAddressDialog != null}
+                onOpenChange={(open) => {
+                    if (!open) setInvoiceAddressDialog(null);
+                }}
+                bookingRequestId={invoiceAddressDialog?.bookingRequestId ?? invoiceDialogRequest?.bookingRequest.bookingRequestId ?? ''}
+                invoiceAddress={invoiceDialogRequest?.bookingRequest.invoiceAddress ?? null}
+                seed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '' }}
+                eventAddress={invoiceDialogRequest?.bookingRequest.exactEventAddress}
+                onSaved={async () => {
+                    const pending = invoiceAddressDialog;
+                    if (pending == null) return;
+                    if (pending.kind === 'peopleeat') await onRequestPeopleeatInvoice(pending.bookingRequestOfferId);
+                    else await onRequestCookInvoice(pending.bookingRequestOfferId);
+                    setInvoiceAddressDialog(null);
+                }}
+            />
         </main>
     );
 }

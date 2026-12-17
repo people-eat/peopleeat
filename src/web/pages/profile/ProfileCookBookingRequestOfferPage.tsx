@@ -7,6 +7,7 @@ import { useMutation } from 'urql';
 
 import { t } from '../../../i18n/t';
 import {
+    bookingRequestOfferCateringTotalCents,
     bookingRequestOfferChatCanSend,
     bookingRequestPaidParticipants,
     formatBookingEventWhenFromCountry,
@@ -16,6 +17,7 @@ import {
     userDisplayName,
 } from '../../../shared';
 import { bookingRequestOfferStatusHue, bookingRequestOfferStatusLabel } from '../../../shared/bookingRequestOfferStatus';
+import { uploadErrorMessage, uploadFile } from '../../chat/fileUpload';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -55,6 +57,7 @@ import {
 import { BookingStatusPill } from '../../components/BookingStatusPill';
 import { BookingWhenLabel } from '../../components/BookingWhenLabel';
 import { CookBookingRequestSummaryCard } from '../../components/CookBookingRequestSummaryCard';
+import { CookGuestInvoiceFacts } from '../../components/CookGuestInvoiceFacts';
 import { CookInvoiceAddressDialog } from '../../components/CookInvoiceAddressDialog';
 import { CookMenuCard } from '../../components/CookMenuCard';
 import { OfferMenuConfigured } from '../../components/OfferMenuConfigured';
@@ -76,7 +79,7 @@ import {
     ProfileCookBookingRequestOfferChatMessageCreateDocument,
     ProfileCookBookingRequestOfferChatMessageDeleteDocument,
     ProfileCookBookingRequestOfferChatMessageReactionUpsertDocument,
-    ProfileCookBookingRequestOfferCookStatementRegenerateDocument,
+    ProfileCookBookingRequestOfferCookGuestInvoiceFileUploadUpdateDocument,
     ProfileCookBookingRequestOfferDeclineDocument,
     ProfileCookBookingRequestOfferInvoiceRequestDocument,
     ProfileCookBookingRequestOfferPageUpdatesDocument,
@@ -85,7 +88,6 @@ import {
     ProfileCookBookingRequestOfferPreparationsCompleteDocument,
     ProfileCookBookingRequestOfferUnreadNotificationCountResetDocument,
 } from '../../graphql/generated';
-import { useFeatureToggleActive } from '../../hooks/useFeatureToggleActive';
 import { useLocale } from '../../hooks/useLocale';
 import { useTimeZone } from '../../hooks/useTimeZone';
 import { useUserUpdatesSeed } from '../../hooks/useUserUpdatesSeed';
@@ -212,6 +214,7 @@ export function ProfileCookBookingRequestOfferPage({
     const tab = resolveOfferTab(search.tab, visibleTabs, offer?.testimonialMissing ?? false);
     const visibleTabDefs = OFFER_TAB_DEFS.filter((entry) => visibleTabs.has(entry.id));
     const testimonialTabMissing = offer?.testimonialMissing ?? false;
+    const guestInvoiceRequestPending = offer?.cookGuestInvoiceRequestedAt != null && offer.cookGuestInvoiceFileUpload == null;
 
     const pendingIncomingCall = offer?.callBookings.find((booking) => booking.status === 'PENDING' && booking.initiator === 'CUSTOMER');
     const confirmedUpcomingCall = offer?.callBookings.find((booking) => booking.status === 'CONFIRMED');
@@ -446,6 +449,14 @@ export function ProfileCookBookingRequestOfferPage({
                                         >
                                             <Icon aria-hidden />
                                             {t(locale, 'profileCook', `offer.tabs.${id}`)}
+                                            {id === 'offer' && guestInvoiceRequestPending ? (
+                                                <NotificationBadge
+                                                    count={1}
+                                                    placement="inline"
+                                                    className="ml-1"
+                                                    label={t(locale, 'profileCook', 'offer.invoiceRequestedBadge')}
+                                                />
+                                            ) : null}
                                             {id === 'testimonial' && testimonialTabMissing ? (
                                                 <NotificationBadge
                                                     count={1}
@@ -729,10 +740,10 @@ function OfferTabPanel({
         : t(locale, 'profileCook', 'offer.suggestMenu');
     const canReAccept = offer.status === 'COOK_NEEDS_TO_ACCEPT';
     const timeZone = useTimeZone();
-    const receiptsEnabled = useFeatureToggleActive('BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS');
-    const [{ fetching: statementBusy }, regenerateStatement] = useMutation(ProfileCookBookingRequestOfferCookStatementRegenerateDocument);
     const [{ fetching: invoiceRequestBusy }, requestInvoice] = useMutation(ProfileCookBookingRequestOfferInvoiceRequestDocument);
-    const showPayoutStatement = receiptsEnabled && bookingRequestOfferPaymentDocumentVisible(offer.paymentStatus);
+    const [{ fetching: guestInvoiceUploading }, attachGuestInvoice] = useMutation(
+        ProfileCookBookingRequestOfferCookGuestInvoiceFileUploadUpdateDocument,
+    );
     const request = offer.bookingRequest;
     const showEventCalendar = offer.userAccepted === true && offer.cookAccepted === true && request.status !== 'CANCELED';
 
@@ -866,63 +877,88 @@ function OfferTabPanel({
                     travelExpensesCents={offer.travelExpensesCents}
                     menuPriceCents={offer.menuPriceCents}
                 />
-                {offer.status === 'COMPLETED' && offer.menuPriceCents + offer.travelExpensesCents > 0 ? (
-                    <StatusAlert tone="info" title={t(locale, 'profileCook', 'offer.invoiceTitle')}>
-                        <p>
-                            {t(locale, 'profileCook', 'offer.invoiceBefore')}
-                            <span className="font-semibold">
-                                {formatCurrency(offer.menuPriceCents + offer.travelExpensesCents, { locale })}
-                            </span>
-                            {t(locale, 'profileCook', 'offer.invoiceMiddle')}
-                            <span className="font-semibold">
-                                {formatCurrency(offer.menuPriceCents + offer.travelExpensesCents - offer.payoutCentsCook, {
-                                    locale,
-                                })}
-                            </span>
-                            {t(locale, 'profileCook', 'offer.invoiceAfter')}
-                        </p>
-                        {receiptsEnabled ? <p>{t(locale, 'profileCook', 'offer.statementHint')}</p> : null}
-                    </StatusAlert>
-                ) : null}
-                {showPayoutStatement ? (
-                    <BookingRequestOfferPaymentDocumentPanel
-                        locale={locale}
-                        title={t(locale, 'profileCook', 'offer.statement')}
-                        description={t(locale, 'profileCook', 'offer.statementBody')}
-                        file={offer.cookStatementFileUpload}
-                        busy={statementBusy}
-                        onRegenerate={() => {
-                            void regenerateStatement({ bookingRequestOfferId }).then((result) => {
-                                if (result.error || !result.data?.user.cook.bookingRequestOfferCookStatementRegenerate.success) {
-                                    toast.error(t(locale, 'profileCook', 'offer.statementFailed'));
-                                }
-                            });
-                        }}
-                    />
-                ) : null}
                 {bookingRequestOfferPaymentDocumentVisible(offer.paymentStatus) ? (
-                    <BookingRequestOfferPaymentDocumentPanel
-                        locale={locale}
-                        title={t(locale, 'profileCook', 'offer.peopleeatInvoice')}
-                        description={t(locale, 'profileCook', 'offer.peopleeatInvoiceBody')}
-                        file={offer.cookInvoiceFileUpload}
-                        requested={offer.cookInvoiceRequestedAt != null}
-                        downloadInvoice
-                        busy={invoiceRequestBusy}
-                        onRequest={() => {
-                            if (invoiceAddress == null) {
-                                onNeedInvoiceAddress();
-                                return;
+                    <>
+                        <BookingRequestOfferPaymentDocumentPanel
+                            locale={locale}
+                            timeZone={timeZone}
+                            title={t(locale, 'profileCook', 'offer.peopleeatInvoice')}
+                            description={t(locale, 'profileCook', 'offer.peopleeatInvoiceBody', {
+                                amount: formatCurrency(bookingRequestOfferCateringTotalCents(offer) - offer.payoutCentsCook, { locale }),
+                            })}
+                            file={offer.cookInvoiceFileUpload}
+                            previewFile={offer.cookStatementFileUpload}
+                            requestedAt={offer.cookInvoiceRequestedAt}
+                            kind="peopleeat"
+                            bookingRequestId={request.bookingRequestId}
+                            downloadInvoice
+                            busy={invoiceRequestBusy}
+                            onRequestPrepare={() => {
+                                if (invoiceAddress == null) {
+                                    onNeedInvoiceAddress();
+                                    return false;
+                                }
+                                return true;
+                            }}
+                            onRequest={() => {
+                                void requestInvoice({ bookingRequestOfferId }).then((result) => {
+                                    if (result.error || !result.data?.user.cook.bookingRequestOfferInvoiceRequest.success) {
+                                        toast.error(t(locale, 'common', 'paymentDocument.invoiceRequestFailed'));
+                                        return;
+                                    }
+                                    toast.success(t(locale, 'common', 'paymentDocument.invoiceRequested'));
+                                });
+                            }}
+                        />
+                        <BookingRequestOfferPaymentDocumentPanel
+                            locale={locale}
+                            timeZone={timeZone}
+                            title={t(locale, 'profileCook', 'offer.guestInvoice')}
+                            description={t(locale, 'profileCook', 'offer.guestInvoiceBody')}
+                            facts={
+                                <CookGuestInvoiceFacts
+                                    locale={locale}
+                                    amountCents={bookingRequestOfferCateringTotalCents(offer)}
+                                    invoiceAddress={request.invoiceAddress ?? null}
+                                />
                             }
-                            void requestInvoice({ bookingRequestOfferId }).then((result) => {
-                                if (result.error || !result.data?.user.cook.bookingRequestOfferInvoiceRequest.success) {
-                                    toast.error(t(locale, 'common', 'paymentDocument.invoiceRequestFailed'));
+                            file={offer.cookGuestInvoiceFileUpload}
+                            previewFile={offer.cookGuestInvoiceWorksheetFileUpload}
+                            worksheetPreview
+                            requestedAt={offer.cookGuestInvoiceRequestedAt}
+                            kind="cookGuest"
+                            bookingRequestId={request.bookingRequestId}
+                            downloadInvoice
+                            busy={guestInvoiceUploading}
+                            onUpload={(file) => {
+                                const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+                                if (!isPdf) {
+                                    toast.error(t(locale, 'common', 'paymentDocument.invoicePdfOnly'));
                                     return;
                                 }
-                                toast.success(t(locale, 'common', 'paymentDocument.invoiceRequested'));
-                            });
-                        }}
-                    />
+                                void (async () => {
+                                    try {
+                                        const uploaded = await uploadFile(file);
+                                        const result = await attachGuestInvoice({
+                                            bookingRequestOfferId,
+                                            fileUploadId: uploaded.fileUploadId,
+                                        });
+                                        if (
+                                            result.error ||
+                                            !result.data?.user.cook.bookingRequestOfferCookGuestInvoiceFileUploadUpdate.success
+                                        ) {
+                                            toast.error(t(locale, 'common', 'paymentDocument.invoiceUploadFailed'));
+                                        }
+                                    } catch (error) {
+                                        toast.error(uploadErrorMessage(error, locale));
+                                    }
+                                })();
+                            }}
+                        />
+                        <Button type="button" variant="outline" size="sm" asChild>
+                            <Link to="/{-$locale}/profile/finances">{t(locale, 'profileCook', 'offer.allFinances')}</Link>
+                        </Button>
+                    </>
                 ) : null}
                 {canNegotiate ? (
                     <Button type="button" variant="outline" className="justify-self-end" asChild disabled={busy}>

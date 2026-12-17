@@ -2075,17 +2075,29 @@ export const bookingRequestOffers = pgTable(
         paymentDateTime: timestamp({ withTimezone: true }),
         plannedPayoutDateTime: timestamp({ withTimezone: true }),
         payoutDateTime: timestamp({ withTimezone: true }),
-        // Courtesy PDFs for a paid offer. Not tax invoices. Null until capture
-        // succeeds. See docs/features/booking-payment-receipts.md.
+        // Invoice-shaped previews for a paid offer. Not tax invoices. Null until
+        // capture succeeds. See docs/features/booking-payment-receipts.md.
+        // peopleeat → guest fee proforma.
         customerReceiptFileUploadId: nanoId().references(() => fileUploads.fileUploadId, {
             onUpdate: 'cascade',
             onDelete: 'set null',
         }),
+        // peopleeat → cook fee proforma.
         cookStatementFileUploadId: nanoId().references(() => fileUploads.fileUploadId, {
             onUpdate: 'cascade',
             onDelete: 'set null',
         }),
-        // Manual peopleeat tax invoices (PDF). Not the courtesy receipt/statement.
+        // Guest-facing catering amount preview (not the cook's tax invoice).
+        customerCookInvoicePreviewFileUploadId: nanoId().references(() => fileUploads.fileUploadId, {
+            onUpdate: 'cascade',
+            onDelete: 'set null',
+        }),
+        // Cook-facing guest-invoice worksheet (tax ID / number blanks).
+        cookGuestInvoiceWorksheetFileUploadId: nanoId().references(() => fileUploads.fileUploadId, {
+            onUpdate: 'cascade',
+            onDelete: 'set null',
+        }),
+        // Manual peopleeat tax invoices (PDF). Not the courtesy previews.
         // See docs/features/booking-payment-receipts.md.
         cookInvoiceFileUploadId: nanoId().references(() => fileUploads.fileUploadId, {
             onUpdate: 'cascade',
@@ -2095,9 +2107,17 @@ export const bookingRequestOffers = pgTable(
             onUpdate: 'cascade',
             onDelete: 'set null',
         }),
+        // Cook's catering invoice PDF to the guest (menu + travel). Cook-owned;
+        // guest downloads as a peer. See docs/features/booking-payment-receipts.md.
+        cookGuestInvoiceFileUploadId: nanoId().references(() => fileUploads.fileUploadId, {
+            onUpdate: 'cascade',
+            onDelete: 'set null',
+        }),
         // Set when the cook / guest asks ops to upload the matching peopleeat invoice.
         cookInvoiceRequestedAt: timestamp({ withTimezone: true }),
         customerInvoiceRequestedAt: timestamp({ withTimezone: true }),
+        // Set when the guest asks this cook to upload the catering invoice.
+        cookGuestInvoiceRequestedAt: timestamp({ withTimezone: true }),
         // Invite fee-credit applied at cook offer create. Consumed when this offer
         // becomes PAYED. See docs/features/cook-invite.md.
         cookInviteRewardId: nanoId(),
@@ -2145,10 +2165,14 @@ export const bookingRequestOffers = pgTable(
         index('BookingRequestOffers_adminChatReviewPendingCount_idx').on(table.adminChatReviewPendingCount),
         index('BookingRequestOffers_customerReceiptFileUploadId_idx').on(table.customerReceiptFileUploadId),
         index('BookingRequestOffers_cookStatementFileUploadId_idx').on(table.cookStatementFileUploadId),
+        index('BookingRequestOffers_customerCookInvoicePreviewFileUploadId_idx').on(table.customerCookInvoicePreviewFileUploadId),
+        index('BookingRequestOffers_cookGuestInvoiceWorksheetFileUploadId_idx').on(table.cookGuestInvoiceWorksheetFileUploadId),
         index('BookingRequestOffers_cookInvoiceFileUploadId_idx').on(table.cookInvoiceFileUploadId),
         index('BookingRequestOffers_customerInvoiceFileUploadId_idx').on(table.customerInvoiceFileUploadId),
+        index('BookingRequestOffers_cookGuestInvoiceFileUploadId_idx').on(table.cookGuestInvoiceFileUploadId),
         index('BookingRequestOffers_cookInvoiceRequestedAt_idx').on(table.cookInvoiceRequestedAt),
         index('BookingRequestOffers_customerInvoiceRequestedAt_idx').on(table.customerInvoiceRequestedAt),
+        index('BookingRequestOffers_cookGuestInvoiceRequestedAt_idx').on(table.cookGuestInvoiceRequestedAt),
         index('BookingRequestOffers_cookInviteRewardId_idx').on(table.cookInviteRewardId),
     ],
 );

@@ -42,7 +42,7 @@
         "whereYouDine": "Où vous êtes assis",
         "estimatedTravelDistance": "Distance de trajet estimée",
         "estimatedTravelExpenses": "Frais de trajet estimés",
-        "invoiceAddress": "Adresse de facturation",
+        "invoiceAddress": "Adresse de facturation de l’invité",
         "travelOriginAddress": "Adresse de départ pour le trajet",
         "searchAddress": "Rechercher une adresse…",
         "searching": "Recherche…",
@@ -473,6 +473,11 @@
                 "title": "Appel à venir",
                 "body": "{who} · {when}",
                 "action": "Ouvrir l’offre"
+            },
+            "GUEST_INVOICE_REQUESTED": {
+                "title": "{count, plural, one {Un invité a demandé une facture} other {# invités ont demandé une facture}}",
+                "body": "Dépose ta facture de restauration pour que l’invité puisse la télécharger.",
+                "action": "Déposer la facture"
             }
         },
         "onboarding": {
@@ -1206,6 +1211,7 @@
         "viewCall": "Voir l’appel",
         "sections": "Sections de l’offre",
         "reviewOutstanding": "Avis en attente",
+        "invoiceRequestedBadge": "Facture demandée",
         "callInProgress": "Appel en cours",
         "goToCall": "Aller à l’appel",
         "videoCallActive": "Un appel vidéo pour cette offre est actif.",
@@ -1233,16 +1239,12 @@
         "priceAdjustedGuestsAndTravel": "Le prix du menu et les frais de déplacement ont été ajustés automatiquement. Tu peux encore les modifier avant de confirmer ci-dessus.",
         "travelAdjusted": "Les frais de déplacement ont été ajustés automatiquement après le changement d’adresse. Tu peux encore les modifier avant de confirmer ci-dessus.",
         "priceAdjusted": "Le prix a été ajusté automatiquement. Tu peux encore le modifier avant de confirmer ci-dessus.",
-        "invoiceTitle": "Émets ta facture",
-        "invoiceBefore": "Émets ta facture pour le montant ",
-        "invoiceMiddle": ". Cela correspond à ta prestation avant déduction de notre commission. Notre commission peopleeat de ",
-        "invoiceAfter": " a déjà été déduite automatiquement lors du paiement.",
-        "statementHint": "Une fois la réservation payée, nous t’envoyons le décompte par e-mail. Tu peux aussi le télécharger ici.",
-        "statement": "Décompte de paiement",
-        "statementBody": "Montant versé et commission retenue. Ce n’est pas une facture. Tu factures encore l’hôte toi-même.",
-        "statementFailed": "Le décompte de paiement n’a pas pu être créé.",
+        "allFinances": "Finances",
         "peopleeatInvoice": "Facture peopleeat",
-        "peopleeatInvoiceBody": "Facture de peopleeat pour les frais de plateforme. Télécharge-la ici dès que notre équipe l’a déposée.",
+        "peopleeatInvoiceBody": "Frais peopleeat de {amount} retenus sur ton versement. Télécharge un aperçu maintenant, puis la facture numérotée une fois déposée.",
+        "guestInvoice": "Facture invité",
+        "guestInvoiceBody": "Télécharge le modèle, puis dépose le PDF final.",
+        "guestInvoiceRequested": "L’invité a demandé cette facture.",
         "adjustPrice": "Ajuster le prix",
         "exactAddressHint": "L’adresse exacte est partagée après acceptation des deux côtés. Nous l’utilisons déjà pour les frais de déplacement.",
         "payoutAmount": "Montant versé",
@@ -1312,6 +1314,19 @@
         "saving": "Enregistrement…",
         "remove": "Retirer l’image"
     },
+    "guestInvoice": {
+        "amountLabel": "Montant à facturer",
+        "amountHint": "Menu, extras et déplacement. Ne facture pas ton versement. La commission peopleeat est facturée à part.",
+        "billingAddress": "Adresse de facturation de l’invité",
+        "billingAddressMissing": "L’invité n’a pas encore enregistré d’adresse de facturation.",
+        "copyAmount": "Copier le montant",
+        "copyAddress": "Copier l’adresse",
+        "copied": "Copié",
+        "copiedToast": "Copié dans le presse-papiers",
+        "copyFailed": "Copie impossible",
+        "dialogTitle": "Détails de facturation",
+        "dialogBody": "Utilise ce montant et cette adresse sur ta facture à l’invité."
+    },
     "finances": {
         "statusRefreshFailed": "Impossible d’actualiser le statut.",
         "statusUpdated": "Statut des finances mis à jour.",
@@ -1380,7 +1395,7 @@
         "trafficStatus": "Statut",
         "trafficWalletOff": "Le solde en direct n’est pas affiché ici. Ouvre ton compte de versement pour voir les mouvements dans Stripe.",
         "eventsTitle": "Événements",
-        "eventsBody": "Réservations payées, versements et factures peopleeat.",
+        "eventsBody": "Réservations payées, versements, aperçus de factures et factures déposées.",
         "eventsEmpty": "Pas encore d’événements payés. Ils apparaissent ici dès qu’un hôte paie.",
         "eventsEmptyYear": "Aucun événement payé cette année.",
         "yearFilter": "Année civile",
@@ -1389,11 +1404,22 @@
         "eventsDate": "Date",
         "eventsOccasion": "Occasion",
         "eventsGuest": "Hôte",
+        "eventsInvoiceAmount": "Montant à facturer",
+        "eventsBillingDetails": "Détails de facturation",
         "eventsPayout": "Versement",
+        "help": {
+            "invoiceAmountLabel": "À propos du montant à facturer",
+            "invoiceAmountBody": "Montant de ta facture à l’invité : menu, extras et déplacement, avant la commission peopleeat.",
+            "payoutLabel": "À propos du versement",
+            "payoutBody": "Ce que tu reçois après retenue de la commission peopleeat."
+        },
         "eventsInvoice": "Facture",
+        "eventsPeopleeatInvoice": "Facture peopleeat",
+        "eventsGuestInvoice": "Facture invité",
         "eventsOpen": "Ouvrir l’offre",
         "invoicePending": "Pas encore déposée",
         "invoiceRequested": "Demandée",
+        "guestInvoiceRequested": "Demandée par l’invité",
         "addFinances": "Configurer les finances",
         "updateFinances": "Mettre à jour les finances"
     }

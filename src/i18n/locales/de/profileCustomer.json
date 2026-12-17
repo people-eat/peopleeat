@@ -145,7 +145,7 @@
         },
         "invoices": {
             "title": "Rechnungen",
-            "description": "peopleeat-Rechnungen für deine Events. Die Bewirtung rechnet der Koch direkt mit dir ab."
+            "description": "Rechnungsvorschauen und Rechnungen für deine Events."
         },
         "giftCards": {
             "title": "Geschenkkarten",
@@ -254,11 +254,11 @@
         "proposalWithdrawn": "Vorschlag zurückgezogen.",
         "acceptTitle": "Angebot akzeptieren",
         "acceptBody": "Indem du das Angebot akzeptierst, werden das ausgewählte Menü sowie die Auswahl der Gerichte gespeichert und du wirst zur Zahlung weitergeleitet.",
-        "receipt": "Zahlungsbeleg",
-        "receiptHint": "Beleg über den gezahlten Betrag. Keine Rechnung. Die Bewirtung rechnet der Koch direkt mit dir ab.",
         "peopleeatInvoice": "peopleeat-Rechnung",
-        "peopleeatInvoiceBody": "Rechnung von peopleeat über unsere Gebühr. Du kannst sie hier herunterladen, sobald sie bereit ist.",
-        "receiptFailed": "Der Zahlungsbeleg konnte nicht erstellt werden.",
+        "peopleeatInvoiceBody": "peopleeat-Gebühren. Lade jetzt eine Vorschau herunter, danach die nummerierte Rechnung, sobald sie hochgeladen ist.",
+        "cookInvoice": "Rechnung des Kochs",
+        "cookInvoiceBody": "Menü, Extras und Fahrtkosten. Lade eine Vorschau des Betrags herunter, danach die Rechnung des Kochs, sobald sie hochgeladen ist.",
+        "allInvoices": "Alle Rechnungen",
         "menu": "Menü",
         "suggestedMenus": "Menüvorschläge",
         "sentBy": "Dieses Angebot wurde dir geschickt von:",
@@ -332,16 +332,35 @@
     },
     "invoices": {
         "emptyTitle": "Noch keine Rechnungen",
-        "emptyBody": "Sobald ein Event bezahlt ist, erscheinen die peopleeat-Rechnungen hier.",
+        "emptyBody": "Sobald ein Event bezahlt ist, erscheinen hier Rechnungsvorschauen. Nummerierte Rechnungen folgen, sobald sie hochgeladen sind.",
         "emptyYear": "Keine Rechnungen in diesem Jahr.",
         "yearFilter": "Kalenderjahr",
         "yearAll": "Alle Jahre",
         "event": "Event",
-        "amount": "Betrag",
+        "amount": "Gesamtpreis",
         "invoice": "Rechnung",
+        "peopleeat": "peopleeat",
+        "cook": "Koch",
         "open": "Angebot öffnen",
+        "help": {
+            "eventLabel": "Zum Event",
+            "eventBody": "Anlass, Datum, Koch und Ort des bezahlten Events.",
+            "amountLabel": "Zum Gesamtpreis",
+            "amountBody": "Was du für dieses Event insgesamt gezahlt hast: Menü, Extras, Fahrtkosten und peopleeat-Gebühren.",
+            "peopleeatLabel": "Zur peopleeat-Rechnung",
+            "peopleeatBody": "peopleeat stellt dir die Service- und Zahlungsgebühren in Rechnung. Hier findest du die Vorschau und später die nummerierte Rechnung.",
+            "cookLabel": "Zur Kochrechnung",
+            "cookBody": "Der Koch stellt dir Menü, Extras und Fahrtkosten in Rechnung. Hier findest du die Vorschau und später die nummerierte Rechnung des Kochs."
+        },
         "invoiceRequested": "Angefordert",
-        "goToRequests": "Zu den Buchungsanfragen"
+        "goToRequests": "Zu den Buchungsanfragen",
+        "invoiceAddress": {
+            "addTitle": "Rechnungsadresse hinzufügen",
+            "dialogBody": "Wir brauchen eine Rechnungsadresse, bevor wir die Rechnung anfordern können. Sie erscheint auf der Rechnung.",
+            "reuseEvent": "Veranstaltungsadresse verwenden",
+            "reuseEventHint": "Übernimmt die Straßenfelder aus der Veranstaltungsadresse. Du kannst sie danach noch anpassen.",
+            "eventApplied": "Veranstaltungsadresse in das Formular übernommen."
+        }
     },
     "giftCards": {
         "buy": "Geschenkkarte kaufen",

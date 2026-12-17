@@ -38,6 +38,11 @@ fragment AdminBookingRequestOfferPageOffer on AdminBookingRequestOffer {
         filename
         url
     }
+    cookGuestInvoiceWorksheetFileUpload {
+        fileUploadId
+        filename
+        url
+    }
     cookInvoiceFileUpload {
         fileUploadId
         filename
@@ -48,8 +53,14 @@ fragment AdminBookingRequestOfferPageOffer on AdminBookingRequestOffer {
         filename
         url
     }
+    cookGuestInvoiceFileUpload {
+        fileUploadId
+        filename
+        url
+    }
     cookInvoiceRequestedAt
     customerInvoiceRequestedAt
+    cookGuestInvoiceRequestedAt
     cookPayoutReady
     cookPayoutBlockedReason
     stripePaymentIntentUrl

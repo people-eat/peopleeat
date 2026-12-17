@@ -526,6 +526,9 @@ const bookingRequestOfferEventTypes = [
     'USER_CALL_STARTED',
     'COOK_CALL_STARTED',
     'ADMIN_CALL_STARTED',
+    'USER_CUSTOMER_INVOICE_REQUESTED',
+    'COOK_INVOICE_REQUESTED',
+    'USER_COOK_GUEST_INVOICE_REQUESTED',
 ] as const;
 export type BookingRequestOfferEventType = (typeof bookingRequestOfferEventTypes)[number];
 
@@ -545,6 +548,36 @@ export type BookingRequestOfferEventTypeAdminOnly = (typeof bookingRequestOfferE
 export const bookingRequestOfferEventTypeAdminOnlySet: ReadonlySet<BookingRequestOfferEventType> = new Set(
     bookingRequestOfferEventTypesAdminOnly,
 );
+
+/** peopleeat-to-guest invoice request: guest + admin only (cook must not see it). */
+export const bookingRequestOfferEventTypesUserOnly = [
+    'USER_CUSTOMER_INVOICE_REQUESTED',
+] as const satisfies ReadonlyArray<BookingRequestOfferEventType>;
+export const bookingRequestOfferEventTypeUserOnlySet: ReadonlySet<BookingRequestOfferEventType> = new Set(
+    bookingRequestOfferEventTypesUserOnly,
+);
+
+/** peopleeat-to-cook invoice request: cook + admin only (guest must not see it). */
+export const bookingRequestOfferEventTypesCookOnly = [
+    'COOK_INVOICE_REQUESTED',
+] as const satisfies ReadonlyArray<BookingRequestOfferEventType>;
+export const bookingRequestOfferEventTypeCookOnlySet: ReadonlySet<BookingRequestOfferEventType> = new Set(
+    bookingRequestOfferEventTypesCookOnly,
+);
+
+export type BookingRequestOfferEventViewerRole = 'user' | 'cook' | 'admin';
+
+/** Whether a stored offer event is projected into `messages` for this viewer. */
+export function bookingRequestOfferEventVisibleToViewer(
+    type: BookingRequestOfferEventType,
+    viewerRole: BookingRequestOfferEventViewerRole,
+): boolean {
+    if (viewerRole === 'admin') return true;
+    if (bookingRequestOfferEventTypeAdminOnlySet.has(type)) return false;
+    if (bookingRequestOfferEventTypeUserOnlySet.has(type)) return viewerRole === 'user';
+    if (bookingRequestOfferEventTypeCookOnlySet.has(type)) return viewerRole === 'cook';
+    return true;
+}
 
 /** Party that applied an emoji reaction on a `*_MESSAGE_SIMPLE` event. */
 const bookingRequestOfferChatReactorRoles = ['USER', 'COOK', 'ADMIN'] as const;
@@ -856,6 +889,9 @@ type BookingRequestOfferEventPayloadByType = {
     ADMIN_CALL_STARTED: {
         bookingRequestOfferCallRoomId: string;
     };
+    USER_CUSTOMER_INVOICE_REQUESTED: Record<string, never>;
+    COOK_INVOICE_REQUESTED: Record<string, never>;
+    USER_COOK_GUEST_INVOICE_REQUESTED: Record<string, never>;
 };
 
 export type BookingRequestOfferEventPayload = BookingRequestOfferEventPayloadByType[BookingRequestOfferEventType];

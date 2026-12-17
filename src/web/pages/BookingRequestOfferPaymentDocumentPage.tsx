@@ -1,6 +1,7 @@
 import { catalogKey } from '../../i18n/catalogKey';
 import { t } from '../../i18n/t';
 import {
+    bookingRequestOfferCateringTotalCents,
     DEFAULT_TIME_ZONE,
     formatBookingEventWhenFromCountry,
     formatBookingWhenJoined,
@@ -12,8 +13,21 @@ import type { Locale } from '../../shared/locale';
 import { GIFT_CARD_RECEIPT_ISSUER_LINES } from '../../shared/siteBranding';
 import { cn } from '../utils/cn';
 
-// PDF capture surfaces for Playwright. Courtesy documents, not tax invoices.
-// The cook still invoices the guest for menu and travel.
+// PDF capture surfaces for Playwright. Invoice-shaped previews, not tax invoices.
+// See docs/features/booking-payment-receipts.md.
+
+const bookingRequestOfferPaymentDocumentKinds = [
+    'peopleeat-guest-preview',
+    'peopleeat-cook-preview',
+    'catering-guest-preview',
+    'catering-cook-worksheet',
+] as const;
+
+export type BookingRequestOfferPaymentDocumentKind = (typeof bookingRequestOfferPaymentDocumentKinds)[number];
+
+export function bookingRequestOfferPaymentDocumentKindIsValid(value: string): value is BookingRequestOfferPaymentDocumentKind {
+    return (bookingRequestOfferPaymentDocumentKinds as readonly string[]).includes(value);
+}
 
 export type BookingRequestOfferPaymentDocumentAddress = {
     companyName: string | null;
@@ -35,32 +49,27 @@ type DocumentBase = {
     occasion: string;
     venueCountry?: string | null;
     venueCity?: string | null;
+};
+
+export type BookingRequestOfferPeopleeatPreviewPageProps = DocumentBase & {
+    kind: 'peopleeat-guest-preview' | 'peopleeat-cook-preview';
+    counterpartyName: string;
+    feeCents: number;
+    billTo: BookingRequestOfferPaymentDocumentAddress | null;
+};
+
+export type BookingRequestOfferCateringDocumentPageProps = DocumentBase & {
+    kind: 'catering-guest-preview' | 'catering-cook-worksheet';
+    cookName: string;
+    guestName: string;
+    menuPriceCents: number;
+    addonPriceCents: number;
+    travelExpensesCents: number;
     invoiceAddress: BookingRequestOfferPaymentDocumentAddress | null;
 };
 
-export type BookingRequestOfferCustomerReceiptPageProps = DocumentBase & {
-    kind: 'customer-receipt';
-    cookName: string;
-    menuPriceCents: number;
-    travelExpensesCents: number;
-    platformFeeCentsCustomer: number;
-    paymentProviderFeeCents: number;
-    giftCardAppliedCents: number;
-    promoDiscountCents: number;
-    totalCentsCustomer: number;
-};
-
-export type BookingRequestOfferCookStatementPageProps = DocumentBase & {
-    kind: 'cook-statement';
-    guestName: string;
-    menuPriceCents: number;
-    travelExpensesCents: number;
-    platformFeeCentsCook: number;
-    payoutCentsCook: number;
-};
-
 export type BookingRequestOfferPaymentDocumentPageProps =
-    BookingRequestOfferCustomerReceiptPageProps | BookingRequestOfferCookStatementPageProps;
+    BookingRequestOfferPeopleeatPreviewPageProps | BookingRequestOfferCateringDocumentPageProps;
 
 function copy(locale: Locale, key: string): string {
     return t(locale, 'publicBooking', catalogKey('publicBooking', `paymentDocument.${key}`));
@@ -79,22 +88,51 @@ export function BookingRequestOfferPaymentDocumentPage(props: BookingRequestOffe
             venueCity: props.venueCity,
         }),
     );
-    const title = props.kind === 'customer-receipt' ? copy(locale, 'receiptTitle') : copy(locale, 'statementTitle');
-    const lines = props.kind === 'customer-receipt' ? customerLines(props, locale) : cookLines(props, locale);
-    const totalLabel = props.kind === 'customer-receipt' ? copy(locale, 'amountPaid') : copy(locale, 'payout');
-    const totalCents = props.kind === 'customer-receipt' ? props.totalCentsCustomer : props.payoutCentsCook;
-    const footer = props.kind === 'customer-receipt' ? copy(locale, 'receiptFooter') : copy(locale, 'statementFooter');
+    const peopleeat = isPeopleeatPreview(props);
+    const title = copy(locale, titleKey(props.kind));
+    const footer = copy(locale, footerKey(props.kind));
+    const watermark = props.kind === 'catering-guest-preview';
+    const billTo = peopleeat ? props.billTo : props.invoiceAddress;
+    const billToLabel = peopleeat
+        ? copy(locale, 'billingAddress')
+        : props.kind === 'catering-cook-worksheet'
+          ? copy(locale, 'guestBillingAddress')
+          : copy(locale, 'billingAddress');
+    const counterpartyLabel = peopleeat
+        ? props.kind === 'peopleeat-guest-preview'
+            ? copy(locale, 'cook')
+            : copy(locale, 'guest')
+        : copy(locale, 'cook');
+    const counterpartyValue = peopleeat ? props.counterpartyName : props.cookName;
+    const lines = peopleeat ? [] : cateringLines(props, locale);
+    const totalLabel = peopleeat ? copy(locale, 'peopleeatFee') : copy(locale, 'cateringTotal');
+    const totalCents = peopleeat ? props.feeCents : cateringTotalCents(props);
 
     return (
         <main
             id="main-content"
             data-payment-document-ready
-            className="relative mx-auto w-full max-w-[720px] bg-white px-10 py-12 text-neutral-900"
+            className="relative mx-auto w-full max-w-[720px] overflow-hidden bg-white px-10 py-12 text-neutral-900"
         >
-            <header className="grid gap-4 border-b border-neutral-200 pb-6">
+            {watermark ? (
+                <p
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 flex items-center justify-center text-7xl font-semibold tracking-wide text-neutral-200 uppercase select-none"
+                    style={{ transform: 'rotate(-24deg)' }}
+                >
+                    {copy(locale, 'watermark')}
+                </p>
+            ) : null}
+            <header className="relative grid gap-4 border-b border-neutral-200 pb-6">
                 <div className="grid gap-2">
                     <p className="font-serif text-3xl tracking-tight">peopleeat</p>
                     <h1 className="text-lg font-medium">{title}</h1>
+                    {props.kind === 'catering-guest-preview' ? (
+                        <p className="text-sm text-neutral-600">{copy(locale, 'cateringGuestLead')}</p>
+                    ) : null}
+                    {props.kind === 'catering-cook-worksheet' ? (
+                        <p className="text-sm text-neutral-600">{copy(locale, 'cateringCookLead')}</p>
+                    ) : null}
                 </div>
                 <address className="grid gap-0.5 text-sm/relaxed text-neutral-700 not-italic">
                     {GIFT_CARD_RECEIPT_ISSUER_LINES.map((line) => (
@@ -103,72 +141,74 @@ export function BookingRequestOfferPaymentDocumentPage(props: BookingRequestOffe
                 </address>
             </header>
 
-            <section className="grid gap-5 py-6">
+            <section className="relative grid gap-5 py-6">
                 <dl className="grid gap-2">
                     <DocumentRow label={copy(locale, 'date')} value={paidAt} />
                     <DocumentRow label={copy(locale, 'occasion')} value={props.occasion} />
                     <DocumentRow label={copy(locale, 'event')} value={eventAt} />
-                    <DocumentRow
-                        label={props.kind === 'customer-receipt' ? copy(locale, 'cook') : copy(locale, 'guest')}
-                        value={props.kind === 'customer-receipt' ? props.cookName : props.guestName}
-                    />
+                    <DocumentRow label={counterpartyLabel} value={counterpartyValue} />
+                    {!peopleeat ? <DocumentRow label={copy(locale, 'guest')} value={props.guestName} /> : null}
                     <DocumentRow label={copy(locale, 'bookingNumber')} value={props.bookingRequestId} mono />
                 </dl>
                 <dl className="grid gap-2 border-t border-neutral-200 pt-4">
                     {lines.map((line) => (
-                        <DocumentRow key={line.label} label={line.label} value={formatCurrency(line.amountCents, { locale })} />
+                        <DocumentRow key={line.label} label={line.label} value={line.value} />
                     ))}
                     <DocumentRow label={totalLabel} value={formatCurrency(totalCents, { locale })} emphasis />
                 </dl>
+                {props.kind === 'catering-cook-worksheet' ? (
+                    <dl className="grid gap-2 border-t border-neutral-200 pt-4">
+                        <DocumentRow label={copy(locale, 'taxId')} value={copy(locale, 'blank')} />
+                        <DocumentRow label={copy(locale, 'invoiceNumber')} value={copy(locale, 'blank')} />
+                        <DocumentRow label={copy(locale, 'vat')} value={copy(locale, 'blank')} />
+                    </dl>
+                ) : null}
             </section>
 
-            {props.invoiceAddress ? (
-                <section className="grid gap-3 border-t border-neutral-200 pt-8">
-                    <h2 className="text-sm font-medium tracking-wide text-neutral-500 uppercase">
-                        {props.kind === 'customer-receipt' ? copy(locale, 'billingAddress') : copy(locale, 'guestBillingAddress')}
-                    </h2>
-                    <AddressBlock locale={locale} address={props.invoiceAddress} />
+            {billTo ? (
+                <section className="relative grid gap-3 border-t border-neutral-200 pt-8">
+                    <h2 className="text-sm font-medium tracking-wide text-neutral-500 uppercase">{billToLabel}</h2>
+                    <AddressBlock locale={locale} address={billTo} />
                 </section>
             ) : null}
 
-            <footer className="mt-12 border-t border-neutral-200 pt-6 text-xs text-neutral-500">{footer}</footer>
+            <footer className="relative mt-12 border-t border-neutral-200 pt-6 text-xs text-neutral-500">{footer}</footer>
         </main>
     );
 }
 
-function customerLines(props: BookingRequestOfferCustomerReceiptPageProps, locale: Locale): { label: string; amountCents: number }[] {
-    const lines: { label: string; amountCents: number }[] = [{ label: copy(locale, 'menu'), amountCents: props.menuPriceCents }];
+function isPeopleeatPreview(props: BookingRequestOfferPaymentDocumentPageProps): props is BookingRequestOfferPeopleeatPreviewPageProps {
+    return props.kind === 'peopleeat-guest-preview' || props.kind === 'peopleeat-cook-preview';
+}
+
+function titleKey(kind: BookingRequestOfferPaymentDocumentKind): string {
+    if (kind === 'peopleeat-guest-preview' || kind === 'peopleeat-cook-preview') return 'peopleeatTitle';
+    if (kind === 'catering-guest-preview') return 'cateringGuestTitle';
+    return 'cateringCookTitle';
+}
+
+function footerKey(kind: BookingRequestOfferPaymentDocumentKind): string {
+    if (kind === 'peopleeat-guest-preview') return 'peopleeatGuestFooter';
+    if (kind === 'peopleeat-cook-preview') return 'peopleeatCookFooter';
+    if (kind === 'catering-guest-preview') return 'cateringGuestFooter';
+    return 'cateringCookFooter';
+}
+
+function cateringLines(props: BookingRequestOfferCateringDocumentPageProps, locale: Locale): { label: string; value: string }[] {
+    const lines: { label: string; value: string }[] = [
+        { label: copy(locale, 'menu'), value: formatCurrency(props.menuPriceCents, { locale }) },
+    ];
+    if (props.addonPriceCents > 0) {
+        lines.push({ label: copy(locale, 'addons'), value: formatCurrency(props.addonPriceCents, { locale }) });
+    }
     if (props.travelExpensesCents > 0) {
-        lines.push({ label: copy(locale, 'travel'), amountCents: props.travelExpensesCents });
-    }
-    if (props.platformFeeCentsCustomer > 0) {
-        lines.push({ label: copy(locale, 'serviceFee'), amountCents: props.platformFeeCentsCustomer });
-    }
-    if (props.paymentProviderFeeCents > 0) {
-        lines.push({ label: copy(locale, 'paymentProcessing'), amountCents: props.paymentProviderFeeCents });
-    }
-    if (props.giftCardAppliedCents > 0) {
-        lines.push({ label: copy(locale, 'giftCard'), amountCents: -props.giftCardAppliedCents });
-    }
-    if (props.promoDiscountCents > 0) {
-        lines.push({ label: copy(locale, 'promoCode'), amountCents: -props.promoDiscountCents });
+        lines.push({ label: copy(locale, 'travel'), value: formatCurrency(props.travelExpensesCents, { locale }) });
     }
     return lines;
 }
 
-function cookLines(props: BookingRequestOfferCookStatementPageProps, locale: Locale): { label: string; amountCents: number }[] {
-    const lines: { label: string; amountCents: number }[] = [{ label: copy(locale, 'menu'), amountCents: props.menuPriceCents }];
-    if (props.travelExpensesCents > 0) {
-        lines.push({ label: copy(locale, 'travel'), amountCents: props.travelExpensesCents });
-    }
-    lines.push({
-        label: copy(locale, 'invoiceGuest'),
-        amountCents: props.menuPriceCents + props.travelExpensesCents,
-    });
-    if (props.platformFeeCentsCook > 0) {
-        lines.push({ label: copy(locale, 'peopleeatFee'), amountCents: -props.platformFeeCentsCook });
-    }
-    return lines;
+function cateringTotalCents(props: BookingRequestOfferCateringDocumentPageProps): number {
+    return bookingRequestOfferCateringTotalCents(props);
 }
 
 function AddressBlock({ locale, address }: { locale: Locale; address: BookingRequestOfferPaymentDocumentAddress }) {

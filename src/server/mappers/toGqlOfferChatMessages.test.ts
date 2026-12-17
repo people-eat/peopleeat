@@ -164,6 +164,22 @@ describe('toGqlOfferChatMessages admin rails', () => {
         expect(forUser.map((message) => message.chatMessageId)).toEqual(['e_setup', 'e_paid', 'e_fail', 'e_payout', 'e_oos']);
     });
 
+    it('shows peopleeat invoice requests only to the requester and admin, and cook-guest requests to everyone', () => {
+        const events = [
+            offerEvent('USER_CUSTOMER_INVOICE_REQUESTED', 'e_guest_platform'),
+            offerEvent('COOK_INVOICE_REQUESTED', 'e_cook_platform'),
+            offerEvent('USER_COOK_GUEST_INVOICE_REQUESTED', 'e_cook_guest'),
+        ];
+
+        const forAdmin = toGqlOfferChatMessages({ events, customer, cook, viewerRole: 'admin' });
+        const forCook = toGqlOfferChatMessages({ events, customer, cook, viewerRole: 'cook' });
+        const forUser = toGqlOfferChatMessages({ events, customer, cook, viewerRole: 'user' });
+
+        expect(forAdmin.map((message) => message.chatMessageId)).toEqual(['e_guest_platform', 'e_cook_platform', 'e_cook_guest']);
+        expect(forCook.map((message) => message.chatMessageId)).toEqual(['e_cook_platform', 'e_cook_guest']);
+        expect(forUser.map((message) => message.chatMessageId)).toEqual(['e_guest_platform', 'e_cook_guest']);
+    });
+
     it('hides author-deleted messages from cook and customer, keeps them for admin', () => {
         const events = [messageEvent('USER_MESSAGE_SIMPLE', 'e_deleted', { messageBody: 'oops', hiddenByAuthor: true })];
         const forAdmin = toGqlOfferChatMessages({ events, customer, cook, viewerRole: 'admin' });

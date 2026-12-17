@@ -22,6 +22,8 @@ export type CookBookingRequestOfferCardOffer = {
     cookAccepted?: boolean | null;
     userAccepted?: boolean | null;
     cookUnreadNotificationCount: number;
+    cookGuestInvoiceRequestedAt?: string | Date | null;
+    cookGuestInvoiceFileUpload?: { fileUploadId: string } | null;
     totalWithoutDiscountsCentsCustomer: number;
     payoutCentsCook: number;
     callBookings?: readonly CallBookingOverviewItem[];
@@ -56,21 +58,23 @@ export function CookBookingRequestOfferCard({ offer }: { offer: CookBookingReque
     const mutuallyAccepted = offer.cookAccepted && offer.userAccepted;
     const amountCents = mutuallyAccepted ? offer.payoutCentsCook : offer.totalWithoutDiscountsCentsCustomer;
     const amountLabel = mutuallyAccepted ? t('offer.payoutAmount') : t('offer.orderValue');
+    const guestInvoiceRequestPending = offer.cookGuestInvoiceRequestedAt != null && offer.cookGuestInvoiceFileUpload == null;
+    const unreadCount = offer.cookUnreadNotificationCount;
+    const badgeCount = unreadCount > 0 ? unreadCount : guestInvoiceRequestPending ? 1 : 0;
+    const badgeLabel = unreadCount > 0 ? t('chrome.offersUnreadCount', { count: unreadCount }) : t('offer.invoiceRequestedBadge');
+    const search = callHint?.openCall ? { tab: 'call' as const } : guestInvoiceRequestPending ? { tab: 'offer' as const } : undefined;
 
     return (
         <Link
             to="/{-$locale}/profile/booking-request-offers/$bookingRequestOfferId"
             params={{ bookingRequestOfferId: offer.bookingRequestOfferId }}
-            search={callHint?.openCall ? { tab: 'call' } : undefined}
+            search={search}
             className={cn(
                 'relative flex h-full flex-col justify-between rounded-xl border border-border bg-card p-4 text-card-foreground shadow-sm',
                 bookingRequestCardInteractionClassName,
             )}
         >
-            <NotificationBadge
-                count={offer.cookUnreadNotificationCount}
-                label={t('chrome.offersUnreadCount', { count: offer.cookUnreadNotificationCount })}
-            />
+            <NotificationBadge count={badgeCount} label={badgeLabel} />
             {callHint ? (
                 <div
                     className="absolute top-3 left-3 z-10"

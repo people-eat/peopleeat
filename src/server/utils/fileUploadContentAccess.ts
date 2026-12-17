@@ -240,12 +240,31 @@ export async function fileUploadReferencedByBookingRequestOfferPaymentPdf(db: Da
             or(
                 eq(bookingRequestOffers.customerReceiptFileUploadId, fileUploadId),
                 eq(bookingRequestOffers.cookStatementFileUploadId, fileUploadId),
+                eq(bookingRequestOffers.customerCookInvoicePreviewFileUploadId, fileUploadId),
+                eq(bookingRequestOffers.cookGuestInvoiceWorksheetFileUploadId, fileUploadId),
                 eq(bookingRequestOffers.cookInvoiceFileUploadId, fileUploadId),
                 eq(bookingRequestOffers.customerInvoiceFileUploadId, fileUploadId),
+                eq(bookingRequestOffers.cookGuestInvoiceFileUploadId, fileUploadId),
             ),
         )
         .limit(1);
     return row != null;
+}
+
+/** True when `userId` is the guest or cook on the offer that stores this catering invoice. */
+export async function fileUploadAccessibleViaCookGuestInvoice(db: Database, fileUploadId: string, userId: string): Promise<boolean> {
+    const [hit] = await db
+        .select({ bookingRequestOfferId: bookingRequestOffers.bookingRequestOfferId })
+        .from(bookingRequestOffers)
+        .innerJoin(bookingRequests, eq(bookingRequests.bookingRequestId, bookingRequestOffers.bookingRequestId))
+        .where(
+            and(
+                eq(bookingRequestOffers.cookGuestInvoiceFileUploadId, fileUploadId),
+                or(eq(bookingRequests.userId, userId), eq(bookingRequestOffers.cookId, userId)),
+            ),
+        )
+        .limit(1);
+    return Boolean(hit);
 }
 
 /** True when a gift card stores this upload as its receipt or voucher PDF. */

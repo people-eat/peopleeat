@@ -1,0 +1,10 @@
+# Persist billing address on an owned booking request before an invoice request.
+
+mutation BookingRequestInvoiceAddressUpdate($bookingRequestId: ID!, $invoiceAddress: InvoiceAddressInput!) {
+    user {
+        bookingRequestInvoiceAddressUpdate(bookingRequestId: $bookingRequestId, invoiceAddress: $invoiceAddress) {
+            success
+            referenceId
+        }
+    }
+}

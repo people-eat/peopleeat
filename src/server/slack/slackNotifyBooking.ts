@@ -503,7 +503,7 @@ export async function slackNotifyTestimonialReminderSent(
 
 export async function slackNotifyInvoiceRequested(
     serverRuntime: ServerRuntime,
-    args: { bookingRequestId: string; bookingRequestOfferId: string; kind: 'COOK' | 'CUSTOMER' },
+    args: { bookingRequestId: string; bookingRequestOfferId: string; kind: 'COOK' | 'CUSTOMER' | 'COOK_GUEST' },
 ): Promise<void> {
     const summary = await bookingRequestSlackSummaryLoad(serverRuntime, {
         bookingRequestId: args.bookingRequestId,
@@ -512,12 +512,17 @@ export async function slackNotifyInvoiceRequested(
     const header =
         args.kind === 'COOK'
             ? `Koch hat Rechnung angefordert${summary?.cookName ? ` · ${summary.cookName}` : ''}`
-            : `Gast hat Rechnung angefordert${summary?.customerName ? ` · ${summary.customerName}` : ''}`;
+            : args.kind === 'COOK_GUEST'
+              ? `Gast hat Kochrechnung angefordert${summary?.customerName ? ` · ${summary.customerName}` : ''}`
+              : `Gast hat Rechnung angefordert${summary?.customerName ? ` · ${summary.customerName}` : ''}`;
     await bookingRequestSlackThreadReply(serverRuntime, {
         bookingRequestId: args.bookingRequestId,
         header,
         fields: summary ? bookingRequestSlackSummaryFields(summary, { includeCook: true }) : undefined,
-        body: 'Bitte peopleeat-Rechnung im Kosten-Tab hochladen.',
+        body:
+            args.kind === 'COOK_GUEST'
+                ? 'Der Koch wird per E-Mail benachrichtigt. Fallback-Upload im Kosten-Tab möglich.'
+                : 'Bitte peopleeat-Rechnung im Kosten-Tab hochladen.',
         adminHref: `${slackAdminBookingRequestOfferUrl(args.bookingRequestId, args.bookingRequestOfferId)}?tab=costs`,
         adminButtonTitle: SLACK_CTA.offer,
     });

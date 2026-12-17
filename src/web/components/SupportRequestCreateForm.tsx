@@ -30,11 +30,13 @@ export type SupportRequestCreateBookingOption = {
 
 export function SupportRequestCreateForm({
     lockedBookingRequestId,
+    initialSubject = '',
     bookingOptions,
     onCreated,
     onCancel,
 }: {
     lockedBookingRequestId?: string;
+    initialSubject?: string;
     bookingOptions?: readonly SupportRequestCreateBookingOption[];
     onCreated: (supportRequestId: string) => void;
     onCancel?: () => void;
@@ -51,7 +53,7 @@ export function SupportRequestCreateForm({
 
     const form = useForm({
         defaultValues: {
-            subject: '',
+            subject: initialSubject,
             messageBody: '',
             bookingRequestId: lockedBookingRequestId ?? NO_BOOKING_VALUE,
         },

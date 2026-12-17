@@ -35,6 +35,7 @@ import { StatusAlert } from '../../components/base/status-alert';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/base/tabs';
 import { BookingEventCalendarLink } from '../../components/BookingEventCalendarLink';
 import { BookingRequestDiscountEditor } from '../../components/BookingRequestDiscountEditor';
+import { BookingRequestInvoiceAddressDialog } from '../../components/BookingRequestInvoiceAddressDialog';
 import { BookingRequestOfferAddonSelectionList } from '../../components/BookingRequestOfferAddonSelectionList';
 import { BookingRequestOfferAttentionBanner } from '../../components/BookingRequestOfferAttentionBanner';
 import { BookingRequestOfferCallControls } from '../../components/BookingRequestOfferCallPanel';
@@ -80,7 +81,7 @@ import {
     ProfileCustomerBookingRequestOfferChatMessageDeleteDocument,
     ProfileCustomerBookingRequestOfferChatMessageReactionUpsertDocument,
     ProfileCustomerBookingRequestOfferConfiguredMenuCreateDocument,
-    ProfileCustomerBookingRequestOfferCustomerReceiptRegenerateDocument,
+    ProfileCustomerBookingRequestOfferCookGuestInvoiceRequestDocument,
     ProfileCustomerBookingRequestOfferInvoiceRequestDocument,
     ProfileCustomerBookingRequestOfferPageUpdatesDocument,
     ProfileCustomerBookingRequestOfferParticipantAmendmentCancelDocument,
@@ -612,6 +613,7 @@ export function ProfileCustomerBookingRequestOfferPage({
                                 request={request}
                                 bookingRequestId={bookingRequestId}
                                 bookingRequestOfferId={bookingRequestOfferId}
+                                invoiceSeed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '' }}
                                 locale={locale}
                                 canConfigure={canConfigure}
                                 canPay={canPay}
@@ -747,6 +749,7 @@ function OfferTabPanel({
     request,
     bookingRequestId,
     bookingRequestOfferId,
+    invoiceSeed,
     locale,
     canConfigure,
     canPay,
@@ -762,6 +765,7 @@ function OfferTabPanel({
     request: CustomerRequest;
     bookingRequestId: string;
     bookingRequestOfferId: string;
+    invoiceSeed: { firstName: string; lastName: string };
     locale: Locale;
     canConfigure: boolean;
     canPay: boolean;
@@ -786,10 +790,39 @@ function OfferTabPanel({
     const isSetupIntent = offer.payment?.type === 'SETUP_INTENT';
     const paymentFailed = offer.paymentStatus === 'FAILED';
     const timeZone = useTimeZone();
-    const receiptsEnabled = useFeatureToggleActive('BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS');
-    const [{ fetching: receiptBusy }, regenerateReceipt] = useMutation(ProfileCustomerBookingRequestOfferCustomerReceiptRegenerateDocument);
     const [{ fetching: invoiceRequestBusy }, requestInvoice] = useMutation(ProfileCustomerBookingRequestOfferInvoiceRequestDocument);
-    const showPaymentReceipt = receiptsEnabled && bookingRequestOfferPaymentDocumentVisible(offer.paymentStatus);
+    const [{ fetching: cookInvoiceRequestBusy }, requestCookInvoice] = useMutation(
+        ProfileCustomerBookingRequestOfferCookGuestInvoiceRequestDocument,
+    );
+    const [invoiceAddressDialogOpen, setInvoiceAddressDialogOpen] = useState(false);
+    const [pendingInvoiceRequest, setPendingInvoiceRequest] = useState<'peopleeat' | 'cookGuest' | null>(null);
+
+    function prepareInvoiceRequest(kind: 'peopleeat' | 'cookGuest'): boolean {
+        if (request.invoiceAddress == null) {
+            setPendingInvoiceRequest(kind);
+            setInvoiceAddressDialogOpen(true);
+            return false;
+        }
+        return true;
+    }
+
+    async function sendPeopleeatInvoiceRequest() {
+        const result = await requestInvoice({ bookingRequestOfferId });
+        if (result.error || !result.data?.user.bookingRequestOfferInvoiceRequest.success) {
+            toast.error(t(locale, 'common', 'paymentDocument.invoiceRequestFailed'));
+            return;
+        }
+        toast.success(t(locale, 'common', 'paymentDocument.invoiceRequested'));
+    }
+
+    async function sendCookInvoiceRequest() {
+        const result = await requestCookInvoice({ bookingRequestOfferId });
+        if (result.error || !result.data?.user.bookingRequestOfferCookGuestInvoiceRequest.success) {
+            toast.error(t(locale, 'common', 'paymentDocument.invoiceRequestFailed'));
+            return;
+        }
+        toast.success(t(locale, 'common', 'paymentDocument.cookGuestInvoiceRequested'));
+    }
     const negotiationOpen = offer.userAccepted !== false && offer.cookAccepted !== false && !dualAccepted;
     const showAddonPicker = offerAddonsEnabled && offer.addons.length > 0 && negotiationOpen && offer.paymentStatus === 'EMPTY';
     const showEventCalendar =
@@ -803,245 +836,267 @@ function OfferTabPanel({
             offer.paymentStatus === 'PAYED_OUT_OF_SYSTEM');
 
     return (
-        <div className={cn('grid gap-8', hasMenu && '@5xl:grid-cols-2 @5xl:items-start @5xl:gap-10')}>
-            {showEventCalendar ? (
-                <div className={cn(hasMenu && '@5xl:col-span-2')}>
-                    <BookingEventCalendarLink
-                        locale={locale}
-                        whenLabel={
-                            <BookingWhenLabel
-                                {...formatBookingEventWhenFromCountry({
-                                    instant: request.dateTime,
-                                    locale,
-                                    viewerTimeZone: timeZone,
-                                    venueCountry: request.exactEventAddress.country,
-                                    venueCity: request.exactEventAddress.city,
-                                })}
-                            />
-                        }
-                        timeZone={timeZoneFromCountry(request.exactEventAddress.country)}
-                        venueCity={request.exactEventAddress.city}
-                        occasion={request.occasion}
-                        peerName={offer.cook.user.display}
-                        guestCount={request.participants.length}
-                        start={request.dateTime}
-                        location={request.exactEventAddress.displayText}
-                        bookingPath={localePath(locale, `/profile/booking-requests/${bookingRequestId}`)}
-                        bookingRequestId={bookingRequestId}
-                    />
-                </div>
-            ) : null}
-            {showPaymentReceipt ? (
-                <div className={cn(hasMenu && '@5xl:col-span-2')}>
-                    <BookingRequestOfferPaymentDocumentPanel
-                        locale={locale}
-                        title={t(locale, 'profileCustomer', 'offer.receipt')}
-                        description={t(locale, 'profileCustomer', 'offer.receiptHint')}
-                        file={offer.customerReceiptFileUpload}
-                        busy={receiptBusy}
-                        onRegenerate={() => {
-                            void regenerateReceipt({ bookingRequestOfferId }).then((result) => {
-                                if (result.error || !result.data?.user.bookingRequestOfferCustomerReceiptRegenerate.success) {
-                                    toast.error(t(locale, 'profileCustomer', 'offer.receiptFailed'));
-                                }
-                            });
-                        }}
-                    />
-                </div>
-            ) : null}
-            {bookingRequestOfferPaymentDocumentVisible(offer.paymentStatus) ? (
-                <div className={cn(hasMenu && '@5xl:col-span-2')}>
-                    <BookingRequestOfferPaymentDocumentPanel
-                        locale={locale}
-                        title={t(locale, 'profileCustomer', 'offer.peopleeatInvoice')}
-                        description={t(locale, 'profileCustomer', 'offer.peopleeatInvoiceBody')}
-                        file={offer.customerInvoiceFileUpload}
-                        requested={offer.customerInvoiceRequestedAt != null}
-                        downloadInvoice
-                        busy={invoiceRequestBusy}
-                        onRequest={() => {
-                            void requestInvoice({ bookingRequestOfferId }).then((result) => {
-                                if (result.error || !result.data?.user.bookingRequestOfferInvoiceRequest.success) {
-                                    toast.error(t(locale, 'common', 'paymentDocument.invoiceRequestFailed'));
-                                    return;
-                                }
-                                toast.success(t(locale, 'common', 'paymentDocument.invoiceRequested'));
-                            });
-                        }}
-                    />
-                </div>
-            ) : null}
-            {offer.configuredMenu ? (
-                <section className="grid min-w-0 gap-3">
-                    <h2 className="font-serif text-2xl/tight text-foreground">{t(locale, 'profileCustomer', 'offer.menu')}</h2>
-                    <OfferMenuConfigured menu={offer.configuredMenu} />
-                </section>
-            ) : canConfigure || offer.suggestedMenus.length > 0 ? (
-                <section className="grid min-w-0 gap-4">
-                    <h2 className="font-serif text-2xl/tight text-foreground">{t(locale, 'profileCustomer', 'offer.menu')}</h2>
-                    {offer.suggestedMenus.length > 1 ? (
-                        <ul className="grid grid-cols-1 gap-3" aria-label={t(locale, 'profileCustomer', 'offer.suggestedMenus')}>
-                            {offer.suggestedMenus.map((menu) => (
-                                <OfferSuggestedMenuCard
-                                    key={menu.menuId}
-                                    menu={{
-                                        menuId: menu.menuId,
-                                        title: menu.title,
-                                        description: menu.description,
-                                        courseCount: menu.courses.length,
-                                        courseMealOptionImages: menu.courseMealOptionImages,
-                                    }}
-                                    selected={selectedMenuId === menu.menuId}
-                                    disabled={!canConfigure}
-                                    onSelect={onSelectMenu}
-                                />
-                            ))}
-                        </ul>
-                    ) : selectedMenu != null && canConfigure ? (
-                        <h3 className="font-serif text-xl wrap-break-word text-foreground">{selectedMenu.title}</h3>
-                    ) : null}
-                    {selectedMenu != null ? (
-                        canConfigure ? (
-                            <OfferMenuConfiguration
-                                menu={selectedMenu}
-                                selections={courseSelections}
-                                onSelectionsChange={onCourseSelectionsChange}
-                            />
-                        ) : (
-                            <OfferMenuConfigured
-                                menu={{
-                                    title: selectedMenu.title,
-                                    description: selectedMenu.description,
-                                    courses: selectedMenu.courses.map((course) => ({
-                                        title: course.title,
-                                        meals: course.mealOptions.map((meal) => ({
-                                            mealTitle: meal.title,
-                                            mealDescription: meal.description,
-                                            mealImageUrl: meal.imageUrl,
-                                        })),
-                                    })),
-                                }}
-                            />
-                        )
-                    ) : null}
-                </section>
-            ) : null}
-
-            <div className="grid min-w-0 gap-8">
-                <section className="grid gap-4">
-                    <p className="text-sm text-muted-foreground">{t(locale, 'profileCustomer', 'offer.sentBy')}</p>
-                    <div className={cn('flex flex-col gap-4', cook.user.profilePicture != null && 'sm:flex-row sm:gap-6')}>
-                        {cook.user.profilePicture != null ? (
-                            <Avatar className="size-24 shrink-0 text-xl">
-                                <AvatarImage src={cook.user.profilePicture.url} alt="" />
-                                <AvatarFallback className="text-xl">{initialsFromDisplay(cook.user.display)}</AvatarFallback>
-                            </Avatar>
-                        ) : null}
-                        <div className="flex min-w-0 flex-col gap-2">
-                            <div className="flex flex-wrap items-center gap-2">
-                                <h2 className="font-serif text-2xl/tight text-foreground">{cook.user.display}</h2>
-                                {cook.hasPublicProfile ? (
-                                    <Link
-                                        to="/{-$locale}/chefs/$pathName"
-                                        params={{ pathName: cook.pathName }}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex text-muted-foreground hover:text-foreground"
-                                        aria-label={t(locale, 'profileCustomer', 'checkout.openCookPage')}
-                                    >
-                                        <SquareArrowOutUpRightIcon aria-hidden className="size-4" />
-                                    </Link>
-                                ) : null}
-                            </div>
-                            {cook.city != null && cook.city.trim().length > 0 ? (
-                                <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                                    <MapPinIcon aria-hidden className="size-4 shrink-0" />
-                                    <span>{cook.city}</span>
-                                </p>
-                            ) : null}
-                            <CookProfileTags cuisineStyle={cook.cuisineStyle} cookingPhilosophy={cook.cookingPhilosophy} />
-                            {biographyText != null ? (
-                                <ExpandableText className="text-sm text-muted-foreground">{biographyText}</ExpandableText>
-                            ) : null}
-                        </div>
-                    </div>
-                </section>
-
-                {showAddonPicker ? (
-                    <BookingRequestOfferAddonSelectionList
-                        bookingRequestOfferId={bookingRequestOfferId}
-                        addons={offer.addons}
-                        heading={t(locale, 'common', 'costBreakdown.extras')}
-                        description={t(locale, 'profileCustomer', 'checkout.extrasHint')}
-                    />
-                ) : null}
-
-                <section className="grid gap-4">
-                    <h2 className="font-serif text-2xl/tight text-foreground">{t(locale, 'profileCustomer', 'offer.priceOverview')}</h2>
-                    <OfferCostSummary offer={offer} locale={locale} />
-                    <BookingRequestOfferParticipantAmendmentCustomerPanel
-                        locale={locale}
-                        canRequest={offer.canRequestParticipantAmendment}
-                        preparationsCompletedAt={offer.preparationsCompletedAt}
-                        amendment={offer.participantAmendment}
-                        currentParticipants={request.participants}
-                        bookingRequestId={bookingRequestId}
-                        cancelBusy={amendmentCancelBusy}
-                        onCancelAmendment={onCancelAmendment}
-                    />
-
-                    {canEditDiscount || request.promoCode != null || request.giftCard != null ? (
-                        <BookingRequestDiscountEditor
-                            bookingRequestId={bookingRequestId}
+        <>
+            <div className={cn('grid gap-8', hasMenu && '@5xl:grid-cols-2 @5xl:items-start @5xl:gap-10')}>
+                {showEventCalendar ? (
+                    <div className={cn(hasMenu && '@5xl:col-span-2')}>
+                        <BookingEventCalendarLink
                             locale={locale}
-                            canEdit={canEditDiscount}
-                            promoCode={request.promoCode}
-                            giftCard={request.giftCard}
-                            onDiscountUpdate={async ({ bookingRequestId: id, redeemCode }) => {
-                                const result = await updateDiscount({ bookingRequestId: id, redeemCode });
-                                return result.data?.user.bookingRequestDiscountUpdate.success === true;
+                            whenLabel={
+                                <BookingWhenLabel
+                                    {...formatBookingEventWhenFromCountry({
+                                        instant: request.dateTime,
+                                        locale,
+                                        viewerTimeZone: timeZone,
+                                        venueCountry: request.exactEventAddress.country,
+                                        venueCity: request.exactEventAddress.city,
+                                    })}
+                                />
+                            }
+                            timeZone={timeZoneFromCountry(request.exactEventAddress.country)}
+                            venueCity={request.exactEventAddress.city}
+                            occasion={request.occasion}
+                            peerName={offer.cook.user.display}
+                            guestCount={request.participants.length}
+                            start={request.dateTime}
+                            location={request.exactEventAddress.displayText}
+                            bookingPath={localePath(locale, `/profile/booking-requests/${bookingRequestId}`)}
+                            bookingRequestId={bookingRequestId}
+                        />
+                    </div>
+                ) : null}
+                {bookingRequestOfferPaymentDocumentVisible(offer.paymentStatus) ? (
+                    <div className={cn('grid gap-4', hasMenu && '@5xl:col-span-2', '@3xl:grid-cols-2')}>
+                        <BookingRequestOfferPaymentDocumentPanel
+                            locale={locale}
+                            timeZone={timeZone}
+                            title={t(locale, 'profileCustomer', 'offer.peopleeatInvoice')}
+                            description={t(locale, 'profileCustomer', 'offer.peopleeatInvoiceBody')}
+                            file={offer.customerInvoiceFileUpload}
+                            previewFile={offer.customerReceiptFileUpload}
+                            requestedAt={offer.customerInvoiceRequestedAt}
+                            kind="peopleeat"
+                            bookingRequestId={bookingRequestId}
+                            downloadInvoice
+                            busy={invoiceRequestBusy}
+                            onRequestPrepare={() => prepareInvoiceRequest('peopleeat')}
+                            onRequest={() => {
+                                void sendPeopleeatInvoiceRequest();
                             }}
                         />
-                    ) : null}
-                </section>
-
-                {canPay ? (
-                    <StatusAlert
-                        tone={paymentFailed ? 'error' : 'warning'}
-                        title={
-                            paymentFailed
-                                ? t(locale, 'profileCustomer', 'offer.paymentAttemptFailed')
-                                : t(locale, 'profileCustomer', 'offer.paymentPending')
-                        }
-                        action={
-                            <Button type="button" size="sm" asChild>
-                                <Link
-                                    to="/{-$locale}/profile/booking-requests/$bookingRequestId/offers/$bookingRequestOfferId/checkout"
-                                    params={{ bookingRequestId, bookingRequestOfferId }}
-                                >
-                                    {isSetupIntent
-                                        ? t(locale, 'profileCustomer', 'offer.providePayment')
-                                        : t(locale, 'profileCustomer', 'offer.payNow')}
-                                </Link>
+                        <BookingRequestOfferPaymentDocumentPanel
+                            locale={locale}
+                            timeZone={timeZone}
+                            title={t(locale, 'profileCustomer', 'offer.cookInvoice')}
+                            description={t(locale, 'profileCustomer', 'offer.cookInvoiceBody')}
+                            file={offer.cookGuestInvoiceFileUpload}
+                            previewFile={offer.customerCookInvoicePreviewFileUpload}
+                            requestedAt={offer.cookGuestInvoiceRequestedAt}
+                            kind="cookGuest"
+                            bookingRequestId={bookingRequestId}
+                            downloadInvoice
+                            busy={cookInvoiceRequestBusy}
+                            onRequestPrepare={() => prepareInvoiceRequest('cookGuest')}
+                            onRequest={() => {
+                                void sendCookInvoiceRequest();
+                            }}
+                        />
+                        <div className="@3xl:col-span-2">
+                            <Button type="button" variant="outline" size="sm" asChild>
+                                <Link to="/{-$locale}/profile/invoices">{t(locale, 'profileCustomer', 'offer.allInvoices')}</Link>
                             </Button>
-                        }
-                    >
-                        {paymentFailed
-                            ? t(locale, 'profileCustomer', 'offer.paymentAttemptFailedBody')
-                            : isSetupIntent
-                              ? pullIsPast
-                                  ? t(locale, 'profileCustomer', 'offer.setupChargeSoonBody')
-                                  : t(locale, 'profileCustomer', 'offer.setupReserveBody')
-                              : t(locale, 'profileCustomer', 'offer.completePaymentBody')}
-                    </StatusAlert>
+                        </div>
+                    </div>
+                ) : null}
+                {offer.configuredMenu ? (
+                    <section className="grid min-w-0 gap-3">
+                        <h2 className="font-serif text-2xl/tight text-foreground">{t(locale, 'profileCustomer', 'offer.menu')}</h2>
+                        <OfferMenuConfigured menu={offer.configuredMenu} />
+                    </section>
+                ) : canConfigure || offer.suggestedMenus.length > 0 ? (
+                    <section className="grid min-w-0 gap-4">
+                        <h2 className="font-serif text-2xl/tight text-foreground">{t(locale, 'profileCustomer', 'offer.menu')}</h2>
+                        {offer.suggestedMenus.length > 1 ? (
+                            <ul className="grid grid-cols-1 gap-3" aria-label={t(locale, 'profileCustomer', 'offer.suggestedMenus')}>
+                                {offer.suggestedMenus.map((menu) => (
+                                    <OfferSuggestedMenuCard
+                                        key={menu.menuId}
+                                        menu={{
+                                            menuId: menu.menuId,
+                                            title: menu.title,
+                                            description: menu.description,
+                                            courseCount: menu.courses.length,
+                                            courseMealOptionImages: menu.courseMealOptionImages,
+                                        }}
+                                        selected={selectedMenuId === menu.menuId}
+                                        disabled={!canConfigure}
+                                        onSelect={onSelectMenu}
+                                    />
+                                ))}
+                            </ul>
+                        ) : selectedMenu != null && canConfigure ? (
+                            <h3 className="font-serif text-xl wrap-break-word text-foreground">{selectedMenu.title}</h3>
+                        ) : null}
+                        {selectedMenu != null ? (
+                            canConfigure ? (
+                                <OfferMenuConfiguration
+                                    menu={selectedMenu}
+                                    selections={courseSelections}
+                                    onSelectionsChange={onCourseSelectionsChange}
+                                />
+                            ) : (
+                                <OfferMenuConfigured
+                                    menu={{
+                                        title: selectedMenu.title,
+                                        description: selectedMenu.description,
+                                        courses: selectedMenu.courses.map((course) => ({
+                                            title: course.title,
+                                            meals: course.mealOptions.map((meal) => ({
+                                                mealTitle: meal.title,
+                                                mealDescription: meal.description,
+                                                mealImageUrl: meal.imageUrl,
+                                            })),
+                                        })),
+                                    }}
+                                />
+                            )
+                        ) : null}
+                    </section>
                 ) : null}
 
-                {paymentUnavailable ? (
-                    <StatusAlert tone="error" title={t(locale, 'profileCustomer', 'checkout.unavailable')}>
-                        {t(locale, 'profileCustomer', 'checkout.unavailableBody')}
-                    </StatusAlert>
-                ) : null}
+                <div className="grid min-w-0 gap-8">
+                    <section className="grid gap-4">
+                        <p className="text-sm text-muted-foreground">{t(locale, 'profileCustomer', 'offer.sentBy')}</p>
+                        <div className={cn('flex flex-col gap-4', cook.user.profilePicture != null && 'sm:flex-row sm:gap-6')}>
+                            {cook.user.profilePicture != null ? (
+                                <Avatar className="size-24 shrink-0 text-xl">
+                                    <AvatarImage src={cook.user.profilePicture.url} alt="" />
+                                    <AvatarFallback className="text-xl">{initialsFromDisplay(cook.user.display)}</AvatarFallback>
+                                </Avatar>
+                            ) : null}
+                            <div className="flex min-w-0 flex-col gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <h2 className="font-serif text-2xl/tight text-foreground">{cook.user.display}</h2>
+                                    {cook.hasPublicProfile ? (
+                                        <Link
+                                            to="/{-$locale}/chefs/$pathName"
+                                            params={{ pathName: cook.pathName }}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex text-muted-foreground hover:text-foreground"
+                                            aria-label={t(locale, 'profileCustomer', 'checkout.openCookPage')}
+                                        >
+                                            <SquareArrowOutUpRightIcon aria-hidden className="size-4" />
+                                        </Link>
+                                    ) : null}
+                                </div>
+                                {cook.city != null && cook.city.trim().length > 0 ? (
+                                    <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                                        <MapPinIcon aria-hidden className="size-4 shrink-0" />
+                                        <span>{cook.city}</span>
+                                    </p>
+                                ) : null}
+                                <CookProfileTags cuisineStyle={cook.cuisineStyle} cookingPhilosophy={cook.cookingPhilosophy} />
+                                {biographyText != null ? (
+                                    <ExpandableText className="text-sm text-muted-foreground">{biographyText}</ExpandableText>
+                                ) : null}
+                            </div>
+                        </div>
+                    </section>
+
+                    {showAddonPicker ? (
+                        <BookingRequestOfferAddonSelectionList
+                            bookingRequestOfferId={bookingRequestOfferId}
+                            addons={offer.addons}
+                            heading={t(locale, 'common', 'costBreakdown.extras')}
+                            description={t(locale, 'profileCustomer', 'checkout.extrasHint')}
+                        />
+                    ) : null}
+
+                    <section className="grid gap-4">
+                        <h2 className="font-serif text-2xl/tight text-foreground">{t(locale, 'profileCustomer', 'offer.priceOverview')}</h2>
+                        <OfferCostSummary offer={offer} locale={locale} />
+                        <BookingRequestOfferParticipantAmendmentCustomerPanel
+                            locale={locale}
+                            canRequest={offer.canRequestParticipantAmendment}
+                            preparationsCompletedAt={offer.preparationsCompletedAt}
+                            amendment={offer.participantAmendment}
+                            currentParticipants={request.participants}
+                            bookingRequestId={bookingRequestId}
+                            cancelBusy={amendmentCancelBusy}
+                            onCancelAmendment={onCancelAmendment}
+                        />
+
+                        {canEditDiscount || request.promoCode != null || request.giftCard != null ? (
+                            <BookingRequestDiscountEditor
+                                bookingRequestId={bookingRequestId}
+                                locale={locale}
+                                canEdit={canEditDiscount}
+                                promoCode={request.promoCode}
+                                giftCard={request.giftCard}
+                                onDiscountUpdate={async ({ bookingRequestId: id, redeemCode }) => {
+                                    const result = await updateDiscount({ bookingRequestId: id, redeemCode });
+                                    return result.data?.user.bookingRequestDiscountUpdate.success === true;
+                                }}
+                            />
+                        ) : null}
+                    </section>
+
+                    {canPay ? (
+                        <StatusAlert
+                            tone={paymentFailed ? 'error' : 'warning'}
+                            title={
+                                paymentFailed
+                                    ? t(locale, 'profileCustomer', 'offer.paymentAttemptFailed')
+                                    : t(locale, 'profileCustomer', 'offer.paymentPending')
+                            }
+                            action={
+                                <Button type="button" size="sm" asChild>
+                                    <Link
+                                        to="/{-$locale}/profile/booking-requests/$bookingRequestId/offers/$bookingRequestOfferId/checkout"
+                                        params={{ bookingRequestId, bookingRequestOfferId }}
+                                    >
+                                        {isSetupIntent
+                                            ? t(locale, 'profileCustomer', 'offer.providePayment')
+                                            : t(locale, 'profileCustomer', 'offer.payNow')}
+                                    </Link>
+                                </Button>
+                            }
+                        >
+                            {paymentFailed
+                                ? t(locale, 'profileCustomer', 'offer.paymentAttemptFailedBody')
+                                : isSetupIntent
+                                  ? pullIsPast
+                                      ? t(locale, 'profileCustomer', 'offer.setupChargeSoonBody')
+                                      : t(locale, 'profileCustomer', 'offer.setupReserveBody')
+                                  : t(locale, 'profileCustomer', 'offer.completePaymentBody')}
+                        </StatusAlert>
+                    ) : null}
+
+                    {paymentUnavailable ? (
+                        <StatusAlert tone="error" title={t(locale, 'profileCustomer', 'checkout.unavailable')}>
+                            {t(locale, 'profileCustomer', 'checkout.unavailableBody')}
+                        </StatusAlert>
+                    ) : null}
+                </div>
             </div>
-        </div>
+            <BookingRequestInvoiceAddressDialog
+                open={invoiceAddressDialogOpen}
+                onOpenChange={(open) => {
+                    setInvoiceAddressDialogOpen(open);
+                    if (!open) setPendingInvoiceRequest(null);
+                }}
+                bookingRequestId={bookingRequestId}
+                invoiceAddress={request.invoiceAddress ?? null}
+                seed={invoiceSeed}
+                eventAddress={request.exactEventAddress}
+                onSaved={async () => {
+                    const kind = pendingInvoiceRequest;
+                    if (kind === 'peopleeat') await sendPeopleeatInvoiceRequest();
+                    else if (kind === 'cookGuest') await sendCookInvoiceRequest();
+                    setPendingInvoiceRequest(null);
+                }}
+            />
+        </>
     );
 }

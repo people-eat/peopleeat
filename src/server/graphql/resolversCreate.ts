@@ -147,6 +147,7 @@ import { cookBookingRequestOfferCallSlotConfirm } from '../commands/cookBookingR
 import { cookBookingRequestOfferCallSlotDecline } from '../commands/cookBookingRequestOfferCallSlotDecline';
 import { cookBookingRequestOfferCallSlotRequest } from '../commands/cookBookingRequestOfferCallSlotRequest';
 import { cookBookingRequestOfferChatMessageCreate } from '../commands/cookBookingRequestOfferChatMessageCreate';
+import { cookBookingRequestOfferCookGuestInvoiceFileUploadUpdate } from '../commands/cookBookingRequestOfferCookGuestInvoiceFileUploadUpdate';
 import { cookBookingRequestOfferCreate } from '../commands/cookBookingRequestOfferCreate';
 import { cookBookingRequestOfferDecline } from '../commands/cookBookingRequestOfferDecline';
 import { cookBookingRequestOfferParticipantAmendmentAccept } from '../commands/cookBookingRequestOfferParticipantAmendmentAccept';
@@ -198,6 +199,7 @@ import { userBookingRequestCancel } from '../commands/userBookingRequestCancel';
 import { userBookingRequestChurnPromoCodeCreate } from '../commands/userBookingRequestChurnPromoCodeCreate';
 import { userBookingRequestCreate } from '../commands/userBookingRequestCreate';
 import { userBookingRequestDiscountUpdate } from '../commands/userBookingRequestDiscountUpdate';
+import { userBookingRequestInvoiceAddressUpdate } from '../commands/userBookingRequestInvoiceAddressUpdate';
 import { userBookingRequestKitchenDetailsUpdate } from '../commands/userBookingRequestKitchenDetailsUpdate';
 import { userBookingRequestOfferAccept } from '../commands/userBookingRequestOfferAccept';
 import { userBookingRequestOfferAddonSelectionUpdate } from '../commands/userBookingRequestOfferAddonSelectionUpdate';
@@ -210,6 +212,7 @@ import { userBookingRequestOfferCallSlotDecline } from '../commands/userBookingR
 import { userBookingRequestOfferCallSlotRequest } from '../commands/userBookingRequestOfferCallSlotRequest';
 import { userBookingRequestOfferChatMessageCreate } from '../commands/userBookingRequestOfferChatMessageCreate';
 import { userBookingRequestOfferConfiguredMenuCreate } from '../commands/userBookingRequestOfferConfiguredMenuCreate';
+import { userBookingRequestOfferCookGuestInvoiceRequest } from '../commands/userBookingRequestOfferCookGuestInvoiceRequest';
 import { userBookingRequestOfferDecline } from '../commands/userBookingRequestOfferDecline';
 import { userBookingRequestOfferParticipantAmendmentCancel } from '../commands/userBookingRequestOfferParticipantAmendmentCancel';
 import { userBookingRequestOfferParticipantAmendmentCreate } from '../commands/userBookingRequestOfferParticipantAmendmentCreate';
@@ -748,6 +751,7 @@ import type {
     GqlSCookMutationBookingRequestOfferChatMessageCreateArgs,
     GqlSCookMutationBookingRequestOfferChatMessageDeleteArgs,
     GqlSCookMutationBookingRequestOfferChatMessageReactionUpsertArgs,
+    GqlSCookMutationBookingRequestOfferCookGuestInvoiceFileUploadUpdateArgs,
     GqlSCookMutationBookingRequestOfferCookStatementRegenerateArgs,
     GqlSCookMutationBookingRequestOfferCreateArgs,
     GqlSCookMutationBookingRequestOfferDeclineArgs,
@@ -842,6 +846,7 @@ import type {
     GqlSUserMutationBookingRequestChurnPromoCodeCreateArgs,
     GqlSUserMutationBookingRequestCreateArgs,
     GqlSUserMutationBookingRequestDiscountUpdateArgs,
+    GqlSUserMutationBookingRequestInvoiceAddressUpdateArgs,
     GqlSUserMutationBookingRequestKitchenDetailsUpdateArgs,
     GqlSUserMutationBookingRequestOfferAcceptArgs,
     GqlSUserMutationBookingRequestOfferAddonSelectionUpdateArgs,
@@ -856,6 +861,7 @@ import type {
     GqlSUserMutationBookingRequestOfferChatMessageDeleteArgs,
     GqlSUserMutationBookingRequestOfferChatMessageReactionUpsertArgs,
     GqlSUserMutationBookingRequestOfferConfiguredMenuCreateArgs,
+    GqlSUserMutationBookingRequestOfferCookGuestInvoiceRequestArgs,
     GqlSUserMutationBookingRequestOfferCustomerReceiptRegenerateArgs,
     GqlSUserMutationBookingRequestOfferDeclineArgs,
     GqlSUserMutationBookingRequestOfferInvoiceRequestArgs,
@@ -1073,8 +1079,14 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             customerReceiptFileUpload(parent: GqlSUserBookingRequestOffer) {
                 return giftCardFileUploadFindOne(parent.customerReceiptFileUploadId, serverRuntime);
             },
+            customerCookInvoicePreviewFileUpload(parent: GqlSUserBookingRequestOffer) {
+                return giftCardFileUploadFindOne(parent.customerCookInvoicePreviewFileUploadId, serverRuntime);
+            },
             customerInvoiceFileUpload(parent: GqlSUserBookingRequestOffer) {
                 return giftCardFileUploadFindOne(parent.customerInvoiceFileUploadId, serverRuntime);
+            },
+            cookGuestInvoiceFileUpload(parent: GqlSUserBookingRequestOffer) {
+                return giftCardFileUploadFindOne(parent.cookGuestInvoiceFileUploadId, serverRuntime);
             },
             testimonialMissing(parent: GqlSUserBookingRequestOffer) {
                 return userBookingRequestOfferTestimonialMissing(parent, serverRuntime);
@@ -1120,8 +1132,14 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             cookStatementFileUpload(parent: GqlSCookBookingRequestOffer) {
                 return giftCardFileUploadFindOne(parent.cookStatementFileUploadId, serverRuntime);
             },
+            cookGuestInvoiceWorksheetFileUpload(parent: GqlSCookBookingRequestOffer) {
+                return giftCardFileUploadFindOne(parent.cookGuestInvoiceWorksheetFileUploadId, serverRuntime);
+            },
             cookInvoiceFileUpload(parent: GqlSCookBookingRequestOffer) {
                 return giftCardFileUploadFindOne(parent.cookInvoiceFileUploadId, serverRuntime);
+            },
+            cookGuestInvoiceFileUpload(parent: GqlSCookBookingRequestOffer) {
+                return giftCardFileUploadFindOne(parent.cookGuestInvoiceFileUploadId, serverRuntime);
             },
             testimonialMissing(parent: GqlSCookBookingRequestOffer) {
                 return cookBookingRequestOfferTestimonialMissing(parent, serverRuntime);
@@ -1158,14 +1176,23 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             customerReceiptFileUpload(parent: GqlSAdminBookingRequestOffer) {
                 return giftCardFileUploadFindOne(parent.customerReceiptFileUploadId, serverRuntime);
             },
+            customerCookInvoicePreviewFileUpload(parent: GqlSAdminBookingRequestOffer) {
+                return giftCardFileUploadFindOne(parent.customerCookInvoicePreviewFileUploadId, serverRuntime);
+            },
             cookStatementFileUpload(parent: GqlSAdminBookingRequestOffer) {
                 return giftCardFileUploadFindOne(parent.cookStatementFileUploadId, serverRuntime);
+            },
+            cookGuestInvoiceWorksheetFileUpload(parent: GqlSAdminBookingRequestOffer) {
+                return giftCardFileUploadFindOne(parent.cookGuestInvoiceWorksheetFileUploadId, serverRuntime);
             },
             cookInvoiceFileUpload(parent: GqlSAdminBookingRequestOffer) {
                 return giftCardFileUploadFindOne(parent.cookInvoiceFileUploadId, serverRuntime);
             },
             customerInvoiceFileUpload(parent: GqlSAdminBookingRequestOffer) {
                 return giftCardFileUploadFindOne(parent.customerInvoiceFileUploadId, serverRuntime);
+            },
+            cookGuestInvoiceFileUpload(parent: GqlSAdminBookingRequestOffer) {
+                return giftCardFileUploadFindOne(parent.cookGuestInvoiceFileUploadId, serverRuntime);
             },
             cookTestimonial(parent: GqlSAdminBookingRequestOffer, _: unknown, requestingSession: GqlSSession) {
                 return adminCookTestimonialFindOneByOfferId(parent.bookingRequestOfferId, requestingSession, serverRuntime);
@@ -2109,6 +2136,13 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             ) {
                 return cookBookingRequestOfferInvoiceRequest(parent, args, requestingSession, serverRuntime);
             },
+            bookingRequestOfferCookGuestInvoiceFileUploadUpdate(
+                parent: GqlSCookMutation,
+                args: GqlSCookMutationBookingRequestOfferCookGuestInvoiceFileUploadUpdateArgs,
+                requestingSession: GqlSSession,
+            ) {
+                return cookBookingRequestOfferCookGuestInvoiceFileUploadUpdate(parent, args, requestingSession, serverRuntime);
+            },
             bookingRequestOfferPriceUpdate(
                 parent: GqlSCookMutation,
                 args: GqlSCookMutationBookingRequestOfferPriceUpdateArgs,
@@ -2935,6 +2969,13 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             ) {
                 return userBookingRequestKitchenDetailsUpdate(parent, args, requestingSession, serverRuntime);
             },
+            bookingRequestInvoiceAddressUpdate(
+                parent: GqlSUserMutation,
+                args: GqlSUserMutationBookingRequestInvoiceAddressUpdateArgs,
+                requestingSession: GqlSSession,
+            ) {
+                return userBookingRequestInvoiceAddressUpdate(parent, args, requestingSession, serverRuntime);
+            },
             bookingRequestUpdate(parent: GqlSUserMutation, args: GqlSUserMutationBookingRequestUpdateArgs, requestingSession: GqlSSession) {
                 return userBookingRequestUpdate(parent, args, requestingSession, serverRuntime);
             },
@@ -2986,6 +3027,13 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
                 requestingSession: GqlSSession,
             ) {
                 return userBookingRequestOfferInvoiceRequest(parent, args, requestingSession, serverRuntime);
+            },
+            bookingRequestOfferCookGuestInvoiceRequest(
+                parent: GqlSUserMutation,
+                args: GqlSUserMutationBookingRequestOfferCookGuestInvoiceRequestArgs,
+                requestingSession: GqlSSession,
+            ) {
+                return userBookingRequestOfferCookGuestInvoiceRequest(parent, args, requestingSession, serverRuntime);
             },
             bookingRequestOfferTestimonialUpsert(
                 parent: GqlSUserMutation,

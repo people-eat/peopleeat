@@ -155,3 +155,12 @@ export function bookingRequestOfferMenuPriceScaleByPaidParticipants(input: {
     }
     return roundCents((input.menuPriceCents * input.paidParticipantsAfter) / input.paidParticipantsBefore);
 }
+
+/** Catering total the cook invoices the guest: menu + extras + travel, before peopleeat fee. */
+export function bookingRequestOfferCateringTotalCents(input: {
+    menuPriceCents: number;
+    addonPriceCents?: number;
+    travelExpensesCents: number;
+}): number {
+    return roundCents(input.menuPriceCents) + roundCents(input.addonPriceCents ?? 0) + roundCents(input.travelExpensesCents);
+}

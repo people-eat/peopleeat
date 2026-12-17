@@ -48,7 +48,8 @@ test('customer invoices sidebar lists paid events and empty state', async ({ bro
         await paidCustomer.page.goto('/en/profile/invoices');
         await expect(paidCustomer.page.getByRole('heading', { name: 'Invoices', level: 1 })).toBeVisible();
         await expect(paidCustomer.page.getByText(occasion)).toBeVisible();
-        await expect(paidCustomer.page.getByRole('button', { name: 'Request invoice' })).toBeVisible();
+        await expect(paidCustomer.page.getByRole('button', { name: 'Request peopleeat invoice' })).toBeVisible();
+        await expect(paidCustomer.page.getByRole('button', { name: 'Request cook invoice' })).toBeVisible();
         await expect(paidCustomer.page.getByRole('link', { name: 'Open offer' })).toBeVisible();
     } finally {
         await actorClose(emptyCustomer);

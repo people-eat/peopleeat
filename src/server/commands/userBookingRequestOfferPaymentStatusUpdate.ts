@@ -1,8 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 
-import { invoiceAddressNormalize } from '../../shared/invoiceAddressNormalize';
+import { invoiceAddressAssert, invoiceAddressNormalize } from '../../shared/invoiceAddressNormalize';
 import { bookingRequestOffers, bookingRequests, cooks } from '../db/schema';
-import type { BookingRequestInvoiceAddress } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type {
     GqlSMutationResult,
@@ -13,23 +12,6 @@ import type {
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
 import { bookingRequestOfferPaymentFinalize } from '../utils/bookingRequestOfferPaymentFinalize';
 import { userActiveStatusAssert } from '../utils/userActiveStatusAssert';
-
-function invoiceAddressAssert(invoiceAddress: BookingRequestInvoiceAddress): void {
-    const required = [
-        invoiceAddress.firstName,
-        invoiceAddress.lastName,
-        invoiceAddress.country,
-        invoiceAddress.city,
-        invoiceAddress.postalCode,
-        invoiceAddress.line1,
-    ];
-    if (required.some((value) => value.trim().length === 0)) {
-        throw new Error('userBookingRequestOfferPaymentStatusUpdate: invoice address incomplete');
-    }
-    if (!/^[A-Za-z]{2}$/.test(invoiceAddress.country)) {
-        throw new Error('userBookingRequestOfferPaymentStatusUpdate: invoice country must be ISO alpha-2');
-    }
-}
 
 /**
  * Customer finalizes Stripe SI/PI after Elements confirm — stores invoice address,
@@ -67,8 +49,8 @@ export async function userBookingRequestOfferPaymentStatusUpdate(
             throw new Error('userBookingRequestOfferPaymentStatusUpdate: cook Stripe account missing');
         }
 
-        const invoiceAddress: BookingRequestInvoiceAddress = invoiceAddressNormalize(invoiceAddressInput);
-        invoiceAddressAssert(invoiceAddress);
+        const invoiceAddress = invoiceAddressNormalize(invoiceAddressInput);
+        invoiceAddressAssert(invoiceAddress, 'userBookingRequestOfferPaymentStatusUpdate');
 
         await serverRuntime.stripe.customerUpdate({
             userId,

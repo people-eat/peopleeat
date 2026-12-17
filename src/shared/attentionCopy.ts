@@ -19,7 +19,8 @@ export type UserAttentionKind =
     | 'TESTIMONIAL_MISSING'
     | 'KITCHEN_DETAILS_MISSING';
 
-export type CookAttentionKind = 'APPROVAL_PENDING' | 'WALLET_RESET' | 'DIRECT_BOOKING_REQUEST' | 'OFFER_CHAT_UNREAD' | 'CALL_UPCOMING';
+export type CookAttentionKind =
+    'APPROVAL_PENDING' | 'WALLET_RESET' | 'DIRECT_BOOKING_REQUEST' | 'OFFER_CHAT_UNREAD' | 'CALL_UPCOMING' | 'GUEST_INVOICE_REQUESTED';
 
 export type CookOnboardingStep =
     | 'INVOICE_ADDRESS'
@@ -164,6 +165,7 @@ export function cookAttentionKindTone(kind: CookAttentionKind): AttentionTone {
         case 'WALLET_RESET':
         case 'OFFER_CHAT_UNREAD':
         case 'DIRECT_BOOKING_REQUEST':
+        case 'GUEST_INVOICE_REQUESTED':
             return 'warning';
         case 'APPROVAL_PENDING':
         case 'CALL_UPCOMING':
@@ -207,6 +209,12 @@ export function cookAttentionCopy(
                 actionLabel: t(locale, 'profileCook', 'attention.cook.CALL_UPCOMING.action'),
             };
         }
+        case 'GUEST_INVOICE_REQUESTED':
+            return {
+                title: t(locale, 'profileCook', 'attention.cook.GUEST_INVOICE_REQUESTED.title', { count: item.count }),
+                body: t(locale, 'profileCook', 'attention.cook.GUEST_INVOICE_REQUESTED.body'),
+                actionLabel: t(locale, 'profileCook', 'attention.cook.GUEST_INVOICE_REQUESTED.action'),
+            };
     }
 }
 

@@ -34,3 +34,11 @@ export function bookingRequestEmailCookOfferUrl(webPageUrl: string, bookingReque
     const base = `${webPageBase(webPageUrl)}/profile/booking-request-offers/${bookingRequestOfferId}`;
     return tab ? `${base}?tab=${tab}` : base;
 }
+
+export function bookingRequestEmailCustomerInvoicesUrl(webPageUrl: string): string {
+    return `${webPageBase(webPageUrl)}/profile/invoices`;
+}
+
+export function bookingRequestEmailCookFinancesUrl(webPageUrl: string): string {
+    return `${webPageBase(webPageUrl)}/profile/finances`;
+}

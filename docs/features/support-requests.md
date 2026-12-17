@@ -9,7 +9,8 @@ Customers open support cases with optional booking context; admins reply, resolv
 - `/profile/support-requests` — Hub starts with a banner (empty state or “another question?” when cases exist); banner action navigates to
   `/profile/support-requests/create`. Summary cards list below when cases exist.
 - `/profile/support-requests/create` — Dedicated create form (optional booking link). Optional `bookingRequestId` query locks the booking;
-  if that booking already has a case, redirect to the existing chat. **Cancel** returns to the hub.
+  if that booking already has a case, redirect to the existing chat. Optional `subject` query prefills the subject (invoice links use this).
+  **Cancel** returns to the hub.
 - Booking request detail — End-aligned Support CTA + status pill above offers/details/voucher. CTA opens create with `?bookingRequestId=`
   when none exists, or the existing chat (unread chip) when a case exists.
 - Accepted-offer page — Same stateful Support CTA beside the offer tabs (no Support tab).

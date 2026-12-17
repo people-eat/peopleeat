@@ -24,14 +24,22 @@ export function profileCustomerSupportRequestCreatePageDescription(locale: Local
 
 export type ProfileCustomerSupportRequestCreateSearch = {
     bookingRequestId?: string;
+    subject?: string;
 };
+
+const SUPPORT_SUBJECT_MAX = 120;
+
+function parseSupportSubject(value: unknown): string | undefined {
+    if (typeof value !== 'string') return undefined;
+    const subject = value.trim().slice(0, SUPPORT_SUBJECT_MAX);
+    return subject.length > 0 ? subject : undefined;
+}
 
 export function parseProfileCustomerSupportRequestCreateSearch(search: Record<string, unknown>): ProfileCustomerSupportRequestCreateSearch {
     const raw = search.bookingRequestId;
-    if (typeof raw === 'string' && isNanoId(raw)) {
-        return { bookingRequestId: raw };
-    }
-    return {};
+    const bookingRequestId = typeof raw === 'string' && isNanoId(raw) ? raw : undefined;
+    const subject = parseSupportSubject(search.subject);
+    return { bookingRequestId, subject };
 }
 
 export function ProfileCustomerSupportRequestCreatePage({
@@ -80,6 +88,7 @@ export function ProfileCustomerSupportRequestCreatePage({
         <main id="main-content" className="@container grid w-full min-w-0 max-w-xl content-start gap-6">
             <SupportRequestCreateForm
                 lockedBookingRequestId={formLockedBookingRequestId}
+                initialSubject={search.subject}
                 bookingOptions={formLockedBookingRequestId == null ? bookingOptions : undefined}
                 onCancel={() => {
                     void navigate({ to: supportRequestsListRoute.to });

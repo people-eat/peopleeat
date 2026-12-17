@@ -165,6 +165,30 @@
             "cta": "Esamina la proposta",
             "subject": "Proposta di modifica dei partecipanti"
         },
+        "cookGuestInvoiceRequested": {
+            "preview": "{customerFirstName} ha chiesto la tua fattura",
+            "body": "{customerFirstName} ti ha chiesto di caricare la fattura per l’evento. Carica un PDF in Finanze così può scaricarla.",
+            "cta": "Carica fattura",
+            "subject": "L’ospite ha chiesto la tua fattura"
+        },
+        "customerInvoiceUploaded": {
+            "preview": "La fattura peopleeat è pronta da scaricare",
+            "body": "La fattura peopleeat per il tuo evento è pronta. Puoi scaricarla in Fatture.",
+            "cta": "Apri le fatture",
+            "subject": "La fattura peopleeat è pronta"
+        },
+        "cookGuestInvoiceUploaded": {
+            "preview": "La fattura del cuoco è pronta da scaricare",
+            "body": "La fattura del cuoco per il tuo evento è pronta. Puoi scaricarla in Fatture.",
+            "cta": "Apri le fatture",
+            "subject": "La fattura del cuoco è pronta"
+        },
+        "cookInvoiceUploaded": {
+            "preview": "La fattura peopleeat è pronta da scaricare",
+            "body": "La fattura peopleeat per questo evento è pronta. Puoi scaricarla in Finanze.",
+            "cta": "Apri le finanze",
+            "subject": "La fattura peopleeat è pronta"
+        },
         "amendmentAccept": {
             "preview": "{cookFirstName} ha accettato la modifica",
             "giftCardCredit": " Il credito non utilizzato è stato riaccreditato sulla tua carta regalo.",
@@ -189,13 +213,14 @@
             "preview": "La tua prenotazione con {cookFirstName} è confermata. Ecco come prosegue",
             "heading": "La tua prenotazione con {cookFirstName} è confermata!",
             "intro": "Ottima scelta per il menu di {cookFirstName}! Sarà un’esperienza indimenticabile. Siamo felici che tu ci sia. Ora puoi discutere tutti i dettagli rimanenti direttamente con lo chef.",
-            "receiptNote": "In allegato trovi anche una ricevuta di pagamento. Non è una fattura. Lo chef fattura direttamente a te la prestazione.",
+            "previewNote": "In allegato trovi anteprime di fattura. Non sono fatture fiscali. Le fatture numerate seguiranno.",
             "subject": "Conferma di prenotazione"
         },
         "statement": {
-            "preview": "Il tuo importo di accredito e la commissione peopleeat trattenuta",
-            "body": "La prenotazione ({occasion}) è pagata. In allegato trovi il tuo rendiconto con menu, costi di viaggio, commissione peopleeat e importo di accredito. Non è una fattura. Emetti la tua fattura all’ospite per menu e costi di viaggio.",
-            "subject": "Rendiconto della tua prenotazione"
+            "preview": "Anteprima di fattura e modello per questa prenotazione pagata",
+            "body": "La prenotazione ({occasion}) è pagata. In allegato: l’anteprima della commissione peopleeat e un modello per la fattura all’ospite. Non sono fatture fiscali. Aggiungi partita IVA, numero di fattura e IVA, poi carica il PDF finito in Finanze.",
+            "cta": "Apri le finanze",
+            "subject": "Anteprima di fattura per la tua prenotazione"
         },
         "pullAnnouncement": {
             "preview": "Il tuo evento si avvicina: pagamento di {amount} il {when}",

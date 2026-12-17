@@ -1,0 +1,5 @@
+ALTER TABLE "BookingRequestOffers" ADD COLUMN "cookGuestInvoiceFileUploadId" varchar(20);--> statement-breakpoint
+ALTER TABLE "BookingRequestOffers" ADD COLUMN "cookGuestInvoiceRequestedAt" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "BookingRequestOffers" ADD CONSTRAINT "BookingRequestOffers_cookGuestInvoiceFileUploadId_FileUploads_fileUploadId_fk" FOREIGN KEY ("cookGuestInvoiceFileUploadId") REFERENCES "public"."FileUploads"("fileUploadId") ON DELETE set null ON UPDATE cascade;--> statement-breakpoint
+CREATE INDEX "BookingRequestOffers_cookGuestInvoiceFileUploadId_idx" ON "BookingRequestOffers" USING btree ("cookGuestInvoiceFileUploadId");--> statement-breakpoint
+CREATE INDEX "BookingRequestOffers_cookGuestInvoiceRequestedAt_idx" ON "BookingRequestOffers" USING btree ("cookGuestInvoiceRequestedAt");

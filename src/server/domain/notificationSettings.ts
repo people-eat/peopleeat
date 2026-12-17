@@ -106,6 +106,9 @@ function emailDelivery(purpose: OutboundEmailPurpose, audience: NotificationAudi
         case 'BOOKING_REQUEST_OFFER_PAYMENT_CONFIRMED':
         case 'BOOKING_REQUEST_OFFER_PAYMENT_STATEMENT':
         case 'BOOKING_REQUEST_OFFER_PULL_PAYMENT_ANNOUNCEMENT':
+        case 'BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED':
+        case 'BOOKING_REQUEST_OFFER_COOK_GUEST_INVOICE_UPLOADED':
+        case 'BOOKING_REQUEST_OFFER_COOK_INVOICE_UPLOADED':
         case 'SUPPORT_REQUEST_CREATED':
         case 'SUPPORT_REQUEST_MESSAGE_FROM_ADMIN':
         case 'SUPPORT_REQUEST_RESOLVED':
@@ -135,6 +138,7 @@ function emailDelivery(purpose: OutboundEmailPurpose, audience: NotificationAudi
         case 'BOOKING_REQUEST_OFFER_NOT_CHOSEN':
         case 'BOOKING_REQUEST_OFFER_DECLINED':
         case 'BOOKING_REQUEST_OFFER_PARTICIPANT_AMENDMENT_REQUESTED':
+        case 'BOOKING_REQUEST_OFFER_COOK_GUEST_INVOICE_REQUESTED':
             return { kind: 'optional', domain: 'cookOffer' };
         case 'TESTIMONIAL_MEMORY_NUDGE_CUSTOMER':
         case 'TESTIMONIAL_REMINDER_MORNING_CUSTOMER':

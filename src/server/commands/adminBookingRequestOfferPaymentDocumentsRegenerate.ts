@@ -10,7 +10,11 @@ import type {
     GqlSSession,
 } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
-import { bookingRequestOfferPaymentPdfsCreate } from '../utils/bookingRequestOfferPaymentPdfsCreate';
+import {
+    bookingRequestOfferPaymentPdfsCookPresent,
+    bookingRequestOfferPaymentPdfsCreate,
+    bookingRequestOfferPaymentPdfsCustomerPresent,
+} from '../utils/bookingRequestOfferPaymentPdfsCreate';
 
 export async function adminBookingRequestOfferPaymentDocumentsRegenerate(
     { adminId }: GqlSAdminMutation,
@@ -42,7 +46,9 @@ export async function adminBookingRequestOfferPaymentDocumentsRegenerate(
             serverRuntime.publish.userUpdates({ userId: row.cookId }),
             serverRuntime.publish.adminUpdates(),
         ]);
-        return pdfs.customerReceipt || pdfs.cookStatement ? { success: true, referenceId: bookingRequestOfferId } : { success: false };
+        return bookingRequestOfferPaymentPdfsCustomerPresent(pdfs) || bookingRequestOfferPaymentPdfsCookPresent(pdfs)
+            ? { success: true, referenceId: bookingRequestOfferId }
+            : { success: false };
     } catch (error) {
         serverRuntime.log.error(error, requestingSession);
         throw error;

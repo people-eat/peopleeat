@@ -24,8 +24,8 @@ function item(kind: CookAttentionKind, overrides: Partial<Omit<CookAttentionItem
 
 /**
  * Cook overview to-dos, highest priority first: approval pending → wallet reset
- * → chef-page direct requests → unread offer chat → next discovery call.
- * `offers` newest first; unread ties resolve to the earlier entry.
+ * → chef-page direct requests → unread offer chat → next discovery call →
+ * guest invoice requests. `offers` newest first; unread ties resolve to the earlier entry.
  */
 export function cookAttentionDerive(input: {
     isApprovedByAdmin: boolean;
@@ -33,6 +33,7 @@ export function cookAttentionDerive(input: {
     offers: readonly { bookingRequestOfferId: string; cookUnreadNotificationCount: number }[];
     directRequests: readonly { bookingRequestId: string }[];
     nextCall: { bookingRequestOfferId: string; startAt: Date; customerDisplay: string } | null;
+    pendingGuestInvoices: readonly { bookingRequestOfferId: string }[];
 }): CookAttentionItem[] {
     const items: CookAttentionItem[] = [];
 
@@ -67,6 +68,16 @@ export function cookAttentionDerive(input: {
                 bookingRequestOfferId: input.nextCall.bookingRequestOfferId,
                 callStartAt: input.nextCall.startAt,
                 customerDisplay: input.nextCall.customerDisplay,
+            }),
+        );
+    }
+
+    const firstGuestInvoice = input.pendingGuestInvoices[0];
+    if (firstGuestInvoice) {
+        items.push(
+            item('GUEST_INVOICE_REQUESTED', {
+                count: input.pendingGuestInvoices.length,
+                bookingRequestOfferId: firstGuestInvoice.bookingRequestOfferId,
             }),
         );
     }

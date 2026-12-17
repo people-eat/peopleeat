@@ -10,7 +10,10 @@ import type {
     GqlSUserMutationBookingRequestOfferCustomerReceiptRegenerateArgs,
 } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
-import { bookingRequestOfferPaymentPdfsCreate } from '../utils/bookingRequestOfferPaymentPdfsCreate';
+import {
+    bookingRequestOfferPaymentPdfsCreate,
+    bookingRequestOfferPaymentPdfsCustomerPresent,
+} from '../utils/bookingRequestOfferPaymentPdfsCreate';
 import { featureToggleIsEnabled } from '../utils/featureToggleIsEnabled';
 import { userActiveStatusAssert } from '../utils/userActiveStatusAssert';
 
@@ -43,7 +46,9 @@ export async function bookingRequestOfferCustomerReceiptRegenerate(
 
         const pdfs = await bookingRequestOfferPaymentPdfsCreate(bookingRequestOfferId, serverRuntime, { audience: 'customer' });
         await Promise.all([serverRuntime.publish.userUpdates({ userId }), serverRuntime.publish.adminUpdates()]);
-        return pdfs.customerReceipt ? { success: true, referenceId: bookingRequestOfferId } : { success: false };
+        return bookingRequestOfferPaymentPdfsCustomerPresent(pdfs)
+            ? { success: true, referenceId: bookingRequestOfferId }
+            : { success: false };
     } catch (error) {
         serverRuntime.log.error(error, requestingSession);
         throw error;

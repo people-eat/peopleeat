@@ -36,3 +36,21 @@ export function invoiceAddressNormalize(input: InvoiceAddressInput): InvoiceAddr
         line2: textNormalizeSingleLine(input.line2 ?? ''),
     };
 }
+
+/** Reject blank required fields or a non ISO-alpha-2 country. `context` prefixes the error. */
+export function invoiceAddressAssert(invoiceAddress: InvoiceAddressNormalized, context: string): void {
+    const required = [
+        invoiceAddress.firstName,
+        invoiceAddress.lastName,
+        invoiceAddress.country,
+        invoiceAddress.city,
+        invoiceAddress.postalCode,
+        invoiceAddress.line1,
+    ];
+    if (required.some((value) => value.trim().length === 0)) {
+        throw new Error(`${context}: invoice address incomplete`);
+    }
+    if (!/^[A-Za-z]{2}$/.test(invoiceAddress.country)) {
+        throw new Error(`${context}: invoice country must be ISO alpha-2`);
+    }
+}

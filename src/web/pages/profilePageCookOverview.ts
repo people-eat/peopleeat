@@ -72,6 +72,7 @@ function attentionAction(item: GqlCProfilePageCookStatusFragment['attention'][nu
             };
         case 'OFFER_CHAT_UNREAD':
         case 'CALL_UPCOMING':
+        case 'GUEST_INVOICE_REQUESTED':
             if (item.bookingRequestOfferId == null) return null;
             return {
                 to: '/{-$locale}/profile/booking-request-offers/$bookingRequestOfferId',

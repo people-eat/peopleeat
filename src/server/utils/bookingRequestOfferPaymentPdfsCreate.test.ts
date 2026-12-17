@@ -70,7 +70,7 @@ async function insertPaidOffer() {
 }
 
 describe('bookingRequestOfferPaymentPdfsCreate', () => {
-    it('captures both PDFs when the toggle is on', async () => {
+    it('captures four preview PDFs when the toggle is on', async () => {
         const { bookingRequestOfferId, serverRuntime, customer, cook } = await insertPaidOffer();
         await testDb.insert(featureToggleUserOverrides).values([
             { userId: customer.user.userId, featureToggleKey: 'BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS', enabled: true },
@@ -80,17 +80,21 @@ describe('bookingRequestOfferPaymentPdfsCreate', () => {
 
         const pdfs = await bookingRequestOfferPaymentPdfsCreate(bookingRequestOfferId, serverRuntime);
 
-        expect(pdfs.customerReceipt?.fileUploadId).toBeTruthy();
-        expect(pdfs.cookStatement?.fileUploadId).toBeTruthy();
-        expect(serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(2);
+        expect(pdfs.peopleeatGuestPreview?.fileUploadId).toBeTruthy();
+        expect(pdfs.cateringGuestPreview?.fileUploadId).toBeTruthy();
+        expect(pdfs.peopleeatCookPreview?.fileUploadId).toBeTruthy();
+        expect(pdfs.cateringCookWorksheet?.fileUploadId).toBeTruthy();
+        expect(serverRuntime.browser.capturePdf).toHaveBeenCalledTimes(4);
         const [offer] = await testDb
             .select()
             .from(bookingRequestOffers)
             .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId))
             .limit(1);
-        expect(offer?.customerReceiptFileUploadId).toBe(pdfs.customerReceipt?.fileUploadId);
-        expect(offer?.cookStatementFileUploadId).toBe(pdfs.cookStatement?.fileUploadId);
-        expect(await fileUploadReferencedByBookingRequestOfferPaymentPdf(testDb, pdfs.customerReceipt!.fileUploadId)).toBe(true);
+        expect(offer?.customerReceiptFileUploadId).toBe(pdfs.peopleeatGuestPreview?.fileUploadId);
+        expect(offer?.customerCookInvoicePreviewFileUploadId).toBe(pdfs.cateringGuestPreview?.fileUploadId);
+        expect(offer?.cookStatementFileUploadId).toBe(pdfs.peopleeatCookPreview?.fileUploadId);
+        expect(offer?.cookGuestInvoiceWorksheetFileUploadId).toBe(pdfs.cateringCookWorksheet?.fileUploadId);
+        expect(await fileUploadReferencedByBookingRequestOfferPaymentPdf(testDb, pdfs.peopleeatGuestPreview!.fileUploadId)).toBe(true);
     });
 
     it('skips capture when the toggle is off', async () => {
@@ -99,8 +103,10 @@ describe('bookingRequestOfferPaymentPdfsCreate', () => {
 
         const pdfs = await bookingRequestOfferPaymentPdfsCreate(bookingRequestOfferId, serverRuntime);
 
-        expect(pdfs.customerReceipt).toBeNull();
-        expect(pdfs.cookStatement).toBeNull();
+        expect(pdfs.peopleeatGuestPreview).toBeNull();
+        expect(pdfs.cateringGuestPreview).toBeNull();
+        expect(pdfs.peopleeatCookPreview).toBeNull();
+        expect(pdfs.cateringCookWorksheet).toBeNull();
         expect(serverRuntime.browser.capturePdf).not.toHaveBeenCalled();
     });
 });

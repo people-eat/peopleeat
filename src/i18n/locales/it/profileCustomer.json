@@ -145,7 +145,7 @@
         },
         "invoices": {
             "title": "Fatture",
-            "description": "Le tue fatture peopleeat per i tuoi eventi. Il cuoco ti fattura la ristorazione a parte."
+            "description": "Anteprime e fatture per i tuoi eventi."
         },
         "giftCards": {
             "title": "Carte regalo",
@@ -254,11 +254,11 @@
         "proposalWithdrawn": "Proposta ritirata.",
         "acceptTitle": "Accetta l’offerta",
         "acceptBody": "Accettando l’offerta, il menu e i piatti scelti vengono salvati e vieni reindirizzato al pagamento.",
-        "receipt": "Ricevuta di pagamento",
-        "receiptHint": "Ricevuta dell’importo pagato. Non è una fattura. Il cuoco ti fattura direttamente il servizio.",
         "peopleeatInvoice": "Fattura peopleeat",
-        "peopleeatInvoiceBody": "Fattura di peopleeat per la nostra commissione. Scaricala qui quando è pronta.",
-        "receiptFailed": "Impossibile creare la ricevuta di pagamento.",
+        "peopleeatInvoiceBody": "Commissioni peopleeat. Scarica ora un’anteprima, poi la fattura numerata quando viene caricata.",
+        "cookInvoice": "Fattura del cuoco",
+        "cookInvoiceBody": "Menu, extra e viaggio. Scarica un’anteprima dell’importo, poi la fattura del cuoco quando viene caricata.",
+        "allInvoices": "Tutte le fatture",
         "menu": "Menu",
         "suggestedMenus": "Proposte di menu",
         "sentBy": "Questa offerta ti è stata inviata da:",
@@ -332,16 +332,35 @@
     },
     "invoices": {
         "emptyTitle": "Ancora nessuna fattura",
-        "emptyBody": "Dopo il pagamento di un evento, le fatture peopleeat compaiono qui.",
+        "emptyBody": "Dopo il pagamento di un evento, le anteprime delle fatture compaiono qui. Le fatture numerate seguono quando vengono caricate.",
         "emptyYear": "Nessuna fattura in quest'anno.",
         "yearFilter": "Anno",
         "yearAll": "Tutti gli anni",
         "event": "Evento",
-        "amount": "Importo",
+        "amount": "Prezzo totale",
         "invoice": "Fattura",
+        "peopleeat": "peopleeat",
+        "cook": "Cuoco",
         "open": "Apri offerta",
+        "help": {
+            "eventLabel": "Sull’evento",
+            "eventBody": "Occasione, data, cuoco e città dell’evento pagato.",
+            "amountLabel": "Sul prezzo totale",
+            "amountBody": "Quanto hai pagato per questo evento in totale: menu, extra, viaggio e commissioni peopleeat.",
+            "peopleeatLabel": "Sulla fattura peopleeat",
+            "peopleeatBody": "peopleeat ti fattura le commissioni di servizio e di pagamento. Qui trovi l’anteprima e poi la fattura numerata.",
+            "cookLabel": "Sulla fattura del cuoco",
+            "cookBody": "Il cuoco ti fattura menu, extra e viaggio. Qui trovi l’anteprima e poi la fattura numerata del cuoco."
+        },
         "invoiceRequested": "Richiesta",
-        "goToRequests": "Vai alle richieste"
+        "goToRequests": "Vai alle richieste",
+        "invoiceAddress": {
+            "addTitle": "Aggiungi indirizzo di fatturazione",
+            "dialogBody": "Serve un indirizzo di fatturazione prima di richiedere la fattura. Comparirà sulla fattura.",
+            "reuseEvent": "Usa indirizzo dell’evento",
+            "reuseEventHint": "Compila i campi strada con l’indirizzo dell’evento. Puoi ancora modificarli.",
+            "eventApplied": "Indirizzo dell’evento copiato nel modulo."
+        }
     },
     "giftCards": {
         "buy": "Acquista una carta regalo",

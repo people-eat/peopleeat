@@ -166,6 +166,30 @@
             "cta": "Vorschlag prüfen",
             "subject": "Teilnehmeränderung vorgeschlagen"
         },
+        "cookGuestInvoiceRequested": {
+            "preview": "{customerFirstName} hat deine Rechnung angefordert",
+            "body": "{customerFirstName} hat dich gebeten, deine Rechnung für das Event hochzuladen. Lade ein PDF unter Finanzen hoch, damit der Gast es herunterladen kann.",
+            "cta": "Rechnung hochladen",
+            "subject": "Gast hat deine Rechnung angefordert"
+        },
+        "customerInvoiceUploaded": {
+            "preview": "Deine peopleeat-Rechnung ist zum Download bereit",
+            "body": "Die peopleeat-Rechnung für dein Event ist bereit. Du kannst sie unter Rechnungen herunterladen.",
+            "cta": "Rechnungen öffnen",
+            "subject": "Deine peopleeat-Rechnung ist bereit"
+        },
+        "cookGuestInvoiceUploaded": {
+            "preview": "Die Rechnung des Kochs ist zum Download bereit",
+            "body": "Die Rechnung des Kochs für dein Event ist bereit. Du kannst sie unter Rechnungen herunterladen.",
+            "cta": "Rechnungen öffnen",
+            "subject": "Die Rechnung des Kochs ist bereit"
+        },
+        "cookInvoiceUploaded": {
+            "preview": "Deine peopleeat-Rechnung ist zum Download bereit",
+            "body": "Die peopleeat-Rechnung für dieses Event ist bereit. Du kannst sie unter Finanzen herunterladen.",
+            "cta": "Finanzen öffnen",
+            "subject": "Deine peopleeat-Rechnung ist bereit"
+        },
         "amendmentAccept": {
             "preview": "{cookFirstName} hat die Änderung angenommen",
             "giftCardCredit": " Ungenutztes Guthaben wurde auf deine Geschenkkarte zurückgebucht.",
@@ -190,13 +214,14 @@
             "preview": "Deine Buchung bei {cookFirstName} ist bestätigt. So geht's weiter",
             "heading": "Deine Buchung bei {cookFirstName} ist bestätigt!",
             "intro": "Klasse, dass du dich für das Menü von {cookFirstName} entschieden hast! Es wird garantiert eine unvergessliche Erfahrung. Wir freuen uns, dass du dabei bist. Jetzt kannst du alle weiteren Details direkt mit dem Koch besprechen.",
-            "receiptNote": "Im Anhang ist zusätzlich ein Zahlungsbeleg. Das ist keine Rechnung. Die Bewirtung rechnet der Koch direkt mit dir ab.",
+            "previewNote": "Im Anhang sind Rechnungsvorschauen. Das sind keine Steuerrechnungen. Die nummerierten Rechnungen folgen.",
             "subject": "Buchungsbestätigung"
         },
         "statement": {
-            "preview": "Dein Auszahlungsbetrag und die einbehaltene peopleeat-Gebühr",
-            "body": "Die Buchung ({occasion}) ist bezahlt. Im Anhang ist deine Abrechnung mit Menü, Fahrtkosten, peopleeat-Gebühr und Auszahlungsbetrag. Das ist keine Rechnung. Bitte stelle deine Rechnung an den Gast über Menü und Fahrtkosten.",
-            "subject": "Abrechnung zu deiner Buchung"
+            "preview": "Rechnungsvorschau und Vorlage zu dieser bezahlten Buchung",
+            "body": "Die Buchung ({occasion}) ist bezahlt. Im Anhang: die Vorschau der peopleeat-Gebühr und eine Vorlage für deine Rechnung an den Gast. Beides ist keine Steuerrechnung. Ergänze Steuernummer, Rechnungsnummer und Umsatzsteuer und lade die fertige PDF unter Finanzen hoch.",
+            "cta": "Finanzen öffnen",
+            "subject": "Rechnungsvorschau zu deiner Buchung"
         },
         "pullAnnouncement": {
             "preview": "Dein Event rückt näher: Zahlung von {amount} am {when}",

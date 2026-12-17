@@ -78,6 +78,11 @@
                 "title": "Aankomend gesprek",
                 "body": "{who} · {when}",
                 "action": "Offerte openen"
+            },
+            "GUEST_INVOICE_REQUESTED": {
+                "title": "{count, plural, one {Gast heeft een factuur gevraagd} other {# gasten hebben een factuur gevraagd}}",
+                "body": "Upload je cateringfactuur zodat de gast hem kan downloaden.",
+                "action": "Factuur uploaden"
             }
         },
         "onboarding": {
@@ -811,6 +816,7 @@
         "viewCall": "Gesprek bekijken",
         "sections": "Onderdelen van de offerte",
         "reviewOutstanding": "Review openstaand",
+        "invoiceRequestedBadge": "Factuur aangevraagd",
         "callInProgress": "Gesprek bezig",
         "goToCall": "Naar gesprek",
         "videoCallActive": "Er is een videogesprek voor deze offerte actief.",
@@ -838,16 +844,12 @@
         "priceAdjustedGuestsAndTravel": "De menuprijs en reiskosten zijn automatisch aangepast. Je kunt ze nog bewerken voordat je hierboven bevestigt.",
         "travelAdjusted": "De reiskosten zijn automatisch aangepast na de adreswijziging. Je kunt ze nog bewerken voordat je hierboven bevestigt.",
         "priceAdjusted": "De prijs is automatisch aangepast. Je kunt hem nog bewerken voordat je hierboven bevestigt.",
-        "invoiceTitle": "Maak je factuur op",
-        "invoiceBefore": "Maak je factuur op voor het bedrag van ",
-        "invoiceMiddle": ". Dit komt overeen met je dienst vóór aftrek van onze vergoeding. Onze peopleeat-vergoeding van ",
-        "invoiceAfter": " is bij de uitbetaling al automatisch ingehouden.",
-        "statementHint": "Zodra de boeking is betaald, mailen we je het afschrift. Je kunt het ook hier downloaden.",
-        "statement": "Uitbetalingsafschrift",
-        "statementBody": "Uitbetaald bedrag en de vergoeding die we hebben ingehouden. Geen factuur. Je factureert de gast nog zelf.",
-        "statementFailed": "Het uitbetalingsafschrift kon niet worden gemaakt.",
+        "allFinances": "Financiën",
         "peopleeatInvoice": "peopleeat-factuur",
-        "peopleeatInvoiceBody": "Factuur van peopleeat voor de platformvergoeding. Download hem hier zodra ons team hem heeft geüpload.",
+        "peopleeatInvoiceBody": "peopleeat-vergoeding van {amount}, ingehouden van je uitbetaling. Download nu een voorbeeld, daarna de genummerde factuur zodra die is geüpload.",
+        "guestInvoice": "Gastfactuur",
+        "guestInvoiceBody": "Download de sjabloon en upload daarna de pdf.",
+        "guestInvoiceRequested": "De gast heeft deze factuur gevraagd.",
         "adjustPrice": "Prijs aanpassen",
         "exactAddressHint": "Het exacte adres wordt gedeeld nadat beide kanten hebben geaccepteerd. We gebruiken het nu al voor de berekening van reiskosten.",
         "payoutAmount": "Uitbetaald bedrag",
@@ -943,7 +945,7 @@
         "whereYouDine": "Waar je dineert",
         "estimatedTravelDistance": "Geschatte reisafstand",
         "estimatedTravelExpenses": "Geschatte reiskosten",
-        "invoiceAddress": "Factuuradres",
+        "invoiceAddress": "Factuuradres van de gast",
         "travelOriginAddress": "Adres van je vertrekpunt",
         "searchAddress": "Adres zoeken…",
         "searching": "Zoeken…",
@@ -1312,6 +1314,19 @@
         "saving": "Opslaan…",
         "remove": "Foto verwijderen"
     },
+    "guestInvoice": {
+        "amountLabel": "Factuurbedrag",
+        "amountHint": "Menu, extra’s en reiskosten. Factureer niet je uitbetaling. De peopleeat-vergoeding wordt apart gefactureerd.",
+        "billingAddress": "Factuuradres van de gast",
+        "billingAddressMissing": "De gast heeft nog geen factuuradres opgeslagen.",
+        "copyAmount": "Bedrag kopiëren",
+        "copyAddress": "Adres kopiëren",
+        "copied": "Gekopieerd",
+        "copiedToast": "Naar klembord gekopieerd",
+        "copyFailed": "Kopiëren is mislukt",
+        "dialogTitle": "Factuurgegevens",
+        "dialogBody": "Gebruik dit bedrag en dit adres op je factuur aan de gast."
+    },
     "finances": {
         "statusRefreshFailed": "Status verversen is mislukt.",
         "statusUpdated": "Status van financiën bijgewerkt.",
@@ -1380,7 +1395,7 @@
         "trafficStatus": "Status",
         "trafficWalletOff": "Het live saldo wordt hier niet getoond. Open je uitbetalingsaccount om de bewegingen in Stripe te zien.",
         "eventsTitle": "Events",
-        "eventsBody": "Betaalde boekingen, uitbetalingen en peopleeat-facturen.",
+        "eventsBody": "Betaalde boekingen, uitbetalingen, factuurvoorbeelden en geüploade facturen.",
         "eventsEmpty": "Nog geen betaalde events. Ze verschijnen hier zodra een gast betaalt.",
         "eventsEmptyYear": "Geen betaalde events in dit jaar.",
         "yearFilter": "Kalenderjaar",
@@ -1389,11 +1404,22 @@
         "eventsDate": "Datum",
         "eventsOccasion": "Gelegenheid",
         "eventsGuest": "Gast",
+        "eventsInvoiceAmount": "Factuurbedrag",
+        "eventsBillingDetails": "Factuurgegevens",
         "eventsPayout": "Uitbetaling",
+        "help": {
+            "invoiceAmountLabel": "Over het factuurbedrag",
+            "invoiceAmountBody": "Bedrag voor je factuur aan de gast: menu, extra’s en reiskosten, vóór de peopleeat-vergoeding.",
+            "payoutLabel": "Over de uitbetaling",
+            "payoutBody": "Wat je ontvangt nadat de peopleeat-vergoeding is ingehouden."
+        },
         "eventsInvoice": "Factuur",
+        "eventsPeopleeatInvoice": "peopleeat-factuur",
+        "eventsGuestInvoice": "Gastfactuur",
         "eventsOpen": "Aanbod openen",
         "invoicePending": "Nog niet geüpload",
         "invoiceRequested": "Aangevraagd",
+        "guestInvoiceRequested": "Door gast aangevraagd",
         "addFinances": "Financiën instellen",
         "updateFinances": "Financiën bijwerken"
     }

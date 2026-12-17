@@ -61,8 +61,19 @@ fragment ProfileCookBookingRequestOfferPageUser on User {
                 filename
                 url
             }
+            cookGuestInvoiceWorksheetFileUpload {
+                fileUploadId
+                filename
+                url
+            }
             cookInvoiceRequestedAt
             cookInvoiceFileUpload {
+                fileUploadId
+                filename
+                url
+            }
+            cookGuestInvoiceRequestedAt
+            cookGuestInvoiceFileUpload {
                 fileUploadId
                 filename
                 url
@@ -239,10 +250,10 @@ subscription ProfileCookBookingRequestOfferPageUpdates($bookingRequestOfferId: I
     }
 }
 
-mutation ProfileCookBookingRequestOfferCookStatementRegenerate($bookingRequestOfferId: ID!) {
+mutation ProfileCookBookingRequestOfferInvoiceRequest($bookingRequestOfferId: ID!) {
     user {
         cook {
-            bookingRequestOfferCookStatementRegenerate(bookingRequestOfferId: $bookingRequestOfferId) {
+            bookingRequestOfferInvoiceRequest(bookingRequestOfferId: $bookingRequestOfferId) {
                 success
                 referenceId
             }
@@ -250,10 +261,13 @@ mutation ProfileCookBookingRequestOfferCookStatementRegenerate($bookingRequestOf
     }
 }
 
-mutation ProfileCookBookingRequestOfferInvoiceRequest($bookingRequestOfferId: ID!) {
+mutation ProfileCookBookingRequestOfferCookGuestInvoiceFileUploadUpdate($bookingRequestOfferId: ID!, $fileUploadId: ID!) {
     user {
         cook {
-            bookingRequestOfferInvoiceRequest(bookingRequestOfferId: $bookingRequestOfferId) {
+            bookingRequestOfferCookGuestInvoiceFileUploadUpdate(
+                bookingRequestOfferId: $bookingRequestOfferId
+                fileUploadId: $fileUploadId
+            ) {
                 success
                 referenceId
             }
