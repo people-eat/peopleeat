@@ -35,6 +35,7 @@ import type {
     GqlCCookStripeWallet,
     GqlCInvoiceAddress,
     GqlCProfileCookFinancesPageQuery,
+    GqlCProfileFinancesPaidOfferFragment,
 } from '../../graphql/generated';
 import {
     ProfileCookFinancesCookGuestInvoiceFileUploadUpdateDocument,
@@ -137,7 +138,8 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
     const [requestingOfferId, setRequestingOfferId] = useState<string | null>(null);
     const [uploadingOfferId, setUploadingOfferId] = useState<string | null>(null);
     const [invoiceDialogOpen, setInvoiceDialogOpen] = useState(false);
-    const [guestInvoiceDetailsOfferId, setGuestInvoiceDetailsOfferId] = useState<string | null>(null);
+    const [guestInvoiceDetailsOpen, setGuestInvoiceDetailsOpen] = useState(false);
+    const [guestInvoiceDetailsOffer, setGuestInvoiceDetailsOffer] = useState<GqlCProfileFinancesPaidOfferFragment | null>(null);
     const [trafficDialogOpen, setTrafficDialogOpen] = useState(false);
     const [stripeDetails, setStripeDetails] = useState<GqlCCookStripeAccountDetails | null>(seedDetails);
     const [stripeWallet, setStripeWallet] = useState<GqlCCookStripeWallet | null>(seedWallet);
@@ -339,10 +341,6 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
         </Button>
     );
     const payoutAccountConnected = cook.stripeStatus === 'COMPLETED';
-    const guestInvoiceDetailsOffer =
-        guestInvoiceDetailsOfferId == null
-            ? null
-            : (paidOffers.find((offer) => offer.bookingRequestOfferId === guestInvoiceDetailsOfferId) ?? null);
 
     return (
         <main id="main-content" className="@container grid w-full min-w-0 content-start gap-6">
@@ -593,7 +591,10 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
                                                     type="button"
                                                     variant="outline"
                                                     size="sm"
-                                                    onClick={() => setGuestInvoiceDetailsOfferId(offer.bookingRequestOfferId)}
+                                                    onClick={() => {
+                                                        setGuestInvoiceDetailsOffer(offer);
+                                                        setGuestInvoiceDetailsOpen(true);
+                                                    }}
                                                 >
                                                     {t(locale, 'profileCook', 'finances.eventsBillingDetails')}
                                                 </Button>
@@ -723,10 +724,8 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
                 seed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '' }}
             />
             <CookGuestInvoiceFactsDialog
-                open={guestInvoiceDetailsOffer != null}
-                onOpenChange={(open) => {
-                    if (!open) setGuestInvoiceDetailsOfferId(null);
-                }}
+                open={guestInvoiceDetailsOpen}
+                onOpenChange={setGuestInvoiceDetailsOpen}
                 locale={locale}
                 amountCents={guestInvoiceDetailsOffer != null ? bookingRequestOfferCateringTotalCents(guestInvoiceDetailsOffer) : 0}
                 invoiceAddress={guestInvoiceDetailsOffer?.bookingRequest.invoiceAddress ?? null}
