@@ -2,8 +2,8 @@ import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
-import { formatCurrency, invoiceAddressFormatLines, invoiceAddressFormatPlainText } from '../../shared';
 import type { InvoiceAddressInput } from '../../shared';
+import { formatCurrency, invoiceAddressFormatLines, invoiceAddressFormatPlainText } from '../../shared';
 import { useT } from '../hooks/useT';
 import type { Locale } from '../utils/locale';
 

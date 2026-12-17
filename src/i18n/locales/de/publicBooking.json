@@ -441,7 +441,35 @@
         },
         "questions": {
             "title": "Noch Fragen?",
-            "whatsapp": "Schreib uns auf WhatsApp"
+            "subtitle": "Alles rund um euer Dinner",
+            "more": "Noch etwas offen?",
+            "whatsapp": "Schreibt uns gerne auf WhatsApp.",
+            "faq": {
+                "included": {
+                    "question": "Was ist im Service enthalten?",
+                    "answer": "Die persönliche Menüabstimmung, der Einkauf aller Zutaten, die An- und Abreise eures Privatkochs, die frische Zubereitung vor Ort, das Servieren der Gänge und die anschließende Reinigung der Küche."
+                },
+                "after": {
+                    "question": "Wie geht es nach der Anfrage weiter?",
+                    "answer": "Privatköche aus der Umgebung erhalten eure Anfrage. Sobald individuelle Menüvorschläge für euch vorliegen, werdet ihr benachrichtigt. Ihr könnt euch direkt mit den Köchen austauschen, das Menü nach euren Wünschen anpassen und euren Favoriten buchen. Danach könnt ihr euch entspannt zurücklehnen – euer Koch kümmert sich um den Rest."
+                },
+                "chefs": {
+                    "question": "Wer sind die Privatköche?",
+                    "answer": "Unsere Privatköche sind erfahrene Profis mit unterschiedlichen kulinarischen Schwerpunkten. Jeder Koch wird von uns persönlich geprüft, bevor er Teil von peopleeat wird."
+                },
+                "tableware": {
+                    "question": "Müssen wir Geschirr oder Besteck bereitstellen?",
+                    "answer": "In der Regel nutzt der Koch das vorhandene Geschirr und Besteck eurer Ferienunterkunft. Besondere Wünsche könnt ihr vorab direkt mit eurem Koch abstimmen."
+                },
+                "cost": {
+                    "question": "Was kostet euer Dinner?",
+                    "answer": "Die angezeigten Preise dienen euch als Orientierung. Den finalen Preis erhaltet ihr mit den individuellen Menüvorschlägen der Köche."
+                },
+                "nonBinding": {
+                    "question": "Ist die Anfrage unverbindlich?",
+                    "answer": "Ja, eure Anfrage ist kostenlos und unverbindlich. Ihr entscheidet erst, wenn euch ein Angebot gefällt. Die Zahlung erfolgt bei der Buchung."
+                }
+            }
         },
         "banner": {
             "priceOrientation": "Preisorientierung",

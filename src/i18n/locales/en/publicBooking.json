@@ -440,8 +440,36 @@
             "questions": "Any questions?"
         },
         "questions": {
-            "title": "Any questions?",
-            "whatsapp": "Message us on WhatsApp"
+            "title": "Still have questions?",
+            "subtitle": "Everything about your dinner",
+            "more": "Anything else open?",
+            "whatsapp": "Feel free to message us on WhatsApp.",
+            "faq": {
+                "included": {
+                    "question": "What is included in the service?",
+                    "answer": "Personal menu coordination, shopping for all ingredients, travel to and from your private chef, fresh preparation on site, serving the courses, and cleaning the kitchen afterwards."
+                },
+                "after": {
+                    "question": "What happens after the request?",
+                    "answer": "Private chefs nearby receive your request. As soon as individual menu proposals are ready for you, you will be notified. You can chat directly with the chefs, tailor the menu to your wishes, and book your favorite. After that you can sit back, your chef takes care of the rest."
+                },
+                "chefs": {
+                    "question": "Who are the private chefs?",
+                    "answer": "Our private chefs are experienced professionals with different culinary focuses. Every chef is personally vetted by us before joining peopleeat."
+                },
+                "tableware": {
+                    "question": "Do we need to provide dishes or cutlery?",
+                    "answer": "As a rule, the chef uses the dishes and cutlery already available in your holiday accommodation. Special requests can be arranged with your chef in advance."
+                },
+                "cost": {
+                    "question": "What does your dinner cost?",
+                    "answer": "The displayed prices are a guide. You receive the final price with the chefs' individual menu proposals."
+                },
+                "nonBinding": {
+                    "question": "Is the request non-binding?",
+                    "answer": "Yes, your request is free and non-binding. You only decide when an offer suits you. Payment is made at booking."
+                }
+            }
         },
         "banner": {
             "priceOrientation": "Price guide",

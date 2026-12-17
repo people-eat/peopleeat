@@ -114,12 +114,11 @@ function venueDefaultAddress(venue: PlanVenue | null | undefined): GqlCUserBooki
 
 function planBFaqs(locale: Locale): ReadonlyArray<QuestionsAndAnswersEntry> {
     const ns = 'publicBooking' as const;
-    return [
-        { question: translate(locale, ns, 'plan.faq.included.question'), answer: translate(locale, ns, 'plan.faq.included.answer') },
-        { question: translate(locale, ns, 'plan.faq.after.question'), answer: translate(locale, ns, 'plan.faq.after.answer') },
-        { question: translate(locale, ns, 'plan.faq.wishes.question'), answer: translate(locale, ns, 'plan.faq.wishes.answer') },
-        { question: translate(locale, ns, 'plan.faq.cost.question'), answer: translate(locale, ns, 'plan.faq.cost.answer') },
-    ];
+    const keys = ['included', 'after', 'chefs', 'tableware', 'cost', 'nonBinding'] as const;
+    return keys.map((key) => ({
+        question: translate(locale, ns, `planB.questions.faq.${key}.question`),
+        answer: translate(locale, ns, `planB.questions.faq.${key}.answer`),
+    }));
 }
 
 function sampleMenuCopy(cuisine: BookingRequestPlanBValues['cuisine'], locale: Locale) {
@@ -1113,7 +1112,7 @@ export function BookingRequestPlanBPage({
                 <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-md">
                     <SheetHeader>
                         <SheetTitle>{tBooking('planB.questions.title')}</SheetTitle>
-                        <SheetDescription>{tBooking('planB.banner.nonBinding')}</SheetDescription>
+                        <SheetDescription>{tBooking('planB.questions.subtitle')}</SheetDescription>
                     </SheetHeader>
                     <div className="grid gap-6 px-4 pb-6">
                         {planBFaqs(locale).map((faq) => (
@@ -1122,11 +1121,14 @@ export function BookingRequestPlanBPage({
                                 <p className="text-sm text-muted-foreground">{faq.answer}</p>
                             </div>
                         ))}
-                        <Button type="button" variant="secondary" asChild>
-                            <a href={SITE_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                                {tBooking('planB.questions.whatsapp')}
-                            </a>
-                        </Button>
+                        <div className="grid gap-3">
+                            <p className="font-medium">{tBooking('planB.questions.more')}</p>
+                            <Button type="button" variant="secondary" asChild>
+                                <a href={SITE_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                                    {tBooking('planB.questions.whatsapp')}
+                                </a>
+                            </Button>
+                        </div>
                     </div>
                 </SheetContent>
             </Sheet>

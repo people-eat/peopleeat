@@ -441,7 +441,35 @@
         },
         "questions": {
             "title": "Nog vragen?",
-            "whatsapp": "Stuur ons een WhatsApp"
+            "subtitle": "Alles over jullie diner",
+            "more": "Nog iets open?",
+            "whatsapp": "Stuur ons gerust een WhatsApp.",
+            "faq": {
+                "included": {
+                    "question": "Wat is inbegrepen in de service?",
+                    "answer": "De persoonlijke menuafstemming, de inkoop van alle ingrediënten, heen- en terugreis van jullie privékok, de verse bereiding ter plaatse, het serveren van de gangen en het opruimen van de keuken daarna."
+                },
+                "after": {
+                    "question": "Hoe gaat het verder na de aanvraag?",
+                    "answer": "Privékoks uit de omgeving ontvangen jullie aanvraag. Zodra er individuele menuvoorstellen voor jullie klaarstaan, worden jullie op de hoogte gebracht. Jullie kunnen direct met de koks overleggen, het menu naar wens aanpassen en jullie favoriet boeken. Daarna kunnen jullie relaxed achteroverleunen: jullie kok regelt de rest."
+                },
+                "chefs": {
+                    "question": "Wie zijn de privékoks?",
+                    "answer": "Onze privékoks zijn ervaren professionals met verschillende culinaire specialiteiten. Elke kok wordt door ons persoonlijk beoordeeld voordat hij deel wordt van peopleeat."
+                },
+                "tableware": {
+                    "question": "Moeten wij servies of bestek regelen?",
+                    "answer": "In de regel gebruikt de kok het aanwezige servies en bestek van jullie vakantieverblijf. Bijzondere wensen kunnen jullie vooraf direct met jullie kok afstemmen."
+                },
+                "cost": {
+                    "question": "Wat kost jullie diner?",
+                    "answer": "De getoonde prijzen zijn ter oriëntatie. De definitieve prijs ontvangen jullie bij de individuele menuvoorstellen van de koks."
+                },
+                "nonBinding": {
+                    "question": "Is de aanvraag vrijblijvend?",
+                    "answer": "Ja, jullie aanvraag is gratis en vrijblijvend. Jullie beslissen pas wanneer een aanbod jullie bevalt. Betaling vindt plaats bij de boeking."
+                }
+            }
         },
         "banner": {
             "priceOrientation": "Prijsindicatie",

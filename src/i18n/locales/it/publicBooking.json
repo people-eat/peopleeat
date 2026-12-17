@@ -440,8 +440,36 @@
             "questions": "Hai domande?"
         },
         "questions": {
-            "title": "Hai domande?",
-            "whatsapp": "Scrivici su WhatsApp"
+            "title": "Ancora domande?",
+            "subtitle": "Tutto sulla vostra cena",
+            "more": "C’è altro da chiarire?",
+            "whatsapp": "Scriveteci pure su WhatsApp.",
+            "faq": {
+                "included": {
+                    "question": "Cosa è incluso nel servizio?",
+                    "answer": "L’accordo personale sul menù, l’acquisto di tutti gli ingredienti, l’andata e il ritorno del vostro chef privato, la preparazione fresca sul posto, il servizio delle portate e la pulizia della cucina dopo."
+                },
+                "after": {
+                    "question": "Cosa succede dopo la richiesta?",
+                    "answer": "Gli chef privati della zona ricevono la vostra richiesta. Non appena ci sono proposte di menù individuali per voi, venite avvisati. Potete scambiare direttamente con gli chef, adattare il menù ai vostri desideri e prenotare il vostro preferito. Poi potete rilassarvi: il vostro chef si occupa del resto."
+                },
+                "chefs": {
+                    "question": "Chi sono gli chef privati?",
+                    "answer": "I nostri chef privati sono professionisti esperti con specializzazioni culinarie diverse. Ogni chef viene verificato personalmente da noi prima di entrare in peopleeat."
+                },
+                "tableware": {
+                    "question": "Dobbiamo fornire piatti o posate?",
+                    "answer": "Di regola lo chef utilizza piatti e posate già disponibili nel vostro alloggio vacanze. Desideri particolari possono essere concordati in anticipo direttamente con il vostro chef."
+                },
+                "cost": {
+                    "question": "Quanto costa la vostra cena?",
+                    "answer": "I prezzi mostrati vi servono come orientamento. Il prezzo finale lo ricevete con le proposte di menù individuali degli chef."
+                },
+                "nonBinding": {
+                    "question": "La richiesta è senza impegno?",
+                    "answer": "Sì, la vostra richiesta è gratuita e senza impegno. Decidete solo quando un’offerta vi convince. Il pagamento avviene al momento della prenotazione."
+                }
+            }
         },
         "banner": {
             "priceOrientation": "Orientamento di prezzo",

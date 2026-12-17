@@ -440,8 +440,36 @@
             "questions": "Des questions ?"
         },
         "questions": {
-            "title": "Des questions ?",
-            "whatsapp": "Écris-nous sur WhatsApp"
+            "title": "Encore des questions ?",
+            "subtitle": "Tout sur votre dîner",
+            "more": "Il reste une question ?",
+            "whatsapp": "Écrivez-nous volontiers sur WhatsApp.",
+            "faq": {
+                "included": {
+                    "question": "Qu’est-ce qui est inclus dans le service ?",
+                    "answer": "L’accord personnalisé du menu, l’achat de tous les ingrédients, l’aller-retour de votre chef privé, la préparation fraîche sur place, le service des plats et le nettoyage de la cuisine ensuite."
+                },
+                "after": {
+                    "question": "Que se passe-t-il après la demande ?",
+                    "answer": "Des chefs privés de la région reçoivent votre demande. Dès que des propositions de menu individuelles sont prêtes, vous êtes informés. Vous pouvez échanger directement avec les chefs, adapter le menu à vos souhaits et réserver votre favori. Ensuite, détendez-vous : votre chef s’occupe du reste."
+                },
+                "chefs": {
+                    "question": "Qui sont les chefs privés ?",
+                    "answer": "Nos chefs privés sont des professionnels expérimentés aux spécialisations culinaires variées. Chaque chef est personnellement vérifié par nous avant de rejoindre peopleeat."
+                },
+                "tableware": {
+                    "question": "Devons-nous fournir la vaisselle ou les couverts ?",
+                    "answer": "En règle générale, le chef utilise la vaisselle et les couverts déjà disponibles dans votre hébergement de vacances. Les souhaits particuliers peuvent être convenus à l’avance avec votre chef."
+                },
+                "cost": {
+                    "question": "Combien coûte votre dîner ?",
+                    "answer": "Les prix affichés vous servent de repère. Vous recevez le prix final avec les propositions de menu individuelles des chefs."
+                },
+                "nonBinding": {
+                    "question": "La demande est-elle sans engagement ?",
+                    "answer": "Oui, votre demande est gratuite et sans engagement. Vous ne décidez que lorsqu’une offre vous plaît. Le paiement a lieu lors de la réservation."
+                }
+            }
         },
         "banner": {
             "priceOrientation": "Repère de prix",

@@ -1,5 +1,6 @@
 import { DownloadIcon, FileTextIcon } from 'lucide-react';
-import { useRef, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { useRef, useState } from 'react';
 
 import { t } from '../../i18n/t';
 import type { Locale } from '../../shared/locale';
