@@ -371,6 +371,10 @@
             "title": "Kochprofil bearbeiten",
             "description": "Biografie, Künstlername, About-Bild, Tags, Begrüßungstext, Reiseeinstellungen und weitere Profile eines Kochs bearbeiten."
         },
+        "partner": {
+            "title": "Partner bearbeiten",
+            "description": "Partner-Unternehmensseite bearbeiten."
+        },
         "partnerVenue": {
             "title": "Location bearbeiten",
             "description": "Locationseite bearbeiten."
@@ -2480,6 +2484,7 @@
         "labels": {
             "LANDING": "Startseite",
             "CITIES": "Städte",
+            "PARTNERS": "Partner",
             "VENUES": "Locations",
             "OCCASIONS": "Anlässe",
             "CHEFS": "Köche",
@@ -2534,6 +2539,7 @@
             "PUBLICATION_MENUS": "Veröffentlichung: Menüs",
             "LANDING_BOOKING_HOW_IT_WORKS": "Startseite: So buchst du deinen Privatkoch",
             "LANDING_TESTIMONIAL_CARDS": "Startseite: Bewertungskarten",
+            "PARTNER_PAGE_PARTNERS_EXPLORE": "Partnerseite: Weitere Partner",
             "VENUE_PAGE_VENUES_EXPLORE": "Locationseite: Weitere Locations",
             "SIGN_IN_GOOGLE": "Anmeldung: Google",
             "SIGN_IN_FACEBOOK": "Anmeldung: Facebook",
@@ -2569,6 +2575,7 @@
             "PUBLICATION_MENUS": "Steuert Veröffentlichen/Zurückziehen und Status-Badges für Menüs im Koch-Profil. Öffentliche Seiten filtern weiter nach Veröffentlichungsdatum.",
             "LANDING_BOOKING_HOW_IT_WORKS": "Zeigt den Buchungsablauf mit Stumm-Loops und dem 60-Sekunden-Film auf der Startseite.",
             "LANDING_TESTIMONIAL_CARDS": "Zeigt auf der Startseite die gemeinsamen Bewertungskarten statt der laufenden Zitat-Spalten. Die Texte bleiben die festen Marketing-Zitate.",
+            "PARTNER_PAGE_PARTNERS_EXPLORE": "Zeigt den CTA „Weitere Partner“ auf öffentlichen Partnerseiten (/partners/…).",
             "VENUE_PAGE_VENUES_EXPLORE": "Zeigt den CTA „Weitere Locations“ auf öffentlichen Locationseiten (/venues/…).",
             "SIGN_IN_GOOGLE": "Zeigt „Mit Google anmelden“ an den Anmeldemasken. Vor dem Einschalten in Produktion den Google-Consent-Screen prüfen (Testnutzer oder verifizierte People-Scopes).",
             "SIGN_IN_FACEBOOK": "Zeigt „Mit Facebook anmelden“ an den Anmeldemasken. Vor dem Einschalten in Produktion die Meta-App auf Live prüfen (Datenschutz, Nutzungsbedingungen und Datenlöschung).",

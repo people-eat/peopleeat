@@ -1,4 +1,4 @@
-import { useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { HandshakeIcon, PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
@@ -20,7 +20,6 @@ import {
 } from '../../components/base/alert-dialog';
 import { Badge } from '../../components/base/badge';
 import { Button } from '../../components/base/button';
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '../../components/base/dialog';
 import { Input } from '../../components/base/input';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/base/tooltip';
 import type { GqlCAdminPartnersPageQuery } from '../../graphql/generated';
@@ -42,6 +41,36 @@ export function adminPartnersPageTitle(locale: Locale): string {
 }
 export function adminPartnersPageDescription(locale: Locale): string {
     return t(locale, 'admin', 'pages.partners.description');
+}
+
+function draftPartnerInput() {
+    return {
+        pathName: `partner-${Date.now()}`,
+        name: 'Neuer Partner',
+        titleDe: 'Partner mit peopleeat',
+        titleEn: '',
+        descriptionDe: 'Beschreibung',
+        descriptionEn: '',
+        headlineDe: 'Gemeinsam genießen',
+        headlineEn: '',
+        subHeadlineDe: 'Private Dining für Gäste und Teams',
+        subHeadlineEn: '',
+        heroImageFileUploadId: null,
+        firstSectionHeadlineDe: '',
+        firstSectionHeadlineEn: '',
+        firstSectionBodyDe: '',
+        firstSectionBodyEn: '',
+        firstSectionImageFileUploadId: null,
+        firstSectionCtaUrl: null,
+        heroImageOverlay: true,
+        firstSectionImageOverlay: true,
+        howItWorksAlternativeMedia: false,
+        featuredCooksShowCity: true,
+        locationAddress: null,
+        promoCodeId: null,
+        sections: [],
+        publishedAt: null,
+    };
 }
 
 function draftVenueInput(partnerId: string) {
@@ -83,8 +112,6 @@ export function AdminPartnersPage({ data }: { data: GqlCAdminPartnersPageQuery }
     const [busy, setBusy] = useState(false);
     const [draftQ, setDraftQ] = useState('');
     const debouncedQ = useDebouncedValue(draftQ, 300);
-    const [renamingPartnerId, setRenamingPartnerId] = useState<string | null>(null);
-    const [renameDraft, setRenameDraft] = useState('');
     const [partnerIdToDelete, setPartnerIdToDelete] = useState<string | null>(null);
 
     useEffect(() => {
@@ -105,6 +132,7 @@ export function AdminPartnersPage({ data }: { data: GqlCAdminPartnersPageQuery }
         ? partners.filter(
               (partner) =>
                   partner.name.toLowerCase().includes(q) ||
+                  partner.pathName.toLowerCase().includes(q) ||
                   partner.venues.some((venue) => venue.name.toLowerCase().includes(q) || venue.pathName.toLowerCase().includes(q)),
           )
         : partners;
@@ -114,15 +142,15 @@ export function AdminPartnersPage({ data }: { data: GqlCAdminPartnersPageQuery }
     async function createPartnerWithVenue() {
         setBusy(true);
         try {
-            const partnerResult = await upsertPartner({ input: { name: 'Neuer Partner' } });
+            const partnerResult = await upsertPartner({ input: draftPartnerInput() });
             const partnerId = partnerResult.data?.admin.partnerUpsert.referenceId;
             if (!partnerId || partnerResult.error) throw new Error('create partner failed');
             const venueResult = await createVenue({ input: draftVenueInput(partnerId) });
             const partnerVenueId = venueResult.data?.admin.partnerVenueUpsert.referenceId;
             if (!partnerVenueId || venueResult.error) throw new Error('create venue failed');
             await navigate({
-                to: '/{-$locale}/admin/partner-venues/$partnerVenueId',
-                params: { partnerVenueId },
+                to: '/{-$locale}/admin/partners/$partnerId',
+                params: { partnerId },
             });
         } catch {
             toast.error(t(locale, 'admin', 'copy.couldNotCreate'));
@@ -143,26 +171,6 @@ export function AdminPartnersPage({ data }: { data: GqlCAdminPartnersPageQuery }
             });
         } catch {
             toast.error(t(locale, 'admin', 'copy.couldNotCreate'));
-        } finally {
-            setBusy(false);
-        }
-    }
-
-    async function savePartnerName() {
-        if (!renamingPartnerId) return;
-        const trimmed = renameDraft.trim();
-        if (!trimmed) {
-            toast.error(t(locale, 'admin', 'copy.nameMustNotBeEmpty'));
-            return;
-        }
-        setBusy(true);
-        try {
-            const result = await upsertPartner({ input: { partnerId: renamingPartnerId, name: trimmed } });
-            if (result.error || !result.data?.admin.partnerUpsert.success) throw new Error('rename failed');
-            setRenamingPartnerId(null);
-            toast.success(t(locale, 'admin', 'copy.partnerRenamed'));
-        } catch {
-            toast.error(t(locale, 'admin', 'copy.couldNotRename'));
         } finally {
             setBusy(false);
         }
@@ -236,17 +244,27 @@ export function AdminPartnersPage({ data }: { data: GqlCAdminPartnersPageQuery }
                             return (
                                 <li key={partner.partnerId} className="grid gap-3">
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <h2 className="font-serif text-2xl text-foreground">{partner.name}</h2>
+                                        <h2 className="font-serif text-2xl text-foreground">
+                                            <Link
+                                                to="/{-$locale}/admin/partners/$partnerId"
+                                                params={{ partnerId: partner.partnerId }}
+                                                className="hover:underline"
+                                            >
+                                                {partner.name}
+                                            </Link>
+                                        </h2>
                                         <Button
                                             type="button"
                                             variant="ghost"
                                             size="icon"
                                             disabled={busy}
-                                            aria-label={t(locale, 'admin', 'copy.renamePartner')}
-                                            onClick={() => {
-                                                setRenamingPartnerId(partner.partnerId);
-                                                setRenameDraft(partner.name);
-                                            }}
+                                            aria-label={t(locale, 'admin', 'copy.edit')}
+                                            onClick={() =>
+                                                void navigate({
+                                                    to: '/{-$locale}/admin/partners/$partnerId',
+                                                    params: { partnerId: partner.partnerId },
+                                                })
+                                            }
                                         >
                                             <PencilIcon className="size-4" />
                                         </Button>
@@ -303,40 +321,6 @@ export function AdminPartnersPage({ data }: { data: GqlCAdminPartnersPageQuery }
                     </ul>
                 )}
             </main>
-
-            <Dialog
-                open={renamingPartnerId != null}
-                onOpenChange={(open) => {
-                    if (!open && !busy) setRenamingPartnerId(null);
-                }}
-            >
-                <DialogContent showCloseButton className="sm:max-w-md">
-                    <DialogHeader>
-                        <DialogTitle>{t(locale, 'admin', 'copy.renamePartner')}</DialogTitle>
-                    </DialogHeader>
-                    <Input
-                        value={renameDraft}
-                        onChange={(event) => setRenameDraft(event.target.value)}
-                        aria-label={t(locale, 'admin', 'copy.partnerName')}
-                        autoFocus
-                        disabled={busy}
-                        onKeyDown={(event) => {
-                            if (event.key === 'Enter') {
-                                event.preventDefault();
-                                void savePartnerName();
-                            }
-                        }}
-                    />
-                    <DialogFooter>
-                        <Button type="button" variant="outline" disabled={busy} onClick={() => setRenamingPartnerId(null)}>
-                            {t(locale, 'admin', 'copy.cancel')}
-                        </Button>
-                        <Button type="button" disabled={busy || !renameDraft.trim()} onClick={() => void savePartnerName()}>
-                            {t(locale, 'admin', 'copy.save')}
-                        </Button>
-                    </DialogFooter>
-                </DialogContent>
-            </Dialog>
 
             <AlertDialog
                 open={partnerIdToDelete != null}

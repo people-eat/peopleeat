@@ -39,6 +39,7 @@
         "blog": "Blog",
         "bookingRequest": "Boekingsaanvraag",
         "cities": "Steden",
+        "partners": "Partners",
         "venues": "Locaties",
         "occasions": "Gelegenheden",
         "discoverChefs": "Chefs ontdekken",
@@ -320,6 +321,13 @@
         "ctaFallbackAlt": "Privéchef die groentegerechten aanricht in een moderne thuiskeuken",
         "seeAll": "Alles bekijken",
         "moreCountries": "Meer landen"
+    },
+    "partners": {
+        "title": "Partners",
+        "description": "Partners bij wie je een privéchef kunt boeken.",
+        "empty": "Nog geen partners gepubliceerd.",
+        "exploreTitle": "Ontdek meer partners",
+        "seeAll": "Alle partners bekijken"
     },
     "venues": {
         "title": "Locaties",

@@ -145,6 +145,8 @@ function featuredLandingKindLabel(kind: GqlCAdminCookFeaturedLandingKind, locale
     switch (kind) {
         case 'CITY':
             return t(locale, 'admin', 'copy.city');
+        case 'PARTNER':
+            return t(locale, 'admin', 'copy.partner');
         case 'PARTNER_VENUE':
             return t(locale, 'admin', 'copy.venue');
         case 'OCCASION':
@@ -156,6 +158,8 @@ function featuredLandingTo(kind: GqlCAdminCookFeaturedLandingKind, id: string) {
     switch (kind) {
         case 'CITY':
             return { to: '/{-$locale}/admin/cities/$cityId' as const, params: { cityId: id } };
+        case 'PARTNER':
+            return { to: '/{-$locale}/admin/partners/$partnerId' as const, params: { partnerId: id } };
         case 'PARTNER_VENUE':
             return { to: '/{-$locale}/admin/partner-venues/$partnerVenueId' as const, params: { partnerVenueId: id } };
         case 'OCCASION':

@@ -6,6 +6,7 @@ import {
     publicPublishedBlogPostsFindMany,
     publicPublishedCitiesFindMany,
     publicPublishedOccasionsFindMany,
+    publicPublishedPartnersFindMany,
     publicPublishedPartnerVenuesFindMany,
 } from '../server/utils/contentPageFind';
 import { publicVisibleCookIdsFindMany } from '../server/utils/publicVisibleCookIdsFindMany';
@@ -25,8 +26,9 @@ export const Route = createFileRoute('/sitemap.xml')({
                     return new Response(sitemapIndexBuild(webPageUrl, []), { status: 200, headers: xmlHeaders });
                 }
                 const siteLastModified = __SITE_LAST_MODIFIED__;
-                const [cities, venues, occasions, blogPosts, cooks] = await Promise.all([
+                const [cities, partners, venues, occasions, blogPosts, cooks] = await Promise.all([
                     publicPublishedCitiesFindMany(db),
+                    publicPublishedPartnersFindMany(db),
                     publicPublishedPartnerVenuesFindMany(db),
                     publicPublishedOccasionsFindMany(db),
                     publicPublishedBlogPostsFindMany(db),
@@ -38,6 +40,13 @@ export const Route = createFileRoute('/sitemap.xml')({
                         path: '/sitemap-cities.xml',
                         lastmod: maxLastModified(
                             cities.map((row) => ({ lastModifiedAt: row.updatedAt })),
+                            siteLastModified,
+                        ),
+                    },
+                    {
+                        path: '/sitemap-partners.xml',
+                        lastmod: maxLastModified(
+                            partners.map((row) => ({ lastModifiedAt: row.updatedAt })),
                             siteLastModified,
                         ),
                     },

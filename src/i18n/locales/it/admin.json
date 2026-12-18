@@ -2258,6 +2258,10 @@
             "title": "Modifica profilo cuoco",
             "description": "Modifica biografia, nome d'arte, immagine di presentazione, tag, testo di saluto, impostazioni di viaggio e altri profili di un cuoco."
         },
+        "partner": {
+            "title": "Modifica partner",
+            "description": "Modifica la pagina dell'azienda partner."
+        },
         "partnerVenue": {
             "title": "Modifica luogo",
             "description": "Modifica la pagina del luogo."
@@ -2480,6 +2484,7 @@
         "labels": {
             "LANDING": "Pagina iniziale",
             "CITIES": "Città",
+            "PARTNERS": "Partner",
             "VENUES": "Luoghi",
             "OCCASIONS": "Occasioni",
             "CHEFS": "Cuochi",
@@ -2534,6 +2539,7 @@
             "PUBLICATION_MENUS": "Pubblicazione: menu",
             "LANDING_BOOKING_HOW_IT_WORKS": "Pagina iniziale: come prenoti il tuo cuoco privato",
             "LANDING_TESTIMONIAL_CARDS": "Pagina iniziale: schede recensioni",
+            "PARTNER_PAGE_PARTNERS_EXPLORE": "Pagina partner: altri partner",
             "VENUE_PAGE_VENUES_EXPLORE": "Pagina luogo: altri luoghi",
             "SIGN_IN_GOOGLE": "Accesso: Google",
             "SIGN_IN_FACEBOOK": "Accesso: Facebook",
@@ -2569,6 +2575,7 @@
             "PUBLICATION_MENUS": "Controlla pubblicazione/ritiro e badge di stato per i menu nel profilo cuoco. Le pagine pubbliche filtrano comunque per data di pubblicazione.",
             "LANDING_BOOKING_HOW_IT_WORKS": "Mostra il flusso di prenotazione con loop silenziosi e il film di 60 secondi sulla pagina iniziale.",
             "LANDING_TESTIMONIAL_CARDS": "Sulla pagina iniziale mostra le schede recensioni condivise al posto delle colonne di citazioni in scorrimento. I testi restano le citazioni marketing fisse.",
+            "PARTNER_PAGE_PARTNERS_EXPLORE": "Mostra il CTA «Altri partner» sulle pagine partner pubbliche (/partners/…).",
             "VENUE_PAGE_VENUES_EXPLORE": "Mostra il CTA «Altri luoghi» sulle pagine luogo pubbliche (/venues/…).",
             "SIGN_IN_GOOGLE": "Mostra «Continua con Google» sulle maschere di accesso. Prima di attivarlo in produzione, verifica la schermata di consenso Google (utenti di test o People-Scopes verificati).",
             "SIGN_IN_FACEBOOK": "Mostra «Continua con Facebook» sulle maschere di accesso. Prima di attivarlo in produzione, verifica che l'app Meta sia Live con privacy, termini e cancellazione dati configurati.",

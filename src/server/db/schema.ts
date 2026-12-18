@@ -227,6 +227,9 @@ export const sessionEvents = pgTable(
         index('SessionEvents_webPageVisit_cities_cityId_createdAt_idx')
             .using('btree', sql`(${table.payload}->'params'->>'cityId')`, table.createdAt)
             .where(sql`${table.type} = 'WEB_PAGE_VISITED' AND ${table.payload}->>'webPageKey' = 'CITIES'`),
+        index('SessionEvents_webPageVisit_partners_partnerId_createdAt_idx')
+            .using('btree', sql`(${table.payload}->'params'->>'partnerId')`, table.createdAt)
+            .where(sql`${table.type} = 'WEB_PAGE_VISITED' AND ${table.payload}->>'webPageKey' = 'PARTNERS'`),
         index('SessionEvents_webPageVisit_venues_partnerVenueId_createdAt_idx')
             .using('btree', sql`(${table.payload}->'params'->>'partnerVenueId')`, table.createdAt)
             .where(sql`${table.type} = 'WEB_PAGE_VISITED' AND ${table.payload}->>'webPageKey' = 'VENUES'`),
@@ -1453,8 +1456,8 @@ export type OutboundEmailAttachmentCreate = typeof outboundEmailAttachments.$inf
 //
 // Shared bilingual section model lives in `src/shared/contentSection.ts` and is
 // stored as jsonb on each entity. See docs/architecture/content-sections.md.
-// Partners are admin-only companies; public landings are PartnerVenues.
-// See docs/features/partners.md.
+// Partners are companies with optional public landings; PartnerVenues are
+// bookable venue landings. See docs/features/partners.md.
 
 const contentPageColumns = {
     pathName: varchar().notNull(),
@@ -1527,12 +1530,64 @@ export const cities = pgTable(
 export type City = typeof cities.$inferSelect;
 export type CityCreate = typeof cities.$inferInsert;
 
-export const partners = pgTable('Partners', {
-    partnerId: nanoId().primaryKey(),
-    name: varchar().notNull(),
-    createdAt: timestamp({ withTimezone: true }).defaultNow().notNull(),
-    updatedAt: timestamp({ withTimezone: true }).defaultNow().notNull(),
-});
+export const partners = pgTable(
+    'Partners',
+    {
+        partnerId: nanoId().primaryKey(),
+        name: varchar().notNull(),
+        ...contentPageColumns,
+        // Fixed first-section slot above free content sections. See
+        // docs/features/partners.md (ChefForAnyOccasion / CTA card).
+        firstSectionHeadlineDe: varchar().notNull().default(''),
+        firstSectionHeadlineEn: varchar().notNull().default(''),
+        firstSectionBodyDe: text().notNull().default(''),
+        firstSectionBodyEn: text().notNull().default(''),
+        firstSectionImageFileUploadId: nanoId(),
+        // Optional override for the ChefForAnyOccasion primary CTA. Null /
+        // empty keeps the default booking-request form link. See
+        // docs/features/partners.md.
+        firstSectionCtaUrl: varchar(),
+        // Optional promo shown on the public partner CTA card. Null means
+        // no banner. On delete of the promo code the assignment is cleared.
+        promoCodeId: nanoId(),
+        // Dark scrim on hero / first-section CTA image. Admins turn off when
+        // the photo already reads dark enough. See docs/features/partners.md.
+        heroImageOverlay: boolean().notNull().default(true),
+        firstSectionImageOverlay: boolean().notNull().default(true),
+        // HowItWorks alternative assets (holiday-home style). See partners.md.
+        howItWorksAlternativeMedia: boolean().notNull().default(false),
+        // Show travel-origin city on featured cook cards. Admins turn off when
+        // cook city is misleading for this partner. See docs/features/partners.md.
+        featuredCooksShowCity: boolean().notNull().default(true),
+        // Optional partner location. Used by `/booking-request/plan?partnerId=…`
+        // and reusable elsewhere. URL venue params override on the plan funnel.
+        // See booking-request-plan.md.
+        locationAddress: jsonb().$type<BookingRequestExactEventAddress>(),
+    },
+    (table) => [
+        uniqueIndex('Partners_pathName_uidx').on(table.pathName),
+        foreignKey({
+            columns: [table.heroImageFileUploadId],
+            foreignColumns: [fileUploads.fileUploadId],
+        })
+            .onUpdate('cascade')
+            .onDelete('set null'),
+        foreignKey({
+            columns: [table.firstSectionImageFileUploadId],
+            foreignColumns: [fileUploads.fileUploadId],
+        })
+            .onUpdate('cascade')
+            .onDelete('set null'),
+        foreignKey({
+            columns: [table.promoCodeId],
+            foreignColumns: [promoCodes.promoCodeId],
+        })
+            .onUpdate('cascade')
+            .onDelete('set null'),
+        index('Partners_publishedAt_idx').on(table.publishedAt),
+        index('Partners_promoCodeId_idx').on(table.promoCodeId),
+    ],
+);
 
 export type Partner = typeof partners.$inferSelect;
 export type PartnerCreate = typeof partners.$inferInsert;
@@ -1688,6 +1743,36 @@ export const cityCooks = pgTable(
 
 export type CityCook = typeof cityCooks.$inferSelect;
 export type CityCookCreate = typeof cityCooks.$inferInsert;
+
+// Curated ordered cooks on a partner company landing page. Empty assignment → no
+// cooks section (no geo fallback). See docs/features/partners.md.
+export const partnerCooks = pgTable(
+    'PartnerCooks',
+    {
+        partnerId: nanoId().notNull(),
+        cookId: nanoId().notNull(),
+        position: integer().notNull(),
+    },
+    (table) => [
+        foreignKey({
+            columns: [table.partnerId],
+            foreignColumns: [partners.partnerId],
+        })
+            .onUpdate('cascade')
+            .onDelete('cascade'),
+        foreignKey({
+            columns: [table.cookId],
+            foreignColumns: [cooks.cookId],
+        })
+            .onUpdate('cascade')
+            .onDelete('cascade'),
+        uniqueIndex('PartnerCooks_pk').on(table.partnerId, table.cookId),
+        index('PartnerCooks_partnerId_idx').on(table.partnerId),
+    ],
+);
+
+export type PartnerCook = typeof partnerCooks.$inferSelect;
+export type PartnerCookCreate = typeof partnerCooks.$inferInsert;
 
 // Curated ordered cooks on a partner venue landing page. Empty assignment → no
 // cooks section (no geo fallback). See docs/features/partners.md.
@@ -2448,11 +2533,11 @@ export type CookCallSlotBookingCreate = typeof cookCallSlotBookings.$inferInsert
 // (`publicCookCustomerTestimonialRatingSummary`). Ratings are integers 1–5
 // (`testimonialRatingAssert*`); `0` is rejected on every write path. Low ratings
 // (`rating <= 3`) default to `PENDING_REVIEW` instead of auto-publishing — see
-// `publicationStatusFromRating.ts`. `CityTestimonials` / `PartnerVenueTestimonials` /
-// `OccasionTestimonials` are ordered curation junctions (same shape as
-// `CityCooks` / `PartnerVenueCooks` / `OccasionCooks`)
-// pointing at either catalog via `testimonialType` + `testimonialId`. See
-// `docs/architecture/testimonials.md`.
+// `publicationStatusFromRating.ts`. `CityTestimonials` / `PartnerTestimonials` /
+// `PartnerVenueTestimonials` / `OccasionTestimonials` are ordered curation
+// junctions (same shape as `CityCooks` / `PartnerCooks` / `PartnerVenueCooks` /
+// `OccasionCooks`) pointing at either catalog via `testimonialType` +
+// `testimonialId`. See `docs/architecture/testimonials.md`.
 
 export const customerTestimonials = pgTable(
     'CustomerTestimonials',
@@ -2558,6 +2643,29 @@ export const cityTestimonials = pgTable(
 
 export type CityTestimonial = typeof cityTestimonials.$inferSelect;
 export type CityTestimonialCreate = typeof cityTestimonials.$inferInsert;
+
+export const partnerTestimonials = pgTable(
+    'PartnerTestimonials',
+    {
+        partnerId: nanoId().notNull(),
+        testimonialType: varchar().$type<TestimonialType>().notNull(),
+        testimonialId: nanoId().notNull(),
+        index: integer().notNull(),
+    },
+    (table) => [
+        primaryKey({ columns: [table.partnerId, table.testimonialType, table.testimonialId] }),
+        foreignKey({
+            columns: [table.partnerId],
+            foreignColumns: [partners.partnerId],
+        })
+            .onUpdate('cascade')
+            .onDelete('cascade'),
+        index('PartnerTestimonials_partnerId_idx').on(table.partnerId),
+    ],
+);
+
+export type PartnerTestimonial = typeof partnerTestimonials.$inferSelect;
+export type PartnerTestimonialCreate = typeof partnerTestimonials.$inferInsert;
 
 export const partnerVenueTestimonials = pgTable(
     'PartnerVenueTestimonials',

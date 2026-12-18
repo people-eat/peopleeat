@@ -1,12 +1,15 @@
 # Partners and venues
 
-A **partner** is the company that owns one or more bookable venues. A **partner venue** is the public landing and address for one of those
-venues. Admins manage companies; visitors only see venues.
+A **partner** is a company with its own public brand landing that may own one or more bookable venues. A **partner venue** is the public
+landing and address for one of those venues.
 
 ## Behavior
 
-Public visitors open `/venues` and `/venues/$pathName`. Drafts stay unpublished until an admin sets a publish time. `/partners` and
-`/partners/$pathName` (including locale prefixes) 301 to the matching `/venues` URL. The partner company name is not shown on public pages.
+Public visitors browse companies at `/partners` and `/partners/$pathName`, and bookable locations at `/venues` and `/venues/$pathName`.
+Partner and venue drafts stay unpublished until an admin sets a publish time. Previous slugs redirect permanently to the current path.
+
+Partner detail pages use the same content-page stack as venues: hero, first-section CTA, curated chefs, testimonials, How it works, dynamic
+sections, an optional explore-more-partners CTA, and Known from. The explore CTA is controlled by `PARTNER_PAGE_PARTNERS_EXPLORE`.
 
 An alternative campaign landing lives at `/venues-b/$pathName` (`VenueBPage`, `noindex`). Previous slugs 301 to the current path, same as
 `/venues/$pathName`. Optional `?firstName=` (or the signed-in first name) personalizes the hero. The header booking CTA and a sticky bottom
@@ -61,13 +64,14 @@ address under Standort / Location in the venue editor.
 
 ### Admin
 
-Nav stays **Partners**. `/admin/partners` groups venues under their company (name, path, published). Search matches partner name, venue
-name, and path. **Neuer Partner** creates the company plus a first draft venue and opens the venue editor (also offered in the empty state).
-Per partner: **Venue hinzufügen**. Partner rename uses a dialog (Save / Cancel). Partner delete uses an in-app confirm dialog and is allowed
-only when the company has no venues; the disabled delete control shows a tooltip explaining why.
+Nav stays **Partners**. `/admin/partners` groups venues under their company (name, path, published). Search matches partner name and path,
+plus venue name and path. **Neuer Partner** creates the company plus a first draft venue and opens the partner company editor (also offered
+in the empty state). The company name and edit action both open that editor. Per partner: **Venue hinzufügen**. Partner delete uses an
+in-app confirm dialog and is allowed only when the company has no venues; the disabled delete control shows a tooltip explaining why.
 
-The venue editor is `/admin/partner-venues/$partnerVenueId`. Partner select at the top moves the venue to another company. Standort stays
-the venue address. Legacy `/admin/partners/$id` 301s to the venue editor (migrated venue ids match the old partner ids).
+The partner company editor is `/admin/partners/$partnerId`; the venue editor is `/admin/partner-venues/$partnerVenueId`. Both reuse the
+content-page editor for hero, first section, location, promo, curated cooks, testimonials, and sections. The venue editor's partner select
+moves that venue to another company. Standort stays the venue address.
 
 The ops map and cook “featured on” use venue pins and links; the partner company name is a subtitle in admin only.
 
@@ -80,14 +84,14 @@ The ops map and cook “featured on” use venue pins and links; the partner com
 | Same shared section stack as cities/blog | No venue-only editor fork | Venue-specific chrome    |
 | Keep public pages named Partner          | Less rename work          | Language stayed wrong    |
 | JSONB array of addresses on one landing  | One page per company      | Cannot market two venues |
-| Public partner/company pages             | Company story             | Product is the venue     |
+| Venue-only public discovery              | Keeps location primary    | Hides partner stories    |
 | One landing per company with a picker    | Fewer URLs                | Hides the bookable place |
 
 ### Chosen
 
-Partner is identity only (`name`). PartnerVenue owns the content page, address, promo, cooks, testimonials, and CTA. Shared content-section
-stack with venue-specific chrome: single display name, curated cooks (optional city-on-card toggle), fixed first-section slot, optional
-promo link, image overlay toggles, How it works alternative media, and landing chrome (How it works / Known from).
+Partner and PartnerVenue each own a public content page, promo, cooks, testimonials, and CTA. Shared content-section stack with
+entity-specific identity: single display name, curated cooks (optional city-on-card toggle), fixed first-section slot, optional promo link,
+image overlay toggles, How it works alternative media, and landing chrome (How it works / Known from).
 
 Dedicated co-branded landings such as a former Amex route are **not** rebuilt. Venue pages (`/venues/$pathName`) stay the canonical product
 home. Campaign A/B landings may use `/venues-b/$pathName` (`noindex`) without replacing that page. Historic Amex triage is **current-apply
@@ -128,13 +132,15 @@ Direction: self-serve builder on the public venues surface, admins remain sole p
 
 ## Implementation
 
-- Tables: slim `Partners` (`partnerId`, `name`, timestamps); `PartnerVenues` (content page + `locationAddress` + promo/overlays/CTA;
-  required `partnerId` restrict); junctions `PartnerVenueCooks`, `PartnerVenueTestimonials`
-- GraphQL / CQRS: public `publicPartnerVenue` (`findOne(partnerVenueId)`, `findOneByPathName`, `findMany`) with no partner/company fields;
+- Tables: content-page `Partners`; `PartnerVenues` (content page + `locationAddress` + promo/overlays/CTA; required `partnerId` restrict);
+  partner and venue cook/testimonial junctions
+- GraphQL / CQRS: public `publicPartner` and `publicPartnerVenue` namespaces each expose `findOne`, `findOneByPathName`, and `findMany`;
   admin `AdminPartner` (venues nested) + `AdminPartnerVenue`; mutations `partnerUpsert` / `partnerDelete` (rejects while venues exist),
-  `partnerVenueUpsert` / `partnerVenueDelete` (`partnerId` required; changing it moves the venue), cooks/testimonials take `partnerVenueId`
-- Enums: `WebPageKey.VENUES`, `VENUE_PAGE_VENUES_EXPLORE`, `AdminCookFeaturedLandingKind.PARTNER_VENUE`,
-  `AdminTestimonialPublicPageKind.PARTNER_VENUE`
+  `partnerVenueUpsert` / `partnerVenueDelete` (`partnerId` required; changing it moves the venue)
+- Enums: `WebPageKey.PARTNERS` / `VENUES`, `PARTNER_PAGE_PARTNERS_EXPLORE`, `VENUE_PAGE_VENUES_EXPLORE`,
+  `AdminCookFeaturedLandingKind.PARTNER` / `PARTNER_VENUE`, `AdminTestimonialPublicPageKind.PARTNER` / `PARTNER_VENUE`
+- Migration restores partner content columns + `PartnerCooks` / `PartnerTestimonials`, then backfills each existing partner from its first
+  venue (`partnerVenueId = partnerId` when present, else oldest `createdAt`), including cook/testimonial assignments
 - Venue columns: first-section bilingual copy and image, optional `firstSectionCtaUrl` (prefer unprefixed site-relative; on-platform
   absolute URLs normalized to paths on save via `siteRelativeHrefFromUrl`; empty clears to default booking form; `Header` / `SectionChefCta`
   apply `localeAwareHref` at render), optional `promoCodeId` (FK; rejects missing and booking-request-scoped codes), `heroImageOverlay` /
@@ -148,14 +154,13 @@ Direction: self-serve builder on the public venues surface, admins remain sole p
   overlay toggle), How it works alternative media, and promo select
 - Admin editor order: SEO → partner select → venue name → hero (incl. overlay) → first section → promo → How it works → cook-card city
   toggle → cooks → testimonials → configurable sections
-- Admin: `/admin/partners` (grouped by company; nested venue cards), `/admin/partner-venues/$partnerVenueId` (`AdminPartnerVenuePage`; cook
-  search inside the choose-chefs dialog + listing warnings; cook/testimonial saves and in-flight image uploads mark the page dirty so the
-  subscription does not reset unsaved form fields; hero/first-section image updates merge via functional setState so a completing upload
-  cannot clobber newer edits)
-- Public / admin preview: `VenuesPage` / `VenuePage` via `ContentPageView` (hero overlay, ChefForAnyOccasion, featured cooks, testimonials
-  via `contentPageTestimonialsForPreview`, HowItWorks with `hideCta` / alternative media, sections, `SectionVenuesExplore` → `/venues`
-  (gated by `VENUE_PAGE_VENUES_EXPLORE` on the public page; admin preview always shows it), KnownFrom); sitemap `/sitemap-venues.xml`;
-  legacy `/sitemap-partners.xml` 301s
+- Admin: `/admin/partners` (grouped by company; nested venue cards), `/admin/partners/$partnerId` (`AdminPartnerPage`), and
+  `/admin/partner-venues/$partnerVenueId` (`AdminPartnerVenuePage`); both editors include cook search inside the choose-chefs dialog +
+  listing warnings; cook/testimonial saves and in-flight image uploads mark the page dirty so the subscription does not reset unsaved form
+  fields; hero/first-section image updates merge via functional setState so a completing upload cannot clobber newer edits
+- Public pages: `PartnersPage` / `PartnerPage` and `VenuesPage` / `VenuePage` via `ContentPageView` (hero overlay, ChefForAnyOccasion,
+  featured cooks, testimonials, HowItWorks with `hideCta` / alternative media, sections, entity-specific explore CTA, KnownFrom); sitemaps
+  `/sitemap-partners.xml` and `/sitemap-venues.xml`
 - Alternative landing: `VenueBPage` at `/venues-b/$pathName` (`publicPartnerVenue.findOneByPathName`, previous-slug 301, `noindex`, copy in
   `public.json` `venuesB`, sticky banner CTA to `/booking-request/plan-b`)
 - Booking plan search: `venueId` with optional legacy `partnerId` alias

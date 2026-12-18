@@ -7,6 +7,32 @@ import { adminMutationParent, commandSetup, findLogsForSession, partnerOrgInsert
 
 import { adminPartnerUpsert } from './adminPartnerUpsert';
 
+function draftPartnerInput(overrides: Record<string, unknown> = {}) {
+    return {
+        pathName: `partner-${idCreate().slice(0, 8).toLowerCase()}`,
+        name: 'Acme Co',
+        titleDe: 'Titel',
+        titleEn: '',
+        descriptionDe: 'Beschreibung',
+        descriptionEn: '',
+        headlineDe: 'Headline',
+        headlineEn: '',
+        subHeadlineDe: 'Sub',
+        subHeadlineEn: '',
+        firstSectionHeadlineDe: '',
+        firstSectionHeadlineEn: '',
+        firstSectionBodyDe: '',
+        firstSectionBodyEn: '',
+        heroImageOverlay: true,
+        firstSectionImageOverlay: true,
+        howItWorksAlternativeMedia: false,
+        featuredCooksShowCity: true,
+        sections: [],
+        publishedAt: null,
+        ...overrides,
+    };
+}
+
 describe('adminPartnerUpsert', () => {
     it('inserts a new partner and publishes adminUpdates', async () => {
         const admin = await commandSetup.withUser({ firstName: 'partner-upsert-create', lastName: 'User' });
@@ -14,7 +40,7 @@ describe('adminPartnerUpsert', () => {
 
         const result = await adminPartnerUpsert(
             adminMutationParent(admin.user.userId),
-            { input: { name: '  Acme Co  ' } },
+            { input: draftPartnerInput({ name: '  Acme Co  ', pathName: `acme-co-${idCreate().slice(0, 8).toLowerCase()}` }) },
             admin.requestingSession,
             admin.serverRuntime,
         );
@@ -23,17 +49,19 @@ describe('adminPartnerUpsert', () => {
         expect(result.referenceId).toBeTruthy();
         const [row] = await testDb.select().from(partners).where(eq(partners.partnerId, result.referenceId!));
         expect(row?.name).toBe('Acme Co');
+        expect(row?.pathName).toMatch(/^acme-co-/);
         expect(admin.serverRuntime.publish.adminUpdates).toHaveBeenCalledTimes(1);
     });
 
-    it('renames an existing partner', async () => {
+    it('updates an existing partner', async () => {
         const admin = await commandSetup.withUser({ firstName: 'partner-upsert-rename', lastName: 'User' });
         await testDb.insert(admins).values({ adminId: admin.user.userId });
         const partnerId = await partnerOrgInsert('Old');
 
+        const pathName = `neu-partner-${idCreate().slice(0, 8).toLowerCase()}`;
         const result = await adminPartnerUpsert(
             adminMutationParent(admin.user.userId),
-            { input: { partnerId, name: 'Neu' } },
+            { input: draftPartnerInput({ partnerId, name: 'Neu', pathName }) },
             admin.requestingSession,
             admin.serverRuntime,
         );
@@ -41,6 +69,7 @@ describe('adminPartnerUpsert', () => {
         expect(result).toEqual({ success: true, referenceId: partnerId });
         const [row] = await testDb.select().from(partners).where(eq(partners.partnerId, partnerId));
         expect(row?.name).toBe('Neu');
+        expect(row?.pathName).toBe(pathName);
     });
 
     it('rejects an empty name without publishing', async () => {
@@ -50,7 +79,7 @@ describe('adminPartnerUpsert', () => {
         await expect(
             adminPartnerUpsert(
                 adminMutationParent(admin.user.userId),
-                { input: { name: '   ' } },
+                { input: draftPartnerInput({ name: '   ' }) },
                 admin.requestingSession,
                 admin.serverRuntime,
             ),
@@ -68,7 +97,7 @@ describe('adminPartnerUpsert', () => {
         await expect(
             adminPartnerUpsert(
                 adminMutationParent(admin.user.userId),
-                { input: { partnerId: idCreate(), name: 'Acme' } },
+                { input: draftPartnerInput({ partnerId: idCreate(), name: 'Acme' }) },
                 admin.requestingSession,
                 admin.serverRuntime,
             ),

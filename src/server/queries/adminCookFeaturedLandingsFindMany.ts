@@ -1,15 +1,15 @@
 import { eq } from 'drizzle-orm';
 
-import { cities, cityCooks, occasionCooks, occasions, partnerVenueCooks, partnerVenues } from '../db/schema';
+import { cities, cityCooks, occasionCooks, occasions, partnerCooks, partners, partnerVenueCooks, partnerVenues } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSAdminCookFeaturedLanding } from '../graphql/generated';
 
-/** Reverse index: city / partner-venue / occasion landings that currently feature this cook. */
+/** Reverse index: city / partner / partner-venue / occasion landings that currently feature this cook. */
 export async function adminCookFeaturedLandingsFindMany(
     cookId: string,
     serverRuntime: ServerRuntime,
 ): Promise<GqlSAdminCookFeaturedLanding[]> {
-    const [cityRows, partnerRows, occasionRows] = await Promise.all([
+    const [cityRows, partnerRows, partnerVenueRows, occasionRows] = await Promise.all([
         serverRuntime.db
             .select({
                 id: cities.cityId,
@@ -20,6 +20,16 @@ export async function adminCookFeaturedLandingsFindMany(
             .from(cityCooks)
             .innerJoin(cities, eq(cities.cityId, cityCooks.cityId))
             .where(eq(cityCooks.cookId, cookId)),
+        serverRuntime.db
+            .select({
+                id: partners.partnerId,
+                titleDe: partners.titleDe,
+                titleEn: partners.titleEn,
+                pathName: partners.pathName,
+            })
+            .from(partnerCooks)
+            .innerJoin(partners, eq(partners.partnerId, partnerCooks.partnerId))
+            .where(eq(partnerCooks.cookId, cookId)),
         serverRuntime.db
             .select({
                 id: partnerVenues.partnerVenueId,
@@ -51,6 +61,13 @@ export async function adminCookFeaturedLandingsFindMany(
             pathName: row.pathName,
         })),
         ...partnerRows.map((row): GqlSAdminCookFeaturedLanding => ({
+            kind: 'PARTNER',
+            id: row.id,
+            titleDe: row.titleDe,
+            titleEn: row.titleEn,
+            pathName: row.pathName,
+        })),
+        ...partnerVenueRows.map((row): GqlSAdminCookFeaturedLanding => ({
             kind: 'PARTNER_VENUE',
             id: row.id,
             titleDe: row.titleDe,

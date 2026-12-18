@@ -2258,6 +2258,10 @@
             "title": "Modifier le profil chef",
             "description": "Modifier la biographie, le nom de scène, la photo de présentation, les étiquettes, le texte d’accueil, les paramètres de déplacement et les autres profils d’un chef."
         },
+        "partner": {
+            "title": "Modifier le partenaire",
+            "description": "Modifier la page de l’entreprise partenaire."
+        },
         "partnerVenue": {
             "title": "Modifier le lieu",
             "description": "Modifier la page lieu."
@@ -2480,6 +2484,7 @@
         "labels": {
             "LANDING": "Accueil",
             "CITIES": "Villes",
+            "PARTNERS": "Partenaires",
             "VENUES": "Lieux",
             "OCCASIONS": "Occasions",
             "CHEFS": "Chefs",
@@ -2534,6 +2539,7 @@
             "PUBLICATION_MENUS": "Publication : menus",
             "LANDING_BOOKING_HOW_IT_WORKS": "Accueil : réserver un chef privé",
             "LANDING_TESTIMONIAL_CARDS": "Accueil : cartes d’avis",
+            "PARTNER_PAGE_PARTNERS_EXPLORE": "Page partenaire : autres partenaires",
             "VENUE_PAGE_VENUES_EXPLORE": "Page lieu : autres lieux",
             "SIGN_IN_GOOGLE": "Connexion : Google",
             "SIGN_IN_FACEBOOK": "Connexion : Facebook",
@@ -2569,6 +2575,7 @@
             "PUBLICATION_MENUS": "Pilote publier/dépublier et les badges de statut des menus dans le profil chef. Les pages publiques filtrent toujours par date de publication.",
             "LANDING_BOOKING_HOW_IT_WORKS": "Affiche la section parcours de réservation avec boucles muettes et le film de 60 secondes sur la page d’accueil.",
             "LANDING_TESTIMONIAL_CARDS": "Affiche les cartes d’avis communes sur la page d’accueil à la place des colonnes de citations défilantes. Les textes restent les citations marketing fixes.",
+            "PARTNER_PAGE_PARTNERS_EXPLORE": "Affiche le bouton « Autres partenaires » sur les pages partenaire publiques (/partners/…).",
             "VENUE_PAGE_VENUES_EXPLORE": "Affiche le bouton « Autres lieux » sur les pages lieu publiques (/venues/…).",
             "SIGN_IN_GOOGLE": "Affiche « Continuer avec Google » sur les écrans de connexion. Avant d’activer en production, confirmer l’écran de consentement Google (utilisateurs test ou champs People vérifiés).",
             "SIGN_IN_FACEBOOK": "Affiche « Continuer avec Facebook » sur les écrans de connexion. Avant d’activer en production, confirmer que l’app Meta est en production (Live), avec confidentialité, conditions et suppression des données configurées.",

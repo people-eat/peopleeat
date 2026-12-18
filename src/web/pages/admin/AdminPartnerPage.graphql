@@ -1,0 +1,121 @@
+query AdminPartnerPage($partnerId: ID!) {
+    currentSession {
+        user {
+            admin {
+                adminId
+                partner(partnerId: $partnerId) {
+                    ...AdminPartnerDetailFields
+                }
+                testimonials {
+                    ...AdminTestimonialCardFields
+                }
+            }
+        }
+    }
+}
+
+mutation AdminPartnerPageUpsert($input: PartnerUpsert!) {
+    admin {
+        partnerUpsert(input: $input) {
+            success
+            referenceId
+        }
+    }
+}
+
+mutation AdminPartnerPageCooksUpdate($partnerId: ID!, $cookIds: [ID!]!) {
+    admin {
+        partnerCooksUpdate(partnerId: $partnerId, cookIds: $cookIds) {
+            success
+            referenceId
+        }
+    }
+}
+
+mutation AdminPartnerPageTestimonialsUpdate($partnerId: ID!, $entries: [TestimonialJunctionEntryInput!]!) {
+    admin {
+        partnerTestimonialsUpdate(partnerId: $partnerId, entries: $entries) {
+            success
+            referenceId
+        }
+    }
+}
+
+mutation AdminPartnerPageDelete($partnerId: ID!) {
+    admin {
+        partnerDelete(partnerId: $partnerId) {
+            success
+            referenceId
+        }
+    }
+}
+
+query AdminPartnerPageCookSearch($criterion: AdminUserCriterion!) {
+    currentSession {
+        user {
+            admin {
+                users(criterion: $criterion) {
+                    userId
+                    firstName
+                    lastName
+                    status
+                    cook {
+                        cookId
+                        isVisible
+                        isApprovedByAdmin
+                        cuisineStyle
+                        exactTravelOriginAddress {
+                            city
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+query AdminPartnerPageLocationSuggestions($searchText: String!, $onlyFullAddresses: Boolean!) {
+    currentSession {
+        locationSuggestions(searchText: $searchText, onlyFullAddresses: $onlyFullAddresses) {
+            displayText
+            latitude
+            longitude
+            structuredAddress {
+                displayText
+                latitude
+                longitude
+                addressLine1
+                addressLine2
+                city
+                postCode
+                state
+                country
+            }
+        }
+    }
+}
+
+query AdminPartnerPagePromoCodes($criterion: AdminPromoCodeCriterion!) {
+    currentSession {
+        user {
+            admin {
+                promoCodes(criterion: $criterion) {
+                    promoCodeId
+                    redeemCode
+                    amountCents
+                    expiresAt
+                    scopedBookingRequestId
+                }
+            }
+        }
+    }
+}
+
+subscription AdminPartnerPageUpdates($partnerId: ID!) {
+    adminUpdates {
+        adminId
+        partner(partnerId: $partnerId) {
+            ...AdminPartnerDetailFields
+        }
+    }
+}

@@ -1251,7 +1251,7 @@ export interface GqlSAdminCookFeaturedLanding {
     titleEn: Scalars['String']['output'];
 }
 
-export type GqlSAdminCookFeaturedLandingKind = 'CITY' | 'OCCASION' | 'PARTNER_VENUE';
+export type GqlSAdminCookFeaturedLandingKind = 'CITY' | 'OCCASION' | 'PARTNER' | 'PARTNER_VENUE';
 
 export interface GqlSAdminCookInTravelRadiusPreview {
     __typename?: 'AdminCookInTravelRadiusPreview';
@@ -1703,7 +1703,9 @@ export interface GqlSAdminMutation {
     occasionUpsert: GqlSMutationResult;
     offerAddonTemplateDelete: GqlSMutationResult;
     offerAddonTemplateUpsert: GqlSMutationResult;
+    partnerCooksUpdate: GqlSMutationResult;
     partnerDelete: GqlSMutationResult;
+    partnerTestimonialsUpdate: GqlSMutationResult;
     partnerUpsert: GqlSMutationResult;
     partnerVenueCooksUpdate: GqlSMutationResult;
     partnerVenueDelete: GqlSMutationResult;
@@ -2043,7 +2045,17 @@ export type GqlSAdminMutationOfferAddonTemplateUpsertArgs = {
     input: GqlSOfferAddonTemplateUpsert;
 };
 
+export type GqlSAdminMutationPartnerCooksUpdateArgs = {
+    cookIds: Array<Scalars['ID']['input']>;
+    partnerId: Scalars['ID']['input'];
+};
+
 export type GqlSAdminMutationPartnerDeleteArgs = {
+    partnerId: Scalars['ID']['input'];
+};
+
+export type GqlSAdminMutationPartnerTestimonialsUpdateArgs = {
+    entries: Array<GqlSTestimonialJunctionEntryInput>;
     partnerId: Scalars['ID']['input'];
 };
 
@@ -2364,9 +2376,39 @@ export interface GqlSAdminPageTestimonial {
 
 export interface GqlSAdminPartner {
     __typename?: 'AdminPartner';
+    cooks: Array<GqlSAdminFeaturedCook>;
     createdAt: Scalars['DateTime']['output'];
+    descriptionDe: Scalars['String']['output'];
+    descriptionEn: Scalars['String']['output'];
+    featuredCooksShowCity: Scalars['Boolean']['output'];
+    firstSectionBodyDe: Scalars['String']['output'];
+    firstSectionBodyEn: Scalars['String']['output'];
+    firstSectionCtaUrl?: Maybe<Scalars['String']['output']>;
+    firstSectionHeadlineDe: Scalars['String']['output'];
+    firstSectionHeadlineEn: Scalars['String']['output'];
+    firstSectionImageFileUploadId?: Maybe<Scalars['ID']['output']>;
+    firstSectionImageOverlay: Scalars['Boolean']['output'];
+    firstSectionImageUrl?: Maybe<Scalars['String']['output']>;
+    headlineDe: Scalars['String']['output'];
+    headlineEn: Scalars['String']['output'];
+    heroImageFileUploadId?: Maybe<Scalars['ID']['output']>;
+    heroImageOverlay: Scalars['Boolean']['output'];
+    heroImageUrl?: Maybe<Scalars['String']['output']>;
+    howItWorksAlternativeMedia: Scalars['Boolean']['output'];
+    locationAddress?: Maybe<GqlSCookTravelOriginAddress>;
     name: Scalars['String']['output'];
     partnerId: Scalars['ID']['output'];
+    pathName: Scalars['String']['output'];
+    previousPathNames: Array<Scalars['String']['output']>;
+    promo?: Maybe<GqlSPartnerPromo>;
+    promoCodeId?: Maybe<Scalars['ID']['output']>;
+    publishedAt?: Maybe<Scalars['DateTime']['output']>;
+    sections: Array<GqlSContentSection>;
+    subHeadlineDe: Scalars['String']['output'];
+    subHeadlineEn: Scalars['String']['output'];
+    testimonials: Array<GqlSAdminPageTestimonial>;
+    titleDe: Scalars['String']['output'];
+    titleEn: Scalars['String']['output'];
     updatedAt: Scalars['DateTime']['output'];
     venues: Array<GqlSAdminPartnerVenue>;
 }
@@ -2635,7 +2677,7 @@ export type GqlSAdminTestimonialCriterion = {
     take?: Scalars['Int']['input'];
 };
 
-export type GqlSAdminTestimonialPublicPageKind = 'CHEF' | 'CITY' | 'OCCASION' | 'PARTNER_VENUE';
+export type GqlSAdminTestimonialPublicPageKind = 'CHEF' | 'CITY' | 'OCCASION' | 'PARTNER' | 'PARTNER_VENUE';
 
 export interface GqlSAdminTestimonialPublicPagePlacement {
     __typename?: 'AdminTestimonialPublicPagePlacement';
@@ -2809,6 +2851,7 @@ export type GqlSAdminWebPageVisitEntity = {
     cookIds?: InputMaybe<Array<Scalars['ID']['input']>>;
     countryIds?: InputMaybe<Array<Scalars['ID']['input']>>;
     occasionIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+    partnerIds?: InputMaybe<Array<Scalars['ID']['input']>>;
     partnerVenueIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 };
 
@@ -4837,6 +4880,7 @@ export type GqlSFeatureToggleKey =
     | 'LANDING_BOOKING_HOW_IT_WORKS'
     | 'LANDING_TESTIMONIAL_CARDS'
     | 'LAST_VISITED_COOK_PROFILES'
+    | 'PARTNER_PAGE_PARTNERS_EXPLORE'
     | 'PUBLICATION_MEALS'
     | 'PUBLICATION_MENUS'
     | 'SIGN_IN_FACEBOOK'
@@ -5134,9 +5178,39 @@ export interface GqlSPageTestimonial {
     testimonial: GqlSTestimonial;
 }
 
+export interface GqlSPartnerPromo {
+    __typename?: 'PartnerPromo';
+    amountCents: Scalars['Int']['output'];
+    redeemCode: Scalars['String']['output'];
+}
+
 export type GqlSPartnerUpsert = {
+    descriptionDe: Scalars['String']['input'];
+    descriptionEn: Scalars['String']['input'];
+    featuredCooksShowCity: Scalars['Boolean']['input'];
+    firstSectionBodyDe: Scalars['String']['input'];
+    firstSectionBodyEn: Scalars['String']['input'];
+    firstSectionCtaUrl?: InputMaybe<Scalars['String']['input']>;
+    firstSectionHeadlineDe: Scalars['String']['input'];
+    firstSectionHeadlineEn: Scalars['String']['input'];
+    firstSectionImageFileUploadId?: InputMaybe<Scalars['ID']['input']>;
+    firstSectionImageOverlay: Scalars['Boolean']['input'];
+    headlineDe: Scalars['String']['input'];
+    headlineEn: Scalars['String']['input'];
+    heroImageFileUploadId?: InputMaybe<Scalars['ID']['input']>;
+    heroImageOverlay: Scalars['Boolean']['input'];
+    howItWorksAlternativeMedia: Scalars['Boolean']['input'];
+    locationAddress?: InputMaybe<GqlSUserBookingRequestExactEventAddressInput>;
     name: Scalars['String']['input'];
     partnerId?: InputMaybe<Scalars['ID']['input']>;
+    pathName: Scalars['String']['input'];
+    promoCodeId?: InputMaybe<Scalars['ID']['input']>;
+    publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+    sections: Array<GqlSContentSectionInput>;
+    subHeadlineDe: Scalars['String']['input'];
+    subHeadlineEn: Scalars['String']['input'];
+    titleDe: Scalars['String']['input'];
+    titleEn: Scalars['String']['input'];
 };
 
 export interface GqlSPartnerVenuePromo {
@@ -5444,6 +5518,58 @@ export type GqlSPublicOccasionQueryFindOneByPathNameArgs = {
     pathName: Scalars['String']['input'];
 };
 
+export interface GqlSPublicPartner {
+    __typename?: 'PublicPartner';
+    createdAt: Scalars['DateTime']['output'];
+    descriptionDe: Scalars['String']['output'];
+    descriptionEn: Scalars['String']['output'];
+    featuredCooks: Array<GqlSPublicCook>;
+    featuredCooksShowCity: Scalars['Boolean']['output'];
+    firstSectionBodyDe: Scalars['String']['output'];
+    firstSectionBodyEn: Scalars['String']['output'];
+    firstSectionCtaUrl?: Maybe<Scalars['String']['output']>;
+    firstSectionHeadlineDe: Scalars['String']['output'];
+    firstSectionHeadlineEn: Scalars['String']['output'];
+    firstSectionImageFileUploadId?: Maybe<Scalars['ID']['output']>;
+    firstSectionImageOverlay: Scalars['Boolean']['output'];
+    firstSectionImageUrl?: Maybe<Scalars['String']['output']>;
+    headlineDe: Scalars['String']['output'];
+    headlineEn: Scalars['String']['output'];
+    heroImageFileUploadId?: Maybe<Scalars['ID']['output']>;
+    heroImageOverlay: Scalars['Boolean']['output'];
+    heroImageUrl?: Maybe<Scalars['String']['output']>;
+    howItWorksAlternativeMedia: Scalars['Boolean']['output'];
+    locationAddress?: Maybe<GqlSCookTravelOriginAddress>;
+    name: Scalars['String']['output'];
+    partnerId: Scalars['ID']['output'];
+    pathName: Scalars['String']['output'];
+    previousPathNames: Array<Scalars['String']['output']>;
+    promo?: Maybe<GqlSPartnerPromo>;
+    publishedAt?: Maybe<Scalars['DateTime']['output']>;
+    sections: Array<GqlSContentSection>;
+    subHeadlineDe: Scalars['String']['output'];
+    subHeadlineEn: Scalars['String']['output'];
+    testimonials: Array<GqlSPageTestimonial>;
+    titleDe: Scalars['String']['output'];
+    titleEn: Scalars['String']['output'];
+    updatedAt: Scalars['DateTime']['output'];
+}
+
+export interface GqlSPublicPartnerQuery {
+    __typename?: 'PublicPartnerQuery';
+    findMany: Array<GqlSPublicPartner>;
+    findOne?: Maybe<GqlSPublicPartner>;
+    findOneByPathName?: Maybe<GqlSPublicPartner>;
+}
+
+export type GqlSPublicPartnerQueryFindOneArgs = {
+    partnerId: Scalars['ID']['input'];
+};
+
+export type GqlSPublicPartnerQueryFindOneByPathNameArgs = {
+    pathName: Scalars['String']['input'];
+};
+
 export interface GqlSPublicPartnerVenue {
     __typename?: 'PublicPartnerVenue';
     createdAt: Scalars['DateTime']['output'];
@@ -5533,6 +5659,7 @@ export interface GqlSQuery {
     publicCook: GqlSPublicCookQuery;
     publicLegal: GqlSPublicLegal;
     publicOccasion: GqlSPublicOccasionQuery;
+    publicPartner: GqlSPublicPartnerQuery;
     publicPartnerVenue: GqlSPublicPartnerVenueQuery;
     publicWebPage: GqlSPublicWebPageQuery;
 }
@@ -5605,6 +5732,7 @@ export type GqlSSessionWebPageVisitCreateInput = {
     cookId?: InputMaybe<Scalars['ID']['input']>;
     countryId?: InputMaybe<Scalars['ID']['input']>;
     occasionId?: InputMaybe<Scalars['ID']['input']>;
+    partnerId?: InputMaybe<Scalars['ID']['input']>;
     partnerVenueId?: InputMaybe<Scalars['ID']['input']>;
     path?: InputMaybe<Scalars['String']['input']>;
     webPageKey: GqlSWebPageKey;
@@ -6357,6 +6485,7 @@ export type GqlSWebPageKey =
     | 'IMPRINT'
     | 'LANDING'
     | 'OCCASIONS'
+    | 'PARTNERS'
     | 'PRIVACY_POLICY'
     | 'PROFILE'
     | 'SIGN_IN'
@@ -6675,7 +6804,14 @@ export type GqlSResolversTypes = ResolversObject<{
     AdminPageTestimonial: ResolverTypeWrapper<
         Omit<GqlSAdminPageTestimonial, 'testimonial'> & { testimonial: GqlSResolversTypes['AdminTestimonial'] }
     >;
-    AdminPartner: ResolverTypeWrapper<Omit<GqlSAdminPartner, 'venues'> & { venues: Array<GqlSResolversTypes['AdminPartnerVenue']> }>;
+    AdminPartner: ResolverTypeWrapper<
+        Omit<GqlSAdminPartner, 'cooks' | 'sections' | 'testimonials' | 'venues'> & {
+            cooks: Array<GqlSResolversTypes['AdminFeaturedCook']>;
+            sections: Array<GqlSResolversTypes['ContentSection']>;
+            testimonials: Array<GqlSResolversTypes['AdminPageTestimonial']>;
+            venues: Array<GqlSResolversTypes['AdminPartnerVenue']>;
+        }
+    >;
     AdminPartnerVenue: ResolverTypeWrapper<
         Omit<GqlSAdminPartnerVenue, 'cooks' | 'partner' | 'sections' | 'testimonials'> & {
             cooks: Array<GqlSResolversTypes['AdminFeaturedCook']>;
@@ -7015,6 +7151,7 @@ export type GqlSResolversTypes = ResolversObject<{
     OfferAddonTemplate: ResolverTypeWrapper<GqlSOfferAddonTemplate>;
     OfferAddonTemplateUpsert: GqlSOfferAddonTemplateUpsert;
     PageTestimonial: ResolverTypeWrapper<Omit<GqlSPageTestimonial, 'testimonial'> & { testimonial: GqlSResolversTypes['Testimonial'] }>;
+    PartnerPromo: ResolverTypeWrapper<GqlSPartnerPromo>;
     PartnerUpsert: GqlSPartnerUpsert;
     PartnerVenuePromo: ResolverTypeWrapper<GqlSPartnerVenuePromo>;
     PartnerVenueUpsert: GqlSPartnerVenueUpsert;
@@ -7061,6 +7198,19 @@ export type GqlSResolversTypes = ResolversObject<{
         Omit<GqlSPublicOccasionQuery, 'findMany' | 'findOneByPathName'> & {
             findMany: Array<GqlSResolversTypes['PublicOccasion']>;
             findOneByPathName?: Maybe<GqlSResolversTypes['PublicOccasion']>;
+        }
+    >;
+    PublicPartner: ResolverTypeWrapper<
+        Omit<GqlSPublicPartner, 'sections' | 'testimonials'> & {
+            sections: Array<GqlSResolversTypes['ContentSection']>;
+            testimonials: Array<GqlSResolversTypes['PageTestimonial']>;
+        }
+    >;
+    PublicPartnerQuery: ResolverTypeWrapper<
+        Omit<GqlSPublicPartnerQuery, 'findMany' | 'findOne' | 'findOneByPathName'> & {
+            findMany: Array<GqlSResolversTypes['PublicPartner']>;
+            findOne?: Maybe<GqlSResolversTypes['PublicPartner']>;
+            findOneByPathName?: Maybe<GqlSResolversTypes['PublicPartner']>;
         }
     >;
     PublicPartnerVenue: ResolverTypeWrapper<
@@ -7321,7 +7471,12 @@ export type GqlSResolversParentTypes = ResolversObject<{
     AdminOutboundEmailPurposeStat: GqlSAdminOutboundEmailPurposeStat;
     AdminOutboundEmailRecipientStat: GqlSAdminOutboundEmailRecipientStat;
     AdminPageTestimonial: Omit<GqlSAdminPageTestimonial, 'testimonial'> & { testimonial: GqlSResolversParentTypes['AdminTestimonial'] };
-    AdminPartner: Omit<GqlSAdminPartner, 'venues'> & { venues: Array<GqlSResolversParentTypes['AdminPartnerVenue']> };
+    AdminPartner: Omit<GqlSAdminPartner, 'cooks' | 'sections' | 'testimonials' | 'venues'> & {
+        cooks: Array<GqlSResolversParentTypes['AdminFeaturedCook']>;
+        sections: Array<GqlSResolversParentTypes['ContentSection']>;
+        testimonials: Array<GqlSResolversParentTypes['AdminPageTestimonial']>;
+        venues: Array<GqlSResolversParentTypes['AdminPartnerVenue']>;
+    };
     AdminPartnerVenue: Omit<GqlSAdminPartnerVenue, 'cooks' | 'partner' | 'sections' | 'testimonials'> & {
         cooks: Array<GqlSResolversParentTypes['AdminFeaturedCook']>;
         partner: GqlSResolversParentTypes['AdminPartner'];
@@ -7579,6 +7734,7 @@ export type GqlSResolversParentTypes = ResolversObject<{
     OfferAddonTemplate: GqlSOfferAddonTemplate;
     OfferAddonTemplateUpsert: GqlSOfferAddonTemplateUpsert;
     PageTestimonial: Omit<GqlSPageTestimonial, 'testimonial'> & { testimonial: GqlSResolversParentTypes['Testimonial'] };
+    PartnerPromo: GqlSPartnerPromo;
     PartnerUpsert: GqlSPartnerUpsert;
     PartnerVenuePromo: GqlSPartnerVenuePromo;
     PartnerVenueUpsert: GqlSPartnerVenueUpsert;
@@ -7616,6 +7772,15 @@ export type GqlSResolversParentTypes = ResolversObject<{
     PublicOccasionQuery: Omit<GqlSPublicOccasionQuery, 'findMany' | 'findOneByPathName'> & {
         findMany: Array<GqlSResolversParentTypes['PublicOccasion']>;
         findOneByPathName?: Maybe<GqlSResolversParentTypes['PublicOccasion']>;
+    };
+    PublicPartner: Omit<GqlSPublicPartner, 'sections' | 'testimonials'> & {
+        sections: Array<GqlSResolversParentTypes['ContentSection']>;
+        testimonials: Array<GqlSResolversParentTypes['PageTestimonial']>;
+    };
+    PublicPartnerQuery: Omit<GqlSPublicPartnerQuery, 'findMany' | 'findOne' | 'findOneByPathName'> & {
+        findMany: Array<GqlSResolversParentTypes['PublicPartner']>;
+        findOne?: Maybe<GqlSResolversParentTypes['PublicPartner']>;
+        findOneByPathName?: Maybe<GqlSResolversParentTypes['PublicPartner']>;
     };
     PublicPartnerVenue: Omit<GqlSPublicPartnerVenue, 'sections' | 'testimonials'> & {
         sections: Array<GqlSResolversParentTypes['ContentSection']>;
@@ -9553,11 +9718,23 @@ export type GqlSAdminMutationResolvers<
         ContextType,
         RequireFields<GqlSAdminMutationOfferAddonTemplateUpsertArgs, 'input'>
     >;
+    partnerCooksUpdate?: Resolver<
+        GqlSResolversTypes['MutationResult'],
+        ParentType,
+        ContextType,
+        RequireFields<GqlSAdminMutationPartnerCooksUpdateArgs, 'cookIds' | 'partnerId'>
+    >;
     partnerDelete?: Resolver<
         GqlSResolversTypes['MutationResult'],
         ParentType,
         ContextType,
         RequireFields<GqlSAdminMutationPartnerDeleteArgs, 'partnerId'>
+    >;
+    partnerTestimonialsUpdate?: Resolver<
+        GqlSResolversTypes['MutationResult'],
+        ParentType,
+        ContextType,
+        RequireFields<GqlSAdminMutationPartnerTestimonialsUpdateArgs, 'entries' | 'partnerId'>
     >;
     partnerUpsert?: Resolver<
         GqlSResolversTypes['MutationResult'],
@@ -9860,9 +10037,39 @@ export type GqlSAdminPartnerResolvers<
     ContextType = any,
     ParentType extends GqlSResolversParentTypes['AdminPartner'] = GqlSResolversParentTypes['AdminPartner'],
 > = ResolversObject<{
+    cooks?: Resolver<Array<GqlSResolversTypes['AdminFeaturedCook']>, ParentType, ContextType>;
     createdAt?: Resolver<GqlSResolversTypes['DateTime'], ParentType, ContextType>;
+    descriptionDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    descriptionEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    featuredCooksShowCity?: Resolver<GqlSResolversTypes['Boolean'], ParentType, ContextType>;
+    firstSectionBodyDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    firstSectionBodyEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    firstSectionCtaUrl?: Resolver<Maybe<GqlSResolversTypes['String']>, ParentType, ContextType>;
+    firstSectionHeadlineDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    firstSectionHeadlineEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    firstSectionImageFileUploadId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
+    firstSectionImageOverlay?: Resolver<GqlSResolversTypes['Boolean'], ParentType, ContextType>;
+    firstSectionImageUrl?: Resolver<Maybe<GqlSResolversTypes['String']>, ParentType, ContextType>;
+    headlineDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    headlineEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    heroImageFileUploadId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
+    heroImageOverlay?: Resolver<GqlSResolversTypes['Boolean'], ParentType, ContextType>;
+    heroImageUrl?: Resolver<Maybe<GqlSResolversTypes['String']>, ParentType, ContextType>;
+    howItWorksAlternativeMedia?: Resolver<GqlSResolversTypes['Boolean'], ParentType, ContextType>;
+    locationAddress?: Resolver<Maybe<GqlSResolversTypes['CookTravelOriginAddress']>, ParentType, ContextType>;
     name?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
     partnerId?: Resolver<GqlSResolversTypes['ID'], ParentType, ContextType>;
+    pathName?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    previousPathNames?: Resolver<Array<GqlSResolversTypes['String']>, ParentType, ContextType>;
+    promo?: Resolver<Maybe<GqlSResolversTypes['PartnerPromo']>, ParentType, ContextType>;
+    promoCodeId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
+    publishedAt?: Resolver<Maybe<GqlSResolversTypes['DateTime']>, ParentType, ContextType>;
+    sections?: Resolver<Array<GqlSResolversTypes['ContentSection']>, ParentType, ContextType>;
+    subHeadlineDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    subHeadlineEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    testimonials?: Resolver<Array<GqlSResolversTypes['AdminPageTestimonial']>, ParentType, ContextType>;
+    titleDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    titleEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
     updatedAt?: Resolver<GqlSResolversTypes['DateTime'], ParentType, ContextType>;
     venues?: Resolver<Array<GqlSResolversTypes['AdminPartnerVenue']>, ParentType, ContextType>;
 }>;
@@ -12311,6 +12518,14 @@ export type GqlSPageTestimonialResolvers<
     testimonial?: Resolver<GqlSResolversTypes['Testimonial'], ParentType, ContextType>;
 }>;
 
+export type GqlSPartnerPromoResolvers<
+    ContextType = any,
+    ParentType extends GqlSResolversParentTypes['PartnerPromo'] = GqlSResolversParentTypes['PartnerPromo'],
+> = ResolversObject<{
+    amountCents?: Resolver<GqlSResolversTypes['Int'], ParentType, ContextType>;
+    redeemCode?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+}>;
+
 export type GqlSPartnerVenuePromoResolvers<
     ContextType = any,
     ParentType extends GqlSResolversParentTypes['PartnerVenuePromo'] = GqlSResolversParentTypes['PartnerVenuePromo'],
@@ -12621,6 +12836,64 @@ export type GqlSPublicOccasionQueryResolvers<
     >;
 }>;
 
+export type GqlSPublicPartnerResolvers<
+    ContextType = any,
+    ParentType extends GqlSResolversParentTypes['PublicPartner'] = GqlSResolversParentTypes['PublicPartner'],
+> = ResolversObject<{
+    createdAt?: Resolver<GqlSResolversTypes['DateTime'], ParentType, ContextType>;
+    descriptionDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    descriptionEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    featuredCooks?: Resolver<Array<GqlSResolversTypes['PublicCook']>, ParentType, ContextType>;
+    featuredCooksShowCity?: Resolver<GqlSResolversTypes['Boolean'], ParentType, ContextType>;
+    firstSectionBodyDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    firstSectionBodyEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    firstSectionCtaUrl?: Resolver<Maybe<GqlSResolversTypes['String']>, ParentType, ContextType>;
+    firstSectionHeadlineDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    firstSectionHeadlineEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    firstSectionImageFileUploadId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
+    firstSectionImageOverlay?: Resolver<GqlSResolversTypes['Boolean'], ParentType, ContextType>;
+    firstSectionImageUrl?: Resolver<Maybe<GqlSResolversTypes['String']>, ParentType, ContextType>;
+    headlineDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    headlineEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    heroImageFileUploadId?: Resolver<Maybe<GqlSResolversTypes['ID']>, ParentType, ContextType>;
+    heroImageOverlay?: Resolver<GqlSResolversTypes['Boolean'], ParentType, ContextType>;
+    heroImageUrl?: Resolver<Maybe<GqlSResolversTypes['String']>, ParentType, ContextType>;
+    howItWorksAlternativeMedia?: Resolver<GqlSResolversTypes['Boolean'], ParentType, ContextType>;
+    locationAddress?: Resolver<Maybe<GqlSResolversTypes['CookTravelOriginAddress']>, ParentType, ContextType>;
+    name?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    partnerId?: Resolver<GqlSResolversTypes['ID'], ParentType, ContextType>;
+    pathName?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    previousPathNames?: Resolver<Array<GqlSResolversTypes['String']>, ParentType, ContextType>;
+    promo?: Resolver<Maybe<GqlSResolversTypes['PartnerPromo']>, ParentType, ContextType>;
+    publishedAt?: Resolver<Maybe<GqlSResolversTypes['DateTime']>, ParentType, ContextType>;
+    sections?: Resolver<Array<GqlSResolversTypes['ContentSection']>, ParentType, ContextType>;
+    subHeadlineDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    subHeadlineEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    testimonials?: Resolver<Array<GqlSResolversTypes['PageTestimonial']>, ParentType, ContextType>;
+    titleDe?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    titleEn?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    updatedAt?: Resolver<GqlSResolversTypes['DateTime'], ParentType, ContextType>;
+}>;
+
+export type GqlSPublicPartnerQueryResolvers<
+    ContextType = any,
+    ParentType extends GqlSResolversParentTypes['PublicPartnerQuery'] = GqlSResolversParentTypes['PublicPartnerQuery'],
+> = ResolversObject<{
+    findMany?: Resolver<Array<GqlSResolversTypes['PublicPartner']>, ParentType, ContextType>;
+    findOne?: Resolver<
+        Maybe<GqlSResolversTypes['PublicPartner']>,
+        ParentType,
+        ContextType,
+        RequireFields<GqlSPublicPartnerQueryFindOneArgs, 'partnerId'>
+    >;
+    findOneByPathName?: Resolver<
+        Maybe<GqlSResolversTypes['PublicPartner']>,
+        ParentType,
+        ContextType,
+        RequireFields<GqlSPublicPartnerQueryFindOneByPathNameArgs, 'pathName'>
+    >;
+}>;
+
 export type GqlSPublicPartnerVenueResolvers<
     ContextType = any,
     ParentType extends GqlSResolversParentTypes['PublicPartnerVenue'] = GqlSResolversParentTypes['PublicPartnerVenue'],
@@ -12730,6 +13003,7 @@ export type GqlSQueryResolvers<
     publicCook?: Resolver<GqlSResolversTypes['PublicCookQuery'], ParentType, ContextType>;
     publicLegal?: Resolver<GqlSResolversTypes['PublicLegal'], ParentType, ContextType>;
     publicOccasion?: Resolver<GqlSResolversTypes['PublicOccasionQuery'], ParentType, ContextType>;
+    publicPartner?: Resolver<GqlSResolversTypes['PublicPartnerQuery'], ParentType, ContextType>;
     publicPartnerVenue?: Resolver<GqlSResolversTypes['PublicPartnerVenueQuery'], ParentType, ContextType>;
     publicWebPage?: Resolver<GqlSResolversTypes['PublicWebPageQuery'], ParentType, ContextType>;
 }>;
@@ -13710,6 +13984,7 @@ export type GqlSResolvers<ContextType = any> = ResolversObject<{
     OccasionPromo?: GqlSOccasionPromoResolvers<ContextType>;
     OfferAddonTemplate?: GqlSOfferAddonTemplateResolvers<ContextType>;
     PageTestimonial?: GqlSPageTestimonialResolvers<ContextType>;
+    PartnerPromo?: GqlSPartnerPromoResolvers<ContextType>;
     PartnerVenuePromo?: GqlSPartnerVenuePromoResolvers<ContextType>;
     PhoneNumber?: GraphQLScalarType;
     PublicBlogPost?: GqlSPublicBlogPostResolvers<ContextType>;
@@ -13730,6 +14005,8 @@ export type GqlSResolvers<ContextType = any> = ResolversObject<{
     PublicLegalTermsAndConditions?: GqlSPublicLegalTermsAndConditionsResolvers<ContextType>;
     PublicOccasion?: GqlSPublicOccasionResolvers<ContextType>;
     PublicOccasionQuery?: GqlSPublicOccasionQueryResolvers<ContextType>;
+    PublicPartner?: GqlSPublicPartnerResolvers<ContextType>;
+    PublicPartnerQuery?: GqlSPublicPartnerQueryResolvers<ContextType>;
     PublicPartnerVenue?: GqlSPublicPartnerVenueResolvers<ContextType>;
     PublicPartnerVenueQuery?: GqlSPublicPartnerVenueQueryResolvers<ContextType>;
     PublicUser?: GqlSPublicUserResolvers<ContextType>;
@@ -13853,9 +14130,9 @@ export const GqlSAdminCallTrafficSortFieldSchema: z.ZodType<'createdAt' | 'occur
 ]);
 
 export const GqlSAdminCookFeaturedLandingKindSchema: z.ZodType<
-    'CITY' | 'OCCASION' | 'PARTNER_VENUE',
-    'CITY' | 'OCCASION' | 'PARTNER_VENUE'
-> = z.enum(['CITY', 'OCCASION', 'PARTNER_VENUE']);
+    'CITY' | 'OCCASION' | 'PARTNER' | 'PARTNER_VENUE',
+    'CITY' | 'OCCASION' | 'PARTNER' | 'PARTNER_VENUE'
+> = z.enum(['CITY', 'OCCASION', 'PARTNER', 'PARTNER_VENUE']);
 
 export const GqlSAdminCookInventoryStatusSchema: z.ZodType<'DELETED' | 'DRAFT' | 'PUBLISHED', 'DELETED' | 'DRAFT' | 'PUBLISHED'> = z.enum([
     'DELETED',
@@ -14098,9 +14375,9 @@ export const GqlSAdminSupportRequestSortFieldSchema: z.ZodType<
 > = z.enum(['bookingDateTime', 'createdAt', 'lastMessageAt']);
 
 export const GqlSAdminTestimonialPublicPageKindSchema: z.ZodType<
-    'CHEF' | 'CITY' | 'OCCASION' | 'PARTNER_VENUE',
-    'CHEF' | 'CITY' | 'OCCASION' | 'PARTNER_VENUE'
-> = z.enum(['CHEF', 'CITY', 'OCCASION', 'PARTNER_VENUE']);
+    'CHEF' | 'CITY' | 'OCCASION' | 'PARTNER' | 'PARTNER_VENUE',
+    'CHEF' | 'CITY' | 'OCCASION' | 'PARTNER' | 'PARTNER_VENUE'
+> = z.enum(['CHEF', 'CITY', 'OCCASION', 'PARTNER', 'PARTNER_VENUE']);
 
 export const GqlSAdminTimeBucketGranularitySchema: z.ZodType<'day' | 'month' | 'week', 'day' | 'month' | 'week'> = z.enum([
     'day',
@@ -14636,6 +14913,7 @@ export const GqlSFeatureToggleKeySchema: z.ZodType<
     | 'LANDING_BOOKING_HOW_IT_WORKS'
     | 'LANDING_TESTIMONIAL_CARDS'
     | 'LAST_VISITED_COOK_PROFILES'
+    | 'PARTNER_PAGE_PARTNERS_EXPLORE'
     | 'PUBLICATION_MEALS'
     | 'PUBLICATION_MENUS'
     | 'SIGN_IN_FACEBOOK'
@@ -14669,6 +14947,7 @@ export const GqlSFeatureToggleKeySchema: z.ZodType<
     | 'LANDING_BOOKING_HOW_IT_WORKS'
     | 'LANDING_TESTIMONIAL_CARDS'
     | 'LAST_VISITED_COOK_PROFILES'
+    | 'PARTNER_PAGE_PARTNERS_EXPLORE'
     | 'PUBLICATION_MEALS'
     | 'PUBLICATION_MENUS'
     | 'SIGN_IN_FACEBOOK'
@@ -14703,6 +14982,7 @@ export const GqlSFeatureToggleKeySchema: z.ZodType<
     'LANDING_BOOKING_HOW_IT_WORKS',
     'LANDING_TESTIMONIAL_CARDS',
     'LAST_VISITED_COOK_PROFILES',
+    'PARTNER_PAGE_PARTNERS_EXPLORE',
     'PUBLICATION_MEALS',
     'PUBLICATION_MENUS',
     'SIGN_IN_FACEBOOK',
@@ -14805,6 +15085,7 @@ export const GqlSWebPageKeySchema: z.ZodType<
     | 'IMPRINT'
     | 'LANDING'
     | 'OCCASIONS'
+    | 'PARTNERS'
     | 'PRIVACY_POLICY'
     | 'PROFILE'
     | 'SIGN_IN'
@@ -14828,6 +15109,7 @@ export const GqlSWebPageKeySchema: z.ZodType<
     | 'IMPRINT'
     | 'LANDING'
     | 'OCCASIONS'
+    | 'PARTNERS'
     | 'PRIVACY_POLICY'
     | 'PROFILE'
     | 'SIGN_IN'
@@ -14852,6 +15134,7 @@ export const GqlSWebPageKeySchema: z.ZodType<
     'IMPRINT',
     'LANDING',
     'OCCASIONS',
+    'PARTNERS',
     'PRIVACY_POLICY',
     'PROFILE',
     'SIGN_IN',
@@ -15303,6 +15586,7 @@ export function GqlSAdminWebPageVisitEntitySchema(): z.ZodObject<Properties<GqlS
         cookIds: z.array(z.string()).nullish(),
         countryIds: z.array(z.string()).nullish(),
         occasionIds: z.array(z.string()).nullish(),
+        partnerIds: z.array(z.string()).nullish(),
         partnerVenueIds: z.array(z.string()).nullish(),
     });
 }
@@ -15815,8 +16099,32 @@ export function GqlSOfferAddonTemplateUpsertSchema(): z.ZodObject<Properties<Gql
 
 export function GqlSPartnerUpsertSchema(): z.ZodObject<Properties<GqlSPartnerUpsert>> {
     return z.object({
+        descriptionDe: z.string(),
+        descriptionEn: z.string(),
+        featuredCooksShowCity: z.boolean(),
+        firstSectionBodyDe: z.string(),
+        firstSectionBodyEn: z.string(),
+        firstSectionCtaUrl: z.string().nullish(),
+        firstSectionHeadlineDe: z.string(),
+        firstSectionHeadlineEn: z.string(),
+        firstSectionImageFileUploadId: z.string().nullish(),
+        firstSectionImageOverlay: z.boolean(),
+        headlineDe: z.string(),
+        headlineEn: z.string(),
+        heroImageFileUploadId: z.string().nullish(),
+        heroImageOverlay: z.boolean(),
+        howItWorksAlternativeMedia: z.boolean(),
+        locationAddress: GqlSUserBookingRequestExactEventAddressInputSchema().nullish(),
         name: z.string(),
         partnerId: z.string().nullish(),
+        pathName: z.string(),
+        promoCodeId: z.string().nullish(),
+        publishedAt: z.date().nullish(),
+        sections: z.array(GqlSContentSectionInputSchema()),
+        subHeadlineDe: z.string(),
+        subHeadlineEn: z.string(),
+        titleDe: z.string(),
+        titleEn: z.string(),
     }) as z.ZodObject<Properties<GqlSPartnerUpsert>>;
 }
 
@@ -15837,7 +16145,7 @@ export function GqlSPartnerVenueUpsertSchema(): z.ZodObject<Properties<GqlSPartn
         heroImageFileUploadId: z.string().nullish(),
         heroImageOverlay: z.boolean(),
         howItWorksAlternativeMedia: z.boolean(),
-        locationAddress: GqlSUserBookingRequestExactEventAddressInputSchema().nullish(),
+        locationAddress: z.lazy(() => GqlSUserBookingRequestExactEventAddressInputSchema().nullish()),
         name: z.string(),
         partnerId: z.string(),
         partnerVenueId: z.string().nullish(),
@@ -15876,6 +16184,7 @@ export function GqlSSessionWebPageVisitCreateInputSchema(): z.ZodObject<Properti
         cookId: z.string().nullish(),
         countryId: z.string().nullish(),
         occasionId: z.string().nullish(),
+        partnerId: z.string().nullish(),
         partnerVenueId: z.string().nullish(),
         path: z.string().nullish(),
         webPageKey: GqlSWebPageKeySchema,

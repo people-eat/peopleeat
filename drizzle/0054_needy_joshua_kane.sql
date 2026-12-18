@@ -1,0 +1,1 @@
+CREATE INDEX "SessionEvents_webPageVisit_partners_partnerId_createdAt_idx" ON "SessionEvents" USING btree (("payload"->'params'->>'partnerId'),"createdAt") WHERE "SessionEvents"."type" = 'WEB_PAGE_VISITED' AND "SessionEvents"."payload"->>'webPageKey' = 'PARTNERS';

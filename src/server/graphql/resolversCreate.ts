@@ -76,7 +76,9 @@ import { adminOccasionTestimonialsUpdate } from '../commands/adminOccasionTestim
 import { adminOccasionUpsert } from '../commands/adminOccasionUpsert';
 import { adminOfferAddonTemplateDelete } from '../commands/adminOfferAddonTemplateDelete';
 import { adminOfferAddonTemplateUpsert } from '../commands/adminOfferAddonTemplateUpsert';
+import { adminPartnerCooksUpdate } from '../commands/adminPartnerCooksUpdate';
 import { adminPartnerDelete } from '../commands/adminPartnerDelete';
+import { adminPartnerTestimonialsUpdate } from '../commands/adminPartnerTestimonialsUpdate';
 import { adminPartnerUpsert } from '../commands/adminPartnerUpsert';
 import { adminPartnerVenueCooksUpdate } from '../commands/adminPartnerVenueCooksUpdate';
 import { adminPartnerVenueDelete } from '../commands/adminPartnerVenueDelete';
@@ -343,8 +345,10 @@ import { adminOutboundEmailFindMany } from '../queries/adminOutboundEmailFindMan
 import { adminOutboundEmailFindOne } from '../queries/adminOutboundEmailFindOne';
 import { adminOutboundEmailPurposeStatsFindMany } from '../queries/adminOutboundEmailPurposeStatsFindMany';
 import { adminOutboundEmailRecipientStatsFindMany } from '../queries/adminOutboundEmailRecipientStatsFindMany';
+import { adminPartnerCooksFindMany } from '../queries/adminPartnerCooksFindMany';
 import { adminPartnerFindMany } from '../queries/adminPartnerFindMany';
 import { adminPartnerFindOne } from '../queries/adminPartnerFindOne';
+import { adminPartnerTestimonialsFindMany } from '../queries/adminPartnerTestimonialsFindMany';
 import { adminPartnerVenueCooksFindMany } from '../queries/adminPartnerVenueCooksFindMany';
 import { adminPartnerVenueFindOne } from '../queries/adminPartnerVenueFindOne';
 import { adminPartnerVenueTestimonialsFindMany } from '../queries/adminPartnerVenueTestimonialsFindMany';
@@ -425,6 +429,9 @@ import { giftCardFileUploadFindOne } from '../queries/giftCardFileUploadFindOne'
 import { occasionFeaturedCooksFindMany } from '../queries/occasionFeaturedCooksFindMany';
 import { occasionPromoFindOne } from '../queries/occasionPromoFindOne';
 import { occasionTestimonialsFindMany } from '../queries/occasionTestimonialsFindMany';
+import { partnerFeaturedCooksFindMany } from '../queries/partnerFeaturedCooksFindMany';
+import { partnerPromoFindOne } from '../queries/partnerPromoFindOne';
+import { partnerTestimonialsFindMany } from '../queries/partnerTestimonialsFindMany';
 import { partnerVenueFeaturedCooksFindMany } from '../queries/partnerVenueFeaturedCooksFindMany';
 import { partnerVenuePromoFindOne } from '../queries/partnerVenuePromoFindOne';
 import { partnerVenueTestimonialsFindMany } from '../queries/partnerVenueTestimonialsFindMany';
@@ -443,6 +450,9 @@ import { publicCookMenuFindMany } from '../queries/publicCookMenuFindMany';
 import { publicLegalFind } from '../queries/publicLegalFind';
 import { publicOccasionFindMany } from '../queries/publicOccasionFindMany';
 import { publicOccasionFindOneByPathName } from '../queries/publicOccasionFindOneByPathName';
+import { publicPartnerFindMany } from '../queries/publicPartnerFindMany';
+import { publicPartnerFindOne } from '../queries/publicPartnerFindOne';
+import { publicPartnerFindOneByPathName } from '../queries/publicPartnerFindOneByPathName';
 import { publicPartnerVenueFindMany } from '../queries/publicPartnerVenueFindMany';
 import { publicPartnerVenueFindOne } from '../queries/publicPartnerVenueFindOne';
 import { publicPartnerVenueFindOneByPathName } from '../queries/publicPartnerVenueFindOneByPathName';
@@ -636,7 +646,9 @@ import type {
     GqlSAdminMutationOccasionUpsertArgs,
     GqlSAdminMutationOfferAddonTemplateDeleteArgs,
     GqlSAdminMutationOfferAddonTemplateUpsertArgs,
+    GqlSAdminMutationPartnerCooksUpdateArgs,
     GqlSAdminMutationPartnerDeleteArgs,
+    GqlSAdminMutationPartnerTestimonialsUpdateArgs,
     GqlSAdminMutationPartnerUpsertArgs,
     GqlSAdminMutationPartnerVenueCooksUpdateArgs,
     GqlSAdminMutationPartnerVenueDeleteArgs,
@@ -675,6 +687,7 @@ import type {
     GqlSAdminOutboundEmailRecipientStatsArgs,
     GqlSAdminOutboundEmailsArgs,
     GqlSAdminOutboundEmailsCountsArgs,
+    GqlSAdminPartner,
     GqlSAdminPartnerArgs,
     GqlSAdminPartnerVenue,
     GqlSAdminPartnerVenueArgs,
@@ -815,6 +828,10 @@ import type {
     GqlSPublicOccasion,
     GqlSPublicOccasionQuery,
     GqlSPublicOccasionQueryFindOneByPathNameArgs,
+    GqlSPublicPartner,
+    GqlSPublicPartnerQuery,
+    GqlSPublicPartnerQueryFindOneArgs,
+    GqlSPublicPartnerQueryFindOneByPathNameArgs,
     GqlSPublicPartnerVenue,
     GqlSPublicPartnerVenueQuery,
     GqlSPublicPartnerVenueQueryFindOneArgs,
@@ -957,6 +974,28 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             },
             testimonials(parent: GqlSPublicCity) {
                 return cityTestimonialsFindMany(parent, serverRuntime);
+            },
+        },
+        AdminPartner: {
+            cooks(parent: GqlSAdminPartner) {
+                return adminPartnerCooksFindMany(parent, serverRuntime);
+            },
+            promo(parent: GqlSAdminPartner, _: unknown, requestingSession: GqlSSession) {
+                return partnerPromoFindOne(parent.partnerId, requestingSession, serverRuntime);
+            },
+            testimonials(parent: GqlSAdminPartner) {
+                return adminPartnerTestimonialsFindMany(parent, serverRuntime);
+            },
+        },
+        PublicPartner: {
+            featuredCooks(parent: GqlSPublicPartner) {
+                return partnerFeaturedCooksFindMany(parent, serverRuntime);
+            },
+            promo(parent: GqlSPublicPartner, _: unknown, requestingSession: GqlSSession) {
+                return partnerPromoFindOne(parent.partnerId, requestingSession, serverRuntime);
+            },
+            testimonials(parent: GqlSPublicPartner) {
+                return partnerTestimonialsFindMany(parent, serverRuntime);
             },
         },
         AdminPartnerVenue: {
@@ -2446,6 +2485,16 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             partnerDelete(parent: GqlSAdminMutation, args: GqlSAdminMutationPartnerDeleteArgs, requestingSession: GqlSSession) {
                 return adminPartnerDelete(parent, args, requestingSession, serverRuntime);
             },
+            partnerCooksUpdate(parent: GqlSAdminMutation, args: GqlSAdminMutationPartnerCooksUpdateArgs, requestingSession: GqlSSession) {
+                return adminPartnerCooksUpdate(parent, args, requestingSession, serverRuntime);
+            },
+            partnerTestimonialsUpdate(
+                parent: GqlSAdminMutation,
+                args: GqlSAdminMutationPartnerTestimonialsUpdateArgs,
+                requestingSession: GqlSSession,
+            ) {
+                return adminPartnerTestimonialsUpdate(parent, args, requestingSession, serverRuntime);
+            },
             partnerVenueUpsert(parent: GqlSAdminMutation, args: GqlSAdminMutationPartnerVenueUpsertArgs, requestingSession: GqlSSession) {
                 return adminPartnerVenueUpsert(parent, args, requestingSession, serverRuntime);
             },
@@ -3220,6 +3269,9 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             publicCity() {
                 return {} as GqlSPublicCityQuery;
             },
+            publicPartner() {
+                return {} as GqlSPublicPartnerQuery;
+            },
             publicPartnerVenue() {
                 return {} as GqlSPublicPartnerVenueQuery;
             },
@@ -3245,6 +3297,17 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             },
             findOneByPathName(_parent: unknown, args: GqlSPublicCityQueryFindOneByPathNameArgs) {
                 return publicCityFindOneByPathName(args, serverRuntime);
+            },
+        },
+        PublicPartnerQuery: {
+            findMany() {
+                return publicPartnerFindMany(serverRuntime);
+            },
+            findOne(_parent: unknown, args: GqlSPublicPartnerQueryFindOneArgs) {
+                return publicPartnerFindOne(args, serverRuntime);
+            },
+            findOneByPathName(_parent: unknown, args: GqlSPublicPartnerQueryFindOneByPathNameArgs) {
+                return publicPartnerFindOneByPathName(args, serverRuntime);
             },
         },
         PublicPartnerVenueQuery: {

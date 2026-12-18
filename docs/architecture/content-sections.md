@@ -2,9 +2,9 @@
 
 ## Context
 
-Cities, venues, occasions, and blog posts are admin-editable SEO surfaces that share the same free-form body model: an ordered list of typed
-blocks (content, image, quote, list, CTA, Q&A). peopleeat keeps **one** shared section domain and four thin entity tables — not a separate
-section stack per entity.
+Cities, partners, venues, occasions, and blog posts are admin-editable SEO surfaces that share the same free-form body model: an ordered
+list of typed blocks (content, image, quote, list, CTA, Q&A). peopleeat keeps **one** shared section domain across the entity tables, not a
+separate section stack per entity.
 
 ## Decision
 
@@ -12,7 +12,7 @@ section stack per entity.
    write (`contentSectionsSchema`). Paired `*De` / `*En` fields; non-`de` locales prefer EN when present (`contentLocaleText` /
    `contentLocaleItems`). City entity-owned copy (name, SEO, hero, first section) also stores `*Nl`; the city editor DE/EN/NL toggle edits
    those columns. Free-form section blocks stay DE/EN, so the NL tab shows English section fields.
-2. **Persistence** — jsonb `sections` column on `Cities`, `PartnerVenues`, `Occasions`, and `BlogPosts`.
+2. **Persistence** — jsonb `sections` column on `Cities`, `Partners`, `PartnerVenues`, `Occasions`, and `BlogPosts`.
 3. **GraphQL** — one `ContentSection` union; mappers stamp `gqlTypeName` (see [`extensions.ts`](../../src/server/graphql/extensions.ts));
    `__resolveType` returns `obj.gqlTypeName`. Write path uses flat `ContentSectionInput` + Zod narrowing.
 4. **UI** — [`ContentSectionsEditor`](../../src/web/components/ContentSectionsEditor.tsx) (admin) and

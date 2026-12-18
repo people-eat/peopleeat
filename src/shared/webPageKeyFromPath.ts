@@ -6,6 +6,7 @@ export type WebPageVisitMatch = {
         cityId?: string;
         cookId?: string;
         blogPostId?: string;
+        partnerId?: string;
         partnerVenueId?: string;
         occasionId?: string;
         bookingRequestId?: string;
@@ -47,7 +48,8 @@ export function webPageKeyFromPath(pathWithoutLocale: string, search = ''): WebP
 
     if (path === '/' || path === '') return { webPageKey: 'LANDING' };
     if (path === '/cities') return { webPageKey: 'CITIES' };
-    if (path === '/venues' || path === '/partners') return { webPageKey: 'VENUES' };
+    if (path === '/partners') return { webPageKey: 'PARTNERS' };
+    if (path === '/venues') return { webPageKey: 'VENUES' };
     if (path === '/occasions') return { webPageKey: 'OCCASIONS' };
     if (path === '/chefs') return { webPageKey: 'CHEFS' };
     if (path === '/blog-posts') return { webPageKey: 'BLOG_POSTS' };
@@ -88,7 +90,10 @@ export function webPageKeyFromPath(pathWithoutLocale: string, search = ''): WebP
     const citiesMatch = /^\/cities\/([^/]+)$/.exec(path);
     if (citiesMatch?.[1]) return { webPageKey: 'CITIES', params: { cityId: citiesMatch[1] } };
 
-    const venuesMatch = /^\/venues\/([^/]+)$/.exec(path) ?? /^\/partners\/([^/]+)$/.exec(path);
+    const partnersMatch = /^\/partners\/([^/]+)$/.exec(path);
+    if (partnersMatch?.[1]) return { webPageKey: 'PARTNERS', params: { partnerId: partnersMatch[1] } };
+
+    const venuesMatch = /^\/venues\/([^/]+)$/.exec(path);
     if (venuesMatch?.[1]) return { webPageKey: 'VENUES', params: { partnerVenueId: venuesMatch[1] } };
 
     const occasionsMatch = /^\/occasions\/([^/]+)$/.exec(path);

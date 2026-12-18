@@ -115,6 +115,7 @@ export function contentPageEditorTabFromSearch(search: ContentPageEditorSearch, 
 
 type ContentPageEditorDetail =
     | { to: '/{-$locale}/admin/cities/$cityId'; params: { cityId: string } }
+    | { to: '/{-$locale}/admin/partners/$partnerId'; params: { partnerId: string } }
     | { to: '/{-$locale}/admin/partner-venues/$partnerVenueId'; params: { partnerVenueId: string } }
     | { to: '/{-$locale}/admin/occasions/$occasionId'; params: { occasionId: string } }
     | { to: '/{-$locale}/admin/blog-posts/$blogPostId'; params: { blogPostId: string } };
@@ -124,15 +125,23 @@ type ContentPageEditorListTo =
 
 type ContentPagePublicDetail =
     | { to: '/{-$locale}/cities/$pathName'; params: { pathName: string } }
+    | { to: '/{-$locale}/partners/$pathName'; params: { pathName: string } }
     | { to: '/{-$locale}/venues/$pathName'; params: { pathName: string } }
     | { to: '/{-$locale}/occasions/$pathName'; params: { pathName: string } }
     | { to: '/{-$locale}/blog-posts/$pathName'; params: { pathName: string } };
 
-function contentPagePublicDetail(listTo: ContentPageEditorListTo, pathName: string): ContentPagePublicDetail {
+function contentPagePublicDetail(
+    listTo: ContentPageEditorListTo,
+    detail: ContentPageEditorDetail,
+    pathName: string,
+): ContentPagePublicDetail {
     if (listTo === '/{-$locale}/admin/cities') {
         return { to: '/{-$locale}/cities/$pathName', params: { pathName } };
     }
     if (listTo === '/{-$locale}/admin/partners') {
+        if (detail.to === '/{-$locale}/admin/partners/$partnerId') {
+            return { to: '/{-$locale}/partners/$pathName', params: { pathName } };
+        }
         return { to: '/{-$locale}/venues/$pathName', params: { pathName } };
     }
     if (listTo === '/{-$locale}/admin/occasions') {
@@ -190,6 +199,7 @@ export function ContentPageEditor({
     cities,
     citiesCountryCode,
     venuesExplore,
+    partnersExplore,
     knownFrom,
 }: {
     uiLocale: Locale;
@@ -232,6 +242,7 @@ export function ContentPageEditor({
     cities?: ContentPageViewModel['cities'];
     citiesCountryCode?: ContentPageViewModel['citiesCountryCode'];
     venuesExplore?: ContentPageViewModel['venuesExplore'];
+    partnersExplore?: ContentPageViewModel['partnersExplore'];
     knownFrom?: ContentPageViewModel['knownFrom'];
 }) {
     const navigate = useNavigate();
@@ -243,7 +254,7 @@ export function ContentPageEditor({
     const editorColumnRef = useRef<HTMLDivElement>(null);
     const previewScrollRef = useRef<HTMLDivElement>(null);
     const status = publishStatusFrom(values.publishedAt);
-    const publicDetail = values.pathName.trim() ? contentPagePublicDetail(listTo, values.pathName.trim()) : null;
+    const publicDetail = values.pathName.trim() ? contentPagePublicDetail(listTo, detail, values.pathName.trim()) : null;
     const fieldLocale = contentPageEditorFieldLocale(editLocale, cmsLocales);
     const sectionEditLocale = fieldLocale === 'nl' ? 'en' : fieldLocale;
 
@@ -359,6 +370,7 @@ export function ContentPageEditor({
                 cities,
                 citiesCountryCode,
                 venuesExplore,
+                partnersExplore,
                 knownFrom,
             }}
         />

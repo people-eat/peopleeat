@@ -11,7 +11,7 @@ import type { Locale } from '../utils/locale';
 import { Badge } from './base/badge';
 
 export type AdminTestimonialPublicPagePlacement = {
-    kind: 'CITY' | 'PARTNER_VENUE' | 'OCCASION' | 'CHEF' | string;
+    kind: 'CITY' | 'PARTNER' | 'PARTNER_VENUE' | 'OCCASION' | 'CHEF' | string;
     entityId: string;
     labelDe: string;
     labelEn: string;
@@ -22,6 +22,7 @@ export type AdminTestimonialPublicPagePlacement = {
 function kindLabel(kind: string, locale: Locale): string {
     const labels = {
         CITY: t(locale, 'admin', 'copy.city'),
+        PARTNER: t(locale, 'admin', 'copy.partner'),
         PARTNER_VENUE: t(locale, 'admin', 'copy.venue'),
         OCCASION: t(locale, 'admin', 'copy.occasion'),
         CHEF: t(locale, 'admin', 'copy.cookProfile'),
@@ -37,6 +38,8 @@ function placementAdminRoute(placement: AdminTestimonialPublicPagePlacement): { 
     switch (placement.kind) {
         case 'CITY':
             return { to: '/{-$locale}/admin/cities/$cityId', params: { cityId: placement.entityId } };
+        case 'PARTNER':
+            return { to: '/{-$locale}/admin/partners/$partnerId', params: { partnerId: placement.entityId } };
         case 'PARTNER_VENUE':
             return { to: '/{-$locale}/admin/partner-venues/$partnerVenueId', params: { partnerVenueId: placement.entityId } };
         case 'OCCASION':

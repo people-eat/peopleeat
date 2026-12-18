@@ -17,9 +17,10 @@ import {
     webPageVisitDetailPathPatternByKey,
     webPageVisitEntityParamByKey,
     webPageVisitEntityUsesCountry,
+    webPageVisitEntityUsesPartner,
     webPageVisitEntityUsesPartnerVenue,
 } from '../../shared/webPage';
-import { blogPosts, cities, cooks, occasions, partnerVenues, users } from '../db/schema';
+import { blogPosts, cities, cooks, occasions, partners, partnerVenues, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type {
     GqlSAdminTimeBucket,
@@ -114,6 +115,10 @@ async function catalogIdsForRank(key: WebPageKeyWithVisitEntity, serverRuntime: 
         const rows = await serverRuntime.db.select({ id: cities.cityId }).from(cities);
         return rows.map((row) => row.id);
     }
+    if (webPageVisitEntityUsesPartner(key)) {
+        const rows = await serverRuntime.db.select({ id: partners.partnerId }).from(partners);
+        return rows.map((row) => row.id);
+    }
     if (webPageVisitEntityUsesPartnerVenue(key)) {
         const rows = await serverRuntime.db.select({ id: partnerVenues.partnerVenueId }).from(partnerVenues);
         return rows.map((row) => row.id);
@@ -137,13 +142,15 @@ function entityIdsFromInput(key: WebPageKeyWithVisitEntity, entity: GqlSAdminWeb
             ? entity.cookIds
             : param === 'cityId'
               ? entity.cityIds
-              : param === 'partnerVenueId'
-                ? entity.partnerVenueIds
-                : param === 'occasionId'
-                  ? entity.occasionIds
-                  : param === 'blogPostId'
-                    ? entity.blogPostIds
-                    : entity.countryIds;
+              : param === 'partnerId'
+                ? entity.partnerIds
+                : param === 'partnerVenueId'
+                  ? entity.partnerVenueIds
+                  : param === 'occasionId'
+                    ? entity.occasionIds
+                    : param === 'blogPostId'
+                      ? entity.blogPostIds
+                      : entity.countryIds;
     const ids: string[] = [];
     for (const value of raw ?? []) {
         if (typeof value !== 'string') continue;
@@ -271,6 +278,18 @@ async function entityRanksLabel(
                 label: contentLocaleText(city.nameDe, city.nameEn, locale, city.nameNl),
                 pathName: city.pathName,
             });
+        }
+    } else if (webPageVisitEntityUsesPartner(key)) {
+        const partnerRows = await serverRuntime.db
+            .select({
+                partnerId: partners.partnerId,
+                pathName: partners.pathName,
+                name: partners.name,
+            })
+            .from(partners)
+            .where(inArray(partners.partnerId, ids));
+        for (const partner of partnerRows) {
+            labels.set(partner.partnerId, { label: partner.name, pathName: partner.pathName });
         }
     } else if (webPageVisitEntityUsesPartnerVenue(key)) {
         const venueRows = await serverRuntime.db

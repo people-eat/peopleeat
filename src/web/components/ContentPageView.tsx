@@ -19,6 +19,7 @@ import type { SectionOccasionFormatsModel } from '../sections/SectionOccasionFor
 import { SectionOccasionFormats } from '../sections/SectionOccasionFormats';
 import type { SectionPageTestimonial } from '../sections/SectionPageTestimonials';
 import { SectionPageTestimonials } from '../sections/SectionPageTestimonials';
+import { SectionPartnersExplore } from '../sections/SectionPartnersExplore';
 import { SectionVenuesExplore } from '../sections/SectionVenuesExplore';
 
 import type { ContentPageIndexLink } from './contentPageIndexLink';
@@ -88,6 +89,8 @@ export type ContentPageViewModel = {
     citiesCountryCode?: SectionCitiesCity['countryCode'];
     /** Venue detail CTA to `/venues` (exploration path). */
     venuesExplore?: boolean;
+    /** Partner detail CTA to `/partners` (exploration path). */
+    partnersExplore?: boolean;
     /** Press logos after the cities list (city detail + landing + venues). */
     knownFrom?: boolean;
     /** Session last-visited chef cards (blog posts). Hidden when empty / omitted. */
@@ -231,6 +234,11 @@ function ContentPageViewBody({
                 {page.venuesExplore ? (
                     <div data-content-preview-anchor="venues-explore">
                         <SectionVenuesExplore />
+                    </div>
+                ) : null}
+                {page.partnersExplore ? (
+                    <div data-content-preview-anchor="partners-explore">
+                        <SectionPartnersExplore />
                     </div>
                 ) : null}
                 {page.knownFrom ? (

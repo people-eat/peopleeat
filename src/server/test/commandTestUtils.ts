@@ -7,7 +7,7 @@ import { vi } from 'vitest';
 import { z } from 'zod';
 
 import { idCreate } from '../../shared/idCreate';
-import type { Log, PartnerVenue, PartnerVenueCreate, User, UserCreate } from '../db/schema';
+import type { Log, PartnerCreate, PartnerVenue, PartnerVenueCreate, User, UserCreate } from '../db/schema';
 import * as schema from '../db/schema';
 import { adminLegalPrivacyPolicies, logs, partners, partnerVenues, sessions, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
@@ -374,9 +374,20 @@ export async function findLogsForSession(sessionId: string): Promise<Log[]> {
     return testDb.select().from(logs).where(eq(logs.sessionId, sessionId));
 }
 
-export async function partnerOrgInsert(name = 'Partner'): Promise<string> {
-    const partnerId = idCreate();
-    await testDb.insert(partners).values({ partnerId, name });
+export async function partnerOrgInsert(name = 'Partner', overrides: Partial<PartnerCreate> = {}): Promise<string> {
+    const partnerId = overrides.partnerId ?? idCreate();
+    const resolvedName = overrides.name ?? name;
+    await testDb.insert(partners).values({
+        pathName: `partner-${partnerId.slice(0, 8).toLowerCase()}`,
+        titleDe: resolvedName,
+        descriptionDe: resolvedName,
+        headlineDe: resolvedName,
+        subHeadlineDe: resolvedName,
+        sections: [],
+        ...overrides,
+        partnerId,
+        name: resolvedName,
+    });
     return partnerId;
 }
 

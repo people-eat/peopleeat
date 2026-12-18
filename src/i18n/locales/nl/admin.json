@@ -371,6 +371,10 @@
             "title": "Chefprofiel bewerken",
             "description": "Biografie, artiestennaam, About-foto, tags, standaard offertebericht, reisinstellingen en andere profielen van een chef bewerken."
         },
+        "partner": {
+            "title": "Partner bewerken",
+            "description": "Landingspagina van het partnerbedrijf bewerken."
+        },
         "partnerVenue": {
             "title": "Locatie bewerken",
             "description": "Landingspagina van de locatie bewerken."
@@ -2480,6 +2484,7 @@
         "labels": {
             "LANDING": "Landing",
             "CITIES": "Steden",
+            "PARTNERS": "Partners",
             "VENUES": "Locaties",
             "OCCASIONS": "Gelegenheden",
             "CHEFS": "Chefs",
@@ -2534,6 +2539,7 @@
             "PUBLICATION_MENUS": "Publicatie: menu's",
             "LANDING_BOOKING_HOW_IT_WORKS": "Landing: hoe boeken werkt",
             "LANDING_TESTIMONIAL_CARDS": "Landing: testimonialkaarten",
+            "PARTNER_PAGE_PARTNERS_EXPLORE": "Partnerpagina: meer partners",
             "VENUE_PAGE_VENUES_EXPLORE": "Locatiepagina: meer locaties",
             "SIGN_IN_GOOGLE": "Inloggen: Google",
             "SIGN_IN_FACEBOOK": "Inloggen: Facebook",
@@ -2569,6 +2575,7 @@
             "PUBLICATION_MENUS": "Stuurt publiceren/depubliceren en statusbadges voor menu's in het chefprofiel. Openbare pagina's filteren nog steeds op publicatiedatum.",
             "LANDING_BOOKING_HOW_IT_WORKS": "Toont de boekingsflow-sectie met gedempte loops en de 60-secondenfilm op de landingspagina.",
             "LANDING_TESTIMONIAL_CARDS": "Toont de gedeelde reviewkaarten op de homepage in plaats van de scrollende citatenkolommen. De citaten blijven de vaste marketingtekst.",
+            "PARTNER_PAGE_PARTNERS_EXPLORE": "Toont de CTA “Meer partners” op openbare partnerpagina's (/partners/…).",
             "VENUE_PAGE_VENUES_EXPLORE": "Toont de CTA “Meer locaties” op openbare locatiepagina's (/venues/…).",
             "SIGN_IN_GOOGLE": "Toont Doorgaan met Google op inloggates. Bevestig vóór productie de Google-toestemmingsscherm (testgebruikers of geverifieerde People-scopes).",
             "SIGN_IN_FACEBOOK": "Toont Doorgaan met Facebook op inloggates. Bevestig vóór productie dat de Meta-app Live is (privacy, voorwaarden en gegevensverwijdering).",

@@ -39,6 +39,7 @@
         "blog": "Blog",
         "bookingRequest": "Richiesta di prenotazione",
         "cities": "Città",
+        "partners": "Partner",
         "venues": "Luoghi",
         "occasions": "Occasioni",
         "discoverChefs": "Scopri gli chef",
@@ -320,6 +321,13 @@
         "ctaFallbackAlt": "Chef privato che impiatta piatti di verdure in una cucina privata moderna",
         "seeAll": "Vedi tutte",
         "moreCountries": "Altri paesi"
+    },
+    "partners": {
+        "title": "Partner",
+        "description": "Partner con cui puoi prenotare uno chef privato.",
+        "empty": "Nessun partner pubblicato al momento.",
+        "exploreTitle": "Scopri altri partner",
+        "seeAll": "Vedi tutti i partner"
     },
     "venues": {
         "title": "Luoghi",

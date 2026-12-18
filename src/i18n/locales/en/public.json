@@ -39,6 +39,7 @@
         "blog": "Blog",
         "bookingRequest": "Booking request",
         "cities": "Cities",
+        "partners": "Partners",
         "venues": "Venues",
         "occasions": "Occasions",
         "discoverChefs": "Discover chefs",
@@ -320,6 +321,13 @@
         "ctaFallbackAlt": "Private chef plating vegetable dishes in a modern home kitchen",
         "seeAll": "See all",
         "moreCountries": "More countries"
+    },
+    "partners": {
+        "title": "Partners",
+        "description": "Partners you can book a private chef with.",
+        "empty": "No partners published yet.",
+        "exploreTitle": "Discover more partners",
+        "seeAll": "See all partners"
     },
     "venues": {
         "title": "Venues",

@@ -35,6 +35,7 @@ const COMPANY_LINKS = [
 const DISCOVER_LINKS = [
     { to: '/{-$locale}/booking-request/form' as const, labelKey: 'footer.bookingRequest' as const },
     { to: '/{-$locale}/cities' as const, labelKey: 'footer.cities' as const },
+    { to: '/{-$locale}/partners' as const, labelKey: 'footer.partners' as const },
     { to: '/{-$locale}/venues' as const, labelKey: 'footer.venues' as const },
     { to: '/{-$locale}/occasions' as const, labelKey: 'footer.occasions' as const },
     { to: '/{-$locale}/chefs' as const, labelKey: 'footer.discoverChefs' as const },

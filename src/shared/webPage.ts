@@ -5,6 +5,7 @@
 export const webPageKeys = [
     'LANDING',
     'CITIES',
+    'PARTNERS',
     'VENUES',
     'OCCASIONS',
     'CHEFS',
@@ -40,6 +41,7 @@ export type WebPageKeyTracked = Exclude<WebPageKey, (typeof webPageKeysSeoOnly)[
 const webPageKeysWithVisitEntity = [
     'CHEFS',
     'CITIES',
+    'PARTNERS',
     'VENUES',
     'OCCASIONS',
     'BLOG_POSTS',
@@ -53,6 +55,7 @@ export type WebPageKeyWithVisitEntity = (typeof webPageKeysWithVisitEntity)[numb
 export const webPageVisitEntityParamByKey = {
     CHEFS: 'cookId',
     CITIES: 'cityId',
+    PARTNERS: 'partnerId',
     VENUES: 'partnerVenueId',
     OCCASIONS: 'occasionId',
     BLOG_POSTS: 'blogPostId',
@@ -60,12 +63,16 @@ export const webPageVisitEntityParamByKey = {
     BOOKING_REQUEST_PLAN_B: 'partnerVenueId',
     COMING_TO: 'countryId',
     FOUNDING_CHEF: 'countryId',
-} as const satisfies Record<WebPageKeyWithVisitEntity, 'cookId' | 'cityId' | 'partnerVenueId' | 'occasionId' | 'blogPostId' | 'countryId'>;
+} as const satisfies Record<
+    WebPageKeyWithVisitEntity,
+    'cookId' | 'cityId' | 'partnerId' | 'partnerVenueId' | 'occasionId' | 'blogPostId' | 'countryId'
+>;
 
 export const webPageVisitDetailPathPatternByKey = {
     CHEFS: '^/chefs/[^/]+/?$',
     CITIES: '^/cities/[^/]+/?$',
-    VENUES: '^/(venues|partners)/[^/]+/?$',
+    PARTNERS: '^/partners/[^/]+/?$',
+    VENUES: '^/venues/[^/]+/?$',
     OCCASIONS: '^/occasions/[^/]+/?$',
     BLOG_POSTS: '^/blog-posts/[^/]+/?$',
     BOOKING_REQUEST_PLAN: '^/booking-request/plan/?\\?(?:[^#]*&)?(?:venueId|partnerId)=',
@@ -82,6 +89,7 @@ export const WEB_PAGE_VISIT_ENTITY_SEARCH_MIN_QUERY = 2;
 export const webPageKeyPublicPathByKey = {
     LANDING: '/',
     CITIES: '/cities',
+    PARTNERS: '/partners',
     VENUES: '/venues',
     OCCASIONS: '/occasions',
     CHEFS: '/chefs',
@@ -106,6 +114,7 @@ export const webPageKeyPublicPathByKey = {
 const webPageVisitEntityDetailPathPrefixByKey = {
     CHEFS: '/chefs',
     CITIES: '/cities',
+    PARTNERS: '/partners',
     VENUES: '/venues',
     OCCASIONS: '/occasions',
     BLOG_POSTS: '/blog-posts',
@@ -118,6 +127,7 @@ const webPageVisitEntityDetailPathPrefixByKey = {
 export const webPageKeysTrafficDiscovery = [
     'LANDING',
     'CITIES',
+    'PARTNERS',
     'VENUES',
     'OCCASIONS',
     'CHEFS',
@@ -155,6 +165,10 @@ export function webPageVisitEntityPublicPath(key: WebPageKeyWithVisitEntity, pat
         return `${webPageVisitEntityDetailPathPrefixByKey[key]}?venueId=${pathName}` as `/${string}`;
     }
     return `${webPageVisitEntityDetailPathPrefixByKey[key]}/${pathName}` as `/${string}`;
+}
+
+export function webPageVisitEntityUsesPartner(key: WebPageKeyWithVisitEntity): boolean {
+    return webPageVisitEntityParamByKey[key] === 'partnerId';
 }
 
 export function webPageVisitEntityUsesPartnerVenue(key: WebPageKeyWithVisitEntity): boolean {
@@ -210,6 +224,12 @@ const webPageDefaultsDeEn: Record<WebPageKey, Omit<WebPageSeoDefaults, 'titleNl'
         titleEn: 'Cities',
         descriptionDe: 'Finde Privatköche in deiner Stadt.',
         descriptionEn: 'Find private chefs in your city.',
+    },
+    PARTNERS: {
+        titleDe: 'Partner',
+        titleEn: 'Partners',
+        descriptionDe: 'Marken und Kooperationen mit peopleeat.',
+        descriptionEn: 'Brands and collaborations with peopleeat.',
     },
     VENUES: {
         titleDe: 'Locations',

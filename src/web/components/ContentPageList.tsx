@@ -8,6 +8,7 @@ import { AppImage } from './AppImage';
 
 const CONTENT_PAGE_DETAIL_ROUTES = {
     '/cities': '/{-$locale}/cities/$pathName',
+    '/partners': '/{-$locale}/partners/$pathName',
     '/venues': '/{-$locale}/venues/$pathName',
     '/occasions': '/{-$locale}/occasions/$pathName',
     '/blog-posts': '/{-$locale}/blog-posts/$pathName',
@@ -31,7 +32,7 @@ export function ContentPageList({
 }: {
     items: ContentPageListItem[];
     locale: Locale;
-    basePath: '/cities' | '/venues' | '/occasions' | '/blog-posts';
+    basePath: '/cities' | '/partners' | '/venues' | '/occasions' | '/blog-posts';
     emptyLabel: string;
     showHeroImage?: boolean;
 }) {

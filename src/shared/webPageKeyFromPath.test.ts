@@ -30,8 +30,8 @@ describe('webPageKeyFromPath', () => {
         expect(webPageKeyFromPath('/cities/berlin')).toEqual({ webPageKey: 'CITIES', params: { cityId: 'berlin' } });
         expect(webPageKeyFromPath('/venues')).toEqual({ webPageKey: 'VENUES' });
         expect(webPageKeyFromPath('/venues/loft')).toEqual({ webPageKey: 'VENUES', params: { partnerVenueId: 'loft' } });
-        expect(webPageKeyFromPath('/partners')).toEqual({ webPageKey: 'VENUES' });
-        expect(webPageKeyFromPath('/partners/loft')).toEqual({ webPageKey: 'VENUES', params: { partnerVenueId: 'loft' } });
+        expect(webPageKeyFromPath('/partners')).toEqual({ webPageKey: 'PARTNERS' });
+        expect(webPageKeyFromPath('/partners/loft')).toEqual({ webPageKey: 'PARTNERS', params: { partnerId: 'loft' } });
         expect(webPageKeyFromPath('/occasions/birthday')).toEqual({ webPageKey: 'OCCASIONS', params: { occasionId: 'birthday' } });
         expect(webPageKeyFromPath('/blog-posts/hello')).toEqual({ webPageKey: 'BLOG_POSTS', params: { blogPostId: 'hello' } });
         expect(webPageKeyFromPath('/gift-card/abc123/checkout')).toEqual({ webPageKey: 'GIFT_CARD' });

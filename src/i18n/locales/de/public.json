@@ -39,6 +39,7 @@
         "blog": "Blog",
         "bookingRequest": "Buchungsanfrage",
         "cities": "Städte",
+        "partners": "Partner",
         "venues": "Locations",
         "occasions": "Anlässe",
         "discoverChefs": "Köche entdecken",
@@ -320,6 +321,13 @@
         "ctaFallbackAlt": "Privatkoch richtet Gemüsegerichte in einer modernen Privatküche an",
         "seeAll": "Alle ansehen",
         "moreCountries": "Weitere Länder"
+    },
+    "partners": {
+        "title": "Partner",
+        "description": "Partner, bei denen ihr einen Privatkoch buchen könnt.",
+        "empty": "Noch keine Partner veröffentlicht.",
+        "exploreTitle": "Weitere Partner entdecken",
+        "seeAll": "Alle Partner ansehen"
     },
     "venues": {
         "title": "Locations",

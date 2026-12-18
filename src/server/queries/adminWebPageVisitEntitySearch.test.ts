@@ -19,11 +19,12 @@ describe('adminWebPageVisitEntitySearch', () => {
     it('finds a city by name and includes visit counts', async () => {
         const { serverRuntime, requestingSession } = await commandSetup();
         const cityId = idCreate();
+        const uniqueName = `Suchstadt-${cityId.slice(0, 8)}`;
         const range = isolatedRange();
         await testDb.insert(cities).values({
             cityId,
             pathName: `city-${cityId.slice(0, 8).toLowerCase()}`,
-            nameDe: 'Suchstadt',
+            nameDe: uniqueName,
             nameEn: 'Berlin',
             latitude: 52.52,
             longitude: 13.405,
@@ -42,13 +43,12 @@ describe('adminWebPageVisitEntitySearch', () => {
         });
 
         const rows = await adminWebPageVisitEntitySearch(
-            { webPageKey: 'CITIES', query: 'Such', range, audience: 'HUMAN' },
+            { webPageKey: 'CITIES', query: uniqueName, range, audience: 'HUMAN' },
             requestingSession,
             serverRuntime,
         );
 
-        expect(rows).toEqual(expect.arrayContaining([expect.objectContaining({ id: cityId, pageviews: 1, uniqueSessions: 1 })]));
-        expect(rows[0]?.id).toBe(cityId);
+        expect(rows).toEqual([expect.objectContaining({ id: cityId, label: uniqueName, pageviews: 1, uniqueSessions: 1 })]);
         await expect(
             adminWebPageVisitEntitySearch(
                 { webPageKey: 'CITIES', query: 'Nowhere', range, audience: 'HUMAN' },

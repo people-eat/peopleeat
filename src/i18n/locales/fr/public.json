@@ -39,6 +39,7 @@
         "blog": "Blog",
         "bookingRequest": "Demande de réservation",
         "cities": "Villes",
+        "partners": "Partenaires",
         "venues": "Lieux",
         "occasions": "Occasions",
         "discoverChefs": "Découvrir les chefs",
@@ -320,6 +321,13 @@
         "ctaFallbackAlt": "Chef privé qui dresse des plats de légumes dans une cuisine privée moderne",
         "seeAll": "Tout voir",
         "moreCountries": "Autres pays"
+    },
+    "partners": {
+        "title": "Partenaires",
+        "description": "Des partenaires auprès desquels tu peux réserver un chef privé.",
+        "empty": "Aucun partenaire publié pour le moment.",
+        "exploreTitle": "Découvrir d’autres partenaires",
+        "seeAll": "Voir tous les partenaires"
     },
     "venues": {
         "title": "Lieux",

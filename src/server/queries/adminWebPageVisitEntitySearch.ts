@@ -9,9 +9,10 @@ import {
     WEB_PAGE_VISIT_ENTITY_SEARCH_MIN_QUERY,
     webPageKeyHasVisitEntity,
     webPageVisitEntityUsesCountry,
+    webPageVisitEntityUsesPartner,
     webPageVisitEntityUsesPartnerVenue,
 } from '../../shared/webPage';
-import { blogPosts, cities, cooks, occasions, partnerVenues, users } from '../db/schema';
+import { blogPosts, cities, cooks, occasions, partners, partnerVenues, users } from '../db/schema';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type {
     GqlSAdminWebPageVisitAudience,
@@ -98,6 +99,15 @@ async function searchNamedEntities(
             label: contentLocaleText(row.nameDe, row.nameEn, locale, row.nameNl),
             pathName: row.pathName,
         }));
+    }
+
+    if (webPageVisitEntityUsesPartner(key)) {
+        const rows = await serverRuntime.db
+            .select({ partnerId: partners.partnerId, pathName: partners.pathName, name: partners.name })
+            .from(partners)
+            .where(or(ilike(partners.name, pattern), ilike(partners.pathName, pattern)))
+            .limit(WEB_PAGE_VISIT_ENTITY_RANK_MAX);
+        return rows.map((row) => ({ id: row.partnerId, label: row.name, pathName: row.pathName }));
     }
 
     if (webPageVisitEntityUsesPartnerVenue(key)) {

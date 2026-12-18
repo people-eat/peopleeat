@@ -243,6 +243,7 @@ export {
     webPageKeys,
     webPageVisitEntityParamByKey,
     webPageVisitEntityUsesCountry,
+    webPageVisitEntityUsesPartner,
     webPageVisitEntityUsesPartnerVenue,
     webPageVisitEntityUsesQueryVenueId,
 } from './webPage';

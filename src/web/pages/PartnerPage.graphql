@@ -1,0 +1,13 @@
+query PublicPartnerPage($pathName: String!) {
+    currentSession {
+        activeFeatureToggleKeys
+        user {
+            ...PublicHeaderUser
+        }
+    }
+    publicPartner {
+        findOneByPathName(pathName: $pathName) {
+            ...PublicPartnerFields
+        }
+    }
+}

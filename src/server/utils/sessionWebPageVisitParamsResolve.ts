@@ -6,6 +6,7 @@ import {
     blogPostFindByPathNameAny,
     cityFindByPathNameAny,
     occasionFindByPathNameAny,
+    partnerFindByPathNameAny,
     partnerVenueFindByPathNameAny,
 } from './contentPageFind';
 import { cookFindByPathNameAny } from './cookPathName';
@@ -14,6 +15,7 @@ export type SessionWebPageVisitParamsInput = {
     cityId?: string | null;
     cookId?: string | null;
     blogPostId?: string | null;
+    partnerId?: string | null;
     partnerVenueId?: string | null;
     occasionId?: string | null;
     bookingRequestId?: string | null;
@@ -42,6 +44,10 @@ export async function sessionWebPageVisitParamsResolve(
     if (input.blogPostId) {
         const blogPost = await blogPostFindByPathNameAny(db, input.blogPostId);
         params.blogPostId = blogPost?.blogPostId ?? input.blogPostId;
+    }
+    if (input.partnerId) {
+        const partner = await partnerFindByPathNameAny(db, input.partnerId);
+        params.partnerId = partner?.partnerId ?? input.partnerId;
     }
     if (input.partnerVenueId) {
         const venue = await partnerVenueFindByPathNameAny(db, input.partnerVenueId);

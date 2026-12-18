@@ -295,6 +295,8 @@ fragment PublicCityFields on PublicCity {
 fragment AdminPartnerFields on AdminPartner {
     partnerId
     name
+    pathName
+    publishedAt
     createdAt
     updatedAt
     venues {
@@ -304,6 +306,70 @@ fragment AdminPartnerFields on AdminPartner {
         publishedAt
         updatedAt
     }
+}
+
+fragment AdminPartnerDetailFields on AdminPartner {
+    partnerId
+    pathName
+    previousPathNames
+    name
+    titleDe
+    titleEn
+    descriptionDe
+    descriptionEn
+    headlineDe
+    headlineEn
+    subHeadlineDe
+    subHeadlineEn
+    heroImageFileUploadId
+    heroImageUrl
+    firstSectionHeadlineDe
+    firstSectionHeadlineEn
+    firstSectionBodyDe
+    firstSectionBodyEn
+    firstSectionImageFileUploadId
+    firstSectionImageUrl
+    firstSectionCtaUrl
+    heroImageOverlay
+    firstSectionImageOverlay
+    howItWorksAlternativeMedia
+    featuredCooksShowCity
+    locationAddress {
+        displayText
+        latitude
+        longitude
+        addressLine1
+        addressLine2
+        city
+        postCode
+        state
+        country
+    }
+    promoCodeId
+    promo {
+        redeemCode
+        amountCents
+    }
+    sections {
+        ...ContentSectionFields
+    }
+    cooks {
+        position
+        isPubliclyListed
+        cook {
+            ...AdminCookCardFields
+        }
+    }
+    testimonials {
+        index
+        isPubliclyListed
+        testimonial {
+            ...AdminTestimonialCardFields
+        }
+    }
+    publishedAt
+    createdAt
+    updatedAt
 }
 
 fragment AdminPartnerVenueFields on AdminPartnerVenue {
@@ -377,6 +443,64 @@ fragment AdminPartnerVenueFields on AdminPartnerVenue {
 
 fragment PublicPartnerVenueFields on PublicPartnerVenue {
     partnerVenueId
+    pathName
+    previousPathNames
+    name
+    titleDe
+    titleEn
+    descriptionDe
+    descriptionEn
+    headlineDe
+    headlineEn
+    subHeadlineDe
+    subHeadlineEn
+    heroImageFileUploadId
+    heroImageUrl
+    firstSectionHeadlineDe
+    firstSectionHeadlineEn
+    firstSectionBodyDe
+    firstSectionBodyEn
+    firstSectionImageFileUploadId
+    firstSectionImageUrl
+    firstSectionCtaUrl
+    heroImageOverlay
+    firstSectionImageOverlay
+    howItWorksAlternativeMedia
+    featuredCooksShowCity
+    locationAddress {
+        displayText
+        latitude
+        longitude
+        addressLine1
+        addressLine2
+        city
+        postCode
+        state
+        country
+    }
+    promo {
+        redeemCode
+        amountCents
+    }
+    sections {
+        ...ContentSectionFields
+    }
+    featuredCooks {
+        ...PublicCookCardFields
+    }
+    testimonials {
+        index
+        testimonial {
+            ...TestimonialCardFields
+        }
+    }
+    publishedAt
+    createdAt
+    updatedAt
+}
+
+fragment PublicPartnerFields on PublicPartner {
+    partnerId
     pathName
     previousPathNames
     name

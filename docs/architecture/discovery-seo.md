@@ -90,11 +90,12 @@ catalog `public.{prefix}.seo.*` when a prefix is passed, then EN/DE; `fr`/`it`/`
 `publicBooking.form.seo` for the booking form). Routes without a catalog prefix still call `webPageSeoText` so Dutch CMS applies. Visible H1
 / in-page marketing copy stays in i18n catalogs / page modules — only `<title>` + meta description switch to the DB (with defaults from
 `src/shared/webPage.ts` when no row exists). Keys live in `WebPageKey`; admin edits under `/admin/web-pages`. Keep `noindex: true` where it
-was already set. Parameterized content pages (city / venue / occasion / blog post by path) keep entity-owned SEO, not `publicWebPage`.
-Expansion marketing URLs (`/coming-to/netherlands`, `/how-to-become-a-chef/netherlands`, and the Switzerland pair) own title and description
-via i18n market phrases in `expansionMarkets` and still emit `seoMeta()` plus FAQ / country `Service` JSON-LD. Country name in that JSON-LD
-uses `nameDe` / `nameEn` for `de` / `en`, and `public.cityCountry.{NL|CH}` for other catalog locales so RU/FR/IT/NL do not inherit English
-country labels. Visit keys `COMING_TO` and `FOUNDING_CHEF` exist for analytics; they are not the public title source.
+was already set. Parameterized content pages (city / partner / venue / occasion / blog post by path) keep entity-owned SEO, not
+`publicWebPage` (`WebPageKey.PARTNERS`). Expansion marketing URLs (`/coming-to/netherlands`, `/how-to-become-a-chef/netherlands`, and the
+Switzerland pair) own title and description via i18n market phrases in `expansionMarkets` and still emit `seoMeta()` plus FAQ / country
+`Service` JSON-LD. Country name in that JSON-LD uses `nameDe` / `nameEn` for `de` / `en`, and `public.cityCountry.{NL|CH}` for other catalog
+locales so RU/FR/IT/NL do not inherit English country labels. Visit keys `COMING_TO` and `FOUNDING_CHEF` exist for analytics; they are not
+the public title source.
 
 Wire by extending the page's loader GraphQL document (or adding a colocated `.graphql` + `routeLoaderGraphqlClient` when none exists), then:
 
@@ -162,9 +163,10 @@ indexed, generate a per-row sitemap from the database in a separate route (e.g. 
 `sitemap-chefs[.]xml.ts`) and list that child in the `/sitemap.xml` **index**. Until that exists, parameterized pages still get correct
 `<head>` tags via their own `head:` callback; they just don't appear in the sitemap.
 
-Live per-row sitemaps today: `/sitemap-cities.xml`, `/sitemap-venues.xml`, `/sitemap-occasions.xml`, `/sitemap-blog-posts.xml`,
-`/sitemap-chefs.xml` (listed public cooks at `/chefs/<pathName>`). Static / chrome paths live in `/sitemap-pages.xml`. The root
-`/sitemap.xml` is a sitemap index pointing at those children. `/llms.txt` chef bullets use the same path names.
+Live per-row sitemaps today: `/sitemap-cities.xml`, `/sitemap-partners.xml`, `/sitemap-venues.xml`, `/sitemap-occasions.xml`,
+`/sitemap-blog-posts.xml`, `/sitemap-chefs.xml` (listed public cooks at `/chefs/<pathName>`). Static / chrome paths live in
+`/sitemap-pages.xml`. The root `/sitemap.xml` is a sitemap index pointing at those children. `/llms.txt` chef bullets use the same path
+names.
 
 ## Implementation notes
 
