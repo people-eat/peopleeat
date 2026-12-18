@@ -4,6 +4,7 @@
 
 fragment ProfileFinancesInvoiceAddress on InvoiceAddress {
     companyName
+    email
     firstName
     lastName
     country
@@ -110,6 +111,7 @@ fragment ProfileFinancesStripeWallet on CookStripeWallet {
 
 fragment ProfileFinancesUser on User {
     userId
+    emailAddress
     firstName
     lastName
     cook {

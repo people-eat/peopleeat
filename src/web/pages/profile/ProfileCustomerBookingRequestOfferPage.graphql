@@ -25,6 +25,7 @@ fragment ProfileCustomerBookingRequestOfferPageUser on User {
         }
         invoiceAddress {
             companyName
+            email
             firstName
             lastName
             country

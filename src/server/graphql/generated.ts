@@ -4916,6 +4916,7 @@ export interface GqlSInvoiceAddress {
     city: Scalars['String']['output'];
     companyName?: Maybe<Scalars['String']['output']>;
     country: Scalars['String']['output'];
+    email?: Maybe<Scalars['String']['output']>;
     firstName: Scalars['String']['output'];
     lastName: Scalars['String']['output'];
     line1: Scalars['String']['output'];
@@ -4927,6 +4928,7 @@ export type GqlSInvoiceAddressInput = {
     city: Scalars['String']['input'];
     companyName: Scalars['String']['input'];
     country: Scalars['String']['input'];
+    email: Scalars['String']['input'];
     firstName: Scalars['String']['input'];
     lastName: Scalars['String']['input'];
     line1: Scalars['String']['input'];
@@ -12134,6 +12136,7 @@ export type GqlSInvoiceAddressResolvers<
     city?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
     companyName?: Resolver<Maybe<GqlSResolversTypes['String']>, ParentType, ContextType>;
     country?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
+    email?: Resolver<Maybe<GqlSResolversTypes['String']>, ParentType, ContextType>;
     firstName?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
     lastName?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
     line1?: Resolver<GqlSResolversTypes['String'], ParentType, ContextType>;
@@ -15734,6 +15737,7 @@ export function GqlSInvoiceAddressInputSchema(): z.ZodObject<Properties<GqlSInvo
         city: z.string(),
         companyName: z.string(),
         country: z.string(),
+        email: z.string(),
         firstName: z.string(),
         lastName: z.string(),
         line1: z.string(),

@@ -613,7 +613,11 @@ export function ProfileCustomerBookingRequestOfferPage({
                                 request={request}
                                 bookingRequestId={bookingRequestId}
                                 bookingRequestOfferId={bookingRequestOfferId}
-                                invoiceSeed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '' }}
+                                invoiceSeed={{
+                                    firstName: user?.firstName ?? '',
+                                    lastName: user?.lastName ?? '',
+                                    email: user?.emailAddress ?? '',
+                                }}
                                 locale={locale}
                                 canConfigure={canConfigure}
                                 canPay={canPay}
@@ -765,7 +769,7 @@ function OfferTabPanel({
     request: CustomerRequest;
     bookingRequestId: string;
     bookingRequestOfferId: string;
-    invoiceSeed: { firstName: string; lastName: string };
+    invoiceSeed: { firstName: string; lastName: string; email: string };
     locale: Locale;
     canConfigure: boolean;
     canPay: boolean;

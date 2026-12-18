@@ -4,7 +4,7 @@ import { cookBiographyNormalize } from '../../shared/cookBiographyContact';
 import { isCookCallDurationMinutes } from '../../shared/cookCallAvailability';
 import { cookDefaultOfferMessageNormalize } from '../../shared/cookDefaultOfferMessage';
 import { isCookingPhilosophy, isCuisineStyle } from '../../shared/cookProfile';
-import { invoiceAddressNormalize } from '../../shared/invoiceAddressNormalize';
+import { invoiceAddressAssert, invoiceAddressNormalize } from '../../shared/invoiceAddressNormalize';
 import { textNormalizeTitled } from '../../shared/textNormalize';
 import type { Cook } from '../db/schema';
 import { cooks, fileUploads } from '../db/schema';
@@ -178,7 +178,9 @@ async function cookUpdateAdminApply(
         patch.exactTravelOriginAddress = resolvedAddress;
     }
     if (invoiceAddress !== undefined && invoiceAddress !== null) {
-        patch.invoiceAddress = invoiceAddressNormalize(invoiceAddress);
+        const normalizedInvoiceAddress = invoiceAddressNormalize(invoiceAddress);
+        invoiceAddressAssert(normalizedInvoiceAddress, 'adminCookUpdate');
+        patch.invoiceAddress = normalizedInvoiceAddress;
     }
     if (travelExpensesAmount !== undefined && travelExpensesAmount !== null) {
         patch.travelExpensesAmount = travelExpensesAmount;

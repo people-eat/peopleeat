@@ -10,6 +10,7 @@ const eventAt = new Date('2026-06-20T17:00:00.000Z');
 
 const invoiceAddress = {
     companyName: null,
+    email: null,
     firstName: 'Ada',
     lastName: 'Lovelace',
     country: 'DE',

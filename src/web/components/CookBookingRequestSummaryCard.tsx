@@ -34,6 +34,7 @@ export type CookBookingRequestSummaryCardMessage = {
 
 export type CookBookingRequestSummaryCardInvoiceAddress = {
     companyName?: string | null;
+    email?: string | null;
     firstName: string;
     lastName: string;
     country: string;
@@ -186,6 +187,7 @@ export function CookBookingRequestSummaryCard({
                                     {invoiceAddress.postalCode} {invoiceAddress.city}
                                 </span>
                                 <span>{formatCountryName(invoiceAddress.country, { locale }) || invoiceAddress.country}</span>
+                                {invoiceAddress.email?.trim() ? <span>{invoiceAddress.email.trim()}</span> : null}
                             </div>
                         }
                     />

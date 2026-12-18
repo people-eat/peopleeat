@@ -69,6 +69,7 @@ describe('giftCardPaymentIntentSucceededApply', () => {
         expect(paid?.invoiceAddress?.firstName).toBe('Buyer');
         expect(paid?.invoiceAddress?.postalCode).toBe('10115');
         expect(paid?.invoiceAddress?.companyName).toBeNull();
+        expect(paid?.invoiceAddress?.email).toBe(buyerEmail);
         expect(serverRuntime.email.send).toHaveBeenCalledOnce();
         expect(serverRuntime.jobs.cancel).toHaveBeenCalledWith('gift-card-prepared-expire', 'job_cleanup');
         expect(serverRuntime.stripe.customerUpdate).toHaveBeenCalledOnce();

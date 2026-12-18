@@ -21,6 +21,7 @@ const berlin = {
 
 const invoiceAddress = {
     companyName: '',
+    email: '',
     firstName: 'Customer',
     lastName: 'Guest',
     country: 'DE',
@@ -97,6 +98,7 @@ describe('userBookingRequestInvoiceAddressUpdate', () => {
             city: 'Berlin',
             postalCode: '10115',
             line1: 'Billing 1',
+            email: null,
         });
         expect(customer.serverRuntime.stripe.customerUpdate).toHaveBeenCalledWith({
             userId: customer.user.userId,
@@ -142,5 +144,18 @@ describe('userBookingRequestInvoiceAddressUpdate', () => {
                 customer.serverRuntime,
             ),
         ).rejects.toThrow(/invoice address incomplete|invoice country must be ISO alpha-2/);
+    });
+
+    it('rejects a company name without invoice email', async () => {
+        const { customer, bookingRequestId } = await seedRequest();
+
+        await expect(
+            userBookingRequestInvoiceAddressUpdate(
+                userMutationParent(customer.user.userId),
+                { bookingRequestId, invoiceAddress: { ...invoiceAddress, companyName: 'Acme GmbH' } },
+                customer.requestingSession,
+                customer.serverRuntime,
+            ),
+        ).rejects.toThrow('invoice email required when company name is set');
     });
 });

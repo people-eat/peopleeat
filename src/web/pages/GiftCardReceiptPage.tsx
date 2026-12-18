@@ -64,6 +64,7 @@ export function GiftCardReceiptPage({ giftCard, invoiceAddress }: GiftCardReceip
                         {invoiceAddress.postalCode} {invoiceAddress.city}
                     </span>
                     <span>{country}</span>
+                    {invoiceAddress.email ? <span>{invoiceAddress.email}</span> : null}
                 </div>
             </section>
 

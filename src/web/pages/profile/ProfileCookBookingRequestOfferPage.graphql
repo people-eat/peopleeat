@@ -2,6 +2,7 @@
 
 fragment ProfileCookBookingRequestOfferPageUser on User {
     userId
+    emailAddress
     firstName
     lastName
     profilePicture {
@@ -13,6 +14,7 @@ fragment ProfileCookBookingRequestOfferPageUser on User {
         callDurationMinutes
         invoiceAddress {
             companyName
+            email
             firstName
             lastName
             country
@@ -207,6 +209,7 @@ fragment ProfileCookBookingRequestOfferPageUser on User {
                 }
                 invoiceAddress {
                     companyName
+                    email
                     firstName
                     lastName
                     country

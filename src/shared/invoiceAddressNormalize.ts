@@ -1,7 +1,9 @@
+import { emailFormatIsValid, emailNormalize } from './emailNormalize';
 import { textNormalizeSingleLine, textNormalizeTitled } from './textNormalize';
 
 export type InvoiceAddressInput = {
     companyName?: string | null;
+    email?: string | null;
     firstName: string;
     lastName: string;
     country: string;
@@ -13,6 +15,7 @@ export type InvoiceAddressInput = {
 
 export type InvoiceAddressNormalized = {
     companyName: string | null;
+    email: string | null;
     firstName: string;
     lastName: string;
     country: string;
@@ -22,11 +25,28 @@ export type InvoiceAddressNormalized = {
     line2: string;
 };
 
+/** Prefill stored invoice email, falling back to the account email. */
+export function invoiceAddressEmailPrefill(stored: string | null | undefined, accountEmail: string | null | undefined): string {
+    const fromStored = stored?.trim() ?? '';
+    if (fromStored.length > 0) return fromStored;
+    return accountEmail?.trim() ?? '';
+}
+
+/** Form/command gate: company requires email; a filled email must be valid. */
+export function invoiceAddressEmailIssue(email: string, companyName: string): 'required' | 'invalid' | null {
+    const trimmed = email.trim();
+    if (companyName.trim().length > 0 && trimmed.length === 0) return 'required';
+    if (trimmed.length > 0 && !emailFormatIsValid(email)) return 'invalid';
+    return null;
+}
+
 /** Normalize invoice name / address fields for Stripe and persisted JSON. */
 export function invoiceAddressNormalize(input: InvoiceAddressInput): InvoiceAddressNormalized {
     const companyNameRaw = input.companyName == null ? '' : textNormalizeTitled(input.companyName);
+    const emailRaw = input.email == null ? '' : emailNormalize(input.email);
     return {
         companyName: companyNameRaw.length === 0 ? null : companyNameRaw,
+        email: emailRaw.length === 0 ? null : emailRaw,
         firstName: textNormalizeTitled(input.firstName),
         lastName: textNormalizeTitled(input.lastName),
         country: textNormalizeSingleLine(input.country).toUpperCase(),
@@ -37,7 +57,7 @@ export function invoiceAddressNormalize(input: InvoiceAddressInput): InvoiceAddr
     };
 }
 
-/** Reject blank required fields or a non ISO-alpha-2 country. `context` prefixes the error. */
+/** Reject blank required fields, a non ISO-alpha-2 country, or a company without invoice email. `context` prefixes the error. */
 export function invoiceAddressAssert(invoiceAddress: InvoiceAddressNormalized, context: string): void {
     const required = [
         invoiceAddress.firstName,
@@ -52,5 +72,11 @@ export function invoiceAddressAssert(invoiceAddress: InvoiceAddressNormalized, c
     }
     if (!/^[A-Za-z]{2}$/.test(invoiceAddress.country)) {
         throw new Error(`${context}: invoice country must be ISO alpha-2`);
+    }
+    if (invoiceAddress.email != null && !emailFormatIsValid(invoiceAddress.email)) {
+        throw new Error(`${context}: invoice email invalid`);
+    }
+    if (invoiceAddress.companyName != null && invoiceAddress.email == null) {
+        throw new Error(`${context}: invoice email required when company name is set`);
     }
 }

@@ -672,7 +672,7 @@ export function ProfileCookBookingRequestOfferPage({
                         onOpenChange={setInvoiceDialogOpen}
                         invoiceAddress={cook.invoiceAddress ?? null}
                         travelOrigin={cook.exactTravelOriginAddress ?? null}
-                        seed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '' }}
+                        seed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '', email: user?.emailAddress ?? '' }}
                     />
                     <AlertDialog open={declineOpen} onOpenChange={setDeclineOpen}>
                         <AlertDialogContent>

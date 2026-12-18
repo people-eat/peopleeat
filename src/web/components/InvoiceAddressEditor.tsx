@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { useQuery } from 'urql';
 
 import { t } from '../../i18n/t';
-import { invoiceAddressNormalize } from '../../shared/invoiceAddressNormalize';
+import { invoiceAddressEmailIssue, invoiceAddressEmailPrefill, invoiceAddressNormalize } from '../../shared/invoiceAddressNormalize';
 import type { Locale } from '../../shared/locale';
 import type { GqlCInvoiceAddress, GqlCInvoiceAddressEditorLocationSuggestionsQuery, GqlCInvoiceAddressInput } from '../graphql/generated';
 import { InvoiceAddressEditorLocationSuggestionsDocument } from '../graphql/generated';
@@ -22,6 +22,7 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHe
 export type InvoiceAddressEditorSeed = {
     firstName: string;
     lastName: string;
+    email: string;
 };
 
 type InvoiceAddressReuseSource = {
@@ -55,6 +56,7 @@ function formValuesFromAddress(invoiceAddress: GqlCInvoiceAddress | null, seed: 
     if (invoiceAddress != null) {
         return {
             companyName: invoiceAddress.companyName ?? '',
+            email: invoiceAddressEmailPrefill(invoiceAddress.email, seed.email),
             firstName: invoiceAddress.firstName,
             lastName: invoiceAddress.lastName,
             country: invoiceAddress.country,
@@ -66,6 +68,7 @@ function formValuesFromAddress(invoiceAddress: GqlCInvoiceAddress | null, seed: 
     }
     return {
         companyName: '',
+        email: invoiceAddressEmailPrefill(null, seed.email),
         firstName: seed.firstName,
         lastName: seed.lastName,
         country: 'DE',
@@ -117,6 +120,13 @@ function stringFieldValidators(validate: (value: string) => string | undefined) 
     };
 }
 
+function invoiceEmailError(email: string, companyName: string, locale: Locale): string | undefined {
+    const issue = invoiceAddressEmailIssue(email, companyName);
+    if (issue === 'required') return t(locale, 'common', 'invoiceAddress.emailRequired');
+    if (issue === 'invalid') return t(locale, 'common', 'invoiceAddress.emailInvalid');
+    return undefined;
+}
+
 function InvoiceAddressTextField({
     field,
     id,
@@ -124,6 +134,7 @@ function InvoiceAddressTextField({
     autoComplete,
     required,
     maxLength,
+    type = 'text',
     help,
     helpId,
     submissionAttempts,
@@ -140,6 +151,7 @@ function InvoiceAddressTextField({
     autoComplete: string;
     required?: boolean;
     maxLength?: number;
+    type?: 'text' | 'email';
     help?: string;
     helpId?: string;
     submissionAttempts: number;
@@ -158,6 +170,7 @@ function InvoiceAddressTextField({
             <Input
                 id={id}
                 name={field.name}
+                type={type}
                 value={field.state.value}
                 onBlur={field.handleBlur}
                 onChange={(event) => field.handleChange(transform ? transform(event.target.value) : event.target.value)}
@@ -205,6 +218,7 @@ export function InvoiceAddressEditor({
             const normalized = invoiceAddressNormalize(value);
             const ok = await onSubmit({
                 companyName: normalized.companyName ?? '',
+                email: normalized.email ?? '',
                 firstName: normalized.firstName,
                 lastName: normalized.lastName,
                 country: normalized.country,
@@ -219,6 +233,7 @@ export function InvoiceAddressEditor({
 
     const isSubmitting = useSelector(form.store, (state) => state.isSubmitting);
     const submissionAttempts = useSelector(form.store, (state) => state.submissionAttempts);
+    const companyName = useSelector(form.store, (state) => state.values.companyName);
     const debouncedLocationSearch = useDebouncedValue(locationSearchText, 300);
     const [{ data: suggestionsData, fetching: suggestionsFetching }] = useQuery({
         query: InvoiceAddressEditorLocationSuggestionsDocument,
@@ -233,7 +248,7 @@ export function InvoiceAddressEditor({
             setLocationSearchText('');
             setSelectedLocation(null);
         }
-    }, [form, invoiceAddress, open, seed.firstName, seed.lastName]);
+    }, [form, invoiceAddress, open, seed.email, seed.firstName, seed.lastName]);
 
     function applyReuse() {
         if (reuse == null) return;
@@ -283,6 +298,29 @@ export function InvoiceAddressEditor({
                         id="invoice-company"
                         label={t(locale, 'common', 'stripePayment.companyOptional')}
                         autoComplete="organization"
+                        submissionAttempts={submissionAttempts}
+                    />
+                )}
+            </form.Field>
+            <form.Field
+                name="email"
+                validators={{
+                    onChangeListenTo: ['companyName'],
+                    onChange: ({ value, fieldApi }) => invoiceEmailError(value, fieldApi.form.getFieldValue('companyName'), locale),
+                    onBlur: ({ value, fieldApi }) => invoiceEmailError(value, fieldApi.form.getFieldValue('companyName'), locale),
+                    onSubmit: ({ value, fieldApi }) => invoiceEmailError(value, fieldApi.form.getFieldValue('companyName'), locale),
+                }}
+            >
+                {(field) => (
+                    <InvoiceAddressTextField
+                        field={field}
+                        id="invoice-email"
+                        label={t(locale, 'common', 'invoiceAddress.email')}
+                        autoComplete="email"
+                        type="email"
+                        required={companyName.trim().length > 0}
+                        help={t(locale, 'common', 'invoiceAddress.emailHelp')}
+                        helpId="invoice-email-help"
                         submissionAttempts={submissionAttempts}
                     />
                 )}

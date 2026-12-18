@@ -4,6 +4,7 @@ import { invoiceAddressFormatLines, invoiceAddressFormatPlainText } from './invo
 
 const address = {
     companyName: '  Host GmbH  ',
+    email: '  rechnung@host.de  ',
     firstName: 'Anna',
     lastName: 'Schmidt',
     country: 'DE',
@@ -22,11 +23,12 @@ describe('invoiceAddressFormatLines', () => {
             'c/o Büro',
             '80331 München',
             'Germany',
+            'rechnung@host.de',
         ]);
     });
 
     it('skips blank company and line2', () => {
-        expect(invoiceAddressFormatLines({ ...address, companyName: '', line2: '   ' }, { locale: 'en' })).toEqual([
+        expect(invoiceAddressFormatLines({ ...address, companyName: '', email: '', line2: '   ' }, { locale: 'en' })).toEqual([
             'Anna Schmidt',
             'Marienplatz 1',
             '80331 München',
@@ -37,7 +39,7 @@ describe('invoiceAddressFormatLines', () => {
 
 describe('invoiceAddressFormatPlainText', () => {
     it('joins lines with newlines for clipboard copy', () => {
-        expect(invoiceAddressFormatPlainText({ ...address, companyName: null, line2: '' }, { locale: 'de' })).toBe(
+        expect(invoiceAddressFormatPlainText({ ...address, companyName: null, email: null, line2: '' }, { locale: 'de' })).toBe(
             'Anna Schmidt\nMarienplatz 1\n80331 München\nDeutschland',
         );
     });

@@ -243,6 +243,7 @@ describe('cookUpdate', () => {
                 input: {
                     invoiceAddress: {
                         companyName: '  peopleeat kitchen  ',
+                        email: '  Billing@Peopleeat.Kitchen ',
                         firstName: '  ada  ',
                         lastName: '  smith  ',
                         country: ' de ',
@@ -262,6 +263,7 @@ describe('cookUpdate', () => {
         const [row] = await testDb.select().from(cooks).where(eq(cooks.cookId, user.userId));
         expect(row!.invoiceAddress).toEqual({
             companyName: 'Peopleeat kitchen',
+            email: 'billing@peopleeat.kitchen',
             firstName: 'Ada',
             lastName: 'Smith',
             country: 'DE',

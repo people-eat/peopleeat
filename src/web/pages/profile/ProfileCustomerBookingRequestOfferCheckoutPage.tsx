@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { useMutation } from 'urql';
 
 import { t } from '../../../i18n/t';
-import { toStripeCountryCode, userDisplayName } from '../../../shared';
+import { invoiceAddressEmailPrefill, toStripeCountryCode, userDisplayName } from '../../../shared';
 import { bookingRequestCheckoutFunnelArea } from '../../../shared/bookingRequestCheckoutFunnel';
 import { Avatar, AvatarFallback, AvatarImage } from '../../components/base/avatar';
 import { Button } from '../../components/base/button';
@@ -46,9 +46,10 @@ export function profileCustomerBookingRequestOfferCheckoutPageVariables(bookingR
     return { bookingRequestId };
 }
 
-function invoiceAddressEmpty(seed?: { firstName?: string; lastName?: string }): GqlCInvoiceAddressInput {
+function invoiceAddressEmpty(seed?: { firstName?: string; lastName?: string; email?: string }): GqlCInvoiceAddressInput {
     return {
         companyName: '',
+        email: invoiceAddressEmailPrefill(null, seed?.email),
         firstName: seed?.firstName ?? '',
         lastName: seed?.lastName ?? '',
         country: '',
@@ -148,6 +149,7 @@ function invoiceAddressFromRequest(
     if (existing) {
         return {
             companyName: existing.companyName ?? '',
+            email: invoiceAddressEmailPrefill(existing.email, customer.emailAddress),
             firstName: existing.firstName,
             lastName: existing.lastName,
             country: toStripeCountryCode(existing.country) || existing.country,
@@ -157,7 +159,11 @@ function invoiceAddressFromRequest(
             line2: existing.line2,
         };
     }
-    return invoiceAddressEmpty({ firstName: customer.firstName, lastName: customer.lastName });
+    return invoiceAddressEmpty({
+        firstName: customer.firstName,
+        lastName: customer.lastName,
+        email: customer.emailAddress ?? undefined,
+    });
 }
 
 export function ProfileCustomerBookingRequestOfferCheckoutPage({
@@ -247,6 +253,7 @@ export function ProfileCustomerBookingRequestOfferCheckoutPage({
         }
         setInvoiceAddress((previous) => ({
             companyName: previous.companyName,
+            email: invoiceAddressEmailPrefill(previous.email, customerUser.emailAddress),
             firstName: previous.firstName || customerUser.firstName,
             lastName: previous.lastName || customerUser.lastName,
             country,
@@ -266,6 +273,7 @@ export function ProfileCustomerBookingRequestOfferCheckoutPage({
                 invoiceAddress: {
                     ...invoiceAddress,
                     companyName: invoiceAddress.companyName || '',
+                    email: invoiceAddress.email || '',
                     line2: invoiceAddress.line2 || '',
                     country: toStripeCountryCode(invoiceAddress.country) || invoiceAddress.country,
                 },

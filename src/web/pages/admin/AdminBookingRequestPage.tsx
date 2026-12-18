@@ -751,6 +751,7 @@ function AdminBookingRequestDetailFields({ bookingRequest }: { bookingRequest: A
                                   invoice.line2,
                                   `${invoice.postalCode} ${invoice.city}`,
                                   invoice.country,
+                                  invoice.email,
                               ]
                                   .filter((part) => part && String(part).trim().length > 0)
                                   .join(', ')

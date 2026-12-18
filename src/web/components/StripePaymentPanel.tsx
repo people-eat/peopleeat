@@ -7,6 +7,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { t } from '../../i18n/t';
 import type { Locale } from '../../shared';
+import { invoiceAddressEmailIssue } from '../../shared';
 import type { GqlCInvoiceAddressInput } from '../graphql/generated';
 
 import { Input } from './base/input';
@@ -102,8 +103,16 @@ function StripePaymentPanelForm({
     const stripe = useStripe();
     const elements = useElements();
     const [addressComplete, setAddressComplete] = useState(false);
+    const [emailError, setEmailError] = useState<string | undefined>(undefined);
     /** Stays true after a successful confirm until parent resets `confirm` — prevents double Stripe confirm. */
     const confirmingRef = useRef(false);
+
+    function invoiceEmailErrorText(email: string, companyName: string): string | undefined {
+        const issue = invoiceAddressEmailIssue(email, companyName);
+        if (issue === 'required') return t(locale, 'common', 'invoiceAddress.emailRequired');
+        if (issue === 'invalid') return t(locale, 'common', 'invoiceAddress.emailInvalid');
+        return undefined;
+    }
 
     const reportSuccess = useEffectEvent(() => {
         onSuccess();
@@ -121,6 +130,14 @@ function StripePaymentPanelForm({
         if (!stripe || !elements) return;
         if (!addressComplete) {
             reportFailure(t(locale, 'common', 'stripePayment.billingIncomplete'));
+            return;
+        }
+        const emailIssue = invoiceEmailErrorText(invoiceAddress.email, invoiceAddress.companyName);
+        if (emailIssue) {
+            setEmailError(emailIssue);
+            reportFailure(
+                invoiceAddress.companyName.trim().length > 0 ? t(locale, 'common', 'stripePayment.invoiceEmailIncomplete') : emailIssue,
+            );
             return;
         }
 
@@ -156,7 +173,7 @@ function StripePaymentPanelForm({
                 reportFailure();
             }
         })();
-    }, [addressComplete, confirm, elements, kind, locale, stripe]);
+    }, [addressComplete, confirm, elements, invoiceAddress.companyName, invoiceAddress.email, kind, locale, stripe]);
 
     function onAddressChange(event: StripeAddressElementChangeEvent) {
         setAddressComplete(event.complete);
@@ -164,6 +181,7 @@ function StripePaymentPanelForm({
         const address = event.value.address;
         onInvoiceAddressChange({
             companyName: invoiceAddress.companyName,
+            email: invoiceAddress.email,
             firstName,
             lastName,
             country: address.country,
@@ -210,23 +228,58 @@ function StripePaymentPanelForm({
                 onChange={onAddressChange}
             />
 
-            <div className="grid gap-1.5">
-                <label htmlFor="stripe-company-name" className="text-sm font-medium">
-                    {t(locale, 'common', 'stripePayment.companyOptional')}
-                </label>
-                <Input
-                    id="stripe-company-name"
-                    type="text"
-                    autoComplete="organization"
-                    value={invoiceAddress.companyName}
-                    onChange={(event) =>
-                        onInvoiceAddressChange({
-                            ...invoiceAddress,
-                            companyName: event.target.value,
-                        })
-                    }
-                    placeholder={t(locale, 'common', 'stripePayment.companyName')}
-                />
+            <div className="grid items-start gap-4 sm:grid-cols-2">
+                <div className="grid gap-1.5">
+                    <label htmlFor="stripe-company-name" className="text-sm font-medium">
+                        {t(locale, 'common', 'stripePayment.companyOptional')}
+                    </label>
+                    <Input
+                        id="stripe-company-name"
+                        type="text"
+                        autoComplete="organization"
+                        value={invoiceAddress.companyName}
+                        onChange={(event) => {
+                            const companyName = event.target.value;
+                            onInvoiceAddressChange({
+                                ...invoiceAddress,
+                                companyName,
+                            });
+                            setEmailError(invoiceEmailErrorText(invoiceAddress.email, companyName));
+                        }}
+                        placeholder={t(locale, 'common', 'stripePayment.companyName')}
+                    />
+                </div>
+                <div className="grid gap-1.5">
+                    <label htmlFor="stripe-invoice-email" className="text-sm font-medium">
+                        {t(locale, 'common', 'invoiceAddress.email')}
+                    </label>
+                    <Input
+                        id="stripe-invoice-email"
+                        type="email"
+                        autoComplete="email"
+                        value={invoiceAddress.email}
+                        onChange={(event) => {
+                            const email = event.target.value;
+                            onInvoiceAddressChange({
+                                ...invoiceAddress,
+                                email,
+                            });
+                            setEmailError(invoiceEmailErrorText(email, invoiceAddress.companyName));
+                        }}
+                        onBlur={() => setEmailError(invoiceEmailErrorText(invoiceAddress.email, invoiceAddress.companyName))}
+                        aria-required={invoiceAddress.companyName.trim().length > 0 || undefined}
+                        aria-invalid={emailError != null || undefined}
+                        aria-describedby={emailError ? 'stripe-invoice-email-error' : 'stripe-invoice-email-help'}
+                    />
+                    <p id="stripe-invoice-email-help" className="text-sm text-muted-foreground">
+                        {t(locale, 'common', 'invoiceAddress.emailHelp')}
+                    </p>
+                    {emailError ? (
+                        <p id="stripe-invoice-email-error" className="text-sm text-destructive" role="alert">
+                            {emailError}
+                        </p>
+                    ) : null}
+                </div>
             </div>
         </div>
     );

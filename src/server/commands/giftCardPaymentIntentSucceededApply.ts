@@ -7,7 +7,10 @@ import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { StripePaymentIntentBillingAddress } from '../stripe/StripePayment';
 import { giftCardPayFinalize } from '../utils/giftCardPayFinalize';
 
-function giftCardInvoiceAddressFromBilling(billing: StripePaymentIntentBillingAddress): GiftCardInvoiceAddress | null {
+function giftCardInvoiceAddressFromBilling(
+    billing: StripePaymentIntentBillingAddress,
+    invoiceEmail: string,
+): GiftCardInvoiceAddress | null {
     const name = billing.name?.trim() ?? '';
     const space = name.indexOf(' ');
     const firstName = space === -1 ? name : name.slice(0, space);
@@ -18,6 +21,7 @@ function giftCardInvoiceAddressFromBilling(billing: StripePaymentIntentBillingAd
     }
     return invoiceAddressNormalize({
         companyName: '',
+        email: invoiceEmail,
         firstName,
         lastName,
         country: address.country,
@@ -48,7 +52,7 @@ export async function giftCardPaymentIntentSucceededApply(paymentIntentId: strin
     }
 
     const billing = await serverRuntime.stripe.paymentIntentBillingAddressFindOne(paymentIntentId);
-    const invoiceAddress = billing ? giftCardInvoiceAddressFromBilling(billing) : null;
+    const invoiceAddress = billing ? giftCardInvoiceAddressFromBilling(billing, row.buyerEmail) : null;
 
     if (invoiceAddress && row.buyerUserId) {
         await serverRuntime.stripe.customerUpdate({

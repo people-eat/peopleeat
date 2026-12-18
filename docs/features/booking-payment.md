@@ -4,8 +4,8 @@ After dual acceptance, the customer pays (or completes a €0 path); later an ad
 
 ## Behavior
 
-1. When customer and cook both accept an offer, the customer is guided to a **dedicated checkout** page for that offer (invoice address +
-   card / setup flow). Gift cards and promo codes fold into the customer total when applied.
+1. When customer and cook both accept an offer, the customer is guided to a **dedicated checkout** page for that offer (invoice address,
+   invoice email, card / setup flow). Gift cards and promo codes fold into the customer total when applied.
 2. **€0** totals (fully covered by credit) skip card collection and still confirm the booking.
 3. After successful payment (or €0 accept), the customer receives a confirmation email with an evening calendar file. Accept also emails the
    chosen cook (same file) and notifies sibling cooks who were not chosen (no file). The chosen cook can read the checkout **invoice
@@ -60,8 +60,10 @@ same webhook endpoint but their own finalize (`giftCardPayFinalize`), not the bo
 - Checkout: `/profile/booking-requests/$id/offers/$offerId/checkout` (`StripePaymentPanel`); `bookingRequestOfferPaymentStatusUpdate`;
   `useUserUpdatesSeed`. Layout is a 1/3 summary column (cook, configured-menu collage from meal images, optional extras picker when
   `BOOKING_REQUEST_OFFER_ADDONS` is on, cost) + 2/3 payment/invoice column (`max-w-6xl`). Event address reuse is a short “Übernehmen” /
-  “Apply” control with a left-side label, not a long button. Extras on checkout use the same meal-style cards as the offer tab; toggling
-  them while `paymentStatus` is still `EMPTY` reprices the offer and may refresh the Stripe client secret.
+  “Apply” control with a left-side label, not a long button. Company name and invoice email sit side by side under the Stripe Address
+  Element; email is prefilled from the account and required when a company is entered (`invoiceAddressAssert`). The same editor rules apply
+  on `InvoiceAddressEditor` (guest billing dialog, cook finances). Extras on checkout use the same meal-style cards as the offer tab;
+  toggling them while `paymentStatus` is still `EMPTY` reprices the offer and may refresh the Stripe client secret.
 - Checkout + Stripe webhook (`POST /api/webhooks/stripe` → `stripeWebhookApply`) share `bookingRequestOfferPaymentFinalize` for PI/SI
   success; fail/cancel mark `paymentStatus: FAILED`. Dual channel is intentional: the status transition is an atomic claim (conditional
   `paymentStatus` update). Only the winner sends Slack ("Zahlung bestätigt"), confirmation email, session event, offer-timeline milestones,

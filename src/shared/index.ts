@@ -13,9 +13,9 @@ export type { BookingRequestFormPriceClassType, BookingRequestPriceClassInfo } f
 export { capitalizeFirstLetter } from './capitalizeFirstLetter';
 export { containsPhoneNumber } from './containsPhoneNumber';
 export { cookBiographyContactContains, cookBiographyContactStrip, cookBiographyNormalize } from './cookBiographyContact';
-export { emailNormalize } from './emailNormalize';
+export { emailFormatIsValid, emailNormalize } from './emailNormalize';
 export { invoiceAddressFormatLines, invoiceAddressFormatPlainText } from './invoiceAddressFormat';
-export { invoiceAddressNormalize } from './invoiceAddressNormalize';
+export { invoiceAddressEmailIssue, invoiceAddressEmailPrefill, invoiceAddressNormalize } from './invoiceAddressNormalize';
 export type { InvoiceAddressInput, InvoiceAddressNormalized } from './invoiceAddressNormalize';
 export { phoneNumberAssert, phoneNumberForWhatsAppApi, phoneNumberNormalize } from './phoneNumber';
 export { isTestimonialRating, testimonialRatingAssertRequired, testimonialRatingNormalize } from './testimonialRating';

@@ -7,6 +7,7 @@ describe('invoiceAddressNormalize', () => {
         expect(
             invoiceAddressNormalize({
                 companyName: '  acme   gmbh ',
+                email: '  Billing@Acme.DE ',
                 firstName: '  anna ',
                 lastName: '  müller  ',
                 country: ' de ',
@@ -17,6 +18,7 @@ describe('invoiceAddressNormalize', () => {
             }),
         ).toEqual({
             companyName: 'Acme gmbh',
+            email: 'billing@acme.de',
             firstName: 'Anna',
             lastName: 'Müller',
             country: 'DE',
@@ -27,19 +29,20 @@ describe('invoiceAddressNormalize', () => {
         });
     });
 
-    it('clears blank company names', () => {
-        expect(
-            invoiceAddressNormalize({
-                companyName: '   ',
-                firstName: 'Ada',
-                lastName: 'Lovelace',
-                country: 'DE',
-                city: 'Berlin',
-                postalCode: '10115',
-                line1: 'Street 1',
-                line2: '',
-            }).companyName,
-        ).toBeNull();
+    it('clears blank company names and emails', () => {
+        const normalized = invoiceAddressNormalize({
+            companyName: '   ',
+            email: '  ',
+            firstName: 'Ada',
+            lastName: 'Lovelace',
+            country: 'DE',
+            city: 'Berlin',
+            postalCode: '10115',
+            line1: 'Street 1',
+            line2: '',
+        });
+        expect(normalized.companyName).toBeNull();
+        expect(normalized.email).toBeNull();
     });
 
     it('accepts a complete ISO-alpha-2 address', () => {
@@ -56,6 +59,55 @@ describe('invoiceAddressNormalize', () => {
                 'test',
             ),
         ).not.toThrow();
+    });
+
+    it('requires invoice email when a company name is set', () => {
+        expect(() =>
+            invoiceAddressAssert(
+                invoiceAddressNormalize({
+                    companyName: 'Acme GmbH',
+                    firstName: 'Ada',
+                    lastName: 'Lovelace',
+                    country: 'DE',
+                    city: 'Berlin',
+                    postalCode: '10115',
+                    line1: 'Street 1',
+                }),
+                'test',
+            ),
+        ).toThrow('test: invoice email required when company name is set');
+        expect(() =>
+            invoiceAddressAssert(
+                invoiceAddressNormalize({
+                    companyName: 'Acme GmbH',
+                    email: 'billing@acme.de',
+                    firstName: 'Ada',
+                    lastName: 'Lovelace',
+                    country: 'DE',
+                    city: 'Berlin',
+                    postalCode: '10115',
+                    line1: 'Street 1',
+                }),
+                'test',
+            ),
+        ).not.toThrow();
+    });
+
+    it('rejects an invalid invoice email', () => {
+        expect(() =>
+            invoiceAddressAssert(
+                invoiceAddressNormalize({
+                    email: 'not-an-email',
+                    firstName: 'Ada',
+                    lastName: 'Lovelace',
+                    country: 'DE',
+                    city: 'Berlin',
+                    postalCode: '10115',
+                    line1: 'Street 1',
+                }),
+                'test',
+            ),
+        ).toThrow('test: invoice email invalid');
     });
 
     it('rejects a blank required field and a non ISO country', () => {

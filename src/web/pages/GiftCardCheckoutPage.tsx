@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { createRequest, useClient, useMutation } from 'urql';
 import { pipe, subscribe } from 'wonka';
 
-import { formatCurrency, formatDate, userDisplayName } from '../../shared';
+import { formatCurrency, formatDate, invoiceAddressEmailPrefill, userDisplayName } from '../../shared';
 import { giftCardFunnelArea } from '../../shared/giftCardFunnel';
 import { Button } from '../components/base/button';
 import { Footer } from '../components/Footer';
@@ -22,9 +22,10 @@ const StripePaymentPanel = lazy(async () => {
 
 type CheckoutSession = GqlCGiftCardCheckoutPageQuery['currentSession'];
 
-function invoiceAddressEmpty(): GqlCInvoiceAddressInput {
+function invoiceAddressEmpty(seed?: { email?: string | null }): GqlCInvoiceAddressInput {
     return {
         companyName: '',
+        email: invoiceAddressEmailPrefill(null, seed?.email),
         firstName: '',
         lastName: '',
         country: '',
@@ -51,7 +52,11 @@ export function GiftCardCheckoutPage({
     const [session, setSession] = useState<CheckoutSession>(loaderData.data.currentSession);
     const [busy, setBusy] = useState(false);
     const [confirmPayment, setConfirmPayment] = useState(false);
-    const [invoiceAddress, setInvoiceAddress] = useState<GqlCInvoiceAddressInput>(invoiceAddressEmpty());
+    const [invoiceAddress, setInvoiceAddress] = useState<GqlCInvoiceAddressInput>(() =>
+        invoiceAddressEmpty({
+            email: loaderData.data.currentSession.user?.emailAddress ?? loaderData.data.currentSession.giftCard?.buyerEmail,
+        }),
+    );
 
     const [, giftCardPay] = useMutation(GiftCardCheckoutPayDocument);
     const [, trackFunnelInteraction] = useMutation(GiftCardFunnelTrackDocument);
@@ -108,6 +113,7 @@ export function GiftCardCheckoutPage({
                     invoiceAddress: {
                         ...invoiceAddress,
                         companyName: invoiceAddress.companyName || '',
+                        email: invoiceAddress.email || '',
                         line2: invoiceAddress.line2 || '',
                     },
                 },

@@ -1,8 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 
-import { invoiceAddressNormalize } from '../../shared/invoiceAddressNormalize';
+import { invoiceAddressAssert, invoiceAddressNormalize } from '../../shared/invoiceAddressNormalize';
 import { giftCards } from '../db/schema';
-import type { GiftCardInvoiceAddress } from '../domain/giftCard';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type { GqlSMutationResult, GqlSSession, GqlSUserMutation, GqlSUserMutationGiftCardPayArgs } from '../graphql/generated';
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
@@ -36,7 +35,8 @@ export async function giftCardPay(
             return { success: false };
         }
 
-        const invoiceAddress: GiftCardInvoiceAddress = invoiceAddressNormalize(input.invoiceAddress);
+        const invoiceAddress = invoiceAddressNormalize(input.invoiceAddress);
+        invoiceAddressAssert(invoiceAddress, 'giftCardPay');
 
         if (row.paymentStatus === 'PAYED') {
             await giftCardPayFinalize(serverRuntime, row, invoiceAddress);

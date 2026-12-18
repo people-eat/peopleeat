@@ -31,6 +31,7 @@ export function bookingRequestOfferPaymentDocumentKindIsValid(value: string): va
 
 export type BookingRequestOfferPaymentDocumentAddress = {
     companyName: string | null;
+    email: string | null;
     firstName: string;
     lastName: string;
     country: string;
@@ -227,6 +228,7 @@ function AddressBlock({ locale, address }: { locale: Locale; address: BookingReq
                 </span>
             ) : null}
             {country ? <span>{country}</span> : null}
+            {address.email ? <span>{address.email}</span> : null}
         </div>
     );
 }

@@ -50,7 +50,8 @@ on the offer. A copy already attached to an email stays on that email. Price cha
 email.
 
 €0 bookings and bookings paid outside the card flow can still have a document. A missing billing address omits that block. The guest name
-then comes from the account.
+then comes from the account. Invoice email (when saved) prints with the billing address so cooks and ops can copy it into e-invoicing
+software.
 
 When the tax PDF is still missing, the cook or guest can **request the invoice**: that stamps `cookInvoiceRequestedAt` /
 `customerInvoiceRequestedAt`, appends a requester-only offer event (`COOK_INVOICE_REQUESTED` / `USER_CUSTOMER_INVOICE_REQUESTED`, shown to

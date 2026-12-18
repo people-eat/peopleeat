@@ -17,6 +17,7 @@ beforeAll(async () => {
 
 const address = {
     companyName: 'Host GmbH',
+    email: 'rechnung@host.de',
     firstName: 'Anna',
     lastName: 'Schmidt',
     country: 'DE',
@@ -40,6 +41,7 @@ describe('CookGuestInvoiceFacts', () => {
         expect(screen.getByText('Anna Schmidt')).toBeTruthy();
         expect(screen.getByText('Marienplatz 1')).toBeTruthy();
         expect(screen.getByText('Germany')).toBeTruthy();
+        expect(screen.getByText('rechnung@host.de')).toBeTruthy();
         expect(screen.getByRole('button', { name: 'Copy amount' })).toBeTruthy();
         expect(screen.getByRole('button', { name: 'Copy address' })).toBeTruthy();
     });

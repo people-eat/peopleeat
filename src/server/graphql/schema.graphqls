@@ -3224,6 +3224,8 @@ enum GiftCardPurchaseErrorCode {
 
 type InvoiceAddress {
     companyName: String
+    # Invoice delivery / EN 16931 buyer electronic address. Null on rows saved before this field existed.
+    email: String
     firstName: String!
     lastName: String!
     country: String!
@@ -3237,6 +3239,8 @@ input InvoiceAddressInput {
     # Required for Zod validation-schema typing (optional String → z.nullish() breaks Properties<> under Zod v4).
     # Clients send "" when the buyer has no company.
     companyName: String!
+    # Clients send "" when the buyer has no invoice email. Commands require it when companyName is set.
+    email: String!
     firstName: String!
     lastName: String!
     country: String!

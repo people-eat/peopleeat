@@ -435,7 +435,8 @@
         "failed": "Платёж не прошёл.",
         "billingIncomplete": "Укажи полный платёжный адрес.",
         "companyOptional": "Компания (необязательно)",
-        "companyName": "Название компании"
+        "companyName": "Название компании",
+        "invoiceEmailIncomplete": "Укажи email для счетов, если вводишь компанию."
     },
     "giftCardCard": {
         "statusPayed": "Оплачено",
@@ -1157,6 +1158,10 @@
         "downloadWorksheet": "Скачать черновик"
     },
     "invoiceAddress": {
+        "email": "Email для счетов",
+        "emailRequired": "Укажи адрес электронной почты.",
+        "emailInvalid": "Укажи действительный адрес электронной почты.",
+        "emailHelp": "Обязательно, если указываешь компанию. Электронные счета уходят на этот адрес.",
         "firstName": "Имя",
         "firstNameRequired": "Укажи имя.",
         "lastName": "Фамилия",

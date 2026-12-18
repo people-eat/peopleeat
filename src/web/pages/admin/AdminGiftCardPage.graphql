@@ -22,6 +22,7 @@ query AdminGiftCardPage($giftCardId: ID!, $emailsCriterion: AdminOutboundEmailCr
                     paymentStatus
                     invoiceAddress {
                         companyName
+                        email
                         firstName
                         lastName
                         country

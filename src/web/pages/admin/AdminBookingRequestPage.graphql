@@ -38,6 +38,7 @@ fragment AdminBookingRequestPageRequest on AdminBookingRequest {
     }
     invoiceAddress {
         companyName
+        email
         firstName
         lastName
         country

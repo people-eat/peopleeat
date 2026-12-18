@@ -82,6 +82,7 @@ describe('toGqlCookBookingRequestOfferContext', () => {
         });
         expect(gql.invoiceAddress).toEqual({
             companyName: 'Acme GmbH',
+            email: null,
             firstName: 'Ada',
             lastName: 'Lovelace',
             country: 'DE',

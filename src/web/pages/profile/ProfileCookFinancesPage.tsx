@@ -721,7 +721,7 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
                 onOpenChange={setInvoiceDialogOpen}
                 invoiceAddress={invoiceAddress}
                 travelOrigin={cook.exactTravelOriginAddress ?? null}
-                seed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '' }}
+                seed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '', email: user?.emailAddress ?? '' }}
             />
             <CookGuestInvoiceFactsDialog
                 open={guestInvoiceDetailsOpen}
@@ -774,6 +774,7 @@ function CookInvoiceAddressSummary({ address, locale }: { address: GqlCInvoiceAd
                 {address.postalCode} {address.city}
             </span>
             {country ? <span>{country}</span> : <span>{address.country}</span>}
+            {address.email ? <span>{address.email}</span> : null}
         </address>
     );
 }

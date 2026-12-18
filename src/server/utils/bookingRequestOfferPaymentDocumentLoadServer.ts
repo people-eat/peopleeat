@@ -141,6 +141,7 @@ export async function bookingRequestOfferPaymentDocumentLoadServer(input: {
 function addressFromInvoice(
     invoiceAddress: {
         companyName?: string | null;
+        email?: string | null;
         firstName: string;
         lastName: string;
         country: string;
@@ -155,6 +156,7 @@ function addressFromInvoice(
     }
     return {
         companyName: invoiceAddress.companyName ?? null,
+        email: invoiceAddress.email ?? null,
         firstName: invoiceAddress.firstName,
         lastName: invoiceAddress.lastName,
         country: invoiceAddress.country,

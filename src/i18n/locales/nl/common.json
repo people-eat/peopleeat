@@ -435,7 +435,8 @@
         "failed": "Betaling mislukt.",
         "billingIncomplete": "Vul een compleet factuuradres in.",
         "companyOptional": "Bedrijf (optioneel)",
-        "companyName": "Bedrijfsnaam"
+        "companyName": "Bedrijfsnaam",
+        "invoiceEmailIncomplete": "Vul een e-mail voor facturen in als je een bedrijfsnaam opgeeft."
     },
     "giftCardCard": {
         "statusPayed": "Betaald",
@@ -1157,6 +1158,10 @@
         "downloadWorksheet": "Sjabloon downloaden"
     },
     "invoiceAddress": {
+        "email": "E-mail voor facturen",
+        "emailRequired": "Vul een e-mailadres in.",
+        "emailInvalid": "Vul een geldig e-mailadres in.",
+        "emailHelp": "Verplicht als je een bedrijfsnaam invult. E-facturen gaan naar dit adres.",
         "firstName": "Voornaam",
         "firstNameRequired": "Vul een voornaam in.",
         "lastName": "Achternaam",

@@ -4915,6 +4915,7 @@ export interface GqlCInvoiceAddress {
     city: Scalars['String']['output'];
     companyName?: Maybe<Scalars['String']['output']>;
     country: Scalars['String']['output'];
+    email?: Maybe<Scalars['String']['output']>;
     firstName: Scalars['String']['output'];
     lastName: Scalars['String']['output'];
     line1: Scalars['String']['output'];
@@ -4926,6 +4927,7 @@ export type GqlCInvoiceAddressInput = {
     city: Scalars['String']['input'];
     companyName: Scalars['String']['input'];
     country: Scalars['String']['input'];
+    email: Scalars['String']['input'];
     firstName: Scalars['String']['input'];
     lastName: Scalars['String']['input'];
     line1: Scalars['String']['input'];
@@ -10217,6 +10219,7 @@ export type GqlCGiftCardCheckoutPageQuery = {
             payment: { clientSecret: string; publishableKey: string } | null;
             invoiceAddress: {
                 companyName: string | null;
+                email: string | null;
                 firstName: string;
                 lastName: string;
                 country: string;
@@ -10257,6 +10260,7 @@ export type GqlCGiftCardCheckoutSessionUpdatesSubscription = {
             payment: { clientSecret: string; publishableKey: string } | null;
             invoiceAddress: {
                 companyName: string | null;
+                email: string | null;
                 firstName: string;
                 lastName: string;
                 country: string;
@@ -10318,6 +10322,7 @@ export type GqlCGiftCardPageQuery = {
             payment: { clientSecret: string; publishableKey: string } | null;
             invoiceAddress: {
                 companyName: string | null;
+                email: string | null;
                 firstName: string;
                 lastName: string;
                 country: string;
@@ -10390,6 +10395,7 @@ export type GqlCGiftCardSessionUpdatesSubscription = {
             payment: { clientSecret: string; publishableKey: string } | null;
             invoiceAddress: {
                 companyName: string | null;
+                email: string | null;
                 firstName: string;
                 lastName: string;
                 country: string;
@@ -13388,6 +13394,7 @@ export type GqlCAdminBookingRequestPageRequestFragment = {
     } | null;
     invoiceAddress: {
         companyName: string | null;
+        email: string | null;
         firstName: string;
         lastName: string;
         country: string;
@@ -13530,6 +13537,7 @@ export type GqlCAdminBookingRequestPageQuery = {
                     } | null;
                     invoiceAddress: {
                         companyName: string | null;
+                        email: string | null;
                         firstName: string;
                         lastName: string;
                         country: string;
@@ -13680,6 +13688,7 @@ export type GqlCAdminBookingRequestPageUpdatesSubscription = {
             } | null;
             invoiceAddress: {
                 companyName: string | null;
+                email: string | null;
                 firstName: string;
                 lastName: string;
                 country: string;
@@ -15171,6 +15180,7 @@ export type GqlCAdminGiftCardPageQuery = {
                     createdAt: string;
                     invoiceAddress: {
                         companyName: string | null;
+                        email: string | null;
                         firstName: string;
                         lastName: string;
                         country: string;
@@ -20435,6 +20445,7 @@ export type GqlCProfileCookBookingRequestOfferMenusEditPageUpdatesSubscription =
 
 export type GqlCProfileCookBookingRequestOfferPageUserFragment = {
     userId: string;
+    emailAddress: string | null;
     firstName: string;
     lastName: string;
     profilePicture: { url: string } | null;
@@ -20444,6 +20455,7 @@ export type GqlCProfileCookBookingRequestOfferPageUserFragment = {
         callDurationMinutes: number;
         invoiceAddress: {
             companyName: string | null;
+            email: string | null;
             firstName: string;
             lastName: string;
             country: string;
@@ -20593,6 +20605,7 @@ export type GqlCProfileCookBookingRequestOfferPageUserFragment = {
                 } | null;
                 invoiceAddress: {
                     companyName: string | null;
+                    email: string | null;
                     firstName: string;
                     lastName: string;
                     country: string;
@@ -20653,6 +20666,7 @@ export type GqlCProfileCookBookingRequestOfferPageQuery = {
     currentSession: {
         user: {
             userId: string;
+            emailAddress: string | null;
             firstName: string;
             lastName: string;
             profilePicture: { url: string } | null;
@@ -20662,6 +20676,7 @@ export type GqlCProfileCookBookingRequestOfferPageQuery = {
                 callDurationMinutes: number;
                 invoiceAddress: {
                     companyName: string | null;
+                    email: string | null;
                     firstName: string;
                     lastName: string;
                     country: string;
@@ -20821,6 +20836,7 @@ export type GqlCProfileCookBookingRequestOfferPageQuery = {
                         } | null;
                         invoiceAddress: {
                             companyName: string | null;
+                            email: string | null;
                             firstName: string;
                             lastName: string;
                             country: string;
@@ -20888,6 +20904,7 @@ export type GqlCProfileCookBookingRequestOfferPageUpdatesSubscriptionVariables =
 export type GqlCProfileCookBookingRequestOfferPageUpdatesSubscription = {
     userUpdates: {
         userId: string;
+        emailAddress: string | null;
         firstName: string;
         lastName: string;
         profilePicture: { url: string } | null;
@@ -20897,6 +20914,7 @@ export type GqlCProfileCookBookingRequestOfferPageUpdatesSubscription = {
             callDurationMinutes: number;
             invoiceAddress: {
                 companyName: string | null;
+                email: string | null;
                 firstName: string;
                 lastName: string;
                 country: string;
@@ -21056,6 +21074,7 @@ export type GqlCProfileCookBookingRequestOfferPageUpdatesSubscription = {
                     } | null;
                     invoiceAddress: {
                         companyName: string | null;
+                        email: string | null;
                         firstName: string;
                         lastName: string;
                         country: string;
@@ -22505,6 +22524,7 @@ export type GqlCProfileCookChefProfileUserUpdateMutation = { user: { userUpdate:
 
 export type GqlCProfileFinancesInvoiceAddressFragment = {
     companyName: string | null;
+    email: string | null;
     firstName: string;
     lastName: string;
     country: string;
@@ -22544,6 +22564,7 @@ export type GqlCProfileFinancesPaidOfferFragment = {
         exactEventAddress: { city: string };
         invoiceAddress: {
             companyName: string | null;
+            email: string | null;
             firstName: string;
             lastName: string;
             country: string;
@@ -22571,6 +22592,7 @@ export type GqlCProfileFinancesCookFragment = {
     } | null;
     invoiceAddress: {
         companyName: string | null;
+        email: string | null;
         firstName: string;
         lastName: string;
         country: string;
@@ -22600,6 +22622,7 @@ export type GqlCProfileFinancesCookFragment = {
             exactEventAddress: { city: string };
             invoiceAddress: {
                 companyName: string | null;
+                email: string | null;
                 firstName: string;
                 lastName: string;
                 country: string;
@@ -22639,6 +22662,7 @@ export type GqlCProfileFinancesStripeWalletFragment = {
 
 export type GqlCProfileFinancesUserFragment = {
     userId: string;
+    emailAddress: string | null;
     firstName: string;
     lastName: string;
     cook: {
@@ -22656,6 +22680,7 @@ export type GqlCProfileFinancesUserFragment = {
         } | null;
         invoiceAddress: {
             companyName: string | null;
+            email: string | null;
             firstName: string;
             lastName: string;
             country: string;
@@ -22685,6 +22710,7 @@ export type GqlCProfileFinancesUserFragment = {
                 exactEventAddress: { city: string };
                 invoiceAddress: {
                     companyName: string | null;
+                    email: string | null;
                     firstName: string;
                     lastName: string;
                     country: string;
@@ -22706,6 +22732,7 @@ export type GqlCProfileCookFinancesPageQuery = {
         sessionId: string;
         user: {
             userId: string;
+            emailAddress: string | null;
             firstName: string;
             lastName: string;
             cook: {
@@ -22745,6 +22772,7 @@ export type GqlCProfileCookFinancesPageQuery = {
                 } | null;
                 invoiceAddress: {
                     companyName: string | null;
+                    email: string | null;
                     firstName: string;
                     lastName: string;
                     country: string;
@@ -22774,6 +22802,7 @@ export type GqlCProfileCookFinancesPageQuery = {
                         exactEventAddress: { city: string };
                         invoiceAddress: {
                             companyName: string | null;
+                            email: string | null;
                             firstName: string;
                             lastName: string;
                             country: string;
@@ -22828,6 +22857,7 @@ export type GqlCProfileCookFinancesPageUpdatesSubscriptionVariables = Exact<{ [k
 export type GqlCProfileCookFinancesPageUpdatesSubscription = {
     userUpdates: {
         userId: string;
+        emailAddress: string | null;
         firstName: string;
         lastName: string;
         cook: {
@@ -22845,6 +22875,7 @@ export type GqlCProfileCookFinancesPageUpdatesSubscription = {
             } | null;
             invoiceAddress: {
                 companyName: string | null;
+                email: string | null;
                 firstName: string;
                 lastName: string;
                 country: string;
@@ -22874,6 +22905,7 @@ export type GqlCProfileCookFinancesPageUpdatesSubscription = {
                     exactEventAddress: { city: string };
                     invoiceAddress: {
                         companyName: string | null;
+                        email: string | null;
                         firstName: string;
                         lastName: string;
                         country: string;
@@ -23964,6 +23996,7 @@ export type GqlCProfileCustomerBookingRequestOfferCheckoutPageUserFragment = {
         exactEventAddress: { addressLine1: string; addressLine2: string; city: string; postCode: string; country: string };
         invoiceAddress: {
             companyName: string | null;
+            email: string | null;
             firstName: string;
             lastName: string;
             country: string;
@@ -24024,6 +24057,7 @@ export type GqlCProfileCustomerBookingRequestOfferCheckoutPageQuery = {
                 exactEventAddress: { addressLine1: string; addressLine2: string; city: string; postCode: string; country: string };
                 invoiceAddress: {
                     companyName: string | null;
+                    email: string | null;
                     firstName: string;
                     lastName: string;
                     country: string;
@@ -24088,6 +24122,7 @@ export type GqlCProfileCustomerBookingRequestOfferCheckoutPageUpdatesSubscriptio
             exactEventAddress: { addressLine1: string; addressLine2: string; city: string; postCode: string; country: string };
             invoiceAddress: {
                 companyName: string | null;
+                email: string | null;
                 firstName: string;
                 lastName: string;
                 country: string;
@@ -24154,6 +24189,7 @@ export type GqlCProfileCustomerBookingRequestOfferPageUserFragment = {
         };
         invoiceAddress: {
             companyName: string | null;
+            email: string | null;
             firstName: string;
             lastName: string;
             country: string;
@@ -24363,6 +24399,7 @@ export type GqlCProfileCustomerBookingRequestOfferPageQuery = {
                 };
                 invoiceAddress: {
                     companyName: string | null;
+                    email: string | null;
                     firstName: string;
                     lastName: string;
                     country: string;
@@ -24583,6 +24620,7 @@ export type GqlCProfileCustomerBookingRequestOfferPageUpdatesSubscription = {
             };
             invoiceAddress: {
                 companyName: string | null;
+                email: string | null;
                 firstName: string;
                 lastName: string;
                 country: string;
@@ -25493,6 +25531,7 @@ export type GqlCProfileCustomerBookingRequestsPageUpdatesSubscription = {
 
 export type GqlCProfileCustomerInvoicesPageUserFragment = {
     userId: string;
+    emailAddress: string | null;
     firstName: string;
     lastName: string;
     bookingRequests: Array<{
@@ -25501,6 +25540,7 @@ export type GqlCProfileCustomerInvoicesPageUserFragment = {
         dateTime: string;
         invoiceAddress: {
             companyName: string | null;
+            email: string | null;
             firstName: string;
             lastName: string;
             country: string;
@@ -25531,6 +25571,7 @@ export type GqlCProfileCustomerInvoicesPageQuery = {
     currentSession: {
         user: {
             userId: string;
+            emailAddress: string | null;
             firstName: string;
             lastName: string;
             bookingRequests: Array<{
@@ -25539,6 +25580,7 @@ export type GqlCProfileCustomerInvoicesPageQuery = {
                 dateTime: string;
                 invoiceAddress: {
                     companyName: string | null;
+                    email: string | null;
                     firstName: string;
                     lastName: string;
                     country: string;
@@ -25570,6 +25612,7 @@ export type GqlCProfileCustomerInvoicesPageUpdatesSubscriptionVariables = Exact<
 export type GqlCProfileCustomerInvoicesPageUpdatesSubscription = {
     userUpdates: {
         userId: string;
+        emailAddress: string | null;
         firstName: string;
         lastName: string;
         bookingRequests: Array<{
@@ -25578,6 +25621,7 @@ export type GqlCProfileCustomerInvoicesPageUpdatesSubscription = {
             dateTime: string;
             invoiceAddress: {
                 companyName: string | null;
+                email: string | null;
                 firstName: string;
                 lastName: string;
                 country: string;
@@ -31804,6 +31848,7 @@ export const AdminBookingRequestPageRequestFragmentDoc = {
                             kind: 'SelectionSet',
                             selections: [
                                 { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                 { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                 { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                 { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -35871,6 +35916,7 @@ export const ProfileCookBookingRequestOfferPageUserFragmentDoc = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'emailAddress' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     {
@@ -35894,6 +35940,7 @@ export const ProfileCookBookingRequestOfferPageUserFragmentDoc = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -36298,6 +36345,7 @@ export const ProfileCookBookingRequestOfferPageUserFragmentDoc = {
                                                                 kind: 'SelectionSet',
                                                                 selections: [
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                                                    { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -38008,6 +38056,7 @@ export const ProfileFinancesInvoiceAddressFragmentDoc = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -38136,6 +38185,7 @@ export const ProfileFinancesPaidOfferFragmentDoc = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -38213,6 +38263,7 @@ export const ProfileFinancesCookFragmentDoc = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -38357,6 +38408,7 @@ export const ProfileFinancesUserFragmentDoc = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'emailAddress' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     {
@@ -38394,6 +38446,7 @@ export const ProfileFinancesUserFragmentDoc = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -39390,6 +39443,7 @@ export const ProfileCustomerBookingRequestOfferCheckoutPageUserFragmentDoc = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -39619,6 +39673,7 @@ export const ProfileCustomerBookingRequestOfferPageUserFragmentDoc = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -40734,6 +40789,7 @@ export const ProfileCustomerInvoicesPageUserFragmentDoc = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'emailAddress' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     {
@@ -40752,6 +40808,7 @@ export const ProfileCustomerInvoicesPageUserFragmentDoc = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -50148,6 +50205,7 @@ export const GiftCardCheckoutPageDocument = {
                                                     kind: 'SelectionSet',
                                                     selections: [
                                                         { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -50255,6 +50313,7 @@ export const GiftCardCheckoutSessionUpdatesDocument = {
                                                     kind: 'SelectionSet',
                                                     selections: [
                                                         { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -50455,6 +50514,7 @@ export const GiftCardPageDocument = {
                                                     kind: 'SelectionSet',
                                                     selections: [
                                                         { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -50724,6 +50784,7 @@ export const GiftCardSessionUpdatesDocument = {
                                                     kind: 'SelectionSet',
                                                     selections: [
                                                         { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                                         { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -60842,6 +60903,7 @@ export const AdminBookingRequestPageDocument = {
                             kind: 'SelectionSet',
                             selections: [
                                 { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                 { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                 { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                 { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -61297,6 +61359,7 @@ export const AdminBookingRequestPageUpdatesDocument = {
                             kind: 'SelectionSet',
                             selections: [
                                 { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                 { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                 { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                 { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -66677,6 +66740,7 @@ export const AdminGiftCardPageDocument = {
                                                                                     kind: 'Field',
                                                                                     name: { kind: 'Name', value: 'companyName' },
                                                                                 },
+                                                                                { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                                                                 {
                                                                                     kind: 'Field',
                                                                                     name: { kind: 'Name', value: 'firstName' },
@@ -85798,6 +85862,7 @@ export const ProfileCookBookingRequestOfferPageDocument = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'emailAddress' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     {
@@ -85821,6 +85886,7 @@ export const ProfileCookBookingRequestOfferPageDocument = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -86225,6 +86291,7 @@ export const ProfileCookBookingRequestOfferPageDocument = {
                                                                 kind: 'SelectionSet',
                                                                 selections: [
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                                                    { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -86454,6 +86521,7 @@ export const ProfileCookBookingRequestOfferPageUpdatesDocument = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'emailAddress' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     {
@@ -86477,6 +86545,7 @@ export const ProfileCookBookingRequestOfferPageUpdatesDocument = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -86881,6 +86950,7 @@ export const ProfileCookBookingRequestOfferPageUpdatesDocument = {
                                                                 kind: 'SelectionSet',
                                                                 selections: [
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                                                    { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                                                     { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -91612,6 +91682,7 @@ export const ProfileCookFinancesPageDocument = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -91789,6 +91860,7 @@ export const ProfileCookFinancesPageDocument = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'emailAddress' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     {
@@ -92010,6 +92082,7 @@ export const ProfileCookFinancesPageUpdatesDocument = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -92187,6 +92260,7 @@ export const ProfileCookFinancesPageUpdatesDocument = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'emailAddress' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     {
@@ -95378,6 +95452,7 @@ export const ProfileCustomerBookingRequestOfferCheckoutPageDocument = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -95631,6 +95706,7 @@ export const ProfileCustomerBookingRequestOfferCheckoutPageUpdatesDocument = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -96032,6 +96108,7 @@ export const ProfileCustomerBookingRequestOfferPageDocument = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -96720,6 +96797,7 @@ export const ProfileCustomerBookingRequestOfferPageUpdatesDocument = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -100143,6 +100221,7 @@ export const ProfileCustomerInvoicesPageDocument = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'emailAddress' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     {
@@ -100161,6 +100240,7 @@ export const ProfileCustomerInvoicesPageDocument = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },
@@ -100302,6 +100382,7 @@ export const ProfileCustomerInvoicesPageUpdatesDocument = {
                 kind: 'SelectionSet',
                 selections: [
                     { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                    { kind: 'Field', name: { kind: 'Name', value: 'emailAddress' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                     {
@@ -100320,6 +100401,7 @@ export const ProfileCustomerInvoicesPageUpdatesDocument = {
                                         kind: 'SelectionSet',
                                         selections: [
                                             { kind: 'Field', name: { kind: 'Name', value: 'companyName' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'country' } },

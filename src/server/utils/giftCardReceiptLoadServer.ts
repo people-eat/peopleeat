@@ -37,6 +37,7 @@ export async function giftCardReceiptLoadServer(input: { giftCardId: string; tok
         },
         invoiceAddress: {
             companyName: row.invoiceAddress.companyName ?? null,
+            email: row.invoiceAddress.email ?? null,
             firstName: row.invoiceAddress.firstName,
             lastName: row.invoiceAddress.lastName,
             country: row.invoiceAddress.country,

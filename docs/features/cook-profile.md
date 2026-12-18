@@ -67,12 +67,13 @@ Signed-in cooks manage these areas under `/profile/*`:
    them to add it (stacked in the same `gap-4` alert column as Stripe status banners); when set, the page shows the address with Edit. Both
    open an editor that saves via `CookUpdate.invoiceAddress` (full-page sheet below `md`, two-column dialog from `md` up), with Places
    autocomplete and a one-click **Use travel origin** fill when a travel origin exists. Required fields (name, street, postal code, city,
-   two-letter country) show inline errors after blur or Save; company and address line 2 stay optional. Getting started links here for
-   `INVOICE_ADDRESS`. Stripe CTAs still require admin approval. The primary Stripe action is a branded payout-account banner (partner logo
-   on the left, continue button on the right on desktop), named in cook language (**payout account** / Auszahlungskonto), not “Stripe”.
-   Coarse Stripe status uses info / warning alerts while setup is incomplete — see [status-messaging.md](../styles/status-messaging.md).
-   When setup is complete, a green check with a tooltip replaces the success status banner (payouts still released by the team after the
-   event). Connect flags (`stripeAccountActive` / `stripeAccountActiveWasReset`) also update from the Stripe `account.updated` webhook via
+   two-letter country) show inline errors after blur or Save; company and address line 2 stay optional. Invoice email is prefilled from the
+   account and required when a company name is set (e-invoice delivery / XRechnung BT-49). Getting started links here for `INVOICE_ADDRESS`.
+   Stripe CTAs still require admin approval. The primary Stripe action is a branded payout-account banner (partner logo on the left,
+   continue button on the right on desktop), named in cook language (**payout account** / Auszahlungskonto), not “Stripe”. Coarse Stripe
+   status uses info / warning alerts while setup is incomplete — see [status-messaging.md](../styles/status-messaging.md). When setup is
+   complete, a green check with a tooltip replaces the success status banner (payouts still released by the team after the event). Connect
+   flags (`stripeAccountActive` / `stripeAccountActiveWasReset`) also update from the Stripe `account.updated` webhook via
    `cookStripeAccountStatusApply`, so status can change before the cook opens finances. When a Connect account exists, the page also loads a
    **live** Stripe requirements snapshot (`Cook.stripeAccountDetails`) and shows a short checklist of what’s still needed (identity
    verification, bank account, pending review, overdue details). When setup is complete, an info CTA at the top of the page (full width,
@@ -182,10 +183,11 @@ reviews stay out of the cook-facing summary until published, matching public rul
   greeting on create); `''` = start blank each offer; non-empty = prefill. `Cook.defaultOfferMessage` / `AdminCook.defaultOfferMessage` /
   `CookUpdate.defaultOfferMessage` (omit = no change; empty string is stored; GraphQL `null` is ignored). Not on `PublicCook`. UI
   `CookDefaultOfferMessageFields` on chef-page edit. Phone numbers rejected; max 2000 chars; `textNormalizeProse`
-- Invoice / billing address: `Cooks.invoiceAddress` JSON (`GiftCardInvoiceAddress` shape); `Cook.invoiceAddress` /
-  `AdminCook.invoiceAddress`; `CookUpdate.invoiceAddress` (omit = no change; normalized via `invoiceAddressNormalize`). Not on `PublicCook`.
-  Onboarding `INVOICE_ADDRESS` while null (all cooks). Finances UI: warning `StatusAlert` + `CookInvoiceAddressDialog` (TanStack Form field
-  validators; ISO alpha-2 country; inline errors after blur or submit)
+- Invoice / billing address: `Cooks.invoiceAddress` JSON (`GiftCardInvoiceAddress` shape, optional `email`); `Cook.invoiceAddress` /
+  `AdminCook.invoiceAddress`; `CookUpdate.invoiceAddress` (omit = no change; normalized via `invoiceAddressNormalize`; email required when
+  `companyName` is set). Not on `PublicCook`. Onboarding `INVOICE_ADDRESS` while null (all cooks). Finances UI: warning `StatusAlert` +
+  `CookInvoiceAddressDialog` (TanStack Form field validators; ISO alpha-2 country; invoice email prefilled from the account; inline errors
+  after blur or submit)
 - Catalogs: `src/shared/cookProfile.ts` — validated in `cookUpdate`
 - Display pills: `CookProfileTags` / `CookProfileTag` in `src/web/components/CookProfileTags.tsx` — shared muted chips for cuisine style +
   cooking philosophy on public/hero/offer/featured surfaces and the chef-page listing-card preview (not `Badge secondary`, which is

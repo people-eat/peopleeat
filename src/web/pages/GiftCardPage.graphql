@@ -25,6 +25,7 @@ query GiftCardPage {
             }
             invoiceAddress {
                 companyName
+                email
                 firstName
                 lastName
                 country
@@ -79,6 +80,7 @@ subscription GiftCardSessionUpdates {
             }
             invoiceAddress {
                 companyName
+                email
                 firstName
                 lastName
                 country

@@ -4,6 +4,7 @@
 
 fragment ProfileCustomerInvoicesPageUser on User {
     userId
+    emailAddress
     firstName
     lastName
     bookingRequests {
@@ -12,6 +13,7 @@ fragment ProfileCustomerInvoicesPageUser on User {
         dateTime
         invoiceAddress {
             companyName
+            email
             firstName
             lastName
             country

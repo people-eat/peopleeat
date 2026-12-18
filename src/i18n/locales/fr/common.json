@@ -375,7 +375,8 @@
         "failed": "Paiement échoué.",
         "billingIncomplete": "Indique une adresse de facturation complète.",
         "companyOptional": "Entreprise (optionnel)",
-        "companyName": "Nom de l’entreprise"
+        "companyName": "Nom de l’entreprise",
+        "invoiceEmailIncomplete": "Indique un e-mail de facturation si tu saisis une entreprise."
     },
     "giftCardCard": {
         "statusPayed": "Payée",
@@ -1097,6 +1098,10 @@
         "downloadWorksheet": "Télécharger le modèle"
     },
     "invoiceAddress": {
+        "email": "E-mail de facturation",
+        "emailRequired": "Indique une adresse e-mail.",
+        "emailInvalid": "Indique une adresse e-mail valide.",
+        "emailHelp": "Obligatoire si tu indiques une entreprise. Les factures électroniques partent à cette adresse.",
         "firstName": "Prénom",
         "firstNameRequired": "Indique un prénom.",
         "lastName": "Nom",

@@ -355,7 +355,7 @@ export function ProfileCustomerInvoicesPage({
                 }}
                 bookingRequestId={invoiceAddressDialog?.bookingRequestId ?? invoiceDialogRequest?.bookingRequest.bookingRequestId ?? ''}
                 invoiceAddress={invoiceDialogRequest?.bookingRequest.invoiceAddress ?? null}
-                seed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '' }}
+                seed={{ firstName: user?.firstName ?? '', lastName: user?.lastName ?? '', email: user?.emailAddress ?? '' }}
                 eventAddress={invoiceDialogRequest?.bookingRequest.exactEventAddress}
                 onSaved={async () => {
                     const pending = invoiceAddressDialog;

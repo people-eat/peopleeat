@@ -161,6 +161,7 @@ function AdminGiftCardDetailFields({ giftCard }: { giftCard: AdminGiftCardDetail
                                 {address.postalCode} {address.city}
                             </span>
                             <span>{address.country}</span>
+                            {address.email ? <span>{address.email}</span> : null}
                         </div>
                     ) : (
                         <span className="text-muted-foreground">{empty}</span>

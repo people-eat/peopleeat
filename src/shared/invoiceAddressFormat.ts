@@ -20,6 +20,8 @@ export function invoiceAddressFormatLines(address: InvoiceAddressInput, options:
     if (cityLine.length > 0) lines.push(cityLine);
     const country = formatCountryName(address.country, options);
     if (country.length > 0) lines.push(country);
+    const email = address.email?.trim();
+    if (email) lines.push(email);
     return lines;
 }
 
