@@ -222,7 +222,7 @@ docs/
 
 - **Runtime**: Node.js, TypeScript 6
 - **Frontend**: React 19, TanStack Router + Start, URQL, Tailwind CSS 4, shadcn/Radix UI
-- **Backend**: Apollo Server 5, Drizzle ORM, PostgreSQL
+- **Backend**: Apollo Server 6, Drizzle ORM, PostgreSQL
 - **Real-time**: graphql-sse (SSE), PostgreSQL NOTIFY/LISTEN
 - **Validation**: Zod 4
 - **AI**: Vercel AI SDK

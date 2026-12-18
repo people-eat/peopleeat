@@ -1,6 +1,17 @@
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
+// GraphQL.js v17 ships a development build selected by the `development`
+// package condition. Vitest/Vite include that condition by default, so a
+// test file's `import { … } from 'graphql'` can resolve to the development
+// build while a dependency's `require('graphql')` gets the production
+// build. GraphQL.js then rejects every schema with
+// `Cannot use GraphQLSchema "…" from another module or realm`. Pin to the
+// conditions Node.js uses. Do not add `import`: Vitest applies these to
+// CommonJS `require()` too, and `import` would point those at ESM entry
+// points. See https://www.apollographql.com/docs/apollo-server/migration
+const graphqlNodeConditions = ['node', 'module-sync'];
+
 // Vitest is intentionally split from `vite.config.ts`. The dev/build config
 // loads the full TanStack Start + Nitro + React plugin stack, which Vitest 4 +
 // Vite 8's module runner cannot evaluate against React's CJS entry — every
@@ -21,10 +32,23 @@ import { defineConfig } from 'vitest/config';
 // Both projects share `src/server/test/vitestSetup.ts` for the global
 // console-spy setup; the web project layers its own jsdom-aware setup on top.
 export default defineConfig({
+    resolve: { conditions: graphqlNodeConditions },
+    ssr: {
+        resolve: {
+            conditions: graphqlNodeConditions,
+            externalConditions: graphqlNodeConditions,
+        },
+    },
     test: {
         projects: [
             {
-                resolve: { tsconfigPaths: true },
+                resolve: { tsconfigPaths: true, conditions: graphqlNodeConditions },
+                ssr: {
+                    resolve: {
+                        conditions: graphqlNodeConditions,
+                        externalConditions: graphqlNodeConditions,
+                    },
+                },
                 // Stub the build-time define so modules that reference
                 // `__SITE_LAST_MODIFIED__` (notably JSON-LD builders) compile and run
                 // under Vitest without needing a real git checkout. Per-project:
@@ -48,7 +72,13 @@ export default defineConfig({
                 },
             },
             {
-                resolve: { tsconfigPaths: true },
+                resolve: { tsconfigPaths: true, conditions: graphqlNodeConditions },
+                ssr: {
+                    resolve: {
+                        conditions: graphqlNodeConditions,
+                        externalConditions: graphqlNodeConditions,
+                    },
+                },
                 plugins: [viteReact()],
                 define: {
                     __SITE_LAST_MODIFIED__: JSON.stringify('2026-01-01T00:00:00Z'),

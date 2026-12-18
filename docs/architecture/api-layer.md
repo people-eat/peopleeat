@@ -33,7 +33,7 @@ uniqueness); GraphQL scalars are a first format gate only.
 Maps live in `codegen.ts` (`scalars` + server `scalarSchemas`). Client `.graphql` operation variables that take these types must declare the
 scalar name (e.g. `$email: EmailAddress!`), not `String!` / `Float!`.
 
-### Server (Apollo Server v5)
+### Server (Apollo Server v6)
 
 Apollo Server is set up in `src/server/graphql/server.ts` with two execution paths:
 
@@ -47,6 +47,11 @@ Concurrent callers share a single in-flight promise so Apollo's "start only once
 The schema is built with `@graphql-tools/schema` (`makeExecutableSchema`) combining the SDL and resolvers from `resolversCreate()`. The SDL
 file is imported with Vite's `?raw` suffix (`import schemaSource from './schema.graphqls?raw'`) so its contents are inlined into the server
 bundle — runtime `readFileSync` against a relative path would fail in the production Docker image, which only copies `.output/`.
+
+Apollo Server 6 requires GraphQL.js v17 (`graphql@^17.1.0`). Upgrade the two together; Apollo Server 5 does not accept GraphQL.js v17. We do
+not use `@defer` / `@stream`, `@cacheControl`, or Apollo's removed `hideSchemaDetailsFromClientErrors` /
+`status400ForVariableCoercionErrors` options. Vitest pins package `resolve.conditions` to Node's (`node`, `module-sync`) so GraphQL.js v17's
+development build is not mixed with its production build — see `vitest.config.ts`.
 
 ### Client (URQL)
 
@@ -304,6 +309,9 @@ Headers like `host`, `content-length`, and `connection` are intentionally exclud
 
 ## Consequences
 
+- Apollo Server 6 and GraphQL.js v17 must be upgraded together; Apollo Server 5's peer range does not include v17
+- `package.json` `overrides.graphql` keeps a single GraphQL.js copy. `graphql-codegen-typescript-validation-schema@0.19.0` still peers `^16`
+  but generates correctly against v17; drop the override when that plugin publishes a `^17` peer
 - Schema changes require running `npm run graphql:generate` before types are updated
 - Two separate generated files (server/client) with distinct prefixes prevent accidental cross-imports
 - Apollo Server does not natively support subscriptions, so the subscription path uses `graphql`'s `subscribe()` directly

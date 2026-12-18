@@ -76,10 +76,10 @@ function graphqlResponseBodyFromApolloResult(result: Awaited<ReturnType<typeof g
     data?: any;
     errors?: any;
 } {
-    // URQL expects `{ data, errors }`; Apollo Server v5 wraps it in
-    // `result.body` with a `kind` discriminator. We only emit single results
-    // here — incremental delivery (`@defer`/`@stream`) is not used by any
-    // operation in this app, so it's an error if we see one.
+    // URQL expects `{ data, errors }`; Apollo Server wraps it in `result.body`
+    // with a `kind` discriminator. We only emit single results here —
+    // incremental delivery (`@defer`/`@stream`) is not used by any operation
+    // in this app, so it's an error if we see one.
     if (result.body.kind === 'single') {
         return {
             data: result.body.singleResult.data,
