@@ -107,8 +107,8 @@ function StripePaymentPanelForm({
     /** Stays true after a successful confirm until parent resets `confirm` — prevents double Stripe confirm. */
     const confirmingRef = useRef(false);
 
-    function invoiceEmailErrorText(email: string, companyName: string): string | undefined {
-        const issue = invoiceAddressEmailIssue(email, companyName);
+    function invoiceEmailErrorText(email: string): string | undefined {
+        const issue = invoiceAddressEmailIssue(email);
         if (issue === 'required') return t(locale, 'common', 'invoiceAddress.emailRequired');
         if (issue === 'invalid') return t(locale, 'common', 'invoiceAddress.emailInvalid');
         return undefined;
@@ -132,12 +132,10 @@ function StripePaymentPanelForm({
             reportFailure(t(locale, 'common', 'stripePayment.billingIncomplete'));
             return;
         }
-        const emailIssue = invoiceEmailErrorText(invoiceAddress.email, invoiceAddress.companyName);
+        const emailIssue = invoiceEmailErrorText(invoiceAddress.email);
         if (emailIssue) {
             setEmailError(emailIssue);
-            reportFailure(
-                invoiceAddress.companyName.trim().length > 0 ? t(locale, 'common', 'stripePayment.invoiceEmailIncomplete') : emailIssue,
-            );
+            reportFailure(emailIssue);
             return;
         }
 
@@ -239,12 +237,10 @@ function StripePaymentPanelForm({
                         autoComplete="organization"
                         value={invoiceAddress.companyName}
                         onChange={(event) => {
-                            const companyName = event.target.value;
                             onInvoiceAddressChange({
                                 ...invoiceAddress,
-                                companyName,
+                                companyName: event.target.value,
                             });
-                            setEmailError(invoiceEmailErrorText(invoiceAddress.email, companyName));
                         }}
                         placeholder={t(locale, 'common', 'stripePayment.companyName')}
                     />
@@ -264,10 +260,10 @@ function StripePaymentPanelForm({
                                 ...invoiceAddress,
                                 email,
                             });
-                            setEmailError(invoiceEmailErrorText(email, invoiceAddress.companyName));
+                            setEmailError(invoiceEmailErrorText(email));
                         }}
-                        onBlur={() => setEmailError(invoiceEmailErrorText(invoiceAddress.email, invoiceAddress.companyName))}
-                        aria-required={invoiceAddress.companyName.trim().length > 0 || undefined}
+                        onBlur={() => setEmailError(invoiceEmailErrorText(invoiceAddress.email))}
+                        aria-required={true}
                         aria-invalid={emailError != null || undefined}
                         aria-describedby={emailError ? 'stripe-invoice-email-error' : 'stripe-invoice-email-help'}
                     />

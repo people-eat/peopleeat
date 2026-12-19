@@ -19,7 +19,7 @@ const createInput = {
 
 const invoiceAddress = {
     companyName: '',
-    email: '',
+    email: 'buyer@example.com',
     firstName: 'Max',
     lastName: 'Mustermann',
     country: 'DE',

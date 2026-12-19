@@ -17,10 +17,10 @@ Email still sends if one capture fails.
 
 Checkout and the Stripe `payment_intent.succeeded` webhook share one finalize. `payment_intent.processing` only marks the card processing:
 no redeem code and no email until the bank confirms. The client sends the billing address from the Address Element plus company name and
-invoice email (prefilled from the account; required when a company is entered). If the tab closes after Stripe has confirmed, the succeeded
-webhook mints the code from the PaymentIntent id and copies billing details off the latest charge (company name stays empty on that path;
-invoice email falls back to `buyerEmail`; the receipt still generates when the address is complete). Only the first claim sends the email. A
-repeat event is a no-op.
+invoice email (prefilled from the account; always required). If the tab closes after Stripe has confirmed, the succeeded webhook mints the
+code from the PaymentIntent id and copies billing details off the latest charge (company name stays empty on that path; invoice email falls
+back to `buyerEmail`; the receipt still generates when the address is complete). Only the first claim sends the email. A repeat event is a
+no-op.
 
 The receipt is a purchase record, not an invoice. It shows the payment date (`payedAt`, or `createdAt` when a card was paid before that
 timestamp existed), the gift-card id, the amount, the billing address with a localized country name, and the issuer (PeopleEat UG,

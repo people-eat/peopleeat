@@ -120,8 +120,8 @@ function stringFieldValidators(validate: (value: string) => string | undefined) 
     };
 }
 
-function invoiceEmailError(email: string, companyName: string, locale: Locale): string | undefined {
-    const issue = invoiceAddressEmailIssue(email, companyName);
+function invoiceEmailError(email: string, locale: Locale): string | undefined {
+    const issue = invoiceAddressEmailIssue(email);
     if (issue === 'required') return t(locale, 'common', 'invoiceAddress.emailRequired');
     if (issue === 'invalid') return t(locale, 'common', 'invoiceAddress.emailInvalid');
     return undefined;
@@ -233,7 +233,6 @@ export function InvoiceAddressEditor({
 
     const isSubmitting = useSelector(form.store, (state) => state.isSubmitting);
     const submissionAttempts = useSelector(form.store, (state) => state.submissionAttempts);
-    const companyName = useSelector(form.store, (state) => state.values.companyName);
     const debouncedLocationSearch = useDebouncedValue(locationSearchText, 300);
     const [{ data: suggestionsData, fetching: suggestionsFetching }] = useQuery({
         query: InvoiceAddressEditorLocationSuggestionsDocument,
@@ -302,15 +301,7 @@ export function InvoiceAddressEditor({
                     />
                 )}
             </form.Field>
-            <form.Field
-                name="email"
-                validators={{
-                    onChangeListenTo: ['companyName'],
-                    onChange: ({ value, fieldApi }) => invoiceEmailError(value, fieldApi.form.getFieldValue('companyName'), locale),
-                    onBlur: ({ value, fieldApi }) => invoiceEmailError(value, fieldApi.form.getFieldValue('companyName'), locale),
-                    onSubmit: ({ value, fieldApi }) => invoiceEmailError(value, fieldApi.form.getFieldValue('companyName'), locale),
-                }}
-            >
+            <form.Field name="email" validators={stringFieldValidators((value) => invoiceEmailError(value, locale))}>
                 {(field) => (
                     <InvoiceAddressTextField
                         field={field}
@@ -318,7 +309,7 @@ export function InvoiceAddressEditor({
                         label={t(locale, 'common', 'invoiceAddress.email')}
                         autoComplete="email"
                         type="email"
-                        required={companyName.trim().length > 0}
+                        required
                         help={t(locale, 'common', 'invoiceAddress.emailHelp')}
                         helpId="invoice-email-help"
                         submissionAttempts={submissionAttempts}

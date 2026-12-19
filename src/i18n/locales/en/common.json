@@ -435,8 +435,7 @@
         "failed": "Payment failed.",
         "billingIncomplete": "Please enter a complete billing address.",
         "companyOptional": "Company (optional)",
-        "companyName": "Company name",
-        "invoiceEmailIncomplete": "Please enter an invoice email when you add a company."
+        "companyName": "Company name"
     },
     "giftCardCard": {
         "statusPayed": "Paid",
@@ -1158,7 +1157,7 @@
         "email": "Invoice email",
         "emailRequired": "Please enter an email address.",
         "emailInvalid": "Please enter a valid email address.",
-        "emailHelp": "Required when you enter a company. E-invoices go to this address.",
+        "emailHelp": "E-invoices go to this address.",
         "firstName": "First name",
         "firstNameRequired": "Please enter a first name.",
         "lastName": "Last name",

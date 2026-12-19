@@ -68,27 +68,27 @@ Signed-in cooks manage these areas under `/profile/*`:
    open an editor that saves via `CookUpdate.invoiceAddress` (full-page sheet below `md`, two-column dialog from `md` up), with Places
    autocomplete and a one-click **Use travel origin** fill when a travel origin exists. Required fields (name, street, postal code, city,
    two-letter country) show inline errors after blur or Save; company and address line 2 stay optional. Invoice email is prefilled from the
-   account and required when a company name is set (e-invoice delivery / XRechnung BT-49). Getting started links here for `INVOICE_ADDRESS`.
-   Stripe CTAs still require admin approval. The primary Stripe action is a branded payout-account banner (partner logo on the left,
-   continue button on the right on desktop), named in cook language (**payout account** / Auszahlungskonto), not “Stripe”. Coarse Stripe
-   status uses info / warning alerts while setup is incomplete — see [status-messaging.md](../styles/status-messaging.md). When setup is
-   complete, a green check with a tooltip replaces the success status banner (payouts still released by the team after the event). Connect
-   flags (`stripeAccountActive` / `stripeAccountActiveWasReset`) also update from the Stripe `account.updated` webhook via
-   `cookStripeAccountStatusApply`, so status can change before the cook opens finances. When a Connect account exists, the page also loads a
-   **live** Stripe requirements snapshot (`Cook.stripeAccountDetails`) and shows a short checklist of what’s still needed (identity
-   verification, bank account, pending review, overdue details). When setup is complete, an info CTA at the top of the page (full width,
-   like travel) points cooks to the booking request pool to make offers. The payout-account banner’s primary action is then **See traffic**:
-   Stripe available/pending balance and recent movements open in a dialog with a sticky footer to the Express dashboard. The page’s main
-   table is **paid events** (occasion + date + guest in one column, payout, peopleeat invoice as **Download invoice** / **Download preview**
-   or **Request invoice**, guest invoice as **Billing details** plus download/upload on the same row, **Offer** link), not the Stripe
-   ledger. A calendar-year select at the top right of the page filters that table (`year` in the URL; **All years** omits the filter). When
-   the invoice is missing, **Request invoice** notifies ops on the booking Slack thread and shows as requested until the PDF is uploaded.
-   Cooks without an invoice address still see **Request invoice**; it opens the invoice-address editor first. When
-   `COOK_WALLET_STRIPE_BALANCE` is on, live Connect balance + recent balance transactions (`Cook.stripeWallet`: available/pending EUR cents
-   and up to 20 newest movements) load for that dialog. Bank payouts remain admin-gated after the event. Live Stripe fields are requested
-   only on the finances page query (and refetched after status sync), never on `userUpdates`. Paid offers for the events table are on
-   `userUpdates`. On **first** Express account create, onboarding prefills phone and date of birth from the user profile and address from
-   travel origin when present (Stripe still asks the cook to confirm; bank/ID docs are never prefilled). Webhook endpoint + event catalog:
+   account and always required (e-invoice delivery / XRechnung BT-49). Getting started links here for `INVOICE_ADDRESS`. Stripe CTAs still
+   require admin approval. The primary Stripe action is a branded payout-account banner (partner logo on the left, continue button on the
+   right on desktop), named in cook language (**payout account** / Auszahlungskonto), not “Stripe”. Coarse Stripe status uses info / warning
+   alerts while setup is incomplete — see [status-messaging.md](../styles/status-messaging.md). When setup is complete, a green check with a
+   tooltip replaces the success status banner (payouts still released by the team after the event). Connect flags (`stripeAccountActive` /
+   `stripeAccountActiveWasReset`) also update from the Stripe `account.updated` webhook via `cookStripeAccountStatusApply`, so status can
+   change before the cook opens finances. When a Connect account exists, the page also loads a **live** Stripe requirements snapshot
+   (`Cook.stripeAccountDetails`) and shows a short checklist of what’s still needed (identity verification, bank account, pending review,
+   overdue details). When setup is complete, an info CTA at the top of the page (full width, like travel) points cooks to the booking
+   request pool to make offers. The payout-account banner’s primary action is then **See traffic**: Stripe available/pending balance and
+   recent movements open in a dialog with a sticky footer to the Express dashboard. The page’s main table is **paid events** (occasion +
+   date + guest in one column, payout, peopleeat invoice as **Download invoice** / **Download preview** or **Request invoice**, guest
+   invoice as **Billing details** plus download/upload on the same row, **Offer** link), not the Stripe ledger. A calendar-year select at
+   the top right of the page filters that table (`year` in the URL; **All years** omits the filter). When the invoice is missing, **Request
+   invoice** notifies ops on the booking Slack thread and shows as requested until the PDF is uploaded. Cooks without an invoice address
+   still see **Request invoice**; it opens the invoice-address editor first. When `COOK_WALLET_STRIPE_BALANCE` is on, live Connect balance +
+   recent balance transactions (`Cook.stripeWallet`: available/pending EUR cents and up to 20 newest movements) load for that dialog. Bank
+   payouts remain admin-gated after the event. Live Stripe fields are requested only on the finances page query (and refetched after status
+   sync), never on `userUpdates`. Paid offers for the events table are on `userUpdates`. On **first** Express account create, onboarding
+   prefills phone and date of birth from the user profile and address from travel origin when present (Stripe still asks the cook to
+   confirm; bank/ID docs are never prefilled). Webhook endpoint + event catalog:
    [stripe-payment.md](../architecture/stripe-payment.md#webhooks--dashboard-setup).
 5. **Calls** (`/profile/calls`) toggles call scheduling and duration, weekly windows, and date exceptions — see
    [cook-call-availability.md](./cook-call-availability.md). Live call booking happens from the offer Call tab, not here.
@@ -184,8 +184,8 @@ reviews stay out of the cook-facing summary until published, matching public rul
   `CookUpdate.defaultOfferMessage` (omit = no change; empty string is stored; GraphQL `null` is ignored). Not on `PublicCook`. UI
   `CookDefaultOfferMessageFields` on chef-page edit. Phone numbers rejected; max 2000 chars; `textNormalizeProse`
 - Invoice / billing address: `Cooks.invoiceAddress` JSON (`GiftCardInvoiceAddress` shape, optional `email`); `Cook.invoiceAddress` /
-  `AdminCook.invoiceAddress`; `CookUpdate.invoiceAddress` (omit = no change; normalized via `invoiceAddressNormalize`; email required when
-  `companyName` is set). Not on `PublicCook`. Onboarding `INVOICE_ADDRESS` while null (all cooks). Finances UI: warning `StatusAlert` +
+  `AdminCook.invoiceAddress`; `CookUpdate.invoiceAddress` (omit = no change; normalized via `invoiceAddressNormalize`; email always
+  required). Not on `PublicCook`. Onboarding `INVOICE_ADDRESS` while null (all cooks). Finances UI: warning `StatusAlert` +
   `CookInvoiceAddressDialog` (TanStack Form field validators; ISO alpha-2 country; invoice email prefilled from the account; inline errors
   after blur or submit)
 - Catalogs: `src/shared/cookProfile.ts` — validated in `cookUpdate`

@@ -23,7 +23,7 @@ const berlin = {
 
 const invoiceAddress = {
     companyName: '',
-    email: '',
+    email: 'customer@example.com',
     firstName: 'Customer',
     lastName: 'Host',
     country: 'DE',

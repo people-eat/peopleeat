@@ -3236,7 +3236,7 @@ input InvoiceAddressInput {
     # Required for Zod validation-schema typing (optional String → z.nullish() breaks Properties<> under Zod v4).
     # Clients send "" when the buyer has no company.
     companyName: String!
-    # Clients send "" when the buyer has no invoice email. Commands require it when companyName is set.
+    # Clients send "" only for incomplete drafts. Commands require a valid email on every write.
     email: String!
     firstName: String!
     lastName: String!

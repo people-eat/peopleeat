@@ -49,6 +49,7 @@ describe('invoiceAddressNormalize', () => {
         expect(() =>
             invoiceAddressAssert(
                 invoiceAddressNormalize({
+                    email: 'ada@example.com',
                     firstName: 'Ada',
                     lastName: 'Lovelace',
                     country: 'DE',
@@ -61,7 +62,20 @@ describe('invoiceAddressNormalize', () => {
         ).not.toThrow();
     });
 
-    it('requires invoice email when a company name is set', () => {
+    it('requires invoice email for private and business addresses', () => {
+        expect(() =>
+            invoiceAddressAssert(
+                invoiceAddressNormalize({
+                    firstName: 'Ada',
+                    lastName: 'Lovelace',
+                    country: 'DE',
+                    city: 'Berlin',
+                    postalCode: '10115',
+                    line1: 'Street 1',
+                }),
+                'test',
+            ),
+        ).toThrow('test: invoice email required');
         expect(() =>
             invoiceAddressAssert(
                 invoiceAddressNormalize({
@@ -75,7 +89,7 @@ describe('invoiceAddressNormalize', () => {
                 }),
                 'test',
             ),
-        ).toThrow('test: invoice email required when company name is set');
+        ).toThrow('test: invoice email required');
         expect(() =>
             invoiceAddressAssert(
                 invoiceAddressNormalize({

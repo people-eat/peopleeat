@@ -435,8 +435,7 @@
         "failed": "Zahlung fehlgeschlagen.",
         "billingIncomplete": "Bitte vollständige Rechnungsadresse angeben.",
         "companyOptional": "Firma (optional)",
-        "companyName": "Firmenname",
-        "invoiceEmailIncomplete": "Bitte eine E-Mail für Rechnungen angeben, wenn du eine Firma einträgst."
+        "companyName": "Firmenname"
     },
     "giftCardCard": {
         "statusPayed": "Bezahlt",
@@ -1158,7 +1157,7 @@
         "email": "E-Mail für Rechnungen",
         "emailRequired": "Bitte E-Mail-Adresse angeben.",
         "emailInvalid": "Bitte eine gültige E-Mail-Adresse angeben.",
-        "emailHelp": "Pflichtangabe, wenn du eine Firma einträgst. An diese Adresse gehen E-Rechnungen.",
+        "emailHelp": "An diese Adresse gehen E-Rechnungen.",
         "firstName": "Vorname",
         "firstNameRequired": "Bitte Vornamen angeben.",
         "lastName": "Nachname",

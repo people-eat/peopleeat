@@ -32,11 +32,11 @@ export function invoiceAddressEmailPrefill(stored: string | null | undefined, ac
     return accountEmail?.trim() ?? '';
 }
 
-/** Form/command gate: company requires email; a filled email must be valid. */
-export function invoiceAddressEmailIssue(email: string, companyName: string): 'required' | 'invalid' | null {
+/** Form/command gate: invoice email is required and must be valid. */
+export function invoiceAddressEmailIssue(email: string): 'required' | 'invalid' | null {
     const trimmed = email.trim();
-    if (companyName.trim().length > 0 && trimmed.length === 0) return 'required';
-    if (trimmed.length > 0 && !emailFormatIsValid(email)) return 'invalid';
+    if (trimmed.length === 0) return 'required';
+    if (!emailFormatIsValid(email)) return 'invalid';
     return null;
 }
 
@@ -57,7 +57,7 @@ export function invoiceAddressNormalize(input: InvoiceAddressInput): InvoiceAddr
     };
 }
 
-/** Reject blank required fields, a non ISO-alpha-2 country, or a company without invoice email. `context` prefixes the error. */
+/** Reject blank required fields, a non ISO-alpha-2 country, or a missing/invalid invoice email. `context` prefixes the error. */
 export function invoiceAddressAssert(invoiceAddress: InvoiceAddressNormalized, context: string): void {
     const required = [
         invoiceAddress.firstName,
@@ -73,10 +73,10 @@ export function invoiceAddressAssert(invoiceAddress: InvoiceAddressNormalized, c
     if (!/^[A-Za-z]{2}$/.test(invoiceAddress.country)) {
         throw new Error(`${context}: invoice country must be ISO alpha-2`);
     }
-    if (invoiceAddress.email != null && !emailFormatIsValid(invoiceAddress.email)) {
-        throw new Error(`${context}: invoice email invalid`);
+    if (invoiceAddress.email == null) {
+        throw new Error(`${context}: invoice email required`);
     }
-    if (invoiceAddress.companyName != null && invoiceAddress.email == null) {
-        throw new Error(`${context}: invoice email required when company name is set`);
+    if (!emailFormatIsValid(invoiceAddress.email)) {
+        throw new Error(`${context}: invoice email invalid`);
     }
 }
