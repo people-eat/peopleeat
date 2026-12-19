@@ -145,7 +145,7 @@
         },
         "invoices": {
             "title": "Fatture",
-            "description": "Anteprime e fatture per i tuoi eventi."
+            "description": "Fatture per i tuoi eventi."
         },
         "giftCards": {
             "title": "Carte regalo",
@@ -255,9 +255,9 @@
         "acceptTitle": "Accetta l’offerta",
         "acceptBody": "Accettando l’offerta, il menu e i piatti scelti vengono salvati e vieni reindirizzato al pagamento.",
         "peopleeatInvoice": "Fattura peopleeat",
-        "peopleeatInvoiceBody": "Commissioni peopleeat. Scarica ora un’anteprima, poi la fattura numerata quando viene caricata.",
+        "peopleeatInvoiceBody": "Commissioni peopleeat. Richiedi le fatture per ricevere i PDF numerati.",
         "cookInvoice": "Fattura del cuoco",
-        "cookInvoiceBody": "Menu, extra e viaggio. Scarica un’anteprima dell’importo, poi la fattura del cuoco quando viene caricata.",
+        "cookInvoiceBody": "Menu, extra e viaggio. Richiedi le fatture per ricevere i PDF numerati.",
         "allInvoices": "Tutte le fatture",
         "menu": "Menu",
         "suggestedMenus": "Proposte di menu",
@@ -332,7 +332,7 @@
     },
     "invoices": {
         "emptyTitle": "Ancora nessuna fattura",
-        "emptyBody": "Dopo il pagamento di un evento, le anteprime delle fatture compaiono qui. Le fatture numerate seguono quando vengono caricate.",
+        "emptyBody": "Dopo il pagamento di un evento, puoi richiedere le fatture qui. Le fatture numerate compaiono quando vengono caricate.",
         "emptyYear": "Nessuna fattura in quest'anno.",
         "yearFilter": "Anno",
         "yearAll": "Tutti gli anni",
@@ -348,15 +348,15 @@
             "amountLabel": "Sul prezzo totale",
             "amountBody": "Quanto hai pagato per questo evento in totale: menu, extra, viaggio e commissioni peopleeat.",
             "peopleeatLabel": "Sulla fattura peopleeat",
-            "peopleeatBody": "peopleeat ti fattura le commissioni di servizio e di pagamento. Qui trovi l’anteprima e poi la fattura numerata.",
+            "peopleeatBody": "peopleeat ti fattura le commissioni di servizio e di pagamento. Richiedi le fatture per ricevere questo PDF insieme alla fattura del cuoco.",
             "cookLabel": "Sulla fattura del cuoco",
-            "cookBody": "Il cuoco ti fattura menu, extra e viaggio. Qui trovi l’anteprima e poi la fattura numerata del cuoco."
+            "cookBody": "Il cuoco ti fattura menu, extra e viaggio. Richiedi le fatture per ricevere questo PDF insieme alla fattura peopleeat."
         },
         "invoiceRequested": "Richiesta",
         "goToRequests": "Vai alle richieste",
         "invoiceAddress": {
             "addTitle": "Aggiungi indirizzo di fatturazione",
-            "dialogBody": "Serve un indirizzo di fatturazione prima di richiedere la fattura. Comparirà sulla fattura.",
+            "dialogBody": "Serve un indirizzo di fatturazione prima di richiedere le fatture. Comparirà su entrambe le fatture.",
             "reuseEvent": "Usa indirizzo dell’evento",
             "reuseEventHint": "Compila i campi strada con l’indirizzo dell’evento. Puoi ancora modificarli.",
             "eventApplied": "Indirizzo dell’evento copiato nel modulo."

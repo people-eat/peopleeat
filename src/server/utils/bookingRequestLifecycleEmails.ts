@@ -3,7 +3,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 import { bookingRequestPriceClassCustomLabel, bookingRequestPriceClassLabel } from '../../shared/bookingRequestFormDefaults';
 import type { Locale } from '../../shared/locale';
 import type { BookingRequest, BookingRequestOffer } from '../db/schema';
-import { bookingRequestCooks, bookingRequestOffers, bookingRequestParticipants, bookingRequests, users } from '../db/schema';
+import { bookingRequestCooks, bookingRequestOffers, bookingRequestParticipants, bookingRequests, fileUploads, users } from '../db/schema';
 import { bookingRequestDirectNeedsExpansion } from '../domain/bookingRequest';
 import type { NotificationAudience, UserNotificationSettingsStored } from '../domain/notificationSettings';
 import { notificationEmailAllowed } from '../domain/notificationSettings';
@@ -28,10 +28,6 @@ import {
     BookingRequestOfferPaymentFinalizeForCustomerEmail,
     bookingRequestOfferPaymentFinalizeForCustomerEmailSubject,
 } from '../email/templates/BookingRequestOfferPaymentFinalizeForCustomerEmail';
-import {
-    BookingRequestOfferPaymentStatementForCookEmail,
-    bookingRequestOfferPaymentStatementForCookEmailSubject,
-} from '../email/templates/BookingRequestOfferPaymentStatementForCookEmail';
 import {
     BookingRequestOfferPullPaymentAnnouncementForCustomerEmail,
     bookingRequestOfferPullPaymentAnnouncementForCustomerEmailSubject,
@@ -81,21 +77,17 @@ import {
     userBookingRequestOfferCookGuestInvoiceRequestedForCookEmailSubject,
 } from '../email/templates/UserBookingRequestOfferCookGuestInvoiceRequestedForCookEmail';
 import {
-    UserBookingRequestOfferCookGuestInvoiceUploadedForCustomerEmail,
-    userBookingRequestOfferCookGuestInvoiceUploadedForCustomerEmailSubject,
-} from '../email/templates/UserBookingRequestOfferCookGuestInvoiceUploadedForCustomerEmail';
-import {
     UserBookingRequestOfferCookInvoiceUploadedForCookEmail,
     userBookingRequestOfferCookInvoiceUploadedForCookEmailSubject,
 } from '../email/templates/UserBookingRequestOfferCookInvoiceUploadedForCookEmail';
 import {
-    UserBookingRequestOfferCustomerInvoiceUploadedForCustomerEmail,
-    userBookingRequestOfferCustomerInvoiceUploadedForCustomerEmailSubject,
-} from '../email/templates/UserBookingRequestOfferCustomerInvoiceUploadedForCustomerEmail';
-import {
     UserBookingRequestOfferDeclineForCookEmail,
     userBookingRequestOfferDeclineForCookEmailSubject,
 } from '../email/templates/UserBookingRequestOfferDeclineForCookEmail';
+import {
+    UserBookingRequestOfferGuestInvoicesUploadedForCustomerEmail,
+    userBookingRequestOfferGuestInvoicesUploadedForCustomerEmailSubject,
+} from '../email/templates/UserBookingRequestOfferGuestInvoicesUploadedForCustomerEmail';
 import {
     UserBookingRequestOfferParticipantAmendmentCreateForCookEmail,
     userBookingRequestOfferParticipantAmendmentCreateForCookEmailSubject,
@@ -114,7 +106,6 @@ import {
     userBookingRequestOfferAcceptCookWhatsAppSend,
     userBookingRequestUpdateCookWhatsAppSend,
 } from './bookingRequestLifecycleWhatsApp';
-import { bookingRequestOfferPaymentPdfFilenames, bookingRequestOfferPaymentPdfsCreate } from './bookingRequestOfferPaymentPdfsCreate';
 import { emailAddressPresent } from './emailAddressPresent';
 
 type EmailUser = {
@@ -960,7 +951,6 @@ export async function bookingRequestOfferPaymentConfirmedEmailSend(
     const [request] = await serverRuntime.db
         .select({
             dateTime: bookingRequests.dateTime,
-            occasion: bookingRequests.occasion,
             exactEventAddress: bookingRequests.exactEventAddress,
         })
         .from(bookingRequests)
@@ -969,33 +959,6 @@ export async function bookingRequestOfferPaymentConfirmedEmailSend(
     if (!request) {
         return;
     }
-    const [offerRow] = await serverRuntime.db
-        .select({ paymentStatus: bookingRequestOffers.paymentStatus })
-        .from(bookingRequestOffers)
-        .where(eq(bookingRequestOffers.bookingRequestOfferId, args.offer.bookingRequestOfferId))
-        .limit(1);
-    const pdfs =
-        offerRow?.paymentStatus === 'PAYED'
-            ? await bookingRequestOfferPaymentPdfsCreate(args.offer.bookingRequestOfferId, serverRuntime)
-            : null;
-    const cookPreviews = [
-        pdfs?.peopleeatCookPreview
-            ? {
-                  filename: bookingRequestOfferPaymentPdfFilenames.peopleeatCookPreview,
-                  content: pdfs.peopleeatCookPreview.content,
-                  mediaType: bookingRequestOfferPaymentPdfFilenames.mediaType,
-                  fileUploadId: pdfs.peopleeatCookPreview.fileUploadId,
-              }
-            : null,
-        pdfs?.cateringCookWorksheet
-            ? {
-                  filename: bookingRequestOfferPaymentPdfFilenames.cateringCookWorksheet,
-                  content: pdfs.cateringCookWorksheet.content,
-                  mediaType: bookingRequestOfferPaymentPdfFilenames.mediaType,
-                  fileUploadId: pdfs.cateringCookWorksheet.fileUploadId,
-              }
-            : null,
-    ].filter((attachment): attachment is NonNullable<typeof attachment> => attachment != null);
     const calendarFile = await bookingEventCalendarAttachment(serverRuntime, {
         bookingRequestId: args.bookingRequest.bookingRequestId,
         bookingRequestOfferId: args.offer.bookingRequestOfferId,
@@ -1004,91 +967,42 @@ export async function bookingRequestOfferPaymentConfirmedEmailSend(
         peerName: cook.firstName,
         audience: 'customer',
     });
-    const customerPreviewAttachments = [
-        pdfs?.peopleeatGuestPreview
-            ? {
-                  filename: bookingRequestOfferPaymentPdfFilenames.peopleeatGuestPreview,
-                  content: pdfs.peopleeatGuestPreview.content,
-                  mediaType: bookingRequestOfferPaymentPdfFilenames.mediaType,
-                  fileUploadId: pdfs.peopleeatGuestPreview.fileUploadId,
-              }
-            : null,
-        pdfs?.cateringGuestPreview
-            ? {
-                  filename: bookingRequestOfferPaymentPdfFilenames.cateringGuestPreview,
-                  content: pdfs.cateringGuestPreview.content,
-                  mediaType: bookingRequestOfferPaymentPdfFilenames.mediaType,
-                  fileUploadId: pdfs.cateringGuestPreview.fileUploadId,
-              }
-            : null,
-    ].filter((attachment): attachment is NonNullable<typeof attachment> => attachment != null);
-    const customerAttachments = [...(calendarFile ? [calendarFile] : []), ...customerPreviewAttachments];
 
-    await Promise.all([
-        sendUserEmail(
-            serverRuntime,
-            'bookingRequestOfferPaymentConfirmedEmailSend',
-            args.offer.bookingRequestOfferId,
-            customer,
-            'BOOKING_REQUEST_OFFER_PAYMENT_CONFIRMED',
-            undefined,
-            () =>
-                serverRuntime.email.send({
-                    to: customer.emailAddress,
-                    subject: bookingRequestOfferPaymentFinalizeForCustomerEmailSubject(locale),
-                    react: BookingRequestOfferPaymentFinalizeForCustomerEmail({
-                        locale,
-                        timeZone: customer.timeZone,
-                        webPageUrl,
-                        recipientFirstName: customer.firstName,
-                        cookFirstName: cook.firstName,
-                        startAt: request.dateTime,
-                        venueCountry: request.exactEventAddress.country,
-                        venueCity: request.exactEventAddress.city,
-                        bookingRequestId: args.bookingRequest.bookingRequestId,
-                        previewsAttached: customerPreviewAttachments.length > 0,
-                        chatUrl: bookingRequestEmailCustomerOfferUrl(
-                            webPageUrl,
-                            args.bookingRequest.bookingRequestId,
-                            args.offer.bookingRequestOfferId,
-                            'chat',
-                        ),
-                    }),
-                    purpose: 'BOOKING_REQUEST_OFFER_PAYMENT_CONFIRMED',
+    await sendUserEmail(
+        serverRuntime,
+        'bookingRequestOfferPaymentConfirmedEmailSend',
+        args.offer.bookingRequestOfferId,
+        customer,
+        'BOOKING_REQUEST_OFFER_PAYMENT_CONFIRMED',
+        undefined,
+        () =>
+            serverRuntime.email.send({
+                to: customer.emailAddress,
+                subject: bookingRequestOfferPaymentFinalizeForCustomerEmailSubject(locale),
+                react: BookingRequestOfferPaymentFinalizeForCustomerEmail({
                     locale,
-                    relatedEntity: { type: 'BOOKING_REQUEST_OFFER', id: args.offer.bookingRequestOfferId },
-                    userId: customer.userId,
-                    attachments: customerAttachments.length > 0 ? customerAttachments : undefined,
+                    timeZone: customer.timeZone,
+                    webPageUrl,
+                    recipientFirstName: customer.firstName,
+                    cookFirstName: cook.firstName,
+                    startAt: request.dateTime,
+                    venueCountry: request.exactEventAddress.country,
+                    venueCity: request.exactEventAddress.city,
+                    bookingRequestId: args.bookingRequest.bookingRequestId,
+                    chatUrl: bookingRequestEmailCustomerOfferUrl(
+                        webPageUrl,
+                        args.bookingRequest.bookingRequestId,
+                        args.offer.bookingRequestOfferId,
+                        'chat',
+                    ),
                 }),
-        ),
-        cookPreviews.length > 0
-            ? sendUserEmail(
-                  serverRuntime,
-                  'bookingRequestOfferPaymentStatementForCookEmailSend',
-                  args.offer.bookingRequestOfferId,
-                  cook,
-                  'BOOKING_REQUEST_OFFER_PAYMENT_STATEMENT',
-                  undefined,
-                  () =>
-                      serverRuntime.email.send({
-                          to: cook.emailAddress,
-                          subject: bookingRequestOfferPaymentStatementForCookEmailSubject(cook.locale),
-                          react: BookingRequestOfferPaymentStatementForCookEmail({
-                              locale: cook.locale,
-                              webPageUrl,
-                              recipientFirstName: cook.firstName,
-                              bookingRequestId: args.bookingRequest.bookingRequestId,
-                              occasion: request.occasion,
-                          }),
-                          purpose: 'BOOKING_REQUEST_OFFER_PAYMENT_STATEMENT',
-                          locale: cook.locale,
-                          relatedEntity: { type: 'BOOKING_REQUEST_OFFER', id: args.offer.bookingRequestOfferId },
-                          userId: cook.userId,
-                          attachments: cookPreviews,
-                      }),
-              )
-            : Promise.resolve(),
-    ]);
+                purpose: 'BOOKING_REQUEST_OFFER_PAYMENT_CONFIRMED',
+                locale,
+                relatedEntity: { type: 'BOOKING_REQUEST_OFFER', id: args.offer.bookingRequestOfferId },
+                userId: customer.userId,
+                attachments: calendarFile ? [calendarFile] : undefined,
+            }),
+    );
 }
 
 /**
@@ -1225,6 +1139,7 @@ export async function bookingRequestOfferInvoiceUploadedEmailSend(
         kind: 'CUSTOMER' | 'COOK' | 'COOK_GUEST';
         customerUserId: string;
         cookUserId: string;
+        previousFileUploadId?: string | null;
     },
 ): Promise<void> {
     const byId = await usersByIdsFind(serverRuntime, [args.cookUserId, args.customerUserId]);
@@ -1262,56 +1177,76 @@ export async function bookingRequestOfferInvoiceUploadedEmailSend(
         return;
     }
 
-    const locale = customer.locale;
-    const offerUrl = bookingRequestEmailCustomerInvoicesUrl(webPageUrl);
-    if (args.kind === 'CUSTOMER') {
-        await sendUserEmail(
-            serverRuntime,
-            'bookingRequestOfferCustomerInvoiceUploadedEmailSend',
-            args.bookingRequestOfferId,
-            customer,
-            'BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED',
-            undefined,
-            () =>
-                serverRuntime.email.send({
-                    to: customer.emailAddress,
-                    subject: userBookingRequestOfferCustomerInvoiceUploadedForCustomerEmailSubject(locale),
-                    react: UserBookingRequestOfferCustomerInvoiceUploadedForCustomerEmail({
-                        locale,
-                        webPageUrl,
-                        recipientFirstName: customer.firstName,
-                        offerUrl,
-                    }),
-                    purpose: 'BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED',
-                    locale,
-                    relatedEntity: { type: 'BOOKING_REQUEST_OFFER', id: args.bookingRequestOfferId },
-                    userId: customer.userId,
-                }),
-        );
+    if (args.previousFileUploadId != null) {
         return;
     }
 
+    const [offer] = await serverRuntime.db
+        .select({
+            customerInvoiceFileUploadId: bookingRequestOffers.customerInvoiceFileUploadId,
+            cookGuestInvoiceFileUploadId: bookingRequestOffers.cookGuestInvoiceFileUploadId,
+        })
+        .from(bookingRequestOffers)
+        .where(eq(bookingRequestOffers.bookingRequestOfferId, args.bookingRequestOfferId))
+        .limit(1);
+    const peopleeatFileUploadId = offer?.customerInvoiceFileUploadId;
+    const cookGuestFileUploadId = offer?.cookGuestInvoiceFileUploadId;
+    if (peopleeatFileUploadId == null || cookGuestFileUploadId == null) {
+        return;
+    }
+
+    const files = await serverRuntime.db
+        .select({
+            fileUploadId: fileUploads.fileUploadId,
+            filename: fileUploads.filename,
+            mediaType: fileUploads.mediaType,
+            bytes: fileUploads.bytes,
+        })
+        .from(fileUploads)
+        .where(inArray(fileUploads.fileUploadId, [peopleeatFileUploadId, cookGuestFileUploadId]));
+    const peopleeatFile = files.find((file) => file.fileUploadId === peopleeatFileUploadId);
+    const cookGuestFile = files.find((file) => file.fileUploadId === cookGuestFileUploadId);
+    if (!peopleeatFile || !cookGuestFile) {
+        return;
+    }
+
+    const locale = customer.locale;
+    const offerUrl = bookingRequestEmailCustomerInvoicesUrl(webPageUrl);
     await sendUserEmail(
         serverRuntime,
-        'bookingRequestOfferCookGuestInvoiceUploadedEmailSend',
+        'bookingRequestOfferGuestInvoicesUploadedEmailSend',
         args.bookingRequestOfferId,
         customer,
-        'BOOKING_REQUEST_OFFER_COOK_GUEST_INVOICE_UPLOADED',
+        'BOOKING_REQUEST_OFFER_GUEST_INVOICES_UPLOADED',
         undefined,
         () =>
             serverRuntime.email.send({
                 to: customer.emailAddress,
-                subject: userBookingRequestOfferCookGuestInvoiceUploadedForCustomerEmailSubject(locale),
-                react: UserBookingRequestOfferCookGuestInvoiceUploadedForCustomerEmail({
+                subject: userBookingRequestOfferGuestInvoicesUploadedForCustomerEmailSubject(locale),
+                react: UserBookingRequestOfferGuestInvoicesUploadedForCustomerEmail({
                     locale,
                     webPageUrl,
                     recipientFirstName: customer.firstName,
                     offerUrl,
                 }),
-                purpose: 'BOOKING_REQUEST_OFFER_COOK_GUEST_INVOICE_UPLOADED',
+                purpose: 'BOOKING_REQUEST_OFFER_GUEST_INVOICES_UPLOADED',
                 locale,
                 relatedEntity: { type: 'BOOKING_REQUEST_OFFER', id: args.bookingRequestOfferId },
                 userId: customer.userId,
+                attachments: [
+                    {
+                        filename: 'peopleeat-invoice.pdf',
+                        content: peopleeatFile.bytes,
+                        mediaType: peopleeatFile.mediaType,
+                        fileUploadId: peopleeatFile.fileUploadId,
+                    },
+                    {
+                        filename: 'cook-invoice.pdf',
+                        content: cookGuestFile.bytes,
+                        mediaType: cookGuestFile.mediaType,
+                        fileUploadId: cookGuestFile.fileUploadId,
+                    },
+                ],
             }),
     );
 }

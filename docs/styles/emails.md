@@ -44,7 +44,7 @@ scannable. Preview filenames drop folder-redundant prefixes and keep **`{action}
 | `previews/auth/`            | Auth OTP + email-address update confirmation                                                      |
 | `previews/booking/`         | Booking-request lifecycle (create / update / cancel / cooks-notify)                               |
 | `previews/offers/`          | Offer create / menus update / accept / decline / chat-message notify / invoice request and upload |
-| `previews/payments/`        | Payment finalize, invoice previews on the confirmation, cook invoice previews, pull announcement  |
+| `previews/payments/`        | Payment finalize, pull announcement                                                               |
 | `previews/call-scheduling/` | Call-slot lifecycle (request / confirm / decline / cancel / reminder)                             |
 | `previews/gift-cards/`      | Gift-card purchase / delivery                                                                     |
 | `previews/testimonials/`    | Post-event testimonial reminder nudges                                                            |

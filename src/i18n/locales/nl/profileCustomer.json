@@ -145,7 +145,7 @@
         },
         "invoices": {
             "title": "Facturen",
-            "description": "Factuurvoorbeelden en facturen voor je evenementen."
+            "description": "Facturen voor je evenementen."
         },
         "giftCards": {
             "title": "Cadeaubonnen",
@@ -255,9 +255,9 @@
         "acceptTitle": "Offerte accepteren",
         "acceptBody": "Als je de offerte accepteert, worden je gekozen menu en gerechten opgeslagen en word je doorgestuurd naar de betaling.",
         "peopleeatInvoice": "peopleeat-factuur",
-        "peopleeatInvoiceBody": "peopleeat-kosten. Download nu een voorbeeld, daarna de genummerde factuur zodra die is geüpload.",
+        "peopleeatInvoiceBody": "peopleeat-kosten. Vraag facturen aan om de genummerde pdf’s te ontvangen.",
         "cookInvoice": "Factuur van de kok",
-        "cookInvoiceBody": "Menu, extra’s en reiskosten. Download een voorbeeld van het bedrag, daarna de factuur van de kok zodra die is geüpload.",
+        "cookInvoiceBody": "Menu, extra’s en reiskosten. Vraag facturen aan om de genummerde pdf’s te ontvangen.",
         "allInvoices": "Alle facturen",
         "menu": "Menu",
         "suggestedMenus": "Voorgestelde menu's",
@@ -332,7 +332,7 @@
     },
     "invoices": {
         "emptyTitle": "Nog geen facturen",
-        "emptyBody": "Zodra een evenement is betaald, verschijnen hier factuurvoorbeelden. Genummerde facturen volgen zodra ze zijn geüpload.",
+        "emptyBody": "Zodra een evenement is betaald, kun je hier facturen aanvragen. Genummerde facturen verschijnen zodra ze zijn geüpload.",
         "emptyYear": "Geen facturen in dit jaar.",
         "yearFilter": "Kalenderjaar",
         "yearAll": "Alle jaren",
@@ -348,15 +348,15 @@
             "amountLabel": "Over de totaalprijs",
             "amountBody": "Wat je in totaal voor dit evenement hebt betaald: menu, extra’s, reiskosten en peopleeat-kosten.",
             "peopleeatLabel": "Over de peopleeat-factuur",
-            "peopleeatBody": "peopleeat factureert je de service- en betalingskosten. Hier vind je eerst de preview en later de genummerde factuur.",
+            "peopleeatBody": "peopleeat factureert je de service- en betalingskosten. Vraag facturen aan om deze pdf samen met de koksfactuur te ontvangen.",
             "cookLabel": "Over de koksfactuur",
-            "cookBody": "De kok factureert je menu, extra’s en reiskosten. Hier vind je eerst de preview en later de genummerde factuur van de kok."
+            "cookBody": "De kok factureert je menu, extra’s en reiskosten. Vraag facturen aan om deze pdf samen met de peopleeat-factuur te ontvangen."
         },
         "invoiceRequested": "Aangevraagd",
         "goToRequests": "Naar boekingsaanvragen",
         "invoiceAddress": {
             "addTitle": "Factuuradres toevoegen",
-            "dialogBody": "We hebben een factuuradres nodig voordat we de factuur kunnen aanvragen. Het verschijnt op de factuur.",
+            "dialogBody": "We hebben een factuuradres nodig voordat we facturen kunnen aanvragen. Het verschijnt op beide facturen.",
             "reuseEvent": "Adres van het evenement gebruiken",
             "reuseEventHint": "Vult de straatvelden met het adres van het evenement. Je kunt ze daarna nog aanpassen.",
             "eventApplied": "Adres van het evenement gekopieerd naar het formulier."

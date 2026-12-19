@@ -15,7 +15,6 @@ import type {
     BookingRequestOfferParticipantAmendment,
     BookingRequestOfferPaymentData,
 } from '../domain/bookingRequest';
-import { bookingRequestOfferPaymentIsPaid } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 
 import { bookingRequestCookTravelDistanceKmClear } from './bookingRequestCookTravelDistanceKmEnsure';
@@ -29,7 +28,6 @@ import {
     paymentDataWithExtraTransfer,
     paymentTransferIdsForCookReverse,
 } from './bookingRequestOfferPaymentDataTransfers';
-import { bookingRequestOfferPaymentPdfsCreate } from './bookingRequestOfferPaymentPdfsCreate';
 import { bookingRequestOfferPaymentPrepare } from './bookingRequestOfferPaymentPrepare';
 import { bookingRequestOfferPriceSnapshot } from './bookingRequestOfferPriceSnapshot';
 import { giftCardChargeInTransaction } from './giftCardCharge';
@@ -554,10 +552,6 @@ export async function bookingRequestOfferParticipantAmendmentApply(
             await bookingRequestCookTravelDistanceKmClear(serverRuntime, {
                 bookingRequestId: bookingRequest.bookingRequestId,
             });
-        }
-
-        if (bookingRequestOfferPaymentIsPaid(nextPaymentStatus)) {
-            await bookingRequestOfferPaymentPdfsCreate(offer.bookingRequestOfferId, serverRuntime);
         }
 
         if (becamePayedFromEmpty) {

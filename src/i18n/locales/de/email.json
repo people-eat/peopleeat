@@ -15,7 +15,6 @@
             "subject": "Dein peopleeat Konto wurde gelöscht",
             "body": "Dein Konto wurde gelöscht. Personenbezogene Daten wurden entfernt und du kannst dich nicht mehr anmelden. Wenn du das nicht angefordert hast, kontaktiere den Support."
         },
-
         "emailUpdate": {
             "preview": "Bestätige deine neue E-Mail-Adresse. Code: {code}",
             "subject": "Bestätige deine neue E-Mail-Adresse",
@@ -172,17 +171,11 @@
             "cta": "Rechnung hochladen",
             "subject": "Gast hat deine Rechnung angefordert"
         },
-        "customerInvoiceUploaded": {
-            "preview": "Deine peopleeat-Rechnung ist zum Download bereit",
-            "body": "Die peopleeat-Rechnung für dein Event ist bereit. Du kannst sie unter Rechnungen herunterladen.",
+        "guestInvoicesUploaded": {
+            "preview": "Deine Rechnungen sind jetzt verfügbar",
+            "body": "Beide Rechnungen für dein Event sind bereit. Sie sind an diese E-Mail angehängt. Du kannst sie auch unter Rechnungen herunterladen.",
             "cta": "Rechnungen öffnen",
-            "subject": "Deine peopleeat-Rechnung ist bereit"
-        },
-        "cookGuestInvoiceUploaded": {
-            "preview": "Die Rechnung des Kochs ist zum Download bereit",
-            "body": "Die Rechnung des Kochs für dein Event ist bereit. Du kannst sie unter Rechnungen herunterladen.",
-            "cta": "Rechnungen öffnen",
-            "subject": "Die Rechnung des Kochs ist bereit"
+            "subject": "Deine Rechnungen sind jetzt verfügbar"
         },
         "cookInvoiceUploaded": {
             "preview": "Deine peopleeat-Rechnung ist zum Download bereit",
@@ -214,14 +207,7 @@
             "preview": "Deine Buchung bei {cookFirstName} ist bestätigt. So geht's weiter",
             "heading": "Deine Buchung bei {cookFirstName} ist bestätigt!",
             "intro": "Klasse, dass du dich für das Menü von {cookFirstName} entschieden hast! Es wird garantiert eine unvergessliche Erfahrung. Wir freuen uns, dass du dabei bist. Jetzt kannst du alle weiteren Details direkt mit dem Koch besprechen.",
-            "previewNote": "Im Anhang sind Rechnungsvorschauen. Das sind keine Steuerrechnungen. Die nummerierten Rechnungen folgen.",
             "subject": "Buchungsbestätigung"
-        },
-        "statement": {
-            "preview": "Rechnungsvorschau und Vorlage zu dieser bezahlten Buchung",
-            "body": "Die Buchung ({occasion}) ist bezahlt. Im Anhang: die Vorschau der peopleeat-Gebühr und eine Vorlage für deine Rechnung an den Gast. Beides ist keine Steuerrechnung. Ergänze Steuernummer, Rechnungsnummer und Umsatzsteuer und lade die fertige PDF unter Finanzen hoch.",
-            "cta": "Finanzen öffnen",
-            "subject": "Rechnungsvorschau zu deiner Buchung"
         },
         "pullAnnouncement": {
             "preview": "Dein Event rückt näher: Zahlung von {amount} am {when}",

@@ -523,35 +523,6 @@
             "pool": "Chef adatti nella tua zona hanno ricevuto la tua richiesta. Ti informiamo non appena ci sono proposte di menu."
         }
     },
-    "paymentDocument": {
-        "peopleeatTitle": "Fattura proforma",
-        "cateringGuestTitle": "Anteprima della fattura dello chef",
-        "cateringCookTitle": "Modello di fattura",
-        "cateringGuestLead": "Lo chef ti fatturerà il servizio. Questa non è la fattura fiscale dello chef.",
-        "cateringCookLead": "Fattura questo importo all’ospite. Aggiungi partita IVA, numero di fattura e IVA prima di inviarla.",
-        "peopleeatGuestFooter": "Fattura proforma di peopleeat. Non è una fattura fiscale. La fattura numerata arriverà dopo. Menu e viaggio sono fatturati dallo chef.",
-        "peopleeatCookFooter": "Fattura proforma di peopleeat per la commissione trattenuta dal versamento. Non è una fattura fiscale. La fattura numerata arriverà dopo.",
-        "cateringGuestFooter": "Anteprima dell’importo che lo chef ti fatturerà. Non è una fattura fiscale e non è la fattura dello chef.",
-        "cateringCookFooter": "Modello per la tua fattura del servizio. Non è una fattura fiscale. Aggiungi partita IVA, numero di fattura e IVA, poi carica il PDF finito.",
-        "watermark": "Anteprima",
-        "cateringTotal": "Importo",
-        "addons": "Extra",
-        "taxId": "Partita IVA",
-        "invoiceNumber": "Numero di fattura",
-        "vat": "IVA",
-        "blank": "",
-        "date": "Data",
-        "occasion": "Occasione",
-        "event": "Data dell’evento",
-        "cook": "Chef",
-        "guest": "Ospite",
-        "bookingNumber": "Numero di prenotazione",
-        "billingAddress": "Indirizzo di fatturazione",
-        "guestBillingAddress": "Indirizzo di fatturazione dell’ospite",
-        "menu": "Menu",
-        "travel": "Spese di viaggio",
-        "peopleeatFee": "Commissione peopleeat"
-    },
     "formDefaults": {
         "occasions": ["Compleanno", "Cena romantica", "Matrimonio", "Festa di famiglia", "Incontro con amici", "Evento aziendale"],
         "preferences": [

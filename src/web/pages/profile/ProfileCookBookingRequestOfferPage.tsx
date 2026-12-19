@@ -887,7 +887,6 @@ function OfferTabPanel({
                                 amount: formatCurrency(bookingRequestOfferCateringTotalCents(offer) - offer.payoutCentsCook, { locale }),
                             })}
                             file={offer.cookInvoiceFileUpload}
-                            previewFile={offer.cookStatementFileUpload}
                             requestedAt={offer.cookInvoiceRequestedAt}
                             kind="peopleeat"
                             bookingRequestId={request.bookingRequestId}
@@ -923,8 +922,6 @@ function OfferTabPanel({
                                 />
                             }
                             file={offer.cookGuestInvoiceFileUpload}
-                            previewFile={offer.cookGuestInvoiceWorksheetFileUpload}
-                            worksheetPreview
                             requestedAt={offer.cookGuestInvoiceRequestedAt}
                             kind="cookGuest"
                             bookingRequestId={request.bookingRequestId}

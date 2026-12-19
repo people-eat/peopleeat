@@ -171,17 +171,11 @@
             "cta": "Carica fattura",
             "subject": "L’ospite ha chiesto la tua fattura"
         },
-        "customerInvoiceUploaded": {
-            "preview": "La fattura peopleeat è pronta da scaricare",
-            "body": "La fattura peopleeat per il tuo evento è pronta. Puoi scaricarla in Fatture.",
-            "cta": "Apri le fatture",
-            "subject": "La fattura peopleeat è pronta"
-        },
-        "cookGuestInvoiceUploaded": {
-            "preview": "La fattura del cuoco è pronta da scaricare",
-            "body": "La fattura del cuoco per il tuo evento è pronta. Puoi scaricarla in Fatture.",
-            "cta": "Apri le fatture",
-            "subject": "La fattura del cuoco è pronta"
+        "guestInvoicesUploaded": {
+            "preview": "Le tue fatture sono ora disponibili",
+            "body": "Entrambe le fatture del tuo evento sono pronte. Sono allegate a questa email. Puoi anche scaricarle in Fatture.",
+            "cta": "Apri fatture",
+            "subject": "Le tue fatture sono ora disponibili"
         },
         "cookInvoiceUploaded": {
             "preview": "La fattura peopleeat è pronta da scaricare",
@@ -213,14 +207,7 @@
             "preview": "La tua prenotazione con {cookFirstName} è confermata. Ecco come prosegue",
             "heading": "La tua prenotazione con {cookFirstName} è confermata!",
             "intro": "Ottima scelta per il menu di {cookFirstName}! Sarà un’esperienza indimenticabile. Siamo felici che tu ci sia. Ora puoi discutere tutti i dettagli rimanenti direttamente con lo chef.",
-            "previewNote": "In allegato trovi anteprime di fattura. Non sono fatture fiscali. Le fatture numerate seguiranno.",
             "subject": "Conferma di prenotazione"
-        },
-        "statement": {
-            "preview": "Anteprima di fattura e modello per questa prenotazione pagata",
-            "body": "La prenotazione ({occasion}) è pagata. In allegato: l’anteprima della commissione peopleeat e un modello per la fattura all’ospite. Non sono fatture fiscali. Aggiungi partita IVA, numero di fattura e IVA, poi carica il PDF finito in Finanze.",
-            "cta": "Apri le finanze",
-            "subject": "Anteprima di fattura per la tua prenotazione"
         },
         "pullAnnouncement": {
             "preview": "Il tuo evento si avvicina: pagamento di {amount} il {when}",

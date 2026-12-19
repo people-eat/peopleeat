@@ -32,7 +32,6 @@ import { adminBookingRequestOfferConfiguredMenuUpdate } from '../commands/adminB
 import { adminBookingRequestOfferCreate } from '../commands/adminBookingRequestOfferCreate';
 import { adminBookingRequestOfferHandover } from '../commands/adminBookingRequestOfferHandover';
 import { adminBookingRequestOfferInvoiceFileUploadUpdate } from '../commands/adminBookingRequestOfferInvoiceFileUploadUpdate';
-import { adminBookingRequestOfferPaymentDocumentsRegenerate } from '../commands/adminBookingRequestOfferPaymentDocumentsRegenerate';
 import { adminBookingRequestOfferPayoutAlreadyTookPlaceCheck } from '../commands/adminBookingRequestOfferPayoutAlreadyTookPlaceCheck';
 import { adminBookingRequestOfferPayoutMarkOutOfSystem } from '../commands/adminBookingRequestOfferPayoutMarkOutOfSystem';
 import { adminBookingRequestOfferPayoutRelease } from '../commands/adminBookingRequestOfferPayoutRelease';
@@ -123,8 +122,6 @@ import { authTotpEnrollStart } from '../commands/authTotpEnrollStart';
 import { authTotpVerify } from '../commands/authTotpVerify';
 import { bookingRequestOfferChatMessageDelete } from '../commands/bookingRequestOfferChatMessageDelete';
 import { bookingRequestOfferChatMessageReactionUpsert } from '../commands/bookingRequestOfferChatMessageReactionUpsert';
-import { bookingRequestOfferCookStatementRegenerate } from '../commands/bookingRequestOfferCookStatementRegenerate';
-import { bookingRequestOfferCustomerReceiptRegenerate } from '../commands/bookingRequestOfferCustomerReceiptRegenerate';
 import {
     cookBookingRequestOfferInvoiceRequest,
     userBookingRequestOfferInvoiceRequest,
@@ -216,6 +213,7 @@ import { userBookingRequestOfferChatMessageCreate } from '../commands/userBookin
 import { userBookingRequestOfferConfiguredMenuCreate } from '../commands/userBookingRequestOfferConfiguredMenuCreate';
 import { userBookingRequestOfferCookGuestInvoiceRequest } from '../commands/userBookingRequestOfferCookGuestInvoiceRequest';
 import { userBookingRequestOfferDecline } from '../commands/userBookingRequestOfferDecline';
+import { userBookingRequestOfferInvoicesRequest } from '../commands/userBookingRequestOfferInvoicesRequest';
 import { userBookingRequestOfferParticipantAmendmentCancel } from '../commands/userBookingRequestOfferParticipantAmendmentCancel';
 import { userBookingRequestOfferParticipantAmendmentCreate } from '../commands/userBookingRequestOfferParticipantAmendmentCreate';
 import { userBookingRequestOfferPaymentStatusUpdate } from '../commands/userBookingRequestOfferPaymentStatusUpdate';
@@ -602,7 +600,6 @@ import type {
     GqlSAdminMutationBookingRequestOfferCreateArgs,
     GqlSAdminMutationBookingRequestOfferHandoverArgs,
     GqlSAdminMutationBookingRequestOfferInvoiceFileUploadUpdateArgs,
-    GqlSAdminMutationBookingRequestOfferPaymentDocumentsRegenerateArgs,
     GqlSAdminMutationBookingRequestOfferPayoutAlreadyTookPlaceCheckArgs,
     GqlSAdminMutationBookingRequestOfferPayoutMarkOutOfSystemArgs,
     GqlSAdminMutationBookingRequestOfferPayoutReleaseArgs,
@@ -765,7 +762,6 @@ import type {
     GqlSCookMutationBookingRequestOfferChatMessageDeleteArgs,
     GqlSCookMutationBookingRequestOfferChatMessageReactionUpsertArgs,
     GqlSCookMutationBookingRequestOfferCookGuestInvoiceFileUploadUpdateArgs,
-    GqlSCookMutationBookingRequestOfferCookStatementRegenerateArgs,
     GqlSCookMutationBookingRequestOfferCreateArgs,
     GqlSCookMutationBookingRequestOfferDeclineArgs,
     GqlSCookMutationBookingRequestOfferInvoiceRequestArgs,
@@ -879,9 +875,9 @@ import type {
     GqlSUserMutationBookingRequestOfferChatMessageReactionUpsertArgs,
     GqlSUserMutationBookingRequestOfferConfiguredMenuCreateArgs,
     GqlSUserMutationBookingRequestOfferCookGuestInvoiceRequestArgs,
-    GqlSUserMutationBookingRequestOfferCustomerReceiptRegenerateArgs,
     GqlSUserMutationBookingRequestOfferDeclineArgs,
     GqlSUserMutationBookingRequestOfferInvoiceRequestArgs,
+    GqlSUserMutationBookingRequestOfferInvoicesRequestArgs,
     GqlSUserMutationBookingRequestOfferParticipantAmendmentCancelArgs,
     GqlSUserMutationBookingRequestOfferParticipantAmendmentCreateArgs,
     GqlSUserMutationBookingRequestOfferPaymentStatusUpdateArgs,
@@ -2161,13 +2157,6 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             ) {
                 return cookBookingRequestOfferPreparationsComplete(parent, args, requestingSession, serverRuntime);
             },
-            bookingRequestOfferCookStatementRegenerate(
-                parent: GqlSCookMutation,
-                args: GqlSCookMutationBookingRequestOfferCookStatementRegenerateArgs,
-                requestingSession: GqlSSession,
-            ) {
-                return bookingRequestOfferCookStatementRegenerate(parent, args, requestingSession, serverRuntime);
-            },
             bookingRequestOfferInvoiceRequest(
                 parent: GqlSCookMutation,
                 args: GqlSCookMutationBookingRequestOfferInvoiceRequestArgs,
@@ -2720,13 +2709,6 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             ) {
                 return adminBookingRequestOfferPayoutMarkOutOfSystem(parent, args, requestingSession, serverRuntime);
             },
-            bookingRequestOfferPaymentDocumentsRegenerate(
-                parent: GqlSAdminMutation,
-                args: GqlSAdminMutationBookingRequestOfferPaymentDocumentsRegenerateArgs,
-                requestingSession: GqlSSession,
-            ) {
-                return adminBookingRequestOfferPaymentDocumentsRegenerate(parent, args, requestingSession, serverRuntime);
-            },
             bookingRequestOfferInvoiceFileUploadUpdate(
                 parent: GqlSAdminMutation,
                 args: GqlSAdminMutationBookingRequestOfferInvoiceFileUploadUpdateArgs,
@@ -3063,12 +3045,12 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             ) {
                 return userBookingRequestOfferPaymentStatusUpdate(parent, args, requestingSession, serverRuntime);
             },
-            bookingRequestOfferCustomerReceiptRegenerate(
+            bookingRequestOfferInvoicesRequest(
                 parent: GqlSUserMutation,
-                args: GqlSUserMutationBookingRequestOfferCustomerReceiptRegenerateArgs,
+                args: GqlSUserMutationBookingRequestOfferInvoicesRequestArgs,
                 requestingSession: GqlSSession,
             ) {
-                return bookingRequestOfferCustomerReceiptRegenerate(parent, args, requestingSession, serverRuntime);
+                return userBookingRequestOfferInvoicesRequest(parent, args, requestingSession, serverRuntime);
             },
             bookingRequestOfferInvoiceRequest(
                 parent: GqlSUserMutation,

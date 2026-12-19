@@ -171,17 +171,11 @@
             "cta": "Factuur uploaden",
             "subject": "Gast heeft je factuur gevraagd"
         },
-        "customerInvoiceUploaded": {
-            "preview": "Je peopleeat-factuur is klaar om te downloaden",
-            "body": "De peopleeat-factuur voor je event is klaar. Je kunt hem downloaden bij Facturen.",
+        "guestInvoicesUploaded": {
+            "preview": "Je facturen zijn nu beschikbaar",
+            "body": "Beide facturen voor je evenement zijn klaar. Ze zitten als bijlage bij deze e-mail. Je kunt ze ook downloaden bij Facturen.",
             "cta": "Facturen openen",
-            "subject": "Je peopleeat-factuur is klaar"
-        },
-        "cookGuestInvoiceUploaded": {
-            "preview": "De factuur van de kok is klaar om te downloaden",
-            "body": "De factuur van de kok voor je event is klaar. Je kunt hem downloaden bij Facturen.",
-            "cta": "Facturen openen",
-            "subject": "De factuur van de kok is klaar"
+            "subject": "Je facturen zijn nu beschikbaar"
         },
         "cookInvoiceUploaded": {
             "preview": "Je peopleeat-factuur is klaar om te downloaden",
@@ -213,14 +207,7 @@
             "preview": "Je boeking bij {cookFirstName} is bevestigd. Dit is wat er nu komt",
             "heading": "Je boeking bij {cookFirstName} is bevestigd!",
             "intro": "Goede keuze met het menu van {cookFirstName}! Het wordt een onvergetelijke ervaring. Fijn dat je erbij bent. Je kunt nu alle overige details rechtstreeks met de chef bespreken.",
-            "previewNote": "Er zitten factuurvoorbeelden bij. Het zijn geen fiscale facturen. De genummerde facturen volgen.",
             "subject": "Boekingsbevestiging"
-        },
-        "statement": {
-            "preview": "Factuurvoorbeeld en sjabloon voor deze betaalde boeking",
-            "body": "De boeking ({occasion}) is betaald. Bijgevoegd: het peopleeat-kostenvoorbeeld en een sjabloon voor je factuur aan de gast. Geen fiscale facturen. Vul btw-nummer, factuurnummer en btw in en upload de pdf bij Financiën.",
-            "cta": "Financiën openen",
-            "subject": "Factuurvoorbeeld voor je boeking"
         },
         "pullAnnouncement": {
             "preview": "Je evenement komt eraan: {amount} wordt afgeschreven op {when}",

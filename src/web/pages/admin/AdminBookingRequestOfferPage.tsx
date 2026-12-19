@@ -95,7 +95,6 @@ import {
     AdminBookingRequestOfferChatMessageVisibilityUpdateDocument,
     AdminBookingRequestOfferInvoiceFileUploadUpdateDocument,
     AdminBookingRequestOfferPageUpdatesDocument,
-    AdminBookingRequestOfferPaymentDocumentsRegenerateDocument,
     AdminBookingRequestOfferPayoutAlreadyTookPlaceCheckDocument,
     AdminBookingRequestOfferPayoutMarkOutOfSystemDocument,
     AdminBookingRequestOfferPayoutReleaseDocument,
@@ -1444,19 +1443,11 @@ function CostsTabPanel({
 }
 
 function OfferPaymentDocuments({ offer, locale }: { offer: GqlCAdminBookingRequestOfferPageOfferFragment; locale: Locale }) {
-    const [{ fetching: regenerating }, regenerate] = useMutation(AdminBookingRequestOfferPaymentDocumentsRegenerateDocument);
     const [{ fetching: attaching }, attachInvoice] = useMutation(AdminBookingRequestOfferInvoiceFileUploadUpdateDocument);
     const [uploadingKind, setUploadingKind] = useState<GqlCAdminBookingRequestOfferInvoiceKind | null>(null);
     if (!bookingRequestOfferPaymentDocumentVisible(offer.paymentStatus)) {
         return null;
     }
-    const onRegenerate = () => {
-        void regenerate({ bookingRequestOfferId: offer.bookingRequestOfferId }).then((result) => {
-            if (result.error || !result.data?.admin.bookingRequestOfferPaymentDocumentsRegenerate.success) {
-                toast.error(t(locale, 'admin', 'copy.receiptsAreNotTurnedOnForThisGuestOrCookYetOrPdfCreationFail'));
-            }
-        });
-    };
     const onUploadInvoice = (kind: GqlCAdminBookingRequestOfferInvoiceKind, file: File) => {
         const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
         if (!isPdf) {
@@ -1484,21 +1475,12 @@ function OfferPaymentDocuments({ offer, locale }: { offer: GqlCAdminBookingReque
     };
     return (
         <div className="grid gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-muted-foreground">{t(locale, 'admin', 'copy.invoicePreviewsHint')}</p>
-                <Button type="button" variant="outline" size="sm" disabled={regenerating} onClick={onRegenerate}>
-                    {regenerating
-                        ? t(locale, 'common', 'paymentDocument.generating')
-                        : t(locale, 'common', 'paymentDocument.regeneratePdf')}
-                </Button>
-            </div>
             <div className="grid gap-4 @3xl:grid-cols-2">
                 <BookingRequestOfferPaymentDocumentPanel
                     locale={locale}
                     title={t(locale, 'admin', 'copy.invoiceGuest')}
                     description={t(locale, 'admin', 'copy.invoiceGuestBody')}
                     file={offer.customerInvoiceFileUpload}
-                    previewFile={offer.customerReceiptFileUpload}
                     notice={
                         offer.customerInvoiceRequestedAt != null && offer.customerInvoiceFileUpload == null
                             ? t(locale, 'admin', 'copy.invoiceRequestedByGuest')
@@ -1512,7 +1494,6 @@ function OfferPaymentDocuments({ offer, locale }: { offer: GqlCAdminBookingReque
                     title={t(locale, 'admin', 'copy.invoiceCook')}
                     description={t(locale, 'admin', 'copy.invoiceCookBody')}
                     file={offer.cookInvoiceFileUpload}
-                    previewFile={offer.cookStatementFileUpload}
                     notice={
                         offer.cookInvoiceRequestedAt != null && offer.cookInvoiceFileUpload == null
                             ? t(locale, 'admin', 'copy.invoiceRequestedByCook')
@@ -1526,8 +1507,6 @@ function OfferPaymentDocuments({ offer, locale }: { offer: GqlCAdminBookingReque
                     title={t(locale, 'admin', 'copy.invoiceCookGuest')}
                     description={t(locale, 'admin', 'copy.invoiceCookGuestBody')}
                     file={offer.cookGuestInvoiceFileUpload}
-                    previewFile={offer.cookGuestInvoiceWorksheetFileUpload}
-                    worksheetPreview
                     notice={
                         offer.cookGuestInvoiceRequestedAt != null && offer.cookGuestInvoiceFileUpload == null
                             ? t(locale, 'admin', 'copy.invoiceRequestedByGuestFromCook')

@@ -523,35 +523,6 @@
             "pool": "Des chefs adaptés dans ta région ont reçu ta demande. Nous t’informons dès que des propositions de menu sont prêtes."
         }
     },
-    "paymentDocument": {
-        "peopleeatTitle": "Facture pro forma",
-        "cateringGuestTitle": "Aperçu de la facture du chef",
-        "cateringCookTitle": "Modèle de facture",
-        "cateringGuestLead": "Le chef te facturera la prestation. Ce n’est pas la facture fiscale du chef.",
-        "cateringCookLead": "Facture ce montant au client. Ajoute ton identifiant fiscal, le numéro de facture et la TVA avant de l’envoyer.",
-        "peopleeatGuestFooter": "Facture pro forma de peopleeat. Pas une facture fiscale. La facture numérotée suivra. Le menu et le déplacement sont facturés par le chef.",
-        "peopleeatCookFooter": "Facture pro forma de peopleeat pour les frais retenus sur ton versement. Pas une facture fiscale. La facture numérotée suivra.",
-        "cateringGuestFooter": "Aperçu du montant que le chef te facturera. Pas une facture fiscale et pas la facture du chef.",
-        "cateringCookFooter": "Modèle pour ta facture de prestation. Pas une facture fiscale. Ajoute ton identifiant fiscal, le numéro de facture et la TVA, puis téléverse le PDF final.",
-        "watermark": "Aperçu",
-        "cateringTotal": "Montant",
-        "addons": "Extras",
-        "taxId": "Identifiant fiscal",
-        "invoiceNumber": "Numéro de facture",
-        "vat": "TVA",
-        "blank": "",
-        "date": "Date",
-        "occasion": "Occasion",
-        "event": "Date de l’événement",
-        "cook": "Chef",
-        "guest": "Client",
-        "bookingNumber": "Numéro de réservation",
-        "billingAddress": "Adresse de facturation",
-        "guestBillingAddress": "Adresse de facturation du client",
-        "menu": "Menu",
-        "travel": "Frais de déplacement",
-        "peopleeatFee": "Frais peopleeat"
-    },
     "formDefaults": {
         "occasions": ["Anniversaire", "Dîner romantique", "Mariage", "Fête de famille", "Réunion entre amis", "Événement d’équipe"],
         "preferences": [

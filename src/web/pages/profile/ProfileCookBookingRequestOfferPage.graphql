@@ -58,16 +58,6 @@ fragment ProfileCookBookingRequestOfferPageUser on User {
             totalWithoutDiscountsCentsCustomer
             payoutCentsCook
             paymentStatus
-            cookStatementFileUpload {
-                fileUploadId
-                filename
-                url
-            }
-            cookGuestInvoiceWorksheetFileUpload {
-                fileUploadId
-                filename
-                url
-            }
             cookInvoiceRequestedAt
             cookInvoiceFileUpload {
                 fileUploadId

@@ -67,6 +67,7 @@ export async function cookBookingRequestOfferCookGuestInvoiceFileUploadUpdate(
                 kind: 'COOK_GUEST',
                 customerUserId: row.customerUserId,
                 cookUserId: row.cookId,
+                previousFileUploadId,
             });
         }
 

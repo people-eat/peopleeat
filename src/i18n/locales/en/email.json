@@ -15,7 +15,6 @@
             "subject": "Your peopleeat account has been deleted",
             "body": "Your account has been deleted. Personal data was removed and you can no longer sign in. If you did not request this, contact support."
         },
-
         "emailUpdate": {
             "preview": "Confirm your new email address. Code: {code}",
             "subject": "Confirm your new email address",
@@ -172,17 +171,11 @@
             "cta": "Upload invoice",
             "subject": "Guest asked for your invoice"
         },
-        "customerInvoiceUploaded": {
-            "preview": "Your peopleeat invoice is ready to download",
-            "body": "The peopleeat invoice for your event is ready. You can download it on Invoices.",
+        "guestInvoicesUploaded": {
+            "preview": "Your invoices are available now",
+            "body": "Both invoices for your event are ready. They are attached to this email. You can also download them on Invoices.",
             "cta": "Open invoices",
-            "subject": "Your peopleeat invoice is ready"
-        },
-        "cookGuestInvoiceUploaded": {
-            "preview": "Your cook invoice is ready to download",
-            "body": "The cook's invoice for your event is ready. You can download it on Invoices.",
-            "cta": "Open invoices",
-            "subject": "Your cook invoice is ready"
+            "subject": "Your invoices are available now"
         },
         "cookInvoiceUploaded": {
             "preview": "Your peopleeat invoice is ready to download",
@@ -214,14 +207,7 @@
             "preview": "Your booking with {cookFirstName} is confirmed. Here's what's next",
             "heading": "Your booking with {cookFirstName} is confirmed!",
             "intro": "Great choice on {cookFirstName}'s menu! It will be an unforgettable experience. We're glad you're in. You can now discuss all remaining details directly with the chef.",
-            "previewNote": "Invoice previews are attached. They are not tax invoices. The numbered invoices will follow.",
             "subject": "Booking confirmation"
-        },
-        "statement": {
-            "preview": "Invoice preview and worksheet for this paid booking",
-            "body": "The booking ({occasion}) is paid. Attached: the peopleeat fee preview and a worksheet for your invoice to the guest. Neither is a tax invoice. Add your tax ID, invoice number, and VAT, then upload the finished PDF on Finances.",
-            "cta": "Open finances",
-            "subject": "Invoice preview for your booking"
         },
         "pullAnnouncement": {
             "preview": "Your event is coming up: {amount} will be charged on {when}",

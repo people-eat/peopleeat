@@ -1123,16 +1123,11 @@
         "selectDescription": "Gekozen reviews verschijnen in de gekozen volgorde."
     },
     "paymentDocument": {
-        "regeneratePdf": "Pdf opnieuw maken",
-        "generatePdf": "Pdf maken",
-        "generating": "Maken…",
         "uploadPdf": "Pdf uploaden",
         "replacePdf": "Pdf vervangen",
         "uploading": "Uploaden…",
         "pending": "Nog niet beschikbaar.",
         "requestInvoice": "Factuur aanvragen",
-        "requestPeopleeatInvoice": "peopleeat-factuur aanvragen",
-        "requestCookInvoice": "Koksfactuur aanvragen",
         "requestingInvoice": "Aanvragen…",
         "requestConfirmPeopleeatTitle": "Deze factuur aanvragen?",
         "requestConfirmPeopleeatBody": "Vraag de genummerde factuur aan. Ons team wordt op de hoogte gebracht en levert hem hier zo snel mogelijk. Je ontvangt een e-mail zodra hij is geüpload.",
@@ -1141,10 +1136,10 @@
         "invoiceRequested": "Aangevraagd. We uploaden hem hier.",
         "cookGuestInvoiceRequested": "Aangevraagd. De kok uploadt hem hier.",
         "requestedTitle": "Factuur aangevraagd",
-        "requestedPeopleeatBody": "Je hebt deze factuur op {date} aangevraagd. Ons team is op de hoogte en levert hem zo snel mogelijk. Je ontvangt een e-mail zodra hij is geüpload. Dank voor je geduld.",
-        "requestedCookGuestBody": "Je hebt de factuur van de kok op {date} aangevraagd. De kok is op de hoogte en uploadt hem hier. Je ontvangt een e-mail zodra hij klaar is. Dank voor je geduld.",
+        "requestedPeopleeatBody": "Je hebt deze factuur op {date} aangevraagd. Ons team is op de hoogte en levert hem zo snel mogelijk. Je ontvangt één e-mail met beide facturen zodra ze klaar zijn. Dank voor je geduld.",
+        "requestedCookGuestBody": "Je hebt de factuur van de kok op {date} aangevraagd. De kok is op de hoogte en uploadt hem hier. Je ontvangt één e-mail met beide facturen zodra ze klaar zijn. Dank voor je geduld.",
         "requestedCookGuestUploadTitle": "Gast vroeg om deze factuur",
-        "requestedCookGuestUploadBody": "De gast vroeg op {date} om jouw factuur. Upload een pdf zodat de gast hem kan downloaden. De gast ontvangt een e-mail zodra je hem uploadt.",
+        "requestedCookGuestUploadBody": "De gast vroeg op {date} om jouw factuur. Upload een pdf zodat de gast hem kan downloaden. De gast ontvangt één e-mail met beide facturen zodra ook de peopleeat-factuur is geüpload.",
         "requestedUrgent": "Als het spoed heeft, kun je ons bereiken via een supportaanvraag.",
         "requestedSupport": "Supportaanvraag maken",
         "requestedDetails": "Details van de factuuraanvraag",
@@ -1154,8 +1149,10 @@
         "invoiceUploadFailed": "De factuur kon niet worden geüpload.",
         "invoicePdfOnly": "Upload een pdf.",
         "downloadInvoice": "Factuur downloaden",
-        "downloadPreview": "Voorvertoning downloaden",
-        "downloadWorksheet": "Sjabloon downloaden"
+        "requestInvoices": "Facturen aanvragen",
+        "requestConfirmInvoicesTitle": "Facturen voor dit evenement aanvragen?",
+        "requestConfirmInvoicesBody": "We vragen ons team om de peopleeat-kostenfactuur en de kok om de cateringfactuur (menu, extra’s en reiskosten). Je ontvangt één e-mail met beide pdf’s zodra ze klaar zijn.",
+        "invoicesRequested": "Aangevraagd. Je krijgt één e-mail wanneer beide facturen klaar zijn."
     },
     "invoiceAddress": {
         "email": "E-mail voor facturen",

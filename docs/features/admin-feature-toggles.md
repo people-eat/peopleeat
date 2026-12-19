@@ -33,7 +33,7 @@ Keys today:
 - Offer participant and venue amendment after accept (cook-gated propose / accept)
 - Booking-request edit auto price-adjustment preview (customer headcount `priceImpact`)
 - Offer shopping / preparations done (cook mark that locks further customer amendments)
-- Offer invoice previews (peopleeat fee proformas, guest catering preview, cook worksheet on paid offers)
+- Offer invoice previews (`BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS`: unused, no longer generates documents)
 - Customer assistant
 - Cook assistant
 - Meal publication
@@ -142,9 +142,8 @@ Wired today:
   the lock state (and admin clear) when the toggle is off
 - **Offer extras** (`BOOKING_REQUEST_OFFER_ADDONS`) — cook extras library, attaching extras on offer create, and the guest picker before
   accept. Admin templates stay available for ops. See [booking-offer-addons.md](./booking-offer-addons.md)
-- **Offer invoice previews** (`BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS`) — on a paid offer, invoice-shaped previews for each tax-invoice
-  trail (peopleeat fee proformas, guest catering preview, cook worksheet). Each side follows that person's effective toggle. None of these
-  is a tax invoice. See [booking-payment-receipts.md](./booking-payment-receipts.md)
+- **Offer invoice previews** (`BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS`) — unused. Invoice previews are no longer generated. See
+  [booking-payment-receipts.md](./booking-payment-receipts.md)
 - **Cook biography AI writing** (`COOK_BIOGRAPHY_AI_WRITE`) — shows Write / Improve with AI on the cook chef-profile editor; cook and admin
   suggest mutations reject when off for the **cook** `userId`. Biography **summary** generation (auto job on cook save + admin Generate
   summary) is not toggled and always runs. Admin shells keep the AI write button visible for ops (same as publication / restrictions); the

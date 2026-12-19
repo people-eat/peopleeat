@@ -1659,7 +1659,6 @@ export interface GqlSAdminMutation {
     bookingRequestOfferCreate: GqlSMutationResult;
     bookingRequestOfferHandover: GqlSMutationResult;
     bookingRequestOfferInvoiceFileUploadUpdate: GqlSMutationResult;
-    bookingRequestOfferPaymentDocumentsRegenerate: GqlSMutationResult;
     bookingRequestOfferPayoutAlreadyTookPlaceCheck: GqlSMutationResult;
     bookingRequestOfferPayoutMarkOutOfSystem: GqlSMutationResult;
     bookingRequestOfferPayoutRelease: GqlSMutationResult;
@@ -1844,10 +1843,6 @@ export type GqlSAdminMutationBookingRequestOfferInvoiceFileUploadUpdateArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
     fileUploadId?: InputMaybe<Scalars['ID']['input']>;
     kind: GqlSAdminBookingRequestOfferInvoiceKind;
-};
-
-export type GqlSAdminMutationBookingRequestOfferPaymentDocumentsRegenerateArgs = {
-    bookingRequestOfferId: Scalars['ID']['input'];
 };
 
 export type GqlSAdminMutationBookingRequestOfferPayoutAlreadyTookPlaceCheckArgs = {
@@ -2321,6 +2316,7 @@ export type GqlSAdminOutboundEmailPurpose =
     | 'BOOKING_REQUEST_OFFER_CREATED'
     | 'BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED'
     | 'BOOKING_REQUEST_OFFER_DECLINED'
+    | 'BOOKING_REQUEST_OFFER_GUEST_INVOICES_UPLOADED'
     | 'BOOKING_REQUEST_OFFER_MENU_UPDATED'
     | 'BOOKING_REQUEST_OFFER_NOT_CHOSEN'
     | 'BOOKING_REQUEST_OFFER_PARTICIPANT_AMENDMENT_ACCEPTED'
@@ -4383,7 +4379,6 @@ export interface GqlSCookMutation {
     bookingRequestOfferChatMessageDelete: GqlSMutationResult;
     bookingRequestOfferChatMessageReactionUpsert: GqlSMutationResult;
     bookingRequestOfferCookGuestInvoiceFileUploadUpdate: GqlSMutationResult;
-    bookingRequestOfferCookStatementRegenerate: GqlSMutationResult;
     bookingRequestOfferCreate: GqlSMutationResult;
     bookingRequestOfferDecline: GqlSMutationResult;
     bookingRequestOfferInvoiceRequest: GqlSMutationResult;
@@ -4494,10 +4489,6 @@ export type GqlSCookMutationBookingRequestOfferChatMessageReactionUpsertArgs = {
 export type GqlSCookMutationBookingRequestOfferCookGuestInvoiceFileUploadUpdateArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
     fileUploadId: Scalars['ID']['input'];
-};
-
-export type GqlSCookMutationBookingRequestOfferCookStatementRegenerateArgs = {
-    bookingRequestOfferId: Scalars['ID']['input'];
 };
 
 export type GqlSCookMutationBookingRequestOfferCreateArgs = {
@@ -6102,9 +6093,9 @@ export interface GqlSUserMutation {
     bookingRequestOfferChatMessageReactionUpsert: GqlSMutationResult;
     bookingRequestOfferConfiguredMenuCreate: GqlSMutationResult;
     bookingRequestOfferCookGuestInvoiceRequest: GqlSMutationResult;
-    bookingRequestOfferCustomerReceiptRegenerate: GqlSMutationResult;
     bookingRequestOfferDecline: GqlSMutationResult;
     bookingRequestOfferInvoiceRequest: GqlSMutationResult;
+    bookingRequestOfferInvoicesRequest: GqlSMutationResult;
     bookingRequestOfferParticipantAmendmentCancel: GqlSMutationResult;
     bookingRequestOfferParticipantAmendmentCreate: GqlSMutationResult;
     bookingRequestOfferPaymentStatusUpdate: GqlSMutationResult;
@@ -6248,16 +6239,16 @@ export type GqlSUserMutationBookingRequestOfferCookGuestInvoiceRequestArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
 };
 
-export type GqlSUserMutationBookingRequestOfferCustomerReceiptRegenerateArgs = {
-    bookingRequestOfferId: Scalars['ID']['input'];
-};
-
 export type GqlSUserMutationBookingRequestOfferDeclineArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
     reason: Scalars['String']['input'];
 };
 
 export type GqlSUserMutationBookingRequestOfferInvoiceRequestArgs = {
+    bookingRequestOfferId: Scalars['ID']['input'];
+};
+
+export type GqlSUserMutationBookingRequestOfferInvoicesRequestArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
 };
 
@@ -9454,12 +9445,6 @@ export type GqlSAdminMutationResolvers<
         ContextType,
         RequireFields<GqlSAdminMutationBookingRequestOfferInvoiceFileUploadUpdateArgs, 'bookingRequestOfferId' | 'kind'>
     >;
-    bookingRequestOfferPaymentDocumentsRegenerate?: Resolver<
-        GqlSResolversTypes['MutationResult'],
-        ParentType,
-        ContextType,
-        RequireFields<GqlSAdminMutationBookingRequestOfferPaymentDocumentsRegenerateArgs, 'bookingRequestOfferId'>
-    >;
     bookingRequestOfferPayoutAlreadyTookPlaceCheck?: Resolver<
         GqlSResolversTypes['MutationResult'],
         ParentType,
@@ -11915,12 +11900,6 @@ export type GqlSCookMutationResolvers<
         ContextType,
         RequireFields<GqlSCookMutationBookingRequestOfferCookGuestInvoiceFileUploadUpdateArgs, 'bookingRequestOfferId' | 'fileUploadId'>
     >;
-    bookingRequestOfferCookStatementRegenerate?: Resolver<
-        GqlSResolversTypes['MutationResult'],
-        ParentType,
-        ContextType,
-        RequireFields<GqlSCookMutationBookingRequestOfferCookStatementRegenerateArgs, 'bookingRequestOfferId'>
-    >;
     bookingRequestOfferCreate?: Resolver<
         GqlSResolversTypes['MutationResult'],
         ParentType,
@@ -13517,12 +13496,6 @@ export type GqlSUserMutationResolvers<
         ContextType,
         RequireFields<GqlSUserMutationBookingRequestOfferCookGuestInvoiceRequestArgs, 'bookingRequestOfferId'>
     >;
-    bookingRequestOfferCustomerReceiptRegenerate?: Resolver<
-        GqlSResolversTypes['MutationResult'],
-        ParentType,
-        ContextType,
-        RequireFields<GqlSUserMutationBookingRequestOfferCustomerReceiptRegenerateArgs, 'bookingRequestOfferId'>
-    >;
     bookingRequestOfferDecline?: Resolver<
         GqlSResolversTypes['MutationResult'],
         ParentType,
@@ -13534,6 +13507,12 @@ export type GqlSUserMutationResolvers<
         ParentType,
         ContextType,
         RequireFields<GqlSUserMutationBookingRequestOfferInvoiceRequestArgs, 'bookingRequestOfferId'>
+    >;
+    bookingRequestOfferInvoicesRequest?: Resolver<
+        GqlSResolversTypes['MutationResult'],
+        ParentType,
+        ContextType,
+        RequireFields<GqlSUserMutationBookingRequestOfferInvoicesRequestArgs, 'bookingRequestOfferId'>
     >;
     bookingRequestOfferParticipantAmendmentCancel?: Resolver<
         GqlSResolversTypes['MutationResult'],
@@ -14206,6 +14185,7 @@ export const GqlSAdminOutboundEmailPurposeSchema: z.ZodType<
     | 'BOOKING_REQUEST_OFFER_CREATED'
     | 'BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED'
     | 'BOOKING_REQUEST_OFFER_DECLINED'
+    | 'BOOKING_REQUEST_OFFER_GUEST_INVOICES_UPLOADED'
     | 'BOOKING_REQUEST_OFFER_MENU_UPDATED'
     | 'BOOKING_REQUEST_OFFER_NOT_CHOSEN'
     | 'BOOKING_REQUEST_OFFER_PARTICIPANT_AMENDMENT_ACCEPTED'
@@ -14250,6 +14230,7 @@ export const GqlSAdminOutboundEmailPurposeSchema: z.ZodType<
     | 'BOOKING_REQUEST_OFFER_CREATED'
     | 'BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED'
     | 'BOOKING_REQUEST_OFFER_DECLINED'
+    | 'BOOKING_REQUEST_OFFER_GUEST_INVOICES_UPLOADED'
     | 'BOOKING_REQUEST_OFFER_MENU_UPDATED'
     | 'BOOKING_REQUEST_OFFER_NOT_CHOSEN'
     | 'BOOKING_REQUEST_OFFER_PARTICIPANT_AMENDMENT_ACCEPTED'
@@ -14295,6 +14276,7 @@ export const GqlSAdminOutboundEmailPurposeSchema: z.ZodType<
     'BOOKING_REQUEST_OFFER_CREATED',
     'BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED',
     'BOOKING_REQUEST_OFFER_DECLINED',
+    'BOOKING_REQUEST_OFFER_GUEST_INVOICES_UPLOADED',
     'BOOKING_REQUEST_OFFER_MENU_UPDATED',
     'BOOKING_REQUEST_OFFER_NOT_CHOSEN',
     'BOOKING_REQUEST_OFFER_PARTICIPANT_AMENDMENT_ACCEPTED',

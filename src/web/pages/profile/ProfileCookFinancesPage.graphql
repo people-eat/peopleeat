@@ -32,16 +32,6 @@ fragment ProfileFinancesPaidOffer on CookBookingRequestOffer {
     payoutCentsCook
     payoutDateTime
     cookInvoiceRequestedAt
-    cookStatementFileUpload {
-        fileUploadId
-        filename
-        url
-    }
-    cookGuestInvoiceWorksheetFileUpload {
-        fileUploadId
-        filename
-        url
-    }
     cookInvoiceFileUpload {
         fileUploadId
         filename

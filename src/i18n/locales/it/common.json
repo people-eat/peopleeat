@@ -1063,16 +1063,11 @@
         "selectDescription": "Le recensioni selezionate compaiono nell’ordine scelto."
     },
     "paymentDocument": {
-        "regeneratePdf": "Rigenera PDF",
-        "generatePdf": "Crea PDF",
-        "generating": "Creazione…",
         "uploadPdf": "Carica PDF",
         "replacePdf": "Sostituisci PDF",
         "uploading": "Caricamento…",
         "pending": "Non ancora disponibile.",
         "requestInvoice": "Richiedi fattura",
-        "requestPeopleeatInvoice": "Richiedi fattura peopleeat",
-        "requestCookInvoice": "Richiedi fattura del cuoco",
         "requestingInvoice": "Richiesta in corso…",
         "requestConfirmPeopleeatTitle": "Richiedere questa fattura?",
         "requestConfirmPeopleeatBody": "Richiedi la fattura numerata. Il nostro team verrà avvisato e la caricherà qui il prima possibile. Riceverai un'email quando sarà caricata.",
@@ -1081,10 +1076,10 @@
         "invoiceRequested": "Richiesta. La caricheremo qui.",
         "cookGuestInvoiceRequested": "Richiesta. Il cuoco la caricherà qui.",
         "requestedTitle": "Fattura richiesta",
-        "requestedPeopleeatBody": "Hai richiesto questa fattura il {date}. Il nostro team è stato avvisato e la caricherà il prima possibile. Riceverai un'email quando sarà caricata. Grazie per la pazienza.",
-        "requestedCookGuestBody": "Hai richiesto la fattura del cuoco il {date}. Il cuoco è stato avvisato e la caricherà qui. Riceverai un'email quando sarà pronta. Grazie per la pazienza.",
+        "requestedPeopleeatBody": "Hai richiesto questa fattura il {date}. Il nostro team è stato avvisato e la caricherà il prima possibile. Riceverai un’email con entrambe le fatture quando saranno pronte. Grazie per la pazienza.",
+        "requestedCookGuestBody": "Hai richiesto la fattura del cuoco il {date}. Il cuoco è stato avvisato e la caricherà qui. Riceverai un’email con entrambe le fatture quando saranno pronte. Grazie per la pazienza.",
         "requestedCookGuestUploadTitle": "Ospite ha richiesto questa fattura",
-        "requestedCookGuestUploadBody": "L'ospite ha richiesto la tua fattura il {date}. Carica un PDF così può scaricarla. L'ospite riceverà un'email quando la carichi.",
+        "requestedCookGuestUploadBody": "L’ospite ha richiesto la tua fattura il {date}. Carica un PDF così può scaricarla. L’ospite riceve un’email con entrambe le fatture quando anche la fattura peopleeat è caricata.",
         "requestedUrgent": "Se è urgente, puoi contattarci creando una richiesta di supporto.",
         "requestedSupport": "Crea una richiesta di supporto",
         "requestedDetails": "Dettagli della richiesta di fattura",
@@ -1094,8 +1089,10 @@
         "invoiceUploadFailed": "Impossibile caricare la fattura.",
         "invoicePdfOnly": "Carica un PDF.",
         "downloadInvoice": "Scarica fattura",
-        "downloadPreview": "Scarica anteprima",
-        "downloadWorksheet": "Scarica modello"
+        "requestInvoices": "Richiedi fatture",
+        "requestConfirmInvoicesTitle": "Richiedere le fatture per questo evento?",
+        "requestConfirmInvoicesBody": "Chiederemo al nostro team la fattura delle commissioni peopleeat e al cuoco la fattura di ristorazione (menu, extra e viaggio). Riceverai un’email con entrambi i PDF quando saranno pronti.",
+        "invoicesRequested": "Richieste. Riceverai un’email quando entrambe le fatture saranno pronte."
     },
     "invoiceAddress": {
         "email": "Email per le fatture",

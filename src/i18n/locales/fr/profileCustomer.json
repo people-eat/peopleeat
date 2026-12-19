@@ -145,7 +145,7 @@
         },
         "invoices": {
             "title": "Factures",
-            "description": "Aperçus de factures et factures pour tes événements."
+            "description": "Factures pour tes événements."
         },
         "giftCards": {
             "title": "Cartes cadeaux",
@@ -255,9 +255,9 @@
         "acceptTitle": "Accepter l’offre",
         "acceptBody": "En acceptant l’offre, le menu et les plats choisis sont enregistrés et tu es redirigé vers le paiement.",
         "peopleeatInvoice": "Facture peopleeat",
-        "peopleeatInvoiceBody": "Frais peopleeat. Télécharge un aperçu maintenant, puis la facture numérotée une fois déposée.",
+        "peopleeatInvoiceBody": "Frais peopleeat. Demande les factures pour recevoir les PDF numérotés.",
         "cookInvoice": "Facture du cuisinier",
-        "cookInvoiceBody": "Menu, extras et déplacement. Télécharge un aperçu du montant, puis la facture du cuisinier une fois déposée.",
+        "cookInvoiceBody": "Menu, extras et déplacement. Demande les factures pour recevoir les PDF numérotés.",
         "allInvoices": "Toutes les factures",
         "menu": "Menu",
         "suggestedMenus": "Suggestions de menus",
@@ -332,7 +332,7 @@
     },
     "invoices": {
         "emptyTitle": "Pas encore de factures",
-        "emptyBody": "Une fois un événement payé, les aperçus de factures apparaissent ici. Les factures numérotées suivent une fois déposées.",
+        "emptyBody": "Une fois un événement payé, tu peux demander les factures ici. Les factures numérotées apparaissent une fois déposées.",
         "emptyYear": "Pas de factures pour cette année.",
         "yearFilter": "Année",
         "yearAll": "Toutes les années",
@@ -348,15 +348,15 @@
             "amountLabel": "À propos du prix total",
             "amountBody": "Ce que tu as payé pour cet événement au total : menu, extras, trajet et frais peopleeat.",
             "peopleeatLabel": "À propos de la facture peopleeat",
-            "peopleeatBody": "peopleeat te facture les frais de service et de paiement. Tu trouves ici l’aperçu, puis plus tard la facture numérotée.",
+            "peopleeatBody": "peopleeat te facture les frais de service et de paiement. Demande les factures pour recevoir ce PDF avec la facture du cuisinier.",
             "cookLabel": "À propos de la facture du cuisinier",
-            "cookBody": "Le cuisinier te facture le menu, les extras et le trajet. Tu trouves ici l’aperçu, puis plus tard la facture numérotée du cuisinier."
+            "cookBody": "Le cuisinier te facture le menu, les extras et le trajet. Demande les factures pour recevoir ce PDF avec la facture peopleeat."
         },
         "invoiceRequested": "Demandée",
         "goToRequests": "Aller aux demandes",
         "invoiceAddress": {
             "addTitle": "Ajouter l’adresse de facturation",
-            "dialogBody": "Nous avons besoin d’une adresse de facturation avant de demander cette facture. Elle apparaîtra sur la facture.",
+            "dialogBody": "Nous avons besoin d’une adresse de facturation avant de demander les factures. Elle apparaîtra sur les deux factures.",
             "reuseEvent": "Utiliser l’adresse de l’événement",
             "reuseEventHint": "Remplit les champs de rue avec l’adresse de l’événement. Tu peux encore les modifier.",
             "eventApplied": "Adresse de l’événement copiée dans le formulaire."

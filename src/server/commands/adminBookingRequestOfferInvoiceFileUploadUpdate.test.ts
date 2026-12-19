@@ -134,12 +134,7 @@ describe('adminBookingRequestOfferInvoiceFileUploadUpdate', () => {
         expect(file?.userId).toBe(cook.user.userId);
         expect(await fileUploadReferencedByBookingRequestOfferPaymentPdf(testDb, upload.fileUploadId)).toBe(true);
         expect(admin.serverRuntime.publish.userUpdates).toHaveBeenCalledWith({ userId: customer.user.userId });
-        expect(admin.serverRuntime.email.send).toHaveBeenCalledWith(
-            expect.objectContaining({
-                purpose: 'BOOKING_REQUEST_OFFER_COOK_GUEST_INVOICE_UPLOADED',
-                userId: customer.user.userId,
-            }),
-        );
+        expect(admin.serverRuntime.email.send).not.toHaveBeenCalled();
     });
 
     it('attaches a guest invoice to the customer', async () => {
@@ -161,12 +156,7 @@ describe('adminBookingRequestOfferInvoiceFileUploadUpdate', () => {
         expect(offer?.customerInvoiceFileUploadId).toBe(upload.fileUploadId);
         const [file] = await testDb.select().from(fileUploads).where(eq(fileUploads.fileUploadId, upload.fileUploadId));
         expect(file?.userId).toBe(customer.user.userId);
-        expect(admin.serverRuntime.email.send).toHaveBeenCalledWith(
-            expect.objectContaining({
-                purpose: 'BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED',
-                userId: customer.user.userId,
-            }),
-        );
+        expect(admin.serverRuntime.email.send).not.toHaveBeenCalled();
     });
 
     it('replaces a previous cook invoice and deletes the unused file', async () => {
@@ -241,6 +231,44 @@ describe('adminBookingRequestOfferInvoiceFileUploadUpdate', () => {
             .from(bookingRequestOffers)
             .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId));
         expect(offer?.cookInvoiceFileUploadId).toBeNull();
+    });
+
+    it('emails the guest with both PDFs when the second guest invoice is uploaded', async () => {
+        const { admin, customer, bookingRequestOfferId } = await seedOffer('PAYED');
+        const peopleeat = await pdfUpload(admin.user.userId, 'peopleeat.pdf');
+        await adminBookingRequestOfferInvoiceFileUploadUpdate(
+            adminMutationParent(admin.user.userId),
+            { bookingRequestOfferId, kind: 'CUSTOMER', fileUploadId: peopleeat.fileUploadId },
+            admin.requestingSession,
+            admin.serverRuntime,
+        );
+        expect(admin.serverRuntime.email.send).not.toHaveBeenCalled();
+        const cookGuest = await pdfUpload(admin.user.userId, 'cook.pdf');
+
+        const result = await adminBookingRequestOfferInvoiceFileUploadUpdate(
+            adminMutationParent(admin.user.userId),
+            { bookingRequestOfferId, kind: 'COOK_GUEST', fileUploadId: cookGuest.fileUploadId },
+            admin.requestingSession,
+            admin.serverRuntime,
+        );
+
+        expect(result.success).toBe(true);
+        expect(admin.serverRuntime.email.send).toHaveBeenCalledWith(
+            expect.objectContaining({
+                purpose: 'BOOKING_REQUEST_OFFER_GUEST_INVOICES_UPLOADED',
+                userId: customer.user.userId,
+                attachments: [
+                    expect.objectContaining({
+                        filename: 'peopleeat-invoice.pdf',
+                        fileUploadId: peopleeat.fileUploadId,
+                    }),
+                    expect.objectContaining({
+                        filename: 'cook-invoice.pdf',
+                        fileUploadId: cookGuest.fileUploadId,
+                    }),
+                ],
+            }),
+        );
     });
 
     it('rejects a non-PDF upload', async () => {

@@ -1573,9 +1573,6 @@ type CookMutation {
     # Mark groceries / preparations done — locks further customer amendments.
     # Gated by BOOKING_REQUEST_OFFER_PREPARATIONS_COMPLETE.
     bookingRequestOfferPreparationsComplete(bookingRequestOfferId: ID!): MutationResult!
-    # Re-capture the cook invoice previews (peopleeat fee + guest worksheet) for a paid offer owned by this cook.
-    # Requires BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS for this cook.
-    bookingRequestOfferCookStatementRegenerate(bookingRequestOfferId: ID!): MutationResult!
     # Ask ops to upload the peopleeat-to-cook invoice on a paid offer owned by this cook.
     # Posts a Slack thread reply and a cook+admin `COOK_INVOICE_REQUESTED` offer event.
     # Idempotent when already requested and the file is still missing.
@@ -3511,9 +3508,13 @@ type UserMutation {
     bookingRequestOfferParticipantAmendmentCancel(bookingRequestOfferId: ID!): MutationResult!
     # After Elements confirms SI/PI — advances paymentStatus and stores invoice address.
     bookingRequestOfferPaymentStatusUpdate(bookingRequestOfferId: ID!, invoiceAddress: InvoiceAddressInput!): MutationResult!
-    # Re-capture the guest invoice previews (peopleeat fee + catering amount) for a paid offer owned by this user.
-    # Requires BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS for this user.
-    bookingRequestOfferCustomerReceiptRegenerate(bookingRequestOfferId: ID!): MutationResult!
+    # Ask ops for the peopleeat-to-guest invoice and the cook for the catering invoice together.
+    # Requires `BookingRequests.invoiceAddress`. Stamps both requestedAt columns when the
+    # matching PDF is still missing. Slack + `USER_CUSTOMER_INVOICE_REQUESTED` /
+    # `USER_COOK_GUEST_INVOICE_REQUESTED`. Emails the cook when the cook invoice is newly requested.
+    # Idempotent when already requested and files are still missing.
+    # Returns `bookingRequestOfferId` as `referenceId`.
+    bookingRequestOfferInvoicesRequest(bookingRequestOfferId: ID!): MutationResult!
     # Ask ops to upload the peopleeat-to-guest invoice on a paid offer owned by this user.
     # Requires `BookingRequests.invoiceAddress`. Posts a Slack thread reply and a
     # guest+admin `USER_CUSTOMER_INVOICE_REQUESTED` offer event.
@@ -5283,15 +5284,17 @@ enum AdminOutboundEmailPurpose {
     BOOKING_REQUEST_OFFER_PARTICIPANT_AMENDMENT_ACCEPTED
     # Guest asked the cook to upload the catering invoice (cookOffer optional).
     BOOKING_REQUEST_OFFER_COOK_GUEST_INVOICE_REQUESTED
-    # peopleeat-to-guest invoice PDF uploaded (always).
+    # peopleeat-to-guest invoice PDF uploaded (historical; no longer sent).
     BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED
-    # Cook-to-guest catering invoice PDF uploaded (always).
+    # Cook-to-guest catering invoice PDF uploaded (historical; no longer sent).
     BOOKING_REQUEST_OFFER_COOK_GUEST_INVOICE_UPLOADED
+    # Both guest tax invoice PDFs uploaded (always). Attaches both PDFs.
+    BOOKING_REQUEST_OFFER_GUEST_INVOICES_UPLOADED
     # peopleeat-to-cook invoice PDF uploaded (always).
     BOOKING_REQUEST_OFFER_COOK_INVOICE_UPLOADED
     BOOKING_REQUEST_OFFER_PARTICIPANT_AMENDMENT_DECLINED
     BOOKING_REQUEST_OFFER_PAYMENT_CONFIRMED
-    # Cook payout statement emailed when a paid offer's receipt feature is on.
+    # Cook payout statement emailed when a paid offer's receipt feature is on (historical; no longer sent).
     BOOKING_REQUEST_OFFER_PAYMENT_STATEMENT
     BOOKING_REQUEST_OFFER_PULL_PAYMENT_ANNOUNCEMENT
     TESTIMONIAL_MEMORY_NUDGE_CUSTOMER
@@ -5735,9 +5738,6 @@ type AdminMutation {
     # when already transferred / out-of-system / `payoutDateTime` set.
     # Returns `bookingRequestOfferId` as `referenceId`.
     bookingRequestOfferPayoutMarkOutOfSystem(bookingRequestOfferId: ID!): MutationResult!
-    # Re-capture invoice previews when each party's BOOKING_REQUEST_OFFER_PAYMENT_RECEIPTS
-    # toggle is on. Success when at least one PDF is written.
-    bookingRequestOfferPaymentDocumentsRegenerate(bookingRequestOfferId: ID!): MutationResult!
     # Attach or clear a tax invoice PDF on a paid offer. `fileUploadId` null clears.
     # COOK / CUSTOMER: peopleeat invoices, reassigned to the cook or guest.
     # COOK_GUEST: cook catering invoice, reassigned to the cook (guest downloads as a peer).

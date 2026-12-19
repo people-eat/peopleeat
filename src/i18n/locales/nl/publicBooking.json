@@ -523,35 +523,6 @@
             "pool": "Geschikte chefs bij jou in de buurt hebben je aanvraag ontvangen. Je hoort het zodra je een offerte krijgt."
         }
     },
-    "paymentDocument": {
-        "peopleeatTitle": "Proformafactuur",
-        "cateringGuestTitle": "Voorvertoning van de koksfactuur",
-        "cateringCookTitle": "Factuursjabloon",
-        "cateringGuestLead": "De kok factureert je voor de catering. Dit is niet de belastingfactuur van de kok.",
-        "cateringCookLead": "Factureer de gast dit bedrag. Vul je btw-nummer, factuurnummer en btw in voordat je het verstuurt.",
-        "peopleeatGuestFooter": "Proformafactuur van peopleeat. Geen belastingfactuur. De genummerde factuur volgt. Menu en reiskosten factureert de kok.",
-        "peopleeatCookFooter": "Proformafactuur van peopleeat voor de vergoeding die van je uitbetaling is ingehouden. Geen belastingfactuur. De genummerde factuur volgt.",
-        "cateringGuestFooter": "Voorvertoning van het bedrag dat de kok je factureert. Geen belastingfactuur en niet de factuur van de kok.",
-        "cateringCookFooter": "Sjabloon voor je cateringfactuur. Geen belastingfactuur. Vul btw-nummer, factuurnummer en btw in en upload daarna de afgeronde PDF.",
-        "watermark": "Voorvertoning",
-        "cateringTotal": "Bedrag",
-        "addons": "Extra’s",
-        "taxId": "Btw-nummer",
-        "invoiceNumber": "Factuurnummer",
-        "vat": "Btw",
-        "blank": "",
-        "date": "Datum",
-        "occasion": "Gelegenheid",
-        "event": "Evenement",
-        "cook": "Kok",
-        "guest": "Gast",
-        "bookingNumber": "Boekingsnummer",
-        "billingAddress": "Factuuradres",
-        "guestBillingAddress": "Factuuradres van de gast",
-        "menu": "Menu",
-        "travel": "Reiskosten",
-        "peopleeatFee": "peopleeat-vergoeding"
-    },
     "formDefaults": {
         "occasions": ["Verjaardag", "Romantisch diner", "Bruiloft", "Familiefeest", "Afspreken met vrienden", "Teamevenement"],
         "preferences": [

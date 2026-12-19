@@ -89,6 +89,7 @@ export async function adminBookingRequestOfferInvoiceFileUploadUpdate(
                 kind,
                 customerUserId: row.customerUserId,
                 cookUserId: row.cookId,
+                previousFileUploadId,
             });
         }
 

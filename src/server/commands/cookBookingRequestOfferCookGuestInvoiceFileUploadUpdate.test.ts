@@ -99,10 +99,50 @@ describe('cookBookingRequestOfferCookGuestInvoiceFileUploadUpdate', () => {
         expect(await fileUploadAccessibleViaCookGuestInvoice(testDb, upload.fileUploadId, cook.user.userId)).toBe(true);
         expect(cook.serverRuntime.publish.userUpdates).toHaveBeenCalledWith({ userId: customer.user.userId });
         expect(cook.serverRuntime.publish.userUpdates).toHaveBeenCalledWith({ userId: cook.user.userId });
+        expect(cook.serverRuntime.email.send).not.toHaveBeenCalled();
+    });
+
+    it('emails the guest with both PDFs when the peopleeat invoice is already uploaded', async () => {
+        const { customer, cook, bookingRequestOfferId } = await seedOffer('PAYED');
+        const peopleeat = await fileUploadCreate(testDb, {
+            userId: customer.user.userId,
+            filename: 'peopleeat.pdf',
+            mediaType: 'application/pdf',
+            bytes: Buffer.from('%PDF'),
+        });
+        await testDb
+            .update(bookingRequestOffers)
+            .set({ customerInvoiceFileUploadId: peopleeat.fileUploadId })
+            .where(eq(bookingRequestOffers.bookingRequestOfferId, bookingRequestOfferId));
+        const upload = await fileUploadCreate(testDb, {
+            userId: cook.user.userId,
+            filename: 'catering.pdf',
+            mediaType: 'application/pdf',
+            bytes: Buffer.from('%PDF'),
+        });
+
+        const result = await cookBookingRequestOfferCookGuestInvoiceFileUploadUpdate(
+            cookMutationParent(cook.user.userId),
+            { bookingRequestOfferId, fileUploadId: upload.fileUploadId },
+            cook.requestingSession,
+            cook.serverRuntime,
+        );
+
+        expect(result.success).toBe(true);
         expect(cook.serverRuntime.email.send).toHaveBeenCalledWith(
             expect.objectContaining({
-                purpose: 'BOOKING_REQUEST_OFFER_COOK_GUEST_INVOICE_UPLOADED',
+                purpose: 'BOOKING_REQUEST_OFFER_GUEST_INVOICES_UPLOADED',
                 userId: customer.user.userId,
+                attachments: [
+                    expect.objectContaining({
+                        filename: 'peopleeat-invoice.pdf',
+                        fileUploadId: peopleeat.fileUploadId,
+                    }),
+                    expect.objectContaining({
+                        filename: 'cook-invoice.pdf',
+                        fileUploadId: upload.fileUploadId,
+                    }),
+                ],
             }),
         );
     });

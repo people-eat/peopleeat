@@ -34,16 +34,6 @@ fragment ProfileCustomerInvoicesPageUser on User {
             paymentStatus
             totalCentsCustomer
             customerInvoiceRequestedAt
-            customerReceiptFileUpload {
-                fileUploadId
-                filename
-                url
-            }
-            customerCookInvoicePreviewFileUpload {
-                fileUploadId
-                filename
-                url
-            }
             customerInvoiceFileUpload {
                 fileUploadId
                 filename
@@ -79,18 +69,9 @@ subscription ProfileCustomerInvoicesPageUpdates {
     }
 }
 
-mutation ProfileCustomerInvoicesInvoiceRequest($bookingRequestOfferId: ID!) {
+mutation ProfileCustomerInvoicesInvoicesRequest($bookingRequestOfferId: ID!) {
     user {
-        bookingRequestOfferInvoiceRequest(bookingRequestOfferId: $bookingRequestOfferId) {
-            success
-            referenceId
-        }
-    }
-}
-
-mutation ProfileCustomerInvoicesCookGuestInvoiceRequest($bookingRequestOfferId: ID!) {
-    user {
-        bookingRequestOfferCookGuestInvoiceRequest(bookingRequestOfferId: $bookingRequestOfferId) {
+        bookingRequestOfferInvoicesRequest(bookingRequestOfferId: $bookingRequestOfferId) {
             success
             referenceId
         }

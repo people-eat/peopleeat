@@ -121,7 +121,6 @@ import { Route as Char123LocaleChar125VenuesPathNameRouteImport } from './routes
 import { Route as ApiAuthFacebookCallbackRouteImport } from './routes/api/auth/facebook.callback'
 import { Route as ApiAuthGoogleCallbackRouteImport } from './routes/api/auth/google.callback'
 import { Route as ApiWhatsappLinksTokenRouteImport } from './routes/api/whatsapp/links/$token'
-import { Route as ServerBookingRequestOffersBookingRequestOfferIdKindRouteImport } from './routes/server.booking-request-offers.$bookingRequestOfferId.$kind'
 import { Route as ServerGiftCardsGiftCardIdReceiptRouteImport } from './routes/server.gift-cards.$giftCardId.receipt'
 import { Route as ServerGiftCardsGiftCardIdVoucherRouteImport } from './routes/server.gift-cards.$giftCardId.voucher'
 import { Route as Char123LocaleChar125AdminAiGenerationsAiGenerationIdRouteImport } from './routes/{-$locale}/admin/ai-generations_.$aiGenerationId'
@@ -843,12 +842,6 @@ const ApiWhatsappLinksTokenRoute = ApiWhatsappLinksTokenRouteImport.update({
   path: '/api/whatsapp/links/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServerBookingRequestOffersBookingRequestOfferIdKindRoute =
-  ServerBookingRequestOffersBookingRequestOfferIdKindRouteImport.update({
-    id: '/server/booking-request-offers/$bookingRequestOfferId/$kind',
-    path: '/server/booking-request-offers/$bookingRequestOfferId/$kind',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ServerGiftCardsGiftCardIdReceiptRoute =
   ServerGiftCardsGiftCardIdReceiptRouteImport.update({
     id: '/server/gift-cards/$giftCardId/receipt',
@@ -1441,7 +1434,6 @@ export interface FileRoutesByFullPath {
   '/api/auth/facebook/callback': typeof ApiAuthFacebookCallbackRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
   '/api/whatsapp/links/$token': typeof ApiWhatsappLinksTokenRoute
-  '/server/booking-request-offers/$bookingRequestOfferId/$kind': typeof ServerBookingRequestOffersBookingRequestOfferIdKindRoute
   '/server/gift-cards/$giftCardId/receipt': typeof ServerGiftCardsGiftCardIdReceiptRoute
   '/server/gift-cards/$giftCardId/voucher': typeof ServerGiftCardsGiftCardIdVoucherRoute
   '/{-$locale}/admin/ai-generations/$aiGenerationId': typeof Char123LocaleChar125AdminAiGenerationsAiGenerationIdRoute
@@ -1626,7 +1618,6 @@ export interface FileRoutesByTo {
   '/api/auth/facebook/callback': typeof ApiAuthFacebookCallbackRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
   '/api/whatsapp/links/$token': typeof ApiWhatsappLinksTokenRoute
-  '/server/booking-request-offers/$bookingRequestOfferId/$kind': typeof ServerBookingRequestOffersBookingRequestOfferIdKindRoute
   '/server/gift-cards/$giftCardId/receipt': typeof ServerGiftCardsGiftCardIdReceiptRoute
   '/server/gift-cards/$giftCardId/voucher': typeof ServerGiftCardsGiftCardIdVoucherRoute
   '/{-$locale}/admin/ai-generations/$aiGenerationId': typeof Char123LocaleChar125AdminAiGenerationsAiGenerationIdRoute
@@ -1815,7 +1806,6 @@ export interface FileRoutesById {
   '/api/auth/facebook/callback': typeof ApiAuthFacebookCallbackRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
   '/api/whatsapp/links/$token': typeof ApiWhatsappLinksTokenRoute
-  '/server/booking-request-offers/$bookingRequestOfferId/$kind': typeof ServerBookingRequestOffersBookingRequestOfferIdKindRoute
   '/server/gift-cards/$giftCardId/receipt': typeof ServerGiftCardsGiftCardIdReceiptRoute
   '/server/gift-cards/$giftCardId/voucher': typeof ServerGiftCardsGiftCardIdVoucherRoute
   '/{-$locale}/admin/ai-generations_/$aiGenerationId': typeof Char123LocaleChar125AdminAiGenerationsAiGenerationIdRoute
@@ -2005,7 +1995,6 @@ export interface FileRouteTypes {
     | '/api/auth/facebook/callback'
     | '/api/auth/google/callback'
     | '/api/whatsapp/links/$token'
-    | '/server/booking-request-offers/$bookingRequestOfferId/$kind'
     | '/server/gift-cards/$giftCardId/receipt'
     | '/server/gift-cards/$giftCardId/voucher'
     | '/{-$locale}/admin/ai-generations/$aiGenerationId'
@@ -2190,7 +2179,6 @@ export interface FileRouteTypes {
     | '/api/auth/facebook/callback'
     | '/api/auth/google/callback'
     | '/api/whatsapp/links/$token'
-    | '/server/booking-request-offers/$bookingRequestOfferId/$kind'
     | '/server/gift-cards/$giftCardId/receipt'
     | '/server/gift-cards/$giftCardId/voucher'
     | '/{-$locale}/admin/ai-generations/$aiGenerationId'
@@ -2378,7 +2366,6 @@ export interface FileRouteTypes {
     | '/api/auth/facebook/callback'
     | '/api/auth/google/callback'
     | '/api/whatsapp/links/$token'
-    | '/server/booking-request-offers/$bookingRequestOfferId/$kind'
     | '/server/gift-cards/$giftCardId/receipt'
     | '/server/gift-cards/$giftCardId/voucher'
     | '/{-$locale}/admin/ai-generations_/$aiGenerationId'
@@ -2479,7 +2466,6 @@ export interface RootRouteChildren {
   ApiWebhooksStripeRoute: typeof ApiWebhooksStripeRoute
   ApiWebhooksWhatsappRoute: typeof ApiWebhooksWhatsappRoute
   ApiWhatsappLinksTokenRoute: typeof ApiWhatsappLinksTokenRoute
-  ServerBookingRequestOffersBookingRequestOfferIdKindRoute: typeof ServerBookingRequestOffersBookingRequestOfferIdKindRoute
   ServerGiftCardsGiftCardIdReceiptRoute: typeof ServerGiftCardsGiftCardIdReceiptRoute
   ServerGiftCardsGiftCardIdVoucherRoute: typeof ServerGiftCardsGiftCardIdVoucherRoute
   ApiAdminCallRecordingsRecordingIdAudioRoute: typeof ApiAdminCallRecordingsRecordingIdAudioRoute
@@ -3269,13 +3255,6 @@ declare module '@tanstack/react-router' {
       path: '/api/whatsapp/links/$token'
       fullPath: '/api/whatsapp/links/$token'
       preLoaderRoute: typeof ApiWhatsappLinksTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/server/booking-request-offers/$bookingRequestOfferId/$kind': {
-      id: '/server/booking-request-offers/$bookingRequestOfferId/$kind'
-      path: '/server/booking-request-offers/$bookingRequestOfferId/$kind'
-      fullPath: '/server/booking-request-offers/$bookingRequestOfferId/$kind'
-      preLoaderRoute: typeof ServerBookingRequestOffersBookingRequestOfferIdKindRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/server/gift-cards/$giftCardId/receipt': {
@@ -4317,8 +4296,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWebhooksStripeRoute: ApiWebhooksStripeRoute,
   ApiWebhooksWhatsappRoute: ApiWebhooksWhatsappRoute,
   ApiWhatsappLinksTokenRoute: ApiWhatsappLinksTokenRoute,
-  ServerBookingRequestOffersBookingRequestOfferIdKindRoute:
-    ServerBookingRequestOffersBookingRequestOfferIdKindRoute,
   ServerGiftCardsGiftCardIdReceiptRoute: ServerGiftCardsGiftCardIdReceiptRoute,
   ServerGiftCardsGiftCardIdVoucherRoute: ServerGiftCardsGiftCardIdVoucherRoute,
   ApiAdminCallRecordingsRecordingIdAudioRoute:

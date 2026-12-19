@@ -2,7 +2,6 @@ import { and, eq, inArray } from 'drizzle-orm';
 
 import { idCreate } from '../../shared/idCreate';
 import { bookingRequestOfferEvents, bookingRequestOffers, bookingRequests, cookOfferAddons, cooks, promoCodes, users } from '../db/schema';
-import { bookingRequestOfferPaymentIsPaid } from '../domain/bookingRequest';
 import type { ServerRuntime } from '../domain/ServerRuntime';
 import type {
     GqlSMutationResult,
@@ -13,7 +12,6 @@ import type {
 import { assertLegalAcceptanceCurrent } from '../guards/assertLegalAcceptanceCurrent';
 import { bookingRequestOfferAddonReprice } from '../utils/bookingRequestOfferAddonReprice';
 import { bookingRequestOfferEventTomorrowNotifySchedule } from '../utils/bookingRequestOfferEventTomorrowNotifySchedule';
-import { bookingRequestOfferPaymentPdfsCreate } from '../utils/bookingRequestOfferPaymentPdfsCreate';
 import { bookingRequestOfferPaymentPrepare } from '../utils/bookingRequestOfferPaymentPrepare';
 import { bookingRequestOfferPriceSnapshot } from '../utils/bookingRequestOfferPriceSnapshot';
 import { featureToggleIsEnabled } from '../utils/featureToggleIsEnabled';
@@ -191,10 +189,6 @@ export async function userBookingRequestOfferAddonSelectionUpdate(
                         type: 'SYSTEM_PAYMENT_SUCCEEDED',
                         payload: { amountCents: totalCentsCustomerAfter ?? 0, source: 'AMENDMENT' },
                     });
-
-                    if (bookingRequestOfferPaymentIsPaid(prepared.paymentStatus)) {
-                        await bookingRequestOfferPaymentPdfsCreate(args.bookingRequestOfferId, serverRuntime);
-                    }
 
                     await scheduleTestimonialReminderJobs(serverRuntime, {
                         bookingRequestOfferId: args.bookingRequestOfferId,

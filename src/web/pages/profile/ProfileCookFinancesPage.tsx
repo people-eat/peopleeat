@@ -569,7 +569,6 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
                                                 locale={locale}
                                                 timeZone={timeZone}
                                                 file={offer.cookInvoiceFileUpload}
-                                                previewFile={offer.cookStatementFileUpload}
                                                 requestedAt={offer.cookInvoiceRequestedAt}
                                                 kind="peopleeat"
                                                 bookingRequestId={offer.bookingRequest.bookingRequestId}
@@ -586,7 +585,7 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
                                             />
                                         </TableCell>
                                         <TableCell>
-                                            <div className="grid justify-items-start gap-1">
+                                            <div className="flex items-center gap-2">
                                                 <Button
                                                     type="button"
                                                     variant="outline"
@@ -602,8 +601,6 @@ export function ProfileCookFinancesPage({ data, search }: { data: GqlCProfileCoo
                                                     locale={locale}
                                                     timeZone={timeZone}
                                                     file={offer.cookGuestInvoiceFileUpload}
-                                                    previewFile={offer.cookGuestInvoiceWorksheetFileUpload}
-                                                    worksheetPreview
                                                     requestedAt={offer.cookGuestInvoiceRequestedAt}
                                                     kind="cookGuest"
                                                     bookingRequestId={offer.bookingRequest.bookingRequestId}

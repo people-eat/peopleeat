@@ -1658,7 +1658,6 @@ export interface GqlCAdminMutation {
     bookingRequestOfferCreate: GqlCMutationResult;
     bookingRequestOfferHandover: GqlCMutationResult;
     bookingRequestOfferInvoiceFileUploadUpdate: GqlCMutationResult;
-    bookingRequestOfferPaymentDocumentsRegenerate: GqlCMutationResult;
     bookingRequestOfferPayoutAlreadyTookPlaceCheck: GqlCMutationResult;
     bookingRequestOfferPayoutMarkOutOfSystem: GqlCMutationResult;
     bookingRequestOfferPayoutRelease: GqlCMutationResult;
@@ -1843,10 +1842,6 @@ export type GqlCAdminMutationBookingRequestOfferInvoiceFileUploadUpdateArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
     fileUploadId?: InputMaybe<Scalars['ID']['input']>;
     kind: GqlCAdminBookingRequestOfferInvoiceKind;
-};
-
-export type GqlCAdminMutationBookingRequestOfferPaymentDocumentsRegenerateArgs = {
-    bookingRequestOfferId: Scalars['ID']['input'];
 };
 
 export type GqlCAdminMutationBookingRequestOfferPayoutAlreadyTookPlaceCheckArgs = {
@@ -2320,6 +2315,7 @@ export type GqlCAdminOutboundEmailPurpose =
     | 'BOOKING_REQUEST_OFFER_CREATED'
     | 'BOOKING_REQUEST_OFFER_CUSTOMER_INVOICE_UPLOADED'
     | 'BOOKING_REQUEST_OFFER_DECLINED'
+    | 'BOOKING_REQUEST_OFFER_GUEST_INVOICES_UPLOADED'
     | 'BOOKING_REQUEST_OFFER_MENU_UPDATED'
     | 'BOOKING_REQUEST_OFFER_NOT_CHOSEN'
     | 'BOOKING_REQUEST_OFFER_PARTICIPANT_AMENDMENT_ACCEPTED'
@@ -4382,7 +4378,6 @@ export interface GqlCCookMutation {
     bookingRequestOfferChatMessageDelete: GqlCMutationResult;
     bookingRequestOfferChatMessageReactionUpsert: GqlCMutationResult;
     bookingRequestOfferCookGuestInvoiceFileUploadUpdate: GqlCMutationResult;
-    bookingRequestOfferCookStatementRegenerate: GqlCMutationResult;
     bookingRequestOfferCreate: GqlCMutationResult;
     bookingRequestOfferDecline: GqlCMutationResult;
     bookingRequestOfferInvoiceRequest: GqlCMutationResult;
@@ -4493,10 +4488,6 @@ export type GqlCCookMutationBookingRequestOfferChatMessageReactionUpsertArgs = {
 export type GqlCCookMutationBookingRequestOfferCookGuestInvoiceFileUploadUpdateArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
     fileUploadId: Scalars['ID']['input'];
-};
-
-export type GqlCCookMutationBookingRequestOfferCookStatementRegenerateArgs = {
-    bookingRequestOfferId: Scalars['ID']['input'];
 };
 
 export type GqlCCookMutationBookingRequestOfferCreateArgs = {
@@ -6101,9 +6092,9 @@ export interface GqlCUserMutation {
     bookingRequestOfferChatMessageReactionUpsert: GqlCMutationResult;
     bookingRequestOfferConfiguredMenuCreate: GqlCMutationResult;
     bookingRequestOfferCookGuestInvoiceRequest: GqlCMutationResult;
-    bookingRequestOfferCustomerReceiptRegenerate: GqlCMutationResult;
     bookingRequestOfferDecline: GqlCMutationResult;
     bookingRequestOfferInvoiceRequest: GqlCMutationResult;
+    bookingRequestOfferInvoicesRequest: GqlCMutationResult;
     bookingRequestOfferParticipantAmendmentCancel: GqlCMutationResult;
     bookingRequestOfferParticipantAmendmentCreate: GqlCMutationResult;
     bookingRequestOfferPaymentStatusUpdate: GqlCMutationResult;
@@ -6247,16 +6238,16 @@ export type GqlCUserMutationBookingRequestOfferCookGuestInvoiceRequestArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
 };
 
-export type GqlCUserMutationBookingRequestOfferCustomerReceiptRegenerateArgs = {
-    bookingRequestOfferId: Scalars['ID']['input'];
-};
-
 export type GqlCUserMutationBookingRequestOfferDeclineArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
     reason: Scalars['String']['input'];
 };
 
 export type GqlCUserMutationBookingRequestOfferInvoiceRequestArgs = {
+    bookingRequestOfferId: Scalars['ID']['input'];
+};
+
+export type GqlCUserMutationBookingRequestOfferInvoicesRequestArgs = {
     bookingRequestOfferId: Scalars['ID']['input'];
 };
 
@@ -12940,9 +12931,6 @@ export type GqlCAdminBookingRequestOfferPageOfferFragment = {
     canRequestParticipantAmendment: boolean;
     canCompletePreparations: boolean;
     createdAt: string;
-    customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-    cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-    cookGuestInvoiceWorksheetFileUpload: { fileUploadId: string; filename: string; url: string } | null;
     cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
     customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
     cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
@@ -13205,9 +13193,6 @@ export type GqlCAdminBookingRequestOfferPageQuery = {
                     canRequestParticipantAmendment: boolean;
                     canCompletePreparations: boolean;
                     createdAt: string;
-                    customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-                    cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-                    cookGuestInvoiceWorksheetFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
@@ -13469,9 +13454,6 @@ export type GqlCAdminBookingRequestOfferPageUpdatesSubscription = {
             canRequestParticipantAmendment: boolean;
             canCompletePreparations: boolean;
             createdAt: string;
-            customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-            cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-            cookGuestInvoiceWorksheetFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
@@ -13733,14 +13715,6 @@ export type GqlCAdminBookingRequestOfferPreparationsClearMutationVariables = Exa
 
 export type GqlCAdminBookingRequestOfferPreparationsClearMutation = {
     admin: { bookingRequestOfferPreparationsClear: { success: boolean; referenceId: string | null } };
-};
-
-export type GqlCAdminBookingRequestOfferPaymentDocumentsRegenerateMutationVariables = Exact<{
-    bookingRequestOfferId: string;
-}>;
-
-export type GqlCAdminBookingRequestOfferPaymentDocumentsRegenerateMutation = {
-    admin: { bookingRequestOfferPaymentDocumentsRegenerate: { success: boolean; referenceId: string | null } };
 };
 
 export type GqlCAdminBookingRequestOfferInvoiceFileUploadUpdateMutationVariables = Exact<{
@@ -21472,8 +21446,6 @@ export type GqlCProfileCookBookingRequestOfferPageUserFragment = {
             testimonialMissing: boolean;
             preparationsCompletedAt: string | null;
             canCompletePreparations: boolean;
-            cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-            cookGuestInvoiceWorksheetFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             configuredMenu: {
@@ -21699,8 +21671,6 @@ export type GqlCProfileCookBookingRequestOfferPageQuery = {
                     testimonialMissing: boolean;
                     preparationsCompletedAt: string | null;
                     canCompletePreparations: boolean;
-                    cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-                    cookGuestInvoiceWorksheetFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     configuredMenu: {
@@ -21937,8 +21907,6 @@ export type GqlCProfileCookBookingRequestOfferPageUpdatesSubscription = {
                 testimonialMissing: boolean;
                 preparationsCompletedAt: string | null;
                 canCompletePreparations: boolean;
-                cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-                cookGuestInvoiceWorksheetFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 configuredMenu: {
@@ -23537,8 +23505,6 @@ export type GqlCProfileFinancesPaidOfferFragment = {
     payoutDateTime: string | null;
     cookInvoiceRequestedAt: string | null;
     cookGuestInvoiceRequestedAt: string | null;
-    cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-    cookGuestInvoiceWorksheetFileUpload: { fileUploadId: string; filename: string; url: string } | null;
     cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
     cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
     bookingRequest: {
@@ -23595,8 +23561,6 @@ export type GqlCProfileFinancesCookFragment = {
         payoutDateTime: string | null;
         cookInvoiceRequestedAt: string | null;
         cookGuestInvoiceRequestedAt: string | null;
-        cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-        cookGuestInvoiceWorksheetFileUpload: { fileUploadId: string; filename: string; url: string } | null;
         cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
         cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
         bookingRequest: {
@@ -23683,8 +23647,6 @@ export type GqlCProfileFinancesUserFragment = {
             payoutDateTime: string | null;
             cookInvoiceRequestedAt: string | null;
             cookGuestInvoiceRequestedAt: string | null;
-            cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-            cookGuestInvoiceWorksheetFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             bookingRequest: {
@@ -23775,8 +23737,6 @@ export type GqlCProfileCookFinancesPageQuery = {
                     payoutDateTime: string | null;
                     cookInvoiceRequestedAt: string | null;
                     cookGuestInvoiceRequestedAt: string | null;
-                    cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-                    cookGuestInvoiceWorksheetFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     bookingRequest: {
@@ -23878,8 +23838,6 @@ export type GqlCProfileCookFinancesPageUpdatesSubscription = {
                 payoutDateTime: string | null;
                 cookInvoiceRequestedAt: string | null;
                 cookGuestInvoiceRequestedAt: string | null;
-                cookStatementFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-                cookGuestInvoiceWorksheetFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 cookInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 bookingRequest: {
@@ -25297,8 +25255,6 @@ export type GqlCProfileCustomerBookingRequestOfferPageUserFragment = {
                 totalBeforeDiscount: { title: string; amountCents: number } | null;
                 totalPerPerson: { title: string; amountCents: number } | null;
             };
-            customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-            customerCookInvoicePreviewFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             payment: { clientSecret: string; publishableKey: string; type: Schema.GqlCBookingRequestOfferPaymentDataType } | null;
@@ -25507,8 +25463,6 @@ export type GqlCProfileCustomerBookingRequestOfferPageQuery = {
                         totalBeforeDiscount: { title: string; amountCents: number } | null;
                         totalPerPerson: { title: string; amountCents: number } | null;
                     };
-                    customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-                    customerCookInvoicePreviewFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     payment: { clientSecret: string; publishableKey: string; type: Schema.GqlCBookingRequestOfferPaymentDataType } | null;
@@ -25728,8 +25682,6 @@ export type GqlCProfileCustomerBookingRequestOfferPageUpdatesSubscription = {
                     totalBeforeDiscount: { title: string; amountCents: number } | null;
                     totalPerPerson: { title: string; amountCents: number } | null;
                 };
-                customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-                customerCookInvoicePreviewFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 payment: { clientSecret: string; publishableKey: string; type: Schema.GqlCBookingRequestOfferPaymentDataType } | null;
@@ -25795,20 +25747,12 @@ export type GqlCProfileCustomerBookingRequestOfferPageUpdatesSubscription = {
     };
 };
 
-export type GqlCProfileCustomerBookingRequestOfferInvoiceRequestMutationVariables = Exact<{
+export type GqlCProfileCustomerBookingRequestOfferInvoicesRequestMutationVariables = Exact<{
     bookingRequestOfferId: string;
 }>;
 
-export type GqlCProfileCustomerBookingRequestOfferInvoiceRequestMutation = {
-    user: { bookingRequestOfferInvoiceRequest: { success: boolean; referenceId: string | null } };
-};
-
-export type GqlCProfileCustomerBookingRequestOfferCookGuestInvoiceRequestMutationVariables = Exact<{
-    bookingRequestOfferId: string;
-}>;
-
-export type GqlCProfileCustomerBookingRequestOfferCookGuestInvoiceRequestMutation = {
-    user: { bookingRequestOfferCookGuestInvoiceRequest: { success: boolean; referenceId: string | null } };
+export type GqlCProfileCustomerBookingRequestOfferInvoicesRequestMutation = {
+    user: { bookingRequestOfferInvoicesRequest: { success: boolean; referenceId: string | null } };
 };
 
 export type GqlCProfileCustomerBookingRequestOfferAddonSelectionUpdateMutationVariables = Exact<{
@@ -26540,8 +26484,6 @@ export type GqlCProfileCustomerInvoicesPageUserFragment = {
             totalCentsCustomer: number | null;
             customerInvoiceRequestedAt: string | null;
             cookGuestInvoiceRequestedAt: string | null;
-            customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-            customerCookInvoicePreviewFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
             cook: { cookId: string; user: { display: string } };
@@ -26580,8 +26522,6 @@ export type GqlCProfileCustomerInvoicesPageQuery = {
                     totalCentsCustomer: number | null;
                     customerInvoiceRequestedAt: string | null;
                     cookGuestInvoiceRequestedAt: string | null;
-                    customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-                    customerCookInvoicePreviewFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                     cook: { cookId: string; user: { display: string } };
@@ -26621,8 +26561,6 @@ export type GqlCProfileCustomerInvoicesPageUpdatesSubscription = {
                 totalCentsCustomer: number | null;
                 customerInvoiceRequestedAt: string | null;
                 cookGuestInvoiceRequestedAt: string | null;
-                customerReceiptFileUpload: { fileUploadId: string; filename: string; url: string } | null;
-                customerCookInvoicePreviewFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 customerInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 cookGuestInvoiceFileUpload: { fileUploadId: string; filename: string; url: string } | null;
                 cook: { cookId: string; user: { display: string } };
@@ -26631,20 +26569,12 @@ export type GqlCProfileCustomerInvoicesPageUpdatesSubscription = {
     };
 };
 
-export type GqlCProfileCustomerInvoicesInvoiceRequestMutationVariables = Exact<{
+export type GqlCProfileCustomerInvoicesInvoicesRequestMutationVariables = Exact<{
     bookingRequestOfferId: string;
 }>;
 
-export type GqlCProfileCustomerInvoicesInvoiceRequestMutation = {
-    user: { bookingRequestOfferInvoiceRequest: { success: boolean; referenceId: string | null } };
-};
-
-export type GqlCProfileCustomerInvoicesCookGuestInvoiceRequestMutationVariables = Exact<{
-    bookingRequestOfferId: string;
-}>;
-
-export type GqlCProfileCustomerInvoicesCookGuestInvoiceRequestMutation = {
-    user: { bookingRequestOfferCookGuestInvoiceRequest: { success: boolean; referenceId: string | null } };
+export type GqlCProfileCustomerInvoicesInvoicesRequestMutation = {
+    user: { bookingRequestOfferInvoicesRequest: { success: boolean; referenceId: string | null } };
 };
 
 export type GqlCProfileCustomerSupportRequestPageUserFragment = {
@@ -32688,42 +32618,6 @@ export const AdminBookingRequestOfferPageOfferFragmentDoc = {
                     { kind: 'Field', name: { kind: 'Name', value: 'payoutDateTime' } },
                     {
                         kind: 'Field',
-                        name: { kind: 'Name', value: 'customerReceiptFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookStatementFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookGuestInvoiceWorksheetFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
                         name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
                         selectionSet: {
                             kind: 'SelectionSet',
@@ -37696,30 +37590,6 @@ export const ProfileCookBookingRequestOfferPageUserFragmentDoc = {
                                             { kind: 'Field', name: { kind: 'Name', value: 'totalWithoutDiscountsCentsCustomer' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'payoutCentsCook' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'cookStatementFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'cookGuestInvoiceWorksheetFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
                                             { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
                                             {
                                                 kind: 'Field',
@@ -39761,30 +39631,6 @@ export const ProfileFinancesPaidOfferFragmentDoc = {
                     { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
                     {
                         kind: 'Field',
-                        name: { kind: 'Name', value: 'cookStatementFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookGuestInvoiceWorksheetFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
                         name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
                         selectionSet: {
                             kind: 'SelectionSet',
@@ -39979,30 +39825,6 @@ export const ProfileFinancesCookFragmentDoc = {
                     { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
                     {
                         kind: 'Field',
-                        name: { kind: 'Name', value: 'cookStatementFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookGuestInvoiceWorksheetFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
                         name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
                         selectionSet: {
                             kind: 'SelectionSet',
@@ -40144,30 +39966,6 @@ export const ProfileFinancesUserFragmentDoc = {
                     { kind: 'Field', name: { kind: 'Name', value: 'payoutCentsCook' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'payoutDateTime' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookStatementFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookGuestInvoiceWorksheetFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
                     {
                         kind: 'Field',
                         name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
@@ -41689,30 +41487,6 @@ export const ProfileCustomerBookingRequestOfferPageUserFragmentDoc = {
                                                 },
                                             },
                                             { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerReceiptFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerCookInvoicePreviewFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
                                             { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
                                             {
                                                 kind: 'Field',
@@ -42515,30 +42289,6 @@ export const ProfileCustomerInvoicesPageUserFragmentDoc = {
                                             { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'totalCentsCustomer' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerReceiptFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerCookInvoicePreviewFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
                                             {
                                                 kind: 'Field',
                                                 name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
@@ -60522,42 +60272,6 @@ export const AdminBookingRequestOfferPageDocument = {
                     { kind: 'Field', name: { kind: 'Name', value: 'payoutDateTime' } },
                     {
                         kind: 'Field',
-                        name: { kind: 'Name', value: 'customerReceiptFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookStatementFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookGuestInvoiceWorksheetFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
                         name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
                         selectionSet: {
                             kind: 'SelectionSet',
@@ -61248,42 +60962,6 @@ export const AdminBookingRequestOfferPageUpdatesDocument = {
                     { kind: 'Field', name: { kind: 'Name', value: 'paymentDateTime' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'plannedPayoutDateTime' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'payoutDateTime' } },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'customerReceiptFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookStatementFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookGuestInvoiceWorksheetFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
                     {
                         kind: 'Field',
                         name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
@@ -62275,58 +61953,6 @@ export const AdminBookingRequestOfferPreparationsClearDocument = {
 } as unknown as DocumentNode<
     GqlCAdminBookingRequestOfferPreparationsClearMutation,
     GqlCAdminBookingRequestOfferPreparationsClearMutationVariables
->;
-export const AdminBookingRequestOfferPaymentDocumentsRegenerateDocument = {
-    kind: 'Document',
-    definitions: [
-        {
-            kind: 'OperationDefinition',
-            operation: 'mutation',
-            name: { kind: 'Name', value: 'AdminBookingRequestOfferPaymentDocumentsRegenerate' },
-            variableDefinitions: [
-                {
-                    kind: 'VariableDefinition',
-                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
-                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'ID' } } },
-                },
-            ],
-            selectionSet: {
-                kind: 'SelectionSet',
-                selections: [
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'admin' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                {
-                                    kind: 'Field',
-                                    name: { kind: 'Name', value: 'bookingRequestOfferPaymentDocumentsRegenerate' },
-                                    arguments: [
-                                        {
-                                            kind: 'Argument',
-                                            name: { kind: 'Name', value: 'bookingRequestOfferId' },
-                                            value: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
-                                        },
-                                    ],
-                                    selectionSet: {
-                                        kind: 'SelectionSet',
-                                        selections: [
-                                            { kind: 'Field', name: { kind: 'Name', value: 'success' } },
-                                            { kind: 'Field', name: { kind: 'Name', value: 'referenceId' } },
-                                        ],
-                                    },
-                                },
-                            ],
-                        },
-                    },
-                ],
-            },
-        },
-    ],
-} as unknown as DocumentNode<
-    GqlCAdminBookingRequestOfferPaymentDocumentsRegenerateMutation,
-    GqlCAdminBookingRequestOfferPaymentDocumentsRegenerateMutationVariables
 >;
 export const AdminBookingRequestOfferInvoiceFileUploadUpdateDocument = {
     kind: 'Document',
@@ -89464,30 +89090,6 @@ export const ProfileCookBookingRequestOfferPageDocument = {
                                             { kind: 'Field', name: { kind: 'Name', value: 'totalWithoutDiscountsCentsCustomer' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'payoutCentsCook' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'cookStatementFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'cookGuestInvoiceWorksheetFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
                                             { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
                                             {
                                                 kind: 'Field',
@@ -90123,30 +89725,6 @@ export const ProfileCookBookingRequestOfferPageUpdatesDocument = {
                                             { kind: 'Field', name: { kind: 'Name', value: 'totalWithoutDiscountsCentsCustomer' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'payoutCentsCook' } },
                                             { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'cookStatementFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'cookGuestInvoiceWorksheetFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
                                             { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
                                             {
                                                 kind: 'Field',
@@ -95204,30 +94782,6 @@ export const ProfileCookFinancesPageDocument = {
                     { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
                     {
                         kind: 'Field',
-                        name: { kind: 'Name', value: 'cookStatementFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookGuestInvoiceWorksheetFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
                         name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
                         selectionSet: {
                             kind: 'SelectionSet',
@@ -95602,30 +95156,6 @@ export const ProfileCookFinancesPageUpdatesDocument = {
                     { kind: 'Field', name: { kind: 'Name', value: 'payoutCentsCook' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'payoutDateTime' } },
                     { kind: 'Field', name: { kind: 'Name', value: 'cookInvoiceRequestedAt' } },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookStatementFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'cookGuestInvoiceWorksheetFileUpload' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            ],
-                        },
-                    },
                     {
                         kind: 'Field',
                         name: { kind: 'Name', value: 'cookInvoiceFileUpload' },
@@ -99946,30 +99476,6 @@ export const ProfileCustomerBookingRequestOfferPageDocument = {
                                                 },
                                             },
                                             { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerReceiptFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerCookInvoicePreviewFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
                                             { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
                                             {
                                                 kind: 'Field',
@@ -100635,30 +100141,6 @@ export const ProfileCustomerBookingRequestOfferPageUpdatesDocument = {
                                                 },
                                             },
                                             { kind: 'Field', name: { kind: 'Name', value: 'paymentStatus' } },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerReceiptFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerCookInvoicePreviewFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
                                             { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
                                             {
                                                 kind: 'Field',
@@ -100767,13 +100249,13 @@ export const ProfileCustomerBookingRequestOfferPageUpdatesDocument = {
     GqlCProfileCustomerBookingRequestOfferPageUpdatesSubscription,
     GqlCProfileCustomerBookingRequestOfferPageUpdatesSubscriptionVariables
 >;
-export const ProfileCustomerBookingRequestOfferInvoiceRequestDocument = {
+export const ProfileCustomerBookingRequestOfferInvoicesRequestDocument = {
     kind: 'Document',
     definitions: [
         {
             kind: 'OperationDefinition',
             operation: 'mutation',
-            name: { kind: 'Name', value: 'ProfileCustomerBookingRequestOfferInvoiceRequest' },
+            name: { kind: 'Name', value: 'ProfileCustomerBookingRequestOfferInvoicesRequest' },
             variableDefinitions: [
                 {
                     kind: 'VariableDefinition',
@@ -100792,7 +100274,7 @@ export const ProfileCustomerBookingRequestOfferInvoiceRequestDocument = {
                             selections: [
                                 {
                                     kind: 'Field',
-                                    name: { kind: 'Name', value: 'bookingRequestOfferInvoiceRequest' },
+                                    name: { kind: 'Name', value: 'bookingRequestOfferInvoicesRequest' },
                                     arguments: [
                                         {
                                             kind: 'Argument',
@@ -100816,60 +100298,8 @@ export const ProfileCustomerBookingRequestOfferInvoiceRequestDocument = {
         },
     ],
 } as unknown as DocumentNode<
-    GqlCProfileCustomerBookingRequestOfferInvoiceRequestMutation,
-    GqlCProfileCustomerBookingRequestOfferInvoiceRequestMutationVariables
->;
-export const ProfileCustomerBookingRequestOfferCookGuestInvoiceRequestDocument = {
-    kind: 'Document',
-    definitions: [
-        {
-            kind: 'OperationDefinition',
-            operation: 'mutation',
-            name: { kind: 'Name', value: 'ProfileCustomerBookingRequestOfferCookGuestInvoiceRequest' },
-            variableDefinitions: [
-                {
-                    kind: 'VariableDefinition',
-                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
-                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'ID' } } },
-                },
-            ],
-            selectionSet: {
-                kind: 'SelectionSet',
-                selections: [
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'user' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                {
-                                    kind: 'Field',
-                                    name: { kind: 'Name', value: 'bookingRequestOfferCookGuestInvoiceRequest' },
-                                    arguments: [
-                                        {
-                                            kind: 'Argument',
-                                            name: { kind: 'Name', value: 'bookingRequestOfferId' },
-                                            value: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
-                                        },
-                                    ],
-                                    selectionSet: {
-                                        kind: 'SelectionSet',
-                                        selections: [
-                                            { kind: 'Field', name: { kind: 'Name', value: 'success' } },
-                                            { kind: 'Field', name: { kind: 'Name', value: 'referenceId' } },
-                                        ],
-                                    },
-                                },
-                            ],
-                        },
-                    },
-                ],
-            },
-        },
-    ],
-} as unknown as DocumentNode<
-    GqlCProfileCustomerBookingRequestOfferCookGuestInvoiceRequestMutation,
-    GqlCProfileCustomerBookingRequestOfferCookGuestInvoiceRequestMutationVariables
+    GqlCProfileCustomerBookingRequestOfferInvoicesRequestMutation,
+    GqlCProfileCustomerBookingRequestOfferInvoicesRequestMutationVariables
 >;
 export const ProfileCustomerBookingRequestOfferAddonSelectionUpdateDocument = {
     kind: 'Document',
@@ -103771,30 +103201,6 @@ export const ProfileCustomerInvoicesPageDocument = {
                                             { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
                                             {
                                                 kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerReceiptFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerCookInvoicePreviewFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
-                                            {
-                                                kind: 'Field',
                                                 name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
                                                 selectionSet: {
                                                     kind: 'SelectionSet',
@@ -103932,30 +103338,6 @@ export const ProfileCustomerInvoicesPageUpdatesDocument = {
                                             { kind: 'Field', name: { kind: 'Name', value: 'customerInvoiceRequestedAt' } },
                                             {
                                                 kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerReceiptFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
-                                            {
-                                                kind: 'Field',
-                                                name: { kind: 'Name', value: 'customerCookInvoicePreviewFileUpload' },
-                                                selectionSet: {
-                                                    kind: 'SelectionSet',
-                                                    selections: [
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'fileUploadId' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'filename' } },
-                                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                                    ],
-                                                },
-                                            },
-                                            {
-                                                kind: 'Field',
                                                 name: { kind: 'Name', value: 'customerInvoiceFileUpload' },
                                                 selectionSet: {
                                                     kind: 'SelectionSet',
@@ -104011,13 +103393,13 @@ export const ProfileCustomerInvoicesPageUpdatesDocument = {
     GqlCProfileCustomerInvoicesPageUpdatesSubscription,
     GqlCProfileCustomerInvoicesPageUpdatesSubscriptionVariables
 >;
-export const ProfileCustomerInvoicesInvoiceRequestDocument = {
+export const ProfileCustomerInvoicesInvoicesRequestDocument = {
     kind: 'Document',
     definitions: [
         {
             kind: 'OperationDefinition',
             operation: 'mutation',
-            name: { kind: 'Name', value: 'ProfileCustomerInvoicesInvoiceRequest' },
+            name: { kind: 'Name', value: 'ProfileCustomerInvoicesInvoicesRequest' },
             variableDefinitions: [
                 {
                     kind: 'VariableDefinition',
@@ -104036,56 +103418,7 @@ export const ProfileCustomerInvoicesInvoiceRequestDocument = {
                             selections: [
                                 {
                                     kind: 'Field',
-                                    name: { kind: 'Name', value: 'bookingRequestOfferInvoiceRequest' },
-                                    arguments: [
-                                        {
-                                            kind: 'Argument',
-                                            name: { kind: 'Name', value: 'bookingRequestOfferId' },
-                                            value: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
-                                        },
-                                    ],
-                                    selectionSet: {
-                                        kind: 'SelectionSet',
-                                        selections: [
-                                            { kind: 'Field', name: { kind: 'Name', value: 'success' } },
-                                            { kind: 'Field', name: { kind: 'Name', value: 'referenceId' } },
-                                        ],
-                                    },
-                                },
-                            ],
-                        },
-                    },
-                ],
-            },
-        },
-    ],
-} as unknown as DocumentNode<GqlCProfileCustomerInvoicesInvoiceRequestMutation, GqlCProfileCustomerInvoicesInvoiceRequestMutationVariables>;
-export const ProfileCustomerInvoicesCookGuestInvoiceRequestDocument = {
-    kind: 'Document',
-    definitions: [
-        {
-            kind: 'OperationDefinition',
-            operation: 'mutation',
-            name: { kind: 'Name', value: 'ProfileCustomerInvoicesCookGuestInvoiceRequest' },
-            variableDefinitions: [
-                {
-                    kind: 'VariableDefinition',
-                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'bookingRequestOfferId' } },
-                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'ID' } } },
-                },
-            ],
-            selectionSet: {
-                kind: 'SelectionSet',
-                selections: [
-                    {
-                        kind: 'Field',
-                        name: { kind: 'Name', value: 'user' },
-                        selectionSet: {
-                            kind: 'SelectionSet',
-                            selections: [
-                                {
-                                    kind: 'Field',
-                                    name: { kind: 'Name', value: 'bookingRequestOfferCookGuestInvoiceRequest' },
+                                    name: { kind: 'Name', value: 'bookingRequestOfferInvoicesRequest' },
                                     arguments: [
                                         {
                                             kind: 'Argument',
@@ -104109,8 +103442,8 @@ export const ProfileCustomerInvoicesCookGuestInvoiceRequestDocument = {
         },
     ],
 } as unknown as DocumentNode<
-    GqlCProfileCustomerInvoicesCookGuestInvoiceRequestMutation,
-    GqlCProfileCustomerInvoicesCookGuestInvoiceRequestMutationVariables
+    GqlCProfileCustomerInvoicesInvoicesRequestMutation,
+    GqlCProfileCustomerInvoicesInvoicesRequestMutationVariables
 >;
 export const ProfileCustomerSupportRequestPageDocument = {
     kind: 'Document',

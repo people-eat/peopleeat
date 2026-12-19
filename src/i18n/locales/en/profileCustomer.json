@@ -145,7 +145,7 @@
         },
         "invoices": {
             "title": "Invoices",
-            "description": "Invoice previews and invoices for your events."
+            "description": "Invoices for your events."
         },
         "giftCards": {
             "title": "Gift cards",
@@ -255,9 +255,9 @@
         "acceptTitle": "Accept offer",
         "acceptBody": "By accepting the offer, your selected menu and dish choices will be saved and you will be redirected to payment.",
         "peopleeatInvoice": "peopleeat invoice",
-        "peopleeatInvoiceBody": "peopleeat fees. Download a preview now, then the numbered invoice when it is uploaded.",
+        "peopleeatInvoiceBody": "peopleeat fees. Request invoices to receive the numbered PDFs.",
         "cookInvoice": "Cook invoice",
-        "cookInvoiceBody": "Menu, extras, and travel. Download a preview of the amount, then the cook's invoice when it is uploaded.",
+        "cookInvoiceBody": "Menu, extras, and travel. Request invoices to receive the numbered PDFs.",
         "allInvoices": "All invoices",
         "menu": "Menu",
         "suggestedMenus": "Suggested menus",
@@ -332,7 +332,7 @@
     },
     "invoices": {
         "emptyTitle": "No invoices yet",
-        "emptyBody": "After an event is paid, invoice previews appear here. Numbered invoices follow when they are uploaded.",
+        "emptyBody": "After an event is paid, you can request invoices here. Numbered invoices appear when they are uploaded.",
         "emptyYear": "No invoices in this year.",
         "yearFilter": "Calendar year",
         "yearAll": "All years",
@@ -348,15 +348,15 @@
             "amountLabel": "About total price",
             "amountBody": "What you paid for this event in total: menu, extras, travel, and peopleeat fees.",
             "peopleeatLabel": "About the peopleeat invoice",
-            "peopleeatBody": "peopleeat invoices you for service and payment fees. You will find the preview here, then the numbered invoice later.",
+            "peopleeatBody": "peopleeat invoices you for service and payment fees. Request invoices to receive this PDF together with the cook invoice.",
             "cookLabel": "About the cook invoice",
-            "cookBody": "The cook invoices you for menu, extras, and travel. You will find the preview here, then the cook's numbered invoice later."
+            "cookBody": "The cook invoices you for menu, extras, and travel. Request invoices to receive this PDF together with the peopleeat invoice."
         },
         "invoiceRequested": "Requested",
         "goToRequests": "Go to booking requests",
         "invoiceAddress": {
             "addTitle": "Add invoice address",
-            "dialogBody": "We need a billing address before we can request this invoice. It will appear on the invoice.",
+            "dialogBody": "We need a billing address before we can request invoices. It will appear on both invoices.",
             "reuseEvent": "Use event address",
             "reuseEventHint": "Fills the street fields from the event address. You can still edit them.",
             "eventApplied": "Event address copied into the form."

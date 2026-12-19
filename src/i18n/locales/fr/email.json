@@ -171,17 +171,11 @@
             "cta": "Déposer la facture",
             "subject": "L’invité a demandé ta facture"
         },
-        "customerInvoiceUploaded": {
-            "preview": "Ta facture peopleeat est prête à télécharger",
-            "body": "La facture peopleeat pour ton événement est prête. Tu peux la télécharger dans Factures.",
+        "guestInvoicesUploaded": {
+            "preview": "Tes factures sont maintenant disponibles",
+            "body": "Les deux factures de ton événement sont prêtes. Elles sont jointes à cet e-mail. Tu peux aussi les télécharger dans Factures.",
             "cta": "Ouvrir les factures",
-            "subject": "Ta facture peopleeat est prête"
-        },
-        "cookGuestInvoiceUploaded": {
-            "preview": "La facture du cuisinier est prête à télécharger",
-            "body": "La facture du cuisinier pour ton événement est prête. Tu peux la télécharger dans Factures.",
-            "cta": "Ouvrir les factures",
-            "subject": "La facture du cuisinier est prête"
+            "subject": "Tes factures sont maintenant disponibles"
         },
         "cookInvoiceUploaded": {
             "preview": "Ta facture peopleeat est prête à télécharger",
@@ -213,14 +207,7 @@
             "preview": "Ta réservation avec {cookFirstName} est confirmée. Voici la suite",
             "heading": "Ta réservation avec {cookFirstName} est confirmée !",
             "intro": "Super choix pour le menu de {cookFirstName} ! Ce sera une expérience inoubliable. Nous sommes ravis que tu sois de la partie. Tu peux maintenant discuter de tous les détails restants directement avec le chef.",
-            "previewNote": "Des aperçus de factures sont joints. Ce ne sont pas des factures fiscales. Les factures numérotées suivront.",
             "subject": "Confirmation de réservation"
-        },
-        "statement": {
-            "preview": "Aperçu de facture et modèle pour cette réservation payée",
-            "body": "La réservation ({occasion}) est payée. Joints : l’aperçu des frais peopleeat et un modèle pour ta facture à l’invité. Ni l’un ni l’autre n’est une facture fiscale. Ajoute ton identifiant fiscal, le numéro de facture et la TVA, puis dépose le PDF final dans Finances.",
-            "cta": "Ouvrir les finances",
-            "subject": "Aperçu de facture pour ta réservation"
         },
         "pullAnnouncement": {
             "preview": "Ton événement approche : paiement de {amount} le {when}",

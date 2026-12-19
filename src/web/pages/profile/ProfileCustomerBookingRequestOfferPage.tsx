@@ -44,6 +44,7 @@ import { BookingRequestOfferCallTab } from '../../components/BookingRequestOffer
 import { BookingRequestOfferChat } from '../../components/BookingRequestOfferChat';
 import { BookingRequestOfferParticipantAmendmentCustomerPanel } from '../../components/BookingRequestOfferParticipantAmendmentPanel';
 import {
+    BookingRequestOfferInvoiceRequestButton,
     BookingRequestOfferPaymentDocumentPanel,
     bookingRequestOfferPaymentDocumentVisible,
 } from '../../components/BookingRequestOfferPaymentDocumentPanel';
@@ -81,8 +82,7 @@ import {
     ProfileCustomerBookingRequestOfferChatMessageDeleteDocument,
     ProfileCustomerBookingRequestOfferChatMessageReactionUpsertDocument,
     ProfileCustomerBookingRequestOfferConfiguredMenuCreateDocument,
-    ProfileCustomerBookingRequestOfferCookGuestInvoiceRequestDocument,
-    ProfileCustomerBookingRequestOfferInvoiceRequestDocument,
+    ProfileCustomerBookingRequestOfferInvoicesRequestDocument,
     ProfileCustomerBookingRequestOfferPageUpdatesDocument,
     ProfileCustomerBookingRequestOfferParticipantAmendmentCancelDocument,
     ProfileCustomerBookingRequestOfferUnreadNotificationCountResetDocument,
@@ -794,38 +794,26 @@ function OfferTabPanel({
     const isSetupIntent = offer.payment?.type === 'SETUP_INTENT';
     const paymentFailed = offer.paymentStatus === 'FAILED';
     const timeZone = useTimeZone();
-    const [{ fetching: invoiceRequestBusy }, requestInvoice] = useMutation(ProfileCustomerBookingRequestOfferInvoiceRequestDocument);
-    const [{ fetching: cookInvoiceRequestBusy }, requestCookInvoice] = useMutation(
-        ProfileCustomerBookingRequestOfferCookGuestInvoiceRequestDocument,
-    );
+    const [{ fetching: invoiceRequestBusy }, requestInvoices] = useMutation(ProfileCustomerBookingRequestOfferInvoicesRequestDocument);
     const [invoiceAddressDialogOpen, setInvoiceAddressDialogOpen] = useState(false);
-    const [pendingInvoiceRequest, setPendingInvoiceRequest] = useState<'peopleeat' | 'cookGuest' | null>(null);
+    const [pendingInvoiceRequest, setPendingInvoiceRequest] = useState(false);
 
-    function prepareInvoiceRequest(kind: 'peopleeat' | 'cookGuest'): boolean {
+    function prepareInvoiceRequest(): boolean {
         if (request.invoiceAddress == null) {
-            setPendingInvoiceRequest(kind);
+            setPendingInvoiceRequest(true);
             setInvoiceAddressDialogOpen(true);
             return false;
         }
         return true;
     }
 
-    async function sendPeopleeatInvoiceRequest() {
-        const result = await requestInvoice({ bookingRequestOfferId });
-        if (result.error || !result.data?.user.bookingRequestOfferInvoiceRequest.success) {
+    async function sendInvoicesRequest() {
+        const result = await requestInvoices({ bookingRequestOfferId });
+        if (result.error || !result.data?.user.bookingRequestOfferInvoicesRequest.success) {
             toast.error(t(locale, 'common', 'paymentDocument.invoiceRequestFailed'));
             return;
         }
-        toast.success(t(locale, 'common', 'paymentDocument.invoiceRequested'));
-    }
-
-    async function sendCookInvoiceRequest() {
-        const result = await requestCookInvoice({ bookingRequestOfferId });
-        if (result.error || !result.data?.user.bookingRequestOfferCookGuestInvoiceRequest.success) {
-            toast.error(t(locale, 'common', 'paymentDocument.invoiceRequestFailed'));
-            return;
-        }
-        toast.success(t(locale, 'common', 'paymentDocument.cookGuestInvoiceRequested'));
+        toast.success(t(locale, 'common', 'paymentDocument.invoicesRequested'));
     }
     const negotiationOpen = offer.userAccepted !== false && offer.cookAccepted !== false && !dualAccepted;
     const showAddonPicker = offerAddonsEnabled && offer.addons.length > 0 && negotiationOpen && offer.paymentStatus === 'EMPTY';
@@ -877,16 +865,10 @@ function OfferTabPanel({
                             title={t(locale, 'profileCustomer', 'offer.peopleeatInvoice')}
                             description={t(locale, 'profileCustomer', 'offer.peopleeatInvoiceBody')}
                             file={offer.customerInvoiceFileUpload}
-                            previewFile={offer.customerReceiptFileUpload}
                             requestedAt={offer.customerInvoiceRequestedAt}
                             kind="peopleeat"
                             bookingRequestId={bookingRequestId}
                             downloadInvoice
-                            busy={invoiceRequestBusy}
-                            onRequestPrepare={() => prepareInvoiceRequest('peopleeat')}
-                            onRequest={() => {
-                                void sendPeopleeatInvoiceRequest();
-                            }}
                         />
                         <BookingRequestOfferPaymentDocumentPanel
                             locale={locale}
@@ -894,18 +876,24 @@ function OfferTabPanel({
                             title={t(locale, 'profileCustomer', 'offer.cookInvoice')}
                             description={t(locale, 'profileCustomer', 'offer.cookInvoiceBody')}
                             file={offer.cookGuestInvoiceFileUpload}
-                            previewFile={offer.customerCookInvoicePreviewFileUpload}
                             requestedAt={offer.cookGuestInvoiceRequestedAt}
                             kind="cookGuest"
                             bookingRequestId={bookingRequestId}
                             downloadInvoice
-                            busy={cookInvoiceRequestBusy}
-                            onRequestPrepare={() => prepareInvoiceRequest('cookGuest')}
-                            onRequest={() => {
-                                void sendCookInvoiceRequest();
-                            }}
                         />
-                        <div className="@3xl:col-span-2">
+                        <div className="flex flex-wrap items-center gap-3 @3xl:col-span-2">
+                            {(offer.customerInvoiceFileUpload == null && offer.customerInvoiceRequestedAt == null) ||
+                            (offer.cookGuestInvoiceFileUpload == null && offer.cookGuestInvoiceRequestedAt == null) ? (
+                                <BookingRequestOfferInvoiceRequestButton
+                                    locale={locale}
+                                    kind="both"
+                                    busy={invoiceRequestBusy}
+                                    onPrepare={prepareInvoiceRequest}
+                                    onRequest={() => {
+                                        void sendInvoicesRequest();
+                                    }}
+                                />
+                            ) : null}
                             <Button type="button" variant="outline" size="sm" asChild>
                                 <Link to="/{-$locale}/profile/invoices">{t(locale, 'profileCustomer', 'offer.allInvoices')}</Link>
                             </Button>
@@ -1088,17 +1076,15 @@ function OfferTabPanel({
                 open={invoiceAddressDialogOpen}
                 onOpenChange={(open) => {
                     setInvoiceAddressDialogOpen(open);
-                    if (!open) setPendingInvoiceRequest(null);
+                    if (!open) setPendingInvoiceRequest(false);
                 }}
                 bookingRequestId={bookingRequestId}
                 invoiceAddress={request.invoiceAddress ?? null}
                 seed={invoiceSeed}
                 eventAddress={request.exactEventAddress}
                 onSaved={async () => {
-                    const kind = pendingInvoiceRequest;
-                    if (kind === 'peopleeat') await sendPeopleeatInvoiceRequest();
-                    else if (kind === 'cookGuest') await sendCookInvoiceRequest();
-                    setPendingInvoiceRequest(null);
+                    if (pendingInvoiceRequest) await sendInvoicesRequest();
+                    setPendingInvoiceRequest(false);
                 }}
             />
         </>

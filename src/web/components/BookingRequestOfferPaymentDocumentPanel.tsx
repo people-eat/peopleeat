@@ -20,7 +20,7 @@ import { StatusAlert } from './base/status-alert';
 import type { BookingRequestOfferInvoiceRequestedKind } from './BookingRequestOfferInvoiceRequestedHint';
 import { BookingRequestOfferInvoiceRequestedHint } from './BookingRequestOfferInvoiceRequestedHint';
 
-function BookingRequestOfferInvoiceRequestButton({
+export function BookingRequestOfferInvoiceRequestButton({
     locale,
     kind,
     busy = false,
@@ -29,15 +29,27 @@ function BookingRequestOfferInvoiceRequestButton({
     onPrepare,
 }: {
     locale: Locale;
-    kind: 'peopleeat' | 'cookGuest';
+    kind: 'peopleeat' | 'cookGuest' | 'both';
     busy?: boolean;
     requestLabel?: string;
     onRequest: () => void;
     onPrepare?: () => boolean;
 }) {
     const [open, setOpen] = useState(false);
-    const peopleeat = kind === 'peopleeat';
-    const label = requestLabel ?? t(locale, 'common', 'paymentDocument.requestInvoice');
+    const label =
+        requestLabel ?? t(locale, 'common', kind === 'both' ? 'paymentDocument.requestInvoices' : 'paymentDocument.requestInvoice');
+    const titleKey =
+        kind === 'both'
+            ? 'paymentDocument.requestConfirmInvoicesTitle'
+            : kind === 'peopleeat'
+              ? 'paymentDocument.requestConfirmPeopleeatTitle'
+              : 'paymentDocument.requestConfirmCookGuestTitle';
+    const bodyKey =
+        kind === 'both'
+            ? 'paymentDocument.requestConfirmInvoicesBody'
+            : kind === 'peopleeat'
+              ? 'paymentDocument.requestConfirmPeopleeatBody'
+              : 'paymentDocument.requestConfirmCookGuestBody';
 
     return (
         <>
@@ -56,20 +68,8 @@ function BookingRequestOfferInvoiceRequestButton({
             <AlertDialog open={open} onOpenChange={setOpen}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>
-                            {t(
-                                locale,
-                                'common',
-                                peopleeat ? 'paymentDocument.requestConfirmPeopleeatTitle' : 'paymentDocument.requestConfirmCookGuestTitle',
-                            )}
-                        </AlertDialogTitle>
-                        <AlertDialogDescription>
-                            {t(
-                                locale,
-                                'common',
-                                peopleeat ? 'paymentDocument.requestConfirmPeopleeatBody' : 'paymentDocument.requestConfirmCookGuestBody',
-                            )}
-                        </AlertDialogDescription>
+                        <AlertDialogTitle>{t(locale, 'common', titleKey)}</AlertDialogTitle>
+                        <AlertDialogDescription>{t(locale, 'common', bodyKey)}</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <AlertDialogCancel>{t(locale, 'common', 'cancel')}</AlertDialogCancel>
@@ -92,30 +92,10 @@ function BookingRequestOfferInvoiceDownloadButton({ locale, href, label }: { loc
     );
 }
 
-function BookingRequestOfferPreviewDownloadButton({
-    locale,
-    href,
-    worksheet = false,
-}: {
-    locale: Locale;
-    href: string;
-    worksheet?: boolean;
-}) {
-    return (
-        <BookingRequestOfferInvoiceDownloadButton
-            locale={locale}
-            href={href}
-            label={t(locale, 'common', worksheet ? 'paymentDocument.downloadWorksheet' : 'paymentDocument.downloadPreview')}
-        />
-    );
-}
-
 export function BookingRequestOfferInvoiceListCell({
     locale,
     timeZone,
     file,
-    previewFile = null,
-    worksheetPreview = false,
     requestedAt = null,
     requestedLabel,
     requestLabel,
@@ -129,8 +109,6 @@ export function BookingRequestOfferInvoiceListCell({
     locale: Locale;
     timeZone: string;
     file: { url: string } | null;
-    previewFile?: { url: string } | null;
-    worksheetPreview?: boolean;
     requestedAt?: string | Date | null;
     requestedLabel: string;
     requestLabel?: string;
@@ -147,10 +125,7 @@ export function BookingRequestOfferInvoiceListCell({
     }
     const requested = requestedAt != null;
     return (
-        <div className="grid justify-items-start gap-1">
-            {previewFile ? (
-                <BookingRequestOfferPreviewDownloadButton locale={locale} href={previewFile.url} worksheet={worksheetPreview} />
-            ) : null}
+        <div className="flex items-center gap-2">
             {requested ? (
                 <BookingRequestOfferInvoiceRequestedHint
                     locale={locale}
@@ -203,8 +178,6 @@ export function BookingRequestOfferPaymentDocumentPanel({
     title,
     description,
     file,
-    previewFile = null,
-    worksheetPreview = false,
     busy = false,
     requestedAt = null,
     requestedLabel,
@@ -213,7 +186,6 @@ export function BookingRequestOfferPaymentDocumentPanel({
     notice,
     facts,
     downloadInvoice = false,
-    onRegenerate,
     onUpload,
     onRequest,
     onRequestPrepare,
@@ -223,8 +195,6 @@ export function BookingRequestOfferPaymentDocumentPanel({
     title: string;
     description: string;
     file: { url: string; filename: string } | null;
-    previewFile?: { url: string; filename: string } | null;
-    worksheetPreview?: boolean;
     busy?: boolean;
     requestedAt?: string | Date | null;
     requestedLabel?: string;
@@ -233,14 +203,13 @@ export function BookingRequestOfferPaymentDocumentPanel({
     notice?: string;
     facts?: ReactNode;
     downloadInvoice?: boolean;
-    onRegenerate?: () => void;
     onUpload?: (file: File) => void;
     onRequest?: () => void;
     onRequestPrepare?: () => boolean;
 }) {
     const inputRef = useRef<HTMLInputElement>(null);
     const requested = requestedAt != null;
-    const hasActions = onRegenerate != null || onUpload != null || onRequest != null;
+    const hasActions = onUpload != null || onRequest != null;
     const showRequestedHint = requested && !file && kind != null && timeZone != null;
 
     return (
@@ -278,19 +247,8 @@ export function BookingRequestOfferPaymentDocumentPanel({
                             {file.filename}
                         </a>
                     )
-                ) : previewFile ? (
-                    <BookingRequestOfferPreviewDownloadButton locale={locale} href={previewFile.url} worksheet={worksheetPreview} />
                 ) : !showRequestedHint && (!hasActions || (onRequest && !requested)) ? (
                     <p className="text-sm text-muted-foreground">{t(locale, 'common', 'paymentDocument.pending')}</p>
-                ) : null}
-                {onRegenerate ? (
-                    <Button type="button" variant="outline" size="sm" disabled={busy} onClick={onRegenerate}>
-                        {busy
-                            ? t(locale, 'common', 'paymentDocument.generating')
-                            : file
-                              ? t(locale, 'common', 'paymentDocument.regeneratePdf')
-                              : t(locale, 'common', 'paymentDocument.generatePdf')}
-                    </Button>
                 ) : null}
                 {onUpload ? (
                     <>

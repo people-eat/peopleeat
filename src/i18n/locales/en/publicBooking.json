@@ -523,35 +523,6 @@
             "pool": "Suitable chefs in your area received your request. You will be notified once you get an offer."
         }
     },
-    "paymentDocument": {
-        "peopleeatTitle": "Proforma invoice",
-        "cateringGuestTitle": "Catering invoice preview",
-        "cateringCookTitle": "Invoice worksheet",
-        "cateringGuestLead": "The cook will invoice you for the catering. This is not the cook's tax invoice.",
-        "cateringCookLead": "Invoice the guest this amount. Add your tax ID, invoice number, and VAT before you send it.",
-        "peopleeatGuestFooter": "Proforma invoice from peopleeat. Not a tax invoice. The numbered invoice will follow. Menu and travel are invoiced by the cook.",
-        "peopleeatCookFooter": "Proforma invoice from peopleeat for the fee withheld from your payout. Not a tax invoice. The numbered invoice will follow.",
-        "cateringGuestFooter": "Preview of the amount the cook will invoice you. Not a tax invoice and not the cook's invoice.",
-        "cateringCookFooter": "Worksheet for your catering invoice. Not a tax invoice. Add your tax ID, invoice number, and VAT, then upload the finished PDF.",
-        "watermark": "Preview",
-        "cateringTotal": "Amount",
-        "addons": "Extras",
-        "taxId": "Tax ID",
-        "invoiceNumber": "Invoice number",
-        "vat": "VAT",
-        "blank": "",
-        "date": "Date",
-        "occasion": "Occasion",
-        "event": "Event",
-        "cook": "Cook",
-        "guest": "Guest",
-        "bookingNumber": "Booking number",
-        "billingAddress": "Billing address",
-        "guestBillingAddress": "Guest billing address",
-        "menu": "Menu",
-        "travel": "Travel",
-        "peopleeatFee": "peopleeat fee"
-    },
     "formDefaults": {
         "occasions": ["Birthday", "Romantic Dinner", "Wedding", "Family Party", "Meet with Friends", "Team Event"],
         "preferences": [
