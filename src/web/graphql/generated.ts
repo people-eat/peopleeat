@@ -5604,6 +5604,10 @@ export interface GqlCPublicPartnerVenueQuery {
     findOneByPathName?: Maybe<GqlCPublicPartnerVenue>;
 }
 
+export type GqlCPublicPartnerVenueQueryFindManyArgs = {
+    partnerId?: InputMaybe<Scalars['ID']['input']>;
+};
+
 export type GqlCPublicPartnerVenueQueryFindOneArgs = {
     partnerVenueId: Scalars['ID']['input'];
 };
@@ -9755,6 +9759,9 @@ export type GqlCBookingRequestPageQuery = {
 export type GqlCBookingRequestPlanBPageQueryVariables = Exact<{
     venueId: string;
     includeVenue: boolean;
+    partnerId: string;
+    includePartnerVenues: boolean;
+    includePartner: boolean;
 }>;
 
 export type GqlCBookingRequestPlanBPageQuery = {
@@ -9933,6 +9940,27 @@ export type GqlCBookingRequestPlanBPageQuery = {
                       };
             }>;
         } | null;
+        findMany?: Array<{
+            partnerVenueId: string;
+            name: string;
+            firstSectionImageUrl: string | null;
+            heroImageUrl: string | null;
+            locationAddress: {
+                displayText: string;
+                latitude: number;
+                longitude: number;
+                addressLine1: string;
+                addressLine2: string;
+                city: string;
+                postCode: string;
+                state: string;
+                country: string;
+            } | null;
+            promo: { redeemCode: string; amountCents: number } | null;
+        }>;
+    };
+    publicPartner: {
+        findOne?: { partnerId: string; name: string; firstSectionImageUrl: string | null; heroImageUrl: string | null } | null;
     };
 };
 
@@ -48399,6 +48427,21 @@ export const BookingRequestPlanBPageDocument = {
                     variable: { kind: 'Variable', name: { kind: 'Name', value: 'includeVenue' } },
                     type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'Boolean' } } },
                 },
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'partnerId' } },
+                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'ID' } } },
+                },
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'includePartnerVenues' } },
+                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'Boolean' } } },
+                },
+                {
+                    kind: 'VariableDefinition',
+                    variable: { kind: 'Variable', name: { kind: 'Name', value: 'includePartner' } },
+                    type: { kind: 'NonNullType', type: { kind: 'NamedType', name: { kind: 'Name', value: 'Boolean' } } },
+                },
             ],
             selectionSet: {
                 kind: 'SelectionSet',
@@ -48484,6 +48527,110 @@ export const BookingRequestPlanBPageDocument = {
                                     selectionSet: {
                                         kind: 'SelectionSet',
                                         selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'PublicPartnerVenueFields' } }],
+                                    },
+                                },
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'findMany' },
+                                    arguments: [
+                                        {
+                                            kind: 'Argument',
+                                            name: { kind: 'Name', value: 'partnerId' },
+                                            value: { kind: 'Variable', name: { kind: 'Name', value: 'partnerId' } },
+                                        },
+                                    ],
+                                    directives: [
+                                        {
+                                            kind: 'Directive',
+                                            name: { kind: 'Name', value: 'include' },
+                                            arguments: [
+                                                {
+                                                    kind: 'Argument',
+                                                    name: { kind: 'Name', value: 'if' },
+                                                    value: { kind: 'Variable', name: { kind: 'Name', value: 'includePartnerVenues' } },
+                                                },
+                                            ],
+                                        },
+                                    ],
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'partnerVenueId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'firstSectionImageUrl' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'heroImageUrl' } },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'locationAddress' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'displayText' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'latitude' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'longitude' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'addressLine1' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'addressLine2' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'city' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'postCode' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'state' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+                                                    ],
+                                                },
+                                            },
+                                            {
+                                                kind: 'Field',
+                                                name: { kind: 'Name', value: 'promo' },
+                                                selectionSet: {
+                                                    kind: 'SelectionSet',
+                                                    selections: [
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'redeemCode' } },
+                                                        { kind: 'Field', name: { kind: 'Name', value: 'amountCents' } },
+                                                    ],
+                                                },
+                                            },
+                                        ],
+                                    },
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'publicPartner' },
+                        selectionSet: {
+                            kind: 'SelectionSet',
+                            selections: [
+                                {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'findOne' },
+                                    arguments: [
+                                        {
+                                            kind: 'Argument',
+                                            name: { kind: 'Name', value: 'partnerId' },
+                                            value: { kind: 'Variable', name: { kind: 'Name', value: 'partnerId' } },
+                                        },
+                                    ],
+                                    directives: [
+                                        {
+                                            kind: 'Directive',
+                                            name: { kind: 'Name', value: 'include' },
+                                            arguments: [
+                                                {
+                                                    kind: 'Argument',
+                                                    name: { kind: 'Name', value: 'if' },
+                                                    value: { kind: 'Variable', name: { kind: 'Name', value: 'includePartner' } },
+                                                },
+                                            ],
+                                        },
+                                    ],
+                                    selectionSet: {
+                                        kind: 'SelectionSet',
+                                        selections: [
+                                            { kind: 'Field', name: { kind: 'Name', value: 'partnerId' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'firstSectionImageUrl' } },
+                                            { kind: 'Field', name: { kind: 'Name', value: 'heroImageUrl' } },
+                                        ],
                                     },
                                 },
                             ],

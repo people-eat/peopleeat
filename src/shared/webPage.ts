@@ -76,7 +76,7 @@ export const webPageVisitDetailPathPatternByKey = {
     OCCASIONS: '^/occasions/[^/]+/?$',
     BLOG_POSTS: '^/blog-posts/[^/]+/?$',
     BOOKING_REQUEST_PLAN: '^/booking-request/plan/?\\?(?:[^#]*&)?(?:venueId|partnerId)=',
-    BOOKING_REQUEST_PLAN_B: '^/booking-request/plan-b/?\\?(?:[^#]*&)?(?:venueId|partnerId)=',
+    BOOKING_REQUEST_PLAN_B: '^/booking-request/plan-b/?\\?(?:[^#]*&)?venueId=',
     COMING_TO: '^/coming-to/(netherlands|switzerland)/?$',
     FOUNDING_CHEF: '^/how-to-become-a-chef/(netherlands|switzerland)/?$',
 } as const satisfies Record<WebPageKeyWithVisitEntity, string>;

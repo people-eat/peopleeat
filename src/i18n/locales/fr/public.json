@@ -329,6 +329,65 @@
         "exploreTitle": "Découvrir d’autres partenaires",
         "seeAll": "Voir tous les partenaires"
     },
+    "partnersWelcome": {
+        "howItWorks": "Comment se passe votre dîner",
+        "guestOf": "Pour les hôtes de",
+        "heroAlt": "Un couple est assis à une table dressée pendant qu’un chef sert le dîner.",
+        "included": {
+            "label": "Qu’est-ce qui est inclus ?",
+            "menu": "Menu personnel",
+            "groceries": "Ingrédients",
+            "cook": "Cuisine et service",
+            "clean": "Cuisine propre",
+            "sheetTitle": "Votre dîner avec chef privé",
+            "sheetSubtitle": "Voici ce qui est inclus dans le dîner",
+            "sheetLead": "Quel menu vous recevez et combien il coûte au total, vous le voyez dans l’offre personnelle.",
+            "items": {
+                "menu": {
+                    "title": "Votre menu personnel",
+                    "body": "Dites à votre chef ce que vous aimez. C’est ainsi que naît votre menu en plusieurs plats."
+                },
+                "groceries": {
+                    "title": "Courses et ingrédients",
+                    "body": "Votre chef fait les courses pour vous et apporte tous les ingrédients."
+                },
+                "cook": {
+                    "title": "Préparation et service",
+                    "body": "Tout est cuit sur place dans votre hébergement et servi plat après plat."
+                },
+                "clean": {
+                    "title": "Une cuisine propre",
+                    "body": "Après le dîner, vous restez encore un moment à table. Votre chef range la cuisine."
+                },
+                "travel": {
+                    "title": "Déplacement",
+                    "body": "Le déplacement est inclus dans le prix total estimé."
+                }
+            }
+        },
+        "howItWorksSheet": {
+            "title": "Comment votre chef privé vient chez vous",
+            "step1": {
+                "title": "Parlez-nous de votre soirée",
+                "body": "Indiquez votre date souhaitée, l’hébergement et le nombre de convives dans le formulaire. Si vous savez déjà ce dont vous avez envie, ajoutez-le."
+            },
+            "step2": {
+                "title": "Parlez de votre menu",
+                "body": "Vous recevez une proposition de menu avec un prix et vous en discutez avec votre chef."
+            },
+            "step3": {
+                "title": "Décidez tranquillement",
+                "body": "Si le menu et le prix vous conviennent, vous pouvez réserver votre soirée."
+            }
+        },
+        "banner": {
+            "priceOrientation": "Prix indicatif pour tous les convives",
+            "price": "400–440 €",
+            "included": "Pour jusqu’à 3 convives · déplacement inclus",
+            "cta": "Planifier votre dîner",
+            "nonBinding": "Vous planifiez sans engagement"
+        }
+    },
     "venues": {
         "title": "Lieux",
         "description": "Des lieux où tu peux réserver un chef privé.",

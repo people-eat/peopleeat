@@ -33,6 +33,22 @@ describe('parseBookingRequestPlanBSearch', () => {
         expect(parsed.cuisine).toBe('regional');
     });
 
+    it('keeps partnerId distinct from venueId', () => {
+        const parsed = parseBookingRequestPlanBSearch({ partnerId: 'partner_abc1234567890', adults: '3' });
+        expect(parsed.partnerId).toBe('partner_abc1234567890');
+        expect(parsed.venueId).toBeUndefined();
+        expect(parsed.adults).toBe(3);
+    });
+
+    it('keeps venueId and partnerId when both are set', () => {
+        const parsed = parseBookingRequestPlanBSearch({
+            partnerId: 'partner_abc1234567890',
+            venueId: 'venue_xyz1234567890',
+        });
+        expect(parsed.partnerId).toBe('partner_abc1234567890');
+        expect(parsed.venueId).toBe('venue_xyz1234567890');
+    });
+
     it('maps a free-text occasion onto the other chip', () => {
         const parsed = parseBookingRequestPlanBSearch({ occasion: 'Strategy workshop' });
         expect(parsed.occasionKey).toBe('other');
@@ -122,5 +138,16 @@ describe('bookingRequestPlanBSearchFromValues', () => {
         expect(search.step).toBeUndefined();
         expect(search.occasionKey).toBeUndefined();
         expect(search.venueId).toBe('venue_one');
+    });
+
+    it('keeps partnerId in the URL draft', () => {
+        const values = bookingRequestPlanBValuesFromSearch({ adults: 3 });
+        const search = bookingRequestPlanBSearchFromValues({
+            values,
+            step: 'evening',
+            partnerId: 'partner_one',
+        });
+        expect(search.partnerId).toBe('partner_one');
+        expect(search.venueId).toBeUndefined();
     });
 });

@@ -830,6 +830,7 @@ import type {
     GqlSPublicPartnerQueryFindOneByPathNameArgs,
     GqlSPublicPartnerVenue,
     GqlSPublicPartnerVenueQuery,
+    GqlSPublicPartnerVenueQueryFindManyArgs,
     GqlSPublicPartnerVenueQueryFindOneArgs,
     GqlSPublicPartnerVenueQueryFindOneByPathNameArgs,
     GqlSPublicWebPageQuery,
@@ -3293,8 +3294,8 @@ export function resolversCreate(serverRuntime: ServerRuntime): GqlSResolvers {
             },
         },
         PublicPartnerVenueQuery: {
-            findMany() {
-                return publicPartnerVenueFindMany(serverRuntime);
+            findMany(_parent: unknown, args: GqlSPublicPartnerVenueQueryFindManyArgs) {
+                return publicPartnerVenueFindMany(args, serverRuntime);
             },
             findOne(_parent: unknown, args: GqlSPublicPartnerVenueQueryFindOneArgs) {
                 return publicPartnerVenueFindOne(args, serverRuntime);

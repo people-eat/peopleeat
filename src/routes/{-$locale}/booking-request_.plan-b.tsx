@@ -18,10 +18,14 @@ export const Route = createFileRoute('/{-$locale}/booking-request_/plan-b')({
         const locale = localeFromParam(params);
         const search = parseBookingRequestPlanBSearch(location.search as Record<string, unknown>);
         const includeVenue = search.venueId != null;
+        const includePartnerVenues = search.partnerId != null && search.venueId == null;
         const [data] = await Promise.all([
             routeLoaderGraphqlClient(BookingRequestPlanBPageDocument, {
                 venueId: search.venueId ?? '____________________',
                 includeVenue,
+                partnerId: search.partnerId ?? '____________________',
+                includePartnerVenues,
+                includePartner: includePartnerVenues,
             })(),
             i18nResourcesLoad(locale, PUBLIC_BOOKING_I18N_NAMESPACES),
         ]);

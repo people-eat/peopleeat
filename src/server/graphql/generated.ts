@@ -5605,6 +5605,10 @@ export interface GqlSPublicPartnerVenueQuery {
     findOneByPathName?: Maybe<GqlSPublicPartnerVenue>;
 }
 
+export type GqlSPublicPartnerVenueQueryFindManyArgs = {
+    partnerId?: InputMaybe<Scalars['ID']['input']>;
+};
+
 export type GqlSPublicPartnerVenueQueryFindOneArgs = {
     partnerVenueId: Scalars['ID']['input'];
 };
@@ -12916,7 +12920,12 @@ export type GqlSPublicPartnerVenueQueryResolvers<
     ContextType = any,
     ParentType extends GqlSResolversParentTypes['PublicPartnerVenueQuery'] = GqlSResolversParentTypes['PublicPartnerVenueQuery'],
 > = ResolversObject<{
-    findMany?: Resolver<Array<GqlSResolversTypes['PublicPartnerVenue']>, ParentType, ContextType>;
+    findMany?: Resolver<
+        Array<GqlSResolversTypes['PublicPartnerVenue']>,
+        ParentType,
+        ContextType,
+        Partial<GqlSPublicPartnerVenueQueryFindManyArgs>
+    >;
     findOne?: Resolver<
         Maybe<GqlSResolversTypes['PublicPartnerVenue']>,
         ParentType,

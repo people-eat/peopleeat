@@ -6817,7 +6817,8 @@ type PublicPartnerQuery {
 type PublicPartnerVenueQuery {
     findOne(partnerVenueId: ID!): PublicPartnerVenue
     findOneByPathName(pathName: String!): PublicPartnerVenue
-    findMany: [PublicPartnerVenue!]!
+    # Optional partner filter. Published only. Omitted = all published venues.
+    findMany(partnerId: ID): [PublicPartnerVenue!]!
 }
 
 type PublicOccasionQuery {

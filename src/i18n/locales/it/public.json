@@ -329,6 +329,65 @@
         "exploreTitle": "Scopri altri partner",
         "seeAll": "Vedi tutti i partner"
     },
+    "partnersWelcome": {
+        "howItWorks": "Come funziona la cena",
+        "guestOf": "Per gli ospiti di",
+        "heroAlt": "Una coppia è seduta a un tavolo apparecchiato mentre uno chef serve la cena.",
+        "included": {
+            "label": "Cosa è incluso?",
+            "menu": "Menu personale",
+            "groceries": "Ingredienti",
+            "cook": "Cucina e servizio",
+            "clean": "Cucina pulita",
+            "sheetTitle": "La vostra cena con chef privato",
+            "sheetSubtitle": "Questo è incluso nella cena",
+            "sheetLead": "Quale menu ricevete e quanto costa in totale lo scoprite nell’offerta personale.",
+            "items": {
+                "menu": {
+                    "title": "Il vostro menu personale",
+                    "body": "Raccontate allo chef cosa vi piace. Da lì nasce il vostro menu a più portate."
+                },
+                "groceries": {
+                    "title": "Spesa e ingredienti",
+                    "body": "Lo chef fa la spesa per voi e porta tutti gli ingredienti."
+                },
+                "cook": {
+                    "title": "Preparazione e servizio",
+                    "body": "Tutto viene cucinato fresco nel vostro alloggio e servito portata dopo portata."
+                },
+                "clean": {
+                    "title": "Una cucina pulita",
+                    "body": "Dopo cena restate ancora un po’ a tavola. Lo chef sistema la cucina."
+                },
+                "travel": {
+                    "title": "Viaggio",
+                    "body": "Il viaggio è incluso nel prezzo totale stimato."
+                }
+            }
+        },
+        "howItWorksSheet": {
+            "title": "Come arriva da voi lo chef privato",
+            "step1": {
+                "title": "Raccontateci della vostra serata",
+                "body": "Inserite la data desiderata, l’alloggio e il numero di ospiti nel modulo. Se sapete già cosa vi va di mangiare, aggiungetelo."
+            },
+            "step2": {
+                "title": "Parlate del menu",
+                "body": "Ricevete una proposta di menu con il prezzo e ne parlate con lo chef."
+            },
+            "step3": {
+                "title": "Decidete con calma",
+                "body": "Se menu e prezzo vi convincono, potete prenotare la serata."
+            }
+        },
+        "banner": {
+            "priceOrientation": "Prezzo indicativo per tutti gli ospiti",
+            "price": "400–440 €",
+            "included": "Per fino a 3 ospiti · viaggio incluso",
+            "cta": "Pianificate la cena",
+            "nonBinding": "Pianificate senza impegno"
+        }
+    },
     "venues": {
         "title": "Luoghi",
         "description": "Luoghi in cui puoi prenotare uno chef privato.",

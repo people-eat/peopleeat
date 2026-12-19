@@ -414,7 +414,9 @@
             "menuStart": "Inizio del menù",
             "chefArrivalHint": "Lo chef arriva di solito 1,5 ore prima dell’inizio del menù. Potete ancora concordare l’orario più tardi.",
             "accommodation": "Il vostro alloggio",
-            "where": "Dove si svolge la serata?"
+            "where": "Dove si svolge la serata?",
+            "stayPlaceholder": "Scegliete l’alloggio",
+            "stayHint": "Trovate il nome nella conferma di prenotazione di {partner}."
         },
         "taste": {
             "eyebrow": "Personale come la vostra serata",

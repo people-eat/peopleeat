@@ -5,8 +5,9 @@ banner, and a shorter path designed for venue deep-links.
 
 ## Behavior
 
-1. Visitor opens `/booking-request/plan-b` (same optional query as plan: `venueId` / legacy `partnerId`, `firstName`, `minDateTime` /
-   `maxDateTime`, guests, cuisine).
+1. Visitor opens `/booking-request/plan-b` (same optional query as plan: `venueId`, `firstName`, `minDateTime` / `maxDateTime`, guests,
+   cuisine, occasion). `partnerId` is the **company**, not a venue alias. Partner share links (`/partners/$pathName?welcome&…`) forward
+   these params plus `partnerId`.
 2. **Chrome** — standard public `Header` (wordmark, nav, session, request CTA pointing at this funnel). No marketing footer.
 3. **Left photo** — `/booking-request/booking-request-plan-b.png` with a dark gradient, venue guest pill, step-specific kicker/title, and a
    live summary of date, guests, menu start, and (from taste onward) cuisine. Shown only from `@3xl` (wide split): the photo pane stays put
@@ -15,7 +16,8 @@ banner, and a shorter path designed for venue deep-links.
 4. **Step 1 (evening)** — occasion chips (just enjoy, family, friends, time for two, celebrate, other + free text), adult and child
    steppers, dinner date, menu start (30-minute slots, default 19:00) with the chef-arrival hint directly under the time. Where sits after
    that hint when a partner venue is locked (stays copy: accommodation name · city; guests and date/time share one divided list so the moved
-   address does not leave a double rule); without a venue it stays above the date as the address Combobox. Questions sheet (plan FAQs +
+   address does not leave a double rule). With `partnerId` and no `venueId`, Where is a dropdown of that company’s published venues (address
+   required; a single stay is preselected). Without either, it stays above the date as the address Combobox. Questions sheet (plan FAQs +
    WhatsApp). Required-field problems show as inline TanStack Form errors on the field, not toasts.
 5. **Step 2 (taste)** — four cuisine cards (same keys as plan, with accent `link` sample-menu controls pinned to the bottom of each card)
    and optional allergies / notes.
@@ -27,8 +29,8 @@ banner, and a shorter path designed for venue deep-links.
    cuisine, pencil back to evening, and a primary CTA that advances or submits. “Non-binding request” under the button. Create omits
    `priceClassType` and `setting`.
 9. Cooks are redirected to `/profile`. Page is `noindex`.
-10. Visits emit `WEB_PAGE_VISITED` with `webPageKey: BOOKING_REQUEST_PLAN_B`. When the URL has `venueId` or legacy `partnerId`, the event
-    stores `params.partnerVenueId` so Admin Traffic can split this page by venue.
+10. Visits emit `WEB_PAGE_VISITED` with `webPageKey: BOOKING_REQUEST_PLAN_B`. When the URL has `venueId`, the event stores
+    `params.partnerVenueId` so Admin Traffic can split this page by venue. Company-only `?partnerId=` does not rank as a venue.
 
 ## Decisions
 
@@ -66,9 +68,11 @@ banner, and a shorter path designed for venue deep-links.
 - Copy: `src/i18n/locales/{de,en,fr,it,ru,nl}/publicBooking.json` (`planB.*`, including `planB.errors.*`)
 - Evening fields stay mounted (hidden off-step) so banner / create `handleSubmit` can validate them; invalid submit returns to evening and
   scrolls to the first `role="alert"` (or closed-market notice)
-- Visit / SEO key: `WebPageKey.BOOKING_REQUEST_PLAN_B` (`webPageKeyFromPath` reads `?venueId=` / `?partnerId=`, admin traffic Conversion
-  group with venue ranking, `publicWebPage.findOne`)
-- GraphQL: `BookingRequestPlanBPage.graphql` (`publicWebPage.findOne`, `publicPartnerVenue.findOne`, create mutation, location suggestions,
-  expected menu-price range)
+- Visit / SEO key: `WebPageKey.BOOKING_REQUEST_PLAN_B` (`webPageKeyFromPath` reads `?venueId=` for venue ranking; `?partnerId=` is the
+  company and does not set `partnerVenueId`, admin traffic Conversion group with venue ranking, `publicWebPage.findOne`)
+- GraphQL: `BookingRequestPlanBPage.graphql` (`publicWebPage.findOne`, `publicPartnerVenue.findOne`,
+  `publicPartnerVenue.findMany(partnerId)` when company-only, `publicPartner.findOne`, create mutation, location suggestions, expected
+  menu-price range)
+- Search: `partnerId` kept distinct from `venueId` (`parseBookingRequestPlanBSearch` strips `partnerId` before the plan-A alias helper)
 - Photo: `public/booking-request/booking-request-plan-b.png`
 - Related: [booking-request-plan.md](./booking-request-plan.md), [booking-request-create.md](./booking-request-create.md)

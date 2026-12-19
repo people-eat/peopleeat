@@ -1,4 +1,10 @@
-query BookingRequestPlanBPage($venueId: ID!, $includeVenue: Boolean!) {
+query BookingRequestPlanBPage(
+    $venueId: ID!
+    $includeVenue: Boolean!
+    $partnerId: ID!
+    $includePartnerVenues: Boolean!
+    $includePartner: Boolean!
+) {
     currentSession {
         ...AuthSessionFields
         user {
@@ -18,6 +24,35 @@ query BookingRequestPlanBPage($venueId: ID!, $includeVenue: Boolean!) {
     publicPartnerVenue {
         findOne(partnerVenueId: $venueId) @include(if: $includeVenue) {
             ...PublicPartnerVenueFields
+        }
+        findMany(partnerId: $partnerId) @include(if: $includePartnerVenues) {
+            partnerVenueId
+            name
+            firstSectionImageUrl
+            heroImageUrl
+            locationAddress {
+                displayText
+                latitude
+                longitude
+                addressLine1
+                addressLine2
+                city
+                postCode
+                state
+                country
+            }
+            promo {
+                redeemCode
+                amountCents
+            }
+        }
+    }
+    publicPartner {
+        findOne(partnerId: $partnerId) @include(if: $includePartner) {
+            partnerId
+            name
+            firstSectionImageUrl
+            heroImageUrl
         }
     }
 }

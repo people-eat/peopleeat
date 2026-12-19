@@ -4,10 +4,20 @@ import { contentSectionsFromGql } from '../components/contentSectionsMap';
 import type { GqlCPublicPartnerPageQuery } from '../graphql/generated';
 import { useLocale } from '../hooks/useLocale';
 
-export function PartnerPage({ data }: { data: GqlCPublicPartnerPageQuery }) {
+import type { PartnerPageSearch } from './partnerPageSearch';
+import { bookingRequestPlanBHrefFromSearch, partnerPagePlanBSearch } from './partnerPageSearch';
+import { PartnerWelcomeView } from './PartnerWelcomeView';
+
+export function PartnerPage({ data, search }: { data: GqlCPublicPartnerPageQuery; search: PartnerPageSearch }) {
     const locale = useLocale();
     const partner = data.publicPartner.findOneByPathName!;
     const partnersExploreEnabled = featureToggleIsActive(data.currentSession.activeFeatureToggleKeys, 'PARTNER_PAGE_PARTNERS_EXPLORE');
+    const planBSearch = partnerPagePlanBSearch(search, partner.partnerId);
+    const bookingRequestCtaUrl = partner.firstSectionCtaUrl || bookingRequestPlanBHrefFromSearch(planBSearch);
+
+    if (search.welcome) {
+        return <PartnerWelcomeView partner={partner} planBSearch={planBSearch} />;
+    }
 
     return (
         <ContentPageView
@@ -31,7 +41,7 @@ export function PartnerPage({ data }: { data: GqlCPublicPartnerPageQuery }) {
                     bodyDe: partner.firstSectionBodyDe,
                     bodyEn: partner.firstSectionBodyEn,
                     imageUrl: partner.firstSectionImageUrl,
-                    ctaUrl: partner.firstSectionCtaUrl,
+                    ctaUrl: bookingRequestCtaUrl,
                     promo: partner.promo,
                     imageOverlay: partner.firstSectionImageOverlay,
                 },

@@ -71,7 +71,7 @@ export function webPageKeyFromPath(pathWithoutLocale: string, search = ''): WebP
             : { webPageKey: 'BOOKING_REQUEST_PLAN' };
     }
     if (path === '/booking-request/plan-b') {
-        const venueId = visitSearchParam(searchParams, 'venueId') ?? visitSearchParam(searchParams, 'partnerId');
+        const venueId = visitSearchParam(searchParams, 'venueId');
         return venueId
             ? { webPageKey: 'BOOKING_REQUEST_PLAN_B', params: { partnerVenueId: venueId } }
             : { webPageKey: 'BOOKING_REQUEST_PLAN_B' };

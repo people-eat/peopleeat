@@ -11,6 +11,12 @@ Partner and venue drafts stay unpublished until an admin sets a publish time. Pr
 Partner detail pages use the same content-page stack as venues: hero, first-section CTA, curated chefs, testimonials, How it works, dynamic
 sections, an optional explore-more-partners CTA, and Known from. The explore CTA is controlled by `PARTNER_PAGE_PARTNERS_EXPLORE`.
 
+Shareable partner URLs (`/partners/$pathName`) accept the same booking-request query as plan B (`venueId`, guests, cuisine, occasion, date
+bounds, `firstName`, …). Those params, plus the partner’s `partnerId`, are passed to `/booking-request/plan-b` from the header and
+first-section CTA (unless an admin set `firstSectionCtaUrl`). `?welcome` (present / `true` / `1`) renders only the first section: a
+full-bleed hero with an overlay card (guest-of chip, CMS headline / subheadline / body, included chips) and a sticky price banner into plan
+B. “What is included?” and “How your dinner works” open short dialogs. Without `welcome`, the full content-page stack stays.
+
 An alternative campaign landing lives at `/venues-b/$pathName` (`VenueBPage`, `noindex`). Previous slugs 301 to the current path, same as
 `/venues/$pathName`. Optional `?firstName=` (or the signed-in first name) personalizes the hero. The header booking CTA and a sticky bottom
 price banner go to `/booking-request/plan-b?venueId=…` and keep `firstName` when set. The banner shows a hardcoded 400–440 € orientation for
@@ -103,7 +109,8 @@ when that was first-touch of the **creating** session. A durable partner FK is d
 
 - Point venue CTAs at `/booking-request/plan?venueId=…` (and optional stay bounds / `firstName`) when the 2-step funnel is preferred over
   the multi-step form.
-- Drop the legacy `?partnerId=` alias on the plan funnel once campaign links are rewritten.
+- Drop the legacy `?partnerId=` alias on `/booking-request/plan` once campaign links are rewritten. Plan B already treats `partnerId` as the
+  company (venue dropdown), not a venue alias.
 
 ## Ideas
 
@@ -160,10 +167,11 @@ Direction: self-serve builder on the public venues surface, admins remain sole p
   fields; hero/first-section image updates merge via functional setState so a completing upload cannot clobber newer edits
 - Public pages: `PartnersPage` / `PartnerPage` and `VenuesPage` / `VenuePage` via `ContentPageView` (hero overlay, ChefForAnyOccasion,
   featured cooks, testimonials, HowItWorks with `hideCta` / alternative media, sections, entity-specific explore CTA, KnownFrom); sitemaps
-  `/sitemap-partners.xml` and `/sitemap-venues.xml`
+  `/sitemap-partners.xml` and `/sitemap-venues.xml`. Partner detail search: `partnerPageSearch.ts` (`welcome` + plan-B query). Welcome
+  layout: `PartnerWelcomeView`. Default CTA href: `/booking-request/plan-b?partnerId=…` (plus forwarded query / `venueId`)
 - Alternative landing: `VenueBPage` at `/venues-b/$pathName` (`publicPartnerVenue.findOneByPathName`, previous-slug 301, `noindex`, copy in
   `public.json` `venuesB`, sticky banner CTA to `/booking-request/plan-b`)
-- Booking plan search: `venueId` with optional legacy `partnerId` alias
+- Booking plan search: `venueId` with optional legacy `partnerId` alias on `/booking-request/plan` only. Plan B `partnerId` is the company.
 - Alternative HowItWorks assets: `public/home/how-it-works-section/*.alternative.*`
 - Draft flag: unified `publishedAt` (null = draft)
 - Separate admin vs public GraphQL shapes (same pattern as other content pages)

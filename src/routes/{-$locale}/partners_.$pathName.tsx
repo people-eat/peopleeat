@@ -4,11 +4,13 @@ import { contentLocaleText } from '../../shared/contentSection';
 import { PublicPartnerPageDocument } from '../../web/graphql/generated';
 import { routeLoaderGraphqlClient } from '../../web/graphql/routeLoaderGraphqlClient';
 import { PartnerPage } from '../../web/pages/PartnerPage';
+import { parsePartnerPageSearch } from '../../web/pages/partnerPageSearch';
 import { seoMeta } from '../../web/seo/seoMeta';
 import { webPageUrlGet } from '../../web/seo/webPageUrlGet';
 import { DEFAULT_LOCALE, localeFromParam } from '../../web/utils/locale';
 
 export const Route = createFileRoute('/{-$locale}/partners_/$pathName')({
+    validateSearch: (search: Record<string, unknown>) => parsePartnerPageSearch(search),
     loader: async (ctx) => {
         const data = await routeLoaderGraphqlClient(PublicPartnerPageDocument, {
             pathName: ctx.params.pathName,
@@ -41,6 +43,6 @@ export const Route = createFileRoute('/{-$locale}/partners_/$pathName')({
         });
     },
     component() {
-        return <PartnerPage data={Route.useLoaderData()} />;
+        return <PartnerPage data={Route.useLoaderData()} search={Route.useSearch()} />;
     },
 });

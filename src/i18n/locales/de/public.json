@@ -329,6 +329,65 @@
         "exploreTitle": "Weitere Partner entdecken",
         "seeAll": "Alle Partner ansehen"
     },
+    "partnersWelcome": {
+        "howItWorks": "So läuft euer Dinner ab",
+        "guestOf": "Für Gäste von",
+        "heroAlt": "Ein Paar sitzt am gedeckten Tisch, während ein Koch das Dinner serviert.",
+        "included": {
+            "label": "Was ist inklusive?",
+            "menu": "Persönliches Menü",
+            "groceries": "Zutaten",
+            "cook": "Kochen & Servieren",
+            "clean": "Saubere Küche",
+            "sheetTitle": "Euer Privatkoch-Dinner",
+            "sheetSubtitle": "Das ist im Dinner enthalten",
+            "sheetLead": "Welches Menü ihr bekommt und wie viel es insgesamt kostet, erfahrt ihr im persönlichen Angebot.",
+            "items": {
+                "menu": {
+                    "title": "Euer persönliches Menü",
+                    "body": "Erzählt eurem Koch, was euch schmeckt. Daraus entsteht euer persönliches Mehrgangmenü."
+                },
+                "groceries": {
+                    "title": "Einkauf & Zutaten",
+                    "body": "Euer Koch kauft für euch ein und bringt alle Zutaten mit."
+                },
+                "cook": {
+                    "title": "Zubereitung & Service",
+                    "body": "Alles wird frisch in eurer Unterkunft gekocht und Gang für Gang serviert."
+                },
+                "clean": {
+                    "title": "Eine saubere Küche",
+                    "body": "Nach dem Essen bleibt ihr noch eine Weile zusammen sitzen. Euer Koch räumt die Küche auf."
+                },
+                "travel": {
+                    "title": "Anfahrt",
+                    "body": "Die Anfahrt ist im geschätzten Gesamtpreis enthalten."
+                }
+            }
+        },
+        "howItWorksSheet": {
+            "title": "So kommt euer Privatkoch zu euch",
+            "step1": {
+                "title": "Erzählt uns von eurem Abend",
+                "body": "Gib euren Wunschtermin, die Unterkunft und die Gästezahl im Formular an. Wenn ihr schon wisst, worauf ihr Appetit habt, schreibt es gern dazu."
+            },
+            "step2": {
+                "title": "Besprecht euer Menü",
+                "body": "Ihr bekommt einen Menüvorschlag mit Preis und besprecht mit eurem Koch, was euch wichtig ist."
+            },
+            "step3": {
+                "title": "Entscheidet in Ruhe",
+                "body": "Wenn euch Menü und Preis zusagen, könnt ihr euren Abend fest buchen."
+            }
+        },
+        "banner": {
+            "priceOrientation": "Richtpreis für alle Gäste",
+            "price": "400–440 €",
+            "included": "Für bis zu 3 Gäste · Anfahrt inklusive",
+            "cta": "Euer Dinner planen",
+            "nonBinding": "Ihr plant unverbindlich"
+        }
+    },
     "venues": {
         "title": "Locations",
         "description": "Locations, in denen ihr einen Privatkoch buchen könnt.",

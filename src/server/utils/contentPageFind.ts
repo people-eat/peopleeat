@@ -125,13 +125,14 @@ export async function publicPublishedPartnersFindMany(db: Database): Promise<Par
         .orderBy(desc(partners.publishedAt));
 }
 
-export async function publicPublishedPartnerVenuesFindMany(db: Database): Promise<PartnerVenue[]> {
+export async function publicPublishedPartnerVenuesFindMany(db: Database, partnerId?: string | null): Promise<PartnerVenue[]> {
     const now = publishedNow();
+    const published = and(isNotNull(partnerVenues.publishedAt), lte(partnerVenues.publishedAt, now));
     return db
         .select()
         .from(partnerVenues)
-        .where(and(isNotNull(partnerVenues.publishedAt), lte(partnerVenues.publishedAt, now)))
-        .orderBy(desc(partnerVenues.publishedAt));
+        .where(partnerId ? and(published, eq(partnerVenues.partnerId, partnerId)) : published)
+        .orderBy(partnerId ? asc(partnerVenues.name) : desc(partnerVenues.publishedAt));
 }
 
 export async function publicPublishedOccasionsFindMany(db: Database): Promise<Occasion[]> {

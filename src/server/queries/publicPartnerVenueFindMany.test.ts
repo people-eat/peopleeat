@@ -15,13 +15,30 @@ describe('publicPartnerVenueFindMany', () => {
         });
         const unpublished = await partnerVenueInsert({ name: 'draft-venue', publishedAt: null });
 
-        const rows = await publicPartnerVenueFindMany(serverRuntime);
+        const rows = await publicPartnerVenueFindMany(undefined, serverRuntime);
 
         const publishedRow = rows.find((row) => row.partnerVenueId === published.partnerVenueId);
         expect(publishedRow).toBeDefined();
         expect(publishedRow).not.toHaveProperty('partnerId');
         expect(publishedRow).not.toHaveProperty('partner');
         expect(rows.some((row) => row.partnerVenueId === unpublished.partnerVenueId)).toBe(false);
+    });
+
+    it('filters published venues by partnerId', async () => {
+        const { serverRuntime } = await commandSetup();
+        const own = await partnerVenueInsert({
+            name: 'own-stay',
+            publishedAt: new Date('2024-01-01T00:00:00.000Z'),
+        });
+        const other = await partnerVenueInsert({
+            name: 'other-stay',
+            publishedAt: new Date('2024-01-01T00:00:00.000Z'),
+        });
+
+        const rows = await publicPartnerVenueFindMany({ partnerId: own.partnerId }, serverRuntime);
+
+        expect(rows.map((row) => row.partnerVenueId)).toEqual([own.partnerVenueId]);
+        expect(rows.some((row) => row.partnerVenueId === other.partnerVenueId)).toBe(false);
     });
 });
 

@@ -75,6 +75,8 @@ const selectionControlClassName =
 
 type PlanSession = GqlCBookingRequestPlanBPageQuery['currentSession'];
 type PlanVenue = NonNullable<GqlCBookingRequestPlanBPageQuery['publicPartnerVenue']['findOne']>;
+type PlanPartnerVenueOption = NonNullable<GqlCBookingRequestPlanBPageQuery['publicPartnerVenue']['findMany']>[number];
+type VenueAddressSource = { locationAddress?: PlanVenue['locationAddress'] | PlanPartnerVenueOption['locationAddress'] | null };
 
 function marketComingTo(market: ExpansionMarket, locale: Locale): string {
     return expansionMarketComingToPhrase(market, locale);
@@ -96,7 +98,7 @@ function addressFromSuggestion(suggestion: GqlCLocationSuggestion): GqlCUserBook
     };
 }
 
-function venueDefaultAddress(venue: PlanVenue | null | undefined): GqlCUserBookingRequestExactEventAddressInput | null {
+function venueDefaultAddress(venue: VenueAddressSource | null | undefined): GqlCUserBookingRequestExactEventAddressInput | null {
     if (!venue?.locationAddress) return null;
     const address = venue.locationAddress;
     return {
@@ -246,6 +248,14 @@ export function BookingRequestPlanBPage({
     const navigate = useNavigate({ from: '/{-$locale}/booking-request/plan-b' });
     const [session, setSession] = useState<PlanSession>(loaderData.currentSession);
     const venue = loaderData.publicPartnerVenue.findOne ?? null;
+    const partner = loaderData.publicPartner.findOne ?? null;
+    const stayOptions = useMemo(
+        () => (loaderData.publicPartnerVenue.findMany ?? []).filter((item) => item.locationAddress != null),
+        [loaderData.publicPartnerVenue.findMany],
+    );
+    const showStaySelect = venue == null && stayOptions.length > 0;
+    const constrainLocation = venue != null || showStaySelect;
+    const guestHost = venue ?? partner;
     const [startedSignedIn] = useState(() => sessionAuthPhase(loaderData.currentSession) === 'signedIn');
     const [step, setStep] = useState<BookingRequestPlanBStep>(() => search.step ?? 'evening');
     const [menuDialogOpen, setMenuDialogOpen] = useState(false);
@@ -255,6 +265,7 @@ export function BookingRequestPlanBPage({
     const createStarted = useRef(false);
     const submitIntentRef = useRef<'taste' | 'create' | 'contact-auth' | null>(null);
     const scrollToEveningErrorRef = useRef(false);
+    const didAutoSelectStay = useRef(false);
 
     const venueAddress = useMemo(() => venueDefaultAddress(venue), [venue]);
     const [seeded] = useState(() => bookingRequestPlanBValuesFromSearch(search, venueAddress));
@@ -335,6 +346,7 @@ export function BookingRequestPlanBPage({
             values: nextValues,
             step: nextStep,
             venueId: search.venueId,
+            partnerId: search.partnerId,
             firstName: search.firstName,
             minDateTime: search.minDateTime,
             maxDateTime: search.maxDateTime,
@@ -377,6 +389,29 @@ export function BookingRequestPlanBPage({
             form.setFieldValue('redeemCode', venue.promo.redeemCode);
         }
     }, [venue?.promo?.redeemCode, form, values.redeemCode]);
+
+    useEffect(() => {
+        if (didAutoSelectStay.current || venue || values.exactEventAddress) return;
+        if (stayOptions.length !== 1) return;
+        const onlyStay = stayOptions[0];
+        if (!onlyStay) return;
+        didAutoSelectStay.current = true;
+        const address = venueDefaultAddress(onlyStay);
+        form.setFieldValue('exactEventAddress', address);
+        form.setFieldValue('locationSearchText', address?.displayText ?? onlyStay.name);
+        if (onlyStay.promo?.redeemCode && !form.getFieldValue('redeemCode')) {
+            form.setFieldValue('redeemCode', onlyStay.promo.redeemCode);
+        }
+    }, [stayOptions, venue, values.exactEventAddress, form]);
+
+    function applyStay(stay: PlanPartnerVenueOption) {
+        const address = venueDefaultAddress(stay);
+        form.setFieldValue('exactEventAddress', address);
+        form.setFieldValue('locationSearchText', address?.displayText ?? stay.name);
+        if (stay.promo?.redeemCode && !form.getFieldValue('redeemCode')) {
+            form.setFieldValue('redeemCode', stay.promo.redeemCode);
+        }
+    }
 
     function selectDay(day: Date) {
         const next = new Date(values.dateTime);
@@ -658,12 +693,12 @@ export function BookingRequestPlanBPage({
                         className="absolute inset-0 size-full object-cover"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/20" />
-                    {venue ? (
+                    {guestHost ? (
                         <div className="absolute top-4 inset-x-4 flex max-w-full items-center overflow-hidden rounded-full bg-black/45 text-xs text-white shadow-sm backdrop-blur-sm @md:text-sm">
                             <span className="min-w-0 flex-1 truncate px-4 py-2">
-                                {tBooking('planB.hero.guestOf', { venue: venue.name })}
+                                {tBooking('planB.hero.guestOf', { venue: guestHost.name })}
                             </span>
-                            {venueCity ? <span className="shrink-0 border-l border-white/20 px-4 py-2">{venueCity}</span> : null}
+                            {venue && venueCity ? <span className="shrink-0 border-l border-white/20 px-4 py-2">{venueCity}</span> : null}
                         </div>
                     ) : null}
                     <div className="absolute inset-x-0 bottom-0 grid gap-6 p-5 pb-6 text-white @md:p-8 @3xl:pb-40">
@@ -814,7 +849,7 @@ export function BookingRequestPlanBPage({
                                     />
                                 )}
                             </form.Field>
-                            {venue ? eveningDateTimeField : null}
+                            {constrainLocation ? eveningDateTimeField : null}
                         </div>
 
                         <form.Field
@@ -829,17 +864,57 @@ export function BookingRequestPlanBPage({
                                 const showError = errorMessage != null && (field.state.meta.isBlurred || submissionAttempts > 0);
                                 const errorId = `${field.name}-error`;
                                 const venueLocked = venue != null && field.state.value != null;
+                                const selectedStayId =
+                                    stayOptions.find((item) => item.locationAddress?.displayText === field.state.value?.displayText)
+                                        ?.partnerVenueId ?? '';
                                 return (
                                     <div className="grid gap-2">
-                                        <p className="text-sm font-medium">{tBooking('planB.evening.where')}</p>
+                                        <p className="text-sm font-medium">
+                                            {showStaySelect ? tBooking('planB.evening.accommodation') : tBooking('planB.evening.where')}
+                                        </p>
                                         {venueLocked ? (
                                             <p className="text-sm">
                                                 <span className="text-muted-foreground">{tBooking('planB.evening.accommodation')} </span>
                                                 <span className="font-medium">
-                                                    {venue.name}
+                                                    {venue?.name}
                                                     {venueCity ? ` · ${venueCity}` : ''}
                                                 </span>
                                             </p>
+                                        ) : showStaySelect ? (
+                                            <>
+                                                <Select
+                                                    value={selectedStayId || undefined}
+                                                    onValueChange={(next) => {
+                                                        const stay = stayOptions.find((item) => item.partnerVenueId === next);
+                                                        if (!stay) return;
+                                                        applyStay(stay);
+                                                        field.handleBlur();
+                                                    }}
+                                                    disabled={busy}
+                                                >
+                                                    <SelectTrigger
+                                                        className="w-full"
+                                                        aria-invalid={showError || undefined}
+                                                        aria-describedby={showError ? errorId : undefined}
+                                                    >
+                                                        <SelectValue placeholder={tBooking('planB.evening.stayPlaceholder')} />
+                                                    </SelectTrigger>
+                                                    <SelectContent>
+                                                        {stayOptions.map((stay) => (
+                                                            <SelectItem key={stay.partnerVenueId} value={stay.partnerVenueId}>
+                                                                {stay.locationAddress?.city
+                                                                    ? `${stay.name} · ${stay.locationAddress.city}`
+                                                                    : stay.name}
+                                                            </SelectItem>
+                                                        ))}
+                                                    </SelectContent>
+                                                </Select>
+                                                {partner ? (
+                                                    <p className="text-sm text-muted-foreground">
+                                                        {tBooking('planB.evening.stayHint', { partner: partner.name })}
+                                                    </p>
+                                                ) : null}
+                                            </>
                                         ) : (
                                             <Combobox
                                                 filter={null}
@@ -914,7 +989,9 @@ export function BookingRequestPlanBPage({
                             }}
                         </form.Field>
 
-                        {venue ? null : <div className="divide-y divide-border border-y border-border">{eveningDateTimeField}</div>}
+                        {constrainLocation ? null : (
+                            <div className="divide-y divide-border border-y border-border">{eveningDateTimeField}</div>
+                        )}
                     </div>
 
                     {step === 'taste' ? (

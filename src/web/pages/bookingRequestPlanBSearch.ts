@@ -22,6 +22,7 @@ export type BookingRequestPlanBSearch = Omit<BookingRequestPlanSearch, 'step'> &
     step?: BookingRequestPlanBStep;
     occasionKey?: BookingRequestPlanBOccasionKey;
     occasionText?: string;
+    partnerId?: string;
 };
 
 export type BookingRequestPlanBValues = BookingRequestPlanValues & {
@@ -68,7 +69,10 @@ export function bookingRequestPlanBEveningComplete(values: BookingRequestPlanBVa
 }
 
 export function parseBookingRequestPlanBSearch(search: Record<string, unknown>): BookingRequestPlanBSearch {
-    const parsed = parseBookingRequestPlanSearch(search);
+    const partnerIdRaw = search.partnerId;
+    const rest = { ...search };
+    delete rest.partnerId;
+    const parsed = parseBookingRequestPlanSearch(rest);
     const step = isPlanBStep(search.step) ? search.step : undefined;
     const occasionKey = isOccasionKey(search.occasionKey) ? search.occasionKey : occasionKeyFromOccasion(parsed.occasion);
     const occasionText =
@@ -77,16 +81,18 @@ export function parseBookingRequestPlanBSearch(search: Record<string, unknown>):
             : occasionKey === 'other' && parsed.occasion
               ? parsed.occasion
               : undefined;
+    const partnerId = typeof partnerIdRaw === 'string' && partnerIdRaw.trim().length > 0 ? partnerIdRaw.trim() : undefined;
     return {
         ...parsed,
         step,
         occasionKey,
         occasionText,
+        partnerId,
     };
 }
 
 function planSearchFromPlanB(search: BookingRequestPlanBSearch): BookingRequestPlanSearch {
-    const { step: _step, occasionKey: _occasionKey, occasionText: _occasionText, ...rest } = search;
+    const { step: _step, occasionKey: _occasionKey, occasionText: _occasionText, partnerId: _partnerId, ...rest } = search;
     return rest;
 }
 
@@ -109,11 +115,12 @@ export function bookingRequestPlanBSearchFromValues(input: {
     values: BookingRequestPlanBValues;
     step: BookingRequestPlanBStep;
     venueId?: string;
+    partnerId?: string;
     firstName?: string;
     minDateTime?: string;
     maxDateTime?: string;
 }): BookingRequestPlanBSearch {
-    const { values, step, venueId, firstName, minDateTime, maxDateTime } = input;
+    const { values, step, venueId, partnerId, firstName, minDateTime, maxDateTime } = input;
     const address = values.exactEventAddress;
     return {
         occasion: bookingRequestPlanBOccasionValue(values, 'de'),
@@ -136,6 +143,7 @@ export function bookingRequestPlanBSearchFromValues(input: {
         state: address?.state || undefined,
         country: address?.country || undefined,
         venueId,
+        partnerId,
         firstName,
         step: step === 'evening' ? undefined : step,
         occasionKey: values.occasionKey === 'family' ? undefined : values.occasionKey,
@@ -148,7 +156,8 @@ export function bookingRequestPlanBSearchEqual(a: BookingRequestPlanBSearch, b: 
         bookingRequestPlanSearchEqual(planSearchFromPlanB(a), planSearchFromPlanB(b)) &&
         a.step === b.step &&
         a.occasionKey === b.occasionKey &&
-        a.occasionText === b.occasionText
+        a.occasionText === b.occasionText &&
+        a.partnerId === b.partnerId
     );
 }
 

@@ -414,7 +414,9 @@
             "menuStart": "Début du menu",
             "chefArrivalHint": "Votre chef arrive en général 1,5 heure avant le début du menu. Vous pouvez encore convenir de l’heure plus tard.",
             "accommodation": "Votre hébergement",
-            "where": "Où a lieu votre soirée ?"
+            "where": "Où a lieu votre soirée ?",
+            "stayPlaceholder": "Choisir l’hébergement",
+            "stayHint": "Vous trouvez le nom dans la confirmation de réservation de {partner}."
         },
         "taste": {
             "eyebrow": "Aussi personnel que votre soirée",

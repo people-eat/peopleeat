@@ -329,6 +329,65 @@
         "exploreTitle": "Discover more partners",
         "seeAll": "See all partners"
     },
+    "partnersWelcome": {
+        "howItWorks": "How your dinner works",
+        "guestOf": "For guests of",
+        "heroAlt": "A couple sits at a set table while a chef serves dinner.",
+        "included": {
+            "label": "What is included?",
+            "menu": "Personal menu",
+            "groceries": "Ingredients",
+            "cook": "Cooking and serving",
+            "clean": "Clean kitchen",
+            "sheetTitle": "Your private chef dinner",
+            "sheetSubtitle": "This is included in the dinner",
+            "sheetLead": "Which menu you get and how much it costs in total is in your personal offer.",
+            "items": {
+                "menu": {
+                    "title": "Your personal menu",
+                    "body": "Tell your chef what you like. That becomes your personal multi-course menu."
+                },
+                "groceries": {
+                    "title": "Shopping and ingredients",
+                    "body": "Your chef shops for you and brings all the ingredients."
+                },
+                "cook": {
+                    "title": "Cooking and service",
+                    "body": "Everything is cooked fresh in your stay and served course by course."
+                },
+                "clean": {
+                    "title": "A clean kitchen",
+                    "body": "After dinner you stay seated together. Your chef tidies the kitchen."
+                },
+                "travel": {
+                    "title": "Travel",
+                    "body": "Travel is included in the estimated total price."
+                }
+            }
+        },
+        "howItWorksSheet": {
+            "title": "How your private chef comes to you",
+            "step1": {
+                "title": "Tell us about your evening",
+                "body": "Enter your preferred date, stay, and guest count in the form. If you already know what you would like to eat, add that too."
+            },
+            "step2": {
+                "title": "Agree on your menu",
+                "body": "You receive a menu proposal with a price and talk through what matters to you with your chef."
+            },
+            "step3": {
+                "title": "Decide in peace",
+                "body": "If the menu and price are right, you can book your evening."
+            }
+        },
+        "banner": {
+            "priceOrientation": "Guide price for all guests",
+            "price": "400–440 €",
+            "included": "For up to 3 guests · travel included",
+            "cta": "Plan your dinner",
+            "nonBinding": "You are planning without obligation"
+        }
+    },
     "venues": {
         "title": "Venues",
         "description": "Venues where you can book a private chef.",

@@ -414,7 +414,9 @@
             "menuStart": "Start van het menu",
             "chefArrivalHint": "Jullie kok komt meestal 1,5 uur voor de start van het menu. Het tijdstip kunnen jullie later nog samen afstemmen.",
             "accommodation": "Jullie verblijf",
-            "where": "Waar is jullie avond?"
+            "where": "Waar is jullie avond?",
+            "stayPlaceholder": "Kies jullie verblijf",
+            "stayHint": "De naam staat in de boekingsbevestiging van {partner}."
         },
         "taste": {
             "eyebrow": "Net zo persoonlijk als jullie avond",

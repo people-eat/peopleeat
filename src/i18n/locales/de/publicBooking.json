@@ -414,7 +414,9 @@
             "menuStart": "Menübeginn",
             "chefArrivalHint": "Euer Koch kommt in der Regel 1,5 Stunden vor Menübeginn. Die Uhrzeit könnt ihr auch später gemeinsam abstimmen.",
             "accommodation": "Eure Unterkunft",
-            "where": "Wo findet euer Abend statt?"
+            "where": "Wo findet euer Abend statt?",
+            "stayPlaceholder": "Unterkunft wählen",
+            "stayHint": "Den Namen findet ihr in der Buchungsbestätigung von {partner}."
         },
         "taste": {
             "eyebrow": "So persönlich wie euer Abend",

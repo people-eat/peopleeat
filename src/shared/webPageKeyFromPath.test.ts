@@ -21,6 +21,9 @@ describe('webPageKeyFromPath', () => {
             webPageKey: 'BOOKING_REQUEST_PLAN_B',
             params: { partnerVenueId: 'venue_abc' },
         });
+        expect(webPageKeyFromPath('/booking-request/plan-b', '?partnerId=partner_abc')).toEqual({
+            webPageKey: 'BOOKING_REQUEST_PLAN_B',
+        });
         expect(webPageKeyFromPath('/log-on')).toEqual({ webPageKey: 'SIGN_IN' });
         expect(webPageKeyFromPath('/sign-in')).toEqual({ webPageKey: 'SIGN_IN' });
     });
