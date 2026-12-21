@@ -16,7 +16,7 @@ export function PartnerPage({ data, search }: { data: GqlCPublicPartnerPageQuery
     const bookingRequestCtaUrl = partner.firstSectionCtaUrl || bookingRequestPlanBHrefFromSearch(planBSearch);
 
     if (search.welcome) {
-        return <PartnerWelcomeView partner={partner} planBSearch={planBSearch} />;
+        return <PartnerWelcomeView partner={partner} user={data.currentSession.user} planBSearch={planBSearch} />;
     }
 
     return (

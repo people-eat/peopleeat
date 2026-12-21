@@ -330,9 +330,13 @@
         "seeAll": "Voir tous les partenaires"
     },
     "partnersWelcome": {
-        "howItWorks": "Comment se passe votre dîner",
         "guestOf": "Pour les hôtes de",
-        "heroAlt": "Un couple est assis à une table dressée pendant qu’un chef sert le dîner.",
+        "hero": {
+            "headline": "Aujourd’hui, vous n’êtes\nque les invités.",
+            "subheadline": "Un chef privé pour votre séjour.",
+            "body": "Après une journée dans l’Eifel, vous vous mettez à table. Votre chef vous sert un menu selon vos envies.",
+            "alt": "Un couple est assis à une table dressée pendant qu’un chef sert le dîner."
+        },
         "included": {
             "label": "Qu’est-ce qui est inclus ?",
             "menu": "Menu personnel",
@@ -363,21 +367,6 @@
                     "title": "Déplacement",
                     "body": "Le déplacement est inclus dans le prix total estimé."
                 }
-            }
-        },
-        "howItWorksSheet": {
-            "title": "Comment votre chef privé vient chez vous",
-            "step1": {
-                "title": "Parlez-nous de votre soirée",
-                "body": "Indiquez votre date souhaitée, l’hébergement et le nombre de convives dans le formulaire. Si vous savez déjà ce dont vous avez envie, ajoutez-le."
-            },
-            "step2": {
-                "title": "Parlez de votre menu",
-                "body": "Vous recevez une proposition de menu avec un prix et vous en discutez avec votre chef."
-            },
-            "step3": {
-                "title": "Décidez tranquillement",
-                "body": "Si le menu et le prix vous conviennent, vous pouvez réserver votre soirée."
             }
         },
         "banner": {

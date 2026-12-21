@@ -330,9 +330,13 @@
         "seeAll": "Alle partners bekijken"
     },
     "partnersWelcome": {
-        "howItWorks": "Zo verloopt jullie diner",
         "guestOf": "Voor gasten van",
-        "heroAlt": "Een stel zit aan een gedekte tafel terwijl een chef het diner serveert.",
+        "hero": {
+            "headline": "Vandaag zijn jullie\ngewoon gasten.",
+            "subheadline": "Een privéchef voor jullie verblijf.",
+            "body": "Na een dag in de Eifel gaan jullie samen aan tafel. Jullie chef serveert een menu naar jullie smaak.",
+            "alt": "Een stel zit aan een gedekte tafel terwijl een chef het diner serveert."
+        },
         "included": {
             "label": "Wat is inbegrepen?",
             "menu": "Persoonlijk menu",
@@ -363,21 +367,6 @@
                     "title": "Aanrijden",
                     "body": "De rit is inbegrepen in de geschatte totaalprijs."
                 }
-            }
-        },
-        "howItWorksSheet": {
-            "title": "Zo komt jullie privéchef naar jullie toe",
-            "step1": {
-                "title": "Vertel ons over jullie avond",
-                "body": "Vul jullie gewenste datum, verblijf en aantal gasten in het formulier in. Als jullie al weten waar jullie zin in hebben, zet dat er gerust bij."
-            },
-            "step2": {
-                "title": "Bespreek jullie menu",
-                "body": "Jullie krijgen een menuvoorstel met prijs en bespreken met jullie chef wat belangrijk is."
-            },
-            "step3": {
-                "title": "Beslis in alle rust",
-                "body": "Als menu en prijs kloppen, kunnen jullie jullie avond vastboeken."
             }
         },
         "banner": {

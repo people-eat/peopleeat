@@ -330,9 +330,13 @@
         "seeAll": "Vedi tutti i partner"
     },
     "partnersWelcome": {
-        "howItWorks": "Come funziona la cena",
         "guestOf": "Per gli ospiti di",
-        "heroAlt": "Una coppia è seduta a un tavolo apparecchiato mentre uno chef serve la cena.",
+        "hero": {
+            "headline": "Oggi siete\nsemplicemente ospiti.",
+            "subheadline": "Uno chef privato per il vostro soggiorno.",
+            "body": "Dopo un giorno nell’Eifel vi sedete a tavola. Lo chef vi serve un menu secondo i vostri gusti.",
+            "alt": "Una coppia è seduta a un tavolo apparecchiato mentre uno chef serve la cena."
+        },
         "included": {
             "label": "Cosa è incluso?",
             "menu": "Menu personale",
@@ -363,21 +367,6 @@
                     "title": "Viaggio",
                     "body": "Il viaggio è incluso nel prezzo totale stimato."
                 }
-            }
-        },
-        "howItWorksSheet": {
-            "title": "Come arriva da voi lo chef privato",
-            "step1": {
-                "title": "Raccontateci della vostra serata",
-                "body": "Inserite la data desiderata, l’alloggio e il numero di ospiti nel modulo. Se sapete già cosa vi va di mangiare, aggiungetelo."
-            },
-            "step2": {
-                "title": "Parlate del menu",
-                "body": "Ricevete una proposta di menu con il prezzo e ne parlate con lo chef."
-            },
-            "step3": {
-                "title": "Decidete con calma",
-                "body": "Se menu e prezzo vi convincono, potete prenotare la serata."
             }
         },
         "banner": {

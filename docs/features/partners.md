@@ -13,9 +13,9 @@ sections, an optional explore-more-partners CTA, and Known from. The explore CTA
 
 Shareable partner URLs (`/partners/$pathName`) accept the same booking-request query as plan B (`venueId`, guests, cuisine, occasion, date
 bounds, `firstName`, …). Those params, plus the partner’s `partnerId`, are passed to `/booking-request/plan-b` from the header and
-first-section CTA (unless an admin set `firstSectionCtaUrl`). `?welcome` (present / `true` / `1`) renders only the first section: a
-full-bleed hero with an overlay card (guest-of chip, CMS headline / subheadline / body, included chips) and a sticky price banner into plan
-B. “What is included?” and “How your dinner works” open short dialogs. Without `welcome`, the full content-page stack stays.
+first-section CTA (unless an admin set `firstSectionCtaUrl`). `?welcome` (present / `true` / `1`) keeps the standard `Header` and renders
+only a full-bleed hero with a compact overlay card (guest-of chip, static catalog headline / subheadline / body, included chips) and a
+sticky price banner into plan B. “What is included?” opens a short dialog. Without `welcome`, the full content-page stack stays.
 
 An alternative campaign landing lives at `/venues-b/$pathName` (`VenueBPage`, `noindex`). Previous slugs 301 to the current path, same as
 `/venues/$pathName`. Optional `?firstName=` (or the signed-in first name) personalizes the hero. The header booking CTA and a sticky bottom

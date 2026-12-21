@@ -330,9 +330,13 @@
         "seeAll": "Alle Partner ansehen"
     },
     "partnersWelcome": {
-        "howItWorks": "So läuft euer Dinner ab",
         "guestOf": "Für Gäste von",
-        "heroAlt": "Ein Paar sitzt am gedeckten Tisch, während ein Koch das Dinner serviert.",
+        "hero": {
+            "headline": "Heute seid ihr\neinfach Gäste.",
+            "subheadline": "Ein privater Koch für euren Aufenthalt.",
+            "body": "Nach einem Tag in der Eifel setzt ihr euch zusammen an den Tisch. Euer Koch serviert euch ein Menü nach eurem Geschmack.",
+            "alt": "Ein Paar sitzt am gedeckten Tisch, während ein Koch das Dinner serviert."
+        },
         "included": {
             "label": "Was ist inklusive?",
             "menu": "Persönliches Menü",
@@ -363,21 +367,6 @@
                     "title": "Anfahrt",
                     "body": "Die Anfahrt ist im geschätzten Gesamtpreis enthalten."
                 }
-            }
-        },
-        "howItWorksSheet": {
-            "title": "So kommt euer Privatkoch zu euch",
-            "step1": {
-                "title": "Erzählt uns von eurem Abend",
-                "body": "Gib euren Wunschtermin, die Unterkunft und die Gästezahl im Formular an. Wenn ihr schon wisst, worauf ihr Appetit habt, schreibt es gern dazu."
-            },
-            "step2": {
-                "title": "Besprecht euer Menü",
-                "body": "Ihr bekommt einen Menüvorschlag mit Preis und besprecht mit eurem Koch, was euch wichtig ist."
-            },
-            "step3": {
-                "title": "Entscheidet in Ruhe",
-                "body": "Wenn euch Menü und Preis zusagen, könnt ihr euren Abend fest buchen."
             }
         },
         "banner": {

@@ -330,9 +330,13 @@
         "seeAll": "See all partners"
     },
     "partnersWelcome": {
-        "howItWorks": "How your dinner works",
         "guestOf": "For guests of",
-        "heroAlt": "A couple sits at a set table while a chef serves dinner.",
+        "hero": {
+            "headline": "Today you are\nsimply guests.",
+            "subheadline": "A private chef for your stay.",
+            "body": "After a day in the Eifel you sit down together at the table. Your chef serves you a menu to your taste.",
+            "alt": "A couple sits at a set table while a chef serves dinner."
+        },
         "included": {
             "label": "What is included?",
             "menu": "Personal menu",
@@ -363,21 +367,6 @@
                     "title": "Travel",
                     "body": "Travel is included in the estimated total price."
                 }
-            }
-        },
-        "howItWorksSheet": {
-            "title": "How your private chef comes to you",
-            "step1": {
-                "title": "Tell us about your evening",
-                "body": "Enter your preferred date, stay, and guest count in the form. If you already know what you would like to eat, add that too."
-            },
-            "step2": {
-                "title": "Agree on your menu",
-                "body": "You receive a menu proposal with a price and talk through what matters to you with your chef."
-            },
-            "step3": {
-                "title": "Decide in peace",
-                "body": "If the menu and price are right, you can book your evening."
             }
         },
         "banner": {
