@@ -6,10 +6,12 @@ import { defineConfig } from 'vitest/config';
 // test file's `import { … } from 'graphql'` can resolve to the development
 // build while a dependency's `require('graphql')` gets the production
 // build. GraphQL.js then rejects every schema with
-// `Cannot use GraphQLSchema "…" from another module or realm`. Pin to the
-// conditions Node.js uses. Do not add `import`: Vitest applies these to
-// CommonJS `require()` too, and `import` would point those at ESM entry
-// points. See https://www.apollographql.com/docs/apollo-server/migration
+// `Cannot use GraphQLSchema "…" from another module or realm` (or
+// `Expected { __kind: Symbol(Schema), … }` on `subscribe()`). Pin to the
+// conditions Node.js uses — keep in sync with `vite.config.ts`. Do not add
+// `import`: Vitest applies these to CommonJS `require()` too, and `import`
+// would point those at ESM entry points. See
+// https://www.apollographql.com/docs/apollo-server/migration
 const graphqlNodeConditions = ['node', 'module-sync'];
 
 // Vitest is intentionally split from `vite.config.ts`. The dev/build config

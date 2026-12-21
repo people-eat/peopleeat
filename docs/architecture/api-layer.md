@@ -50,8 +50,10 @@ bundle — runtime `readFileSync` against a relative path would fail in the prod
 
 Apollo Server 6 requires GraphQL.js v17 (`graphql@^17.1.0`). Upgrade the two together; Apollo Server 5 does not accept GraphQL.js v17. We do
 not use `@defer` / `@stream`, `@cacheControl`, or Apollo's removed `hideSchemaDetailsFromClientErrors` /
-`status400ForVariableCoercionErrors` options. Vitest pins package `resolve.conditions` to Node's (`node`, `module-sync`) so GraphQL.js v17's
-development build is not mixed with its production build — see `vitest.config.ts`.
+`status400ForVariableCoercionErrors` options. Vite SSR (`npm run dev`) and Vitest pin package `resolve.conditions` to Node's (`node`,
+`module-sync`) so GraphQL.js v17's development build is not mixed with its production build — see `vite.config.ts` and `vitest.config.ts`.
+Without that pin, `executeGraphQLSubscription()`'s `subscribe()` rejects the schema (`Expected { __kind: Symbol(Schema), … }`) and the
+browser RUM-reports every live `…Updates` subscription.
 
 ### Client (URQL)
 

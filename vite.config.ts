@@ -8,6 +8,17 @@ import { nitro } from 'nitro/vite';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vite';
 
+// GraphQL.js v17 ships a development build selected by the `development`
+// package condition. Vite includes that condition in `serve` mode, so the
+// app's `import { subscribe } from 'graphql'` can resolve to `__dev__/` while
+// `@graphql-tools/schema` / Apollo get the production build. `subscribe()`
+// then rejects the schema with `Expected { __kind: Symbol(Schema), … }` and
+// every SSE subscription fails (RUM: `client graphql: …Updates`). Pin SSR to
+// the conditions Node.js uses — same as `vitest.config.ts`. Do not add
+// `import`: Vite applies these to CommonJS `require()` too, and `import`
+// would point those at ESM entry points.
+const graphqlNodeConditions = ['node', 'module-sync'];
+
 // Last commit date in ISO-8601 form, injected as `__SITE_LAST_MODIFIED__`
 // so SEO JSON-LD (`dateModified`) and other freshness signals reflect when
 // the site code last changed. Falls back to now when git is unavailable.
@@ -71,6 +82,20 @@ const reflectMetadataForTsyringe = (): Plugin => ({
 
 const config = defineConfig({
     resolve: { tsconfigPaths: true },
+    ssr: {
+        resolve: {
+            conditions: graphqlNodeConditions,
+            externalConditions: graphqlNodeConditions,
+        },
+    },
+    environments: {
+        ssr: {
+            resolve: {
+                conditions: graphqlNodeConditions,
+                externalConditions: graphqlNodeConditions,
+            },
+        },
+    },
     define: {
         __SITE_LAST_MODIFIED__: JSON.stringify(siteLastModified),
     },
