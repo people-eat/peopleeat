@@ -90,7 +90,7 @@ export function PartnerWelcomeView({
             </main>
 
             <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-3 @lg:px-6">
-                <div className="pointer-events-auto mx-auto flex w-full max-w-7xl flex-col gap-4 rounded-2xl border border-border bg-secondary/95 p-4 shadow-lg backdrop-blur @md:flex-row @md:items-center @md:justify-between">
+                <div className="pointer-events-auto mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-2xl border border-border bg-secondary/95 p-4 shadow-lg backdrop-blur @md:flex-row @md:items-center @md:justify-between">
                     <div className="min-w-0 flex-1">
                         <p className="text-xs text-muted-foreground">{t('partnersWelcome.banner.priceOrientation')}</p>
                         <p className="mt-0.5 text-2xl font-medium tabular-nums">{t('partnersWelcome.banner.price')}</p>

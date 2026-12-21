@@ -684,13 +684,13 @@ export function BookingRequestPlanBPage({
         <main id="main-content" className="flex min-h-dvh flex-col bg-background @3xl:h-dvh @3xl:overflow-hidden">
             <Header user={session.user} bookingRequestCtaUrl="/booking-request/plan-b" />
 
-            <div className="flex min-h-0 flex-1 flex-col @3xl:mx-auto @3xl:w-full @3xl:max-w-304 @3xl:flex-row @3xl:justify-center">
-                <aside className="relative isolate hidden overflow-hidden bg-muted @3xl:block @3xl:h-full @3xl:w-[min(42%,34rem)] @3xl:shrink-0">
+            <div className="flex min-h-0 flex-1 flex-col @3xl:w-full @3xl:flex-row @3xl:max-[76rem]:mx-auto @3xl:max-[76rem]:max-w-304 @3xl:max-[76rem]:justify-center">
+                <aside className="relative isolate hidden overflow-hidden bg-muted @3xl:block @3xl:h-full @3xl:max-[76rem]:w-[min(42%,34rem)] @3xl:max-[76rem]:shrink-0 min-[76rem]:min-w-0 min-[76rem]:flex-1">
                     <AppImage
                         priority
                         src={HERO_SRC}
                         alt={tBooking('planB.hero.alt')}
-                        className="absolute inset-0 size-full object-cover"
+                        className="absolute inset-0 size-full object-cover object-left"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/20" />
                     {guestHost ? (
@@ -733,7 +733,7 @@ export function BookingRequestPlanBPage({
 
                 <section
                     id="booking-request-plan-b-form"
-                    className="mx-auto flex w-full min-w-0 max-w-2xl flex-1 flex-col gap-8 px-4 pt-6 pb-40 @lg:px-10 @lg:pt-10 @3xl:mx-0 @3xl:max-w-2xl @3xl:overflow-y-auto"
+                    className="mx-auto flex w-full min-w-0 max-w-2xl flex-1 flex-col gap-8 px-4 pt-6 pb-40 @lg:px-10 @lg:pt-10 @3xl:mx-0 @3xl:max-w-2xl @3xl:overflow-y-auto min-[76rem]:mr-[max(0px,calc((100vw-76rem)/2))] min-[76rem]:flex-none"
                 >
                     <Tabs value={step} onValueChange={onTabChange}>
                         <TabsList variant="line">
@@ -1126,31 +1126,30 @@ export function BookingRequestPlanBPage({
             </div>
 
             <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-3 @lg:px-6">
-                <div className="pointer-events-auto mx-auto flex w-full max-w-304 flex-col gap-4 rounded-2xl border border-border bg-secondary/95 p-4 shadow-lg backdrop-blur @md:flex-row @md:items-center @md:justify-between">
+                <div className="pointer-events-auto mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-2xl border border-border bg-secondary/95 p-4 shadow-lg backdrop-blur @md:flex-row @md:items-center @md:justify-between">
                     <button
                         type="button"
-                        className={cn('min-w-0 flex-1 rounded-lg py-1 text-left', selectionControlClassName, 'hover:bg-muted/60')}
+                        className={cn('min-w-0 flex-1 rounded-lg text-left', selectionControlClassName, 'hover:bg-muted/60')}
                         onClick={() => goToStep('evening')}
                         aria-label={tBooking('planB.banner.edit')}
                     >
                         <p className="text-xs text-muted-foreground">{tBooking('planB.banner.priceOrientation')}</p>
-                        <div className="mt-0.5 flex h-7 min-w-40 items-center" aria-busy={displayExpectedPriceRangeLabel == null}>
+                        <div className="mt-0.5 flex h-8 min-w-40 items-center" aria-busy={displayExpectedPriceRangeLabel == null}>
                             {displayExpectedPriceRangeLabel ? (
-                                <p className="font-medium">
+                                <p className="text-2xl font-medium tabular-nums">
                                     {tBooking('planB.banner.forEvening', { range: displayExpectedPriceRangeLabel })}
                                 </p>
                             ) : (
-                                <Skeleton className="h-5 w-40 motion-reduce:animate-none" aria-hidden />
+                                <Skeleton className="h-7 w-52 motion-reduce:animate-none" aria-hidden />
                             )}
                         </div>
                         <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                             <span>
-                                {dateLabel} · {guestsLabel}
+                                {[dateLabel, guestsLabel, menuStartLabel, step === 'taste' || step === 'contact' ? cuisineLabel : null]
+                                    .filter(Boolean)
+                                    .join(' · ')}
                             </span>
                             <PencilIcon className="size-3" aria-hidden />
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                            {`${menuStartLabel}${step === 'taste' || step === 'contact' ? ` · ${cuisineLabel}` : ''}`}
                         </p>
                     </button>
                     <div className="grid shrink-0 gap-1 @md:w-64">

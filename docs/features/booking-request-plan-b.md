@@ -11,8 +11,9 @@ banner, and a shorter path designed for venue deep-links.
 2. **Chrome** — standard public `Header` (wordmark, nav, session, request CTA pointing at this funnel). No marketing footer.
 3. **Left photo** — `/booking-request/booking-request-plan-b.png` with a dark gradient, venue guest pill, step-specific kicker/title, and a
    live summary of date, guests, menu start, and (from taste onward) cuisine. Shown only from `@3xl` (wide split): the photo pane stays put
-   while only the form column scrolls, and the pair is centered instead of stretching to the viewport edges. Below that breakpoint the page
-   is form-only (no stacked photo, no dismiss control).
+   while only the form column scrolls. Until `76rem` the pair is centered in a `max-w-304` column. Past that the form keeps the original
+   right gutter and the photo grows to the left viewport edge (`object-cover`, left-anchored). Below `@3xl` the page is form-only (no stacked
+   photo, no dismiss control).
 4. **Step 1 (evening)** — occasion chips (just enjoy, family, friends, time for two, celebrate, other + free text), adult and child
    steppers, dinner date, menu start (30-minute slots, default 19:00) with the chef-arrival hint directly under the time. Where sits after
    that hint when a partner venue is locked (stays copy: accommodation name · city; guests and date/time share one divided list so the moved
@@ -25,9 +26,9 @@ banner, and a shorter path designed for venue deep-links.
    booking request after sign-in or registration. Already signed-in visitors get an explicit send CTA.
 7. **Tabs** — visitors can open any step at any time. The sticky banner CTA validates evening fields (inline) before advancing from evening.
    Create / final submit validates the same fields and, if they are incomplete, returns to that tab and scrolls to the first error.
-8. **Sticky banner** — estimated total from `Query.bookingRequestExpectedMenuPriceRange` (skeleton until it resolves), date · guests, time /
-   cuisine, pencil back to evening, and a primary CTA that advances or submits. “Non-binding request” under the button. Create omits
-   `priceClassType` and `setting`.
+8. **Sticky banner** — estimated total from `Query.bookingRequestExpectedMenuPriceRange` (skeleton until it resolves), then date · guests ·
+   time (and cuisine from taste onward) on one line, pencil back to evening, and a primary CTA that advances or submits. Same compact width
+   as the partner welcome bar. “Non-binding request” under the button. Create omits `priceClassType` and `setting`.
 9. Cooks are redirected to `/profile`. Page is `noindex`.
 10. Visits emit `WEB_PAGE_VISITED` with `webPageKey: BOOKING_REQUEST_PLAN_B`. When the URL has `venueId`, the event stores
     `params.partnerVenueId` so Admin Traffic can split this page by venue. Company-only `?partnerId=` does not rank as a venue.
@@ -75,4 +76,5 @@ banner, and a shorter path designed for venue deep-links.
   menu-price range)
 - Search: `partnerId` kept distinct from `venueId` (`parseBookingRequestPlanBSearch` strips `partnerId` before the plan-A alias helper)
 - Photo: `public/booking-request/booking-request-plan-b.png`
+- Sticky banner: `max-w-5xl` (same as `PartnerWelcomeView`)
 - Related: [booking-request-plan.md](./booking-request-plan.md), [booking-request-create.md](./booking-request-create.md)

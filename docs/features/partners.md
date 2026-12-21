@@ -15,7 +15,8 @@ Shareable partner URLs (`/partners/$pathName`) accept the same booking-request q
 bounds, `firstName`, …). Those params, plus the partner’s `partnerId`, are passed to `/booking-request/plan-b` from the header and
 first-section CTA (unless an admin set `firstSectionCtaUrl`). `?welcome` (present / `true` / `1`) keeps the standard `Header` and renders
 only a full-bleed hero with a compact overlay card (guest-of chip, static catalog headline / subheadline / body, included chips) and a
-sticky price banner into plan B. “What is included?” opens a short dialog. Without `welcome`, the full content-page stack stays.
+sticky price banner into plan B. “What is included?” opens a short dialog. Without `welcome`, the full content-page stack stays. The
+welcome bar and the plan-B bar share the same compact width.
 
 An alternative campaign landing lives at `/venues-b/$pathName` (`VenueBPage`, `noindex`). Previous slugs 301 to the current path, same as
 `/venues/$pathName`. Optional `?firstName=` (or the signed-in first name) personalizes the hero. The header booking CTA and a sticky bottom
@@ -168,7 +169,8 @@ Direction: self-serve builder on the public venues surface, admins remain sole p
 - Public pages: `PartnersPage` / `PartnerPage` and `VenuesPage` / `VenuePage` via `ContentPageView` (hero overlay, ChefForAnyOccasion,
   featured cooks, testimonials, HowItWorks with `hideCta` / alternative media, sections, entity-specific explore CTA, KnownFrom); sitemaps
   `/sitemap-partners.xml` and `/sitemap-venues.xml`. Partner detail search: `partnerPageSearch.ts` (`welcome` + plan-B query). Welcome
-  layout: `PartnerWelcomeView`. Default CTA href: `/booking-request/plan-b?partnerId=…` (plus forwarded query / `venueId`)
+  layout: `PartnerWelcomeView` (sticky banner `max-w-5xl`, same as plan B). Default CTA href: `/booking-request/plan-b?partnerId=…` (plus
+  forwarded query / `venueId`)
 - Alternative landing: `VenueBPage` at `/venues-b/$pathName` (`publicPartnerVenue.findOneByPathName`, previous-slug 301, `noindex`, copy in
   `public.json` `venuesB`, sticky banner CTA to `/booking-request/plan-b`)
 - Booking plan search: `venueId` with optional legacy `partnerId` alias on `/booking-request/plan` only. Plan B `partnerId` is the company.
