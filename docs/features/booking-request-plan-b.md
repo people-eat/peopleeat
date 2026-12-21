@@ -11,9 +11,9 @@ banner, and a shorter path designed for venue deep-links.
 2. **Chrome** — standard public `Header` (wordmark, nav, session, request CTA pointing at this funnel). No marketing footer.
 3. **Left photo** — `/booking-request/booking-request-plan-b.png` with a dark gradient, venue guest pill, step-specific kicker/title, and a
    live summary of date, guests, menu start, and (from taste onward) cuisine. Shown only from `@3xl` (wide split): the photo pane stays put
-   while only the form column scrolls. Until `76rem` the pair is centered in a `max-w-304` column. Past that the form keeps the original
-   right gutter and the photo grows to the left viewport edge (`object-cover`, left-anchored). Below `@3xl` the page is form-only (no stacked
-   photo, no dismiss control).
+   while only the form column scrolls. Until `76rem` the pair is centered in a `max-w-304` column. Past that the photo grows to the left
+   viewport edge (`object-cover`, left-anchored) and the form sits in the remaining right column. Below `@3xl` the page is form-only (no
+   stacked photo, no dismiss control).
 4. **Step 1 (evening)** — occasion chips (just enjoy, family, friends, time for two, celebrate, other + free text), adult and child
    steppers, dinner date, menu start (30-minute slots, default 19:00) with the chef-arrival hint directly under the time. Where sits after
    that hint when a partner venue is locked (stays copy: accommodation name · city; guests and date/time share one divided list so the moved

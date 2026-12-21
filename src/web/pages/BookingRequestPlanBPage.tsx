@@ -733,7 +733,7 @@ export function BookingRequestPlanBPage({
 
                 <section
                     id="booking-request-plan-b-form"
-                    className="mx-auto flex w-full min-w-0 max-w-2xl flex-1 flex-col gap-8 px-4 pt-6 pb-40 @lg:px-10 @lg:pt-10 @3xl:mx-0 @3xl:max-w-2xl @3xl:overflow-y-auto min-[76rem]:mr-[max(0px,calc((100vw-76rem)/2))] min-[76rem]:flex-none"
+                    className="mx-auto flex w-full min-w-0 max-w-2xl flex-1 flex-col gap-8 px-4 pt-6 pb-40 @lg:px-10 @lg:pt-10 @3xl:mx-0 @3xl:max-w-2xl @3xl:overflow-y-auto min-[76rem]:flex-none"
                 >
                     <Tabs value={step} onValueChange={onTabChange}>
                         <TabsList variant="line">
