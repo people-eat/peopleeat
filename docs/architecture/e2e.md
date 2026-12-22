@@ -109,10 +109,13 @@ auto-submit; new users complete profile + legal after OTP, then create account (
 
 - occasion on `/profile/booking-requests`. Named failures map to signed-in vs returning-OTP vs returning-OTP-legal vs new-customer.
 
-**Content page publish** (blog / partner / occasion / city): admin actor creates via list CTA (city create dialog needs a city-center pick —
-`placesUi.cityCenterSuggestionsMock` stubs only that GraphQL operation; CI has no Places key). Editor sets a unique path/title/headline and
-saves as draft. Anonymous actor asserts public list omits the title and detail is **Page not found**. Admin confirms **Publish**; anonymous
-sees the list title and detail headline. Shared steps live in `contentPageUi.ts`.
+**Content page publish** (blog / partner / occasion / city / venue): admin actor creates via list CTA (city create dialog needs a
+city-center pick — `placesUi.cityCenterSuggestionsMock` stubs only that GraphQL operation; CI has no Places key). New partner opens the
+company editor; the venue spec then uses **Add venue** so it edits the row that click just inserted. Editor sets a unique
+path/title/headline and saves as draft. Anonymous actor asserts public list omits the title and detail is **Page not found**. Admin confirms
+**Publish**; anonymous sees the list title and detail headline (published detail starts from `about:blank` so a cached draft 404 cannot
+stick). Shared steps live in `contentPageUi.ts`. Guest invoices (`customer-invoices.spec.ts`) assert the combined **Request invoices**
+control on `/profile/invoices`.
 
 Env: load `.env.test`, then `.env.local` with `override: true` so `sessionCookieName` matches `npm run dev` (Vite reads `.env.local`; dotenv
 does not override keys set by an earlier file unless asked). Keep `DATABASE_URL` aligned between those files for local runs. Both

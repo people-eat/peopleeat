@@ -59,8 +59,8 @@ test('admin creates partner draft then publishes to public', async ({ browser })
 });
 
 /**
- * Admin creates a partner + first venue, then opens the venue editor from the
- * list and publishes so `/venues` list + detail become visible.
+ * Admin creates a partner, then Add venue to open that venue editor, and
+ * publishes so `/venues` list + detail become visible.
  */
 test('admin creates venue draft then publishes to public', async ({ browser }) => {
     const token = idCreate().slice(0, 8);
@@ -82,9 +82,11 @@ test('admin creates venue draft then publishes to public', async ({ browser }) =
         );
 
         await admin.page.goto('/en/admin/partners');
+        // "Add venue" inserts and navigates to that venue. A raw `.first()` card
+        // can open a leftover draft from an earlier spec in this file.
         await clickUntilUrl(
             admin.page,
-            admin.page.locator('a[href*="/admin/partner-venues/"]').first(),
+            admin.page.getByRole('button', { name: 'Add venue' }).first(),
             /\/en\/admin\/partners\/?$/,
             /\/en\/admin\/partner-venues\/[^/]+$/,
         );
@@ -92,6 +94,7 @@ test('admin creates venue draft then publishes to public', async ({ browser }) =
 
         await contentPageIdentityFill(admin.page, { pathName, title, headline });
         await contentPageSave(admin.page);
+        await expect(admin.page.getByRole('textbox', { name: 'Path (slug)' })).toHaveValue(pathName);
 
         await contentPagePublicVisibilityAssert(anonymous.page, {
             listPath: '/en/venues',

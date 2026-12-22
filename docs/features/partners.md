@@ -15,8 +15,8 @@ Shareable partner URLs (`/partners/$pathName`) accept the same booking-request q
 bounds, `firstName`, …). Those params, plus the partner’s `partnerId`, are passed to `/booking-request/plan-b` from the header and
 first-section CTA (unless an admin set `firstSectionCtaUrl`). `?welcome` (present / `true` / `1`) keeps the standard `Header` and renders
 only a full-bleed hero with a compact overlay card (guest-of chip, static catalog headline / subheadline / body, included chips) and a
-sticky price banner into plan B. “What is included?” opens a short dialog. Without `welcome`, the full content-page stack stays. The
-welcome bar and the plan-B bar share the same compact width.
+sticky price banner into plan B. “What is included?” opens a short dialog. Without `welcome`, the full content-page stack stays. The welcome
+bar and the plan-B bar share the same compact width.
 
 An alternative campaign landing lives at `/venues-b/$pathName` (`VenueBPage`, `noindex`). Previous slugs 301 to the current path, same as
 `/venues/$pathName`. Optional `?firstName=` (or the signed-in first name) personalizes the hero. The header booking CTA and a sticky bottom

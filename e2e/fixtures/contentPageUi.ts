@@ -62,6 +62,11 @@ export async function contentPagePublicVisibilityAssert(
     publicPage: Page,
     input: { listPath: string; detailPath: string; title: string; headline: string; published: boolean },
 ): Promise<void> {
+    if (input.published) {
+        // The draft check already loaded this URL as not-found. Drop that match
+        // so the published load cannot reuse a cached TanStack notFound result.
+        await publicPage.goto('about:blank');
+    }
     await publicPage.goto(input.detailPath);
     if (input.published) {
         await expect(publicPage.locator('#main-content').getByRole('heading', { name: input.headline })).toBeVisible();
