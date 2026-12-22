@@ -11,24 +11,27 @@ banner, and a shorter path designed for venue deep-links.
 2. **Chrome** — standard public `Header` (wordmark, nav, session, request CTA pointing at this funnel). No marketing footer.
 3. **Left photo** — `/booking-request/booking-request-plan-b.png` with a dark gradient, venue guest pill, step-specific kicker/title, and a
    live summary of date, guests, menu start, and (from taste onward) cuisine. Shown only from `@3xl` (wide split): the photo pane stays put
-   while only the form column scrolls. Until `76rem` the pair is centered in a `max-w-304` column. Past that the photo grows to the left
-   viewport edge (`object-cover`, left-anchored) and the form sits in the remaining right column. Below `@3xl` the page is form-only (no
-   stacked photo, no dismiss control).
-4. **Step 1 (evening)** — occasion chips (just enjoy, family, friends, time for two, celebrate, other + free text), adult and child
-   steppers, dinner date, menu start (30-minute slots, default 19:00) with the chef-arrival hint directly under the time. Where sits after
-   that hint when a partner venue is locked (stays copy: accommodation name · city; guests and date/time share one divided list so the moved
-   address does not leave a double rule). With `partnerId` and no `venueId`, Where is a dropdown of that company’s published venues (address
-   required; a single stay is preselected). Without either, it stays above the date as the address Combobox. Questions sheet (plan FAQs +
-   WhatsApp). Required-field problems show as inline TanStack Form errors on the field, not toasts.
+   while only the form column scrolls. The photo is 38% of the viewport from the left edge (`object-cover`, slightly above center); the form
+   sits in the remaining column. Below `@3xl` the page is form-only (no stacked photo, no dismiss control).
+4. **Step 1 (evening)** — optional occasion chips (just enjoy together, family, friends, time for two, celebrate, other + free text), adult
+   and child steppers, preferred date, menu start (30-minute slots, default 19:00) with the chef-arrival hint directly under the time. Copy
+   distinguishes a free address from a stay or venue. Where sits after that hint when a stay is locked (stays copy: accommodation name ·
+   city; guests and date/time share one divided list so the moved address does not leave a double rule). A stay is locked from `venueId`, or
+   from `partnerId` when that company has exactly one published venue with an address. With `partnerId` and two or more such venues, Where
+   is a dropdown of those stays. Without either, it stays above the date as the address Combobox. Questions sheet (plan FAQs + WhatsApp).
+   Required-field problems show as inline TanStack Form errors on the field, not toasts.
 5. **Step 2 (taste)** — four cuisine cards (same keys as plan, with accent `link` sample-menu controls pinned to the bottom of each card)
    and optional allergies / notes.
 6. **Step 3 (contact)** — `AuthIdentityGate` (visible email label, “Send code”, then profile / legal as today). `onReady` creates the
    booking request after sign-in or registration. Already signed-in visitors get an explicit send CTA.
-7. **Tabs** — visitors can open any step at any time. The sticky banner CTA validates evening fields (inline) before advancing from evening.
-   Create / final submit validates the same fields and, if they are incomplete, returns to that tab and scrolls to the first error.
-8. **Sticky banner** — estimated total from `Query.bookingRequestExpectedMenuPriceRange` (skeleton until it resolves), then date · guests ·
-   time (and cuisine from taste onward) on one line, pencil back to evening, and a primary CTA that advances or submits. Same compact width
-   as the partner welcome bar. “Non-binding request” under the button. Create omits `priceClassType` and `setting`.
+7. **Tabs** — visitors can open any step at any time. Current step sits to the right of the tab labels (“Schritt 1 von 3”). The sticky
+   banner CTA validates evening fields (inline) before advancing from evening. Create / final submit validates the same fields and, if they
+   are incomplete, returns to that tab and scrolls to the first error.
+8. **Sticky banner** — three columns on desktop: estimated total (`Query.bookingRequestExpectedMenuPriceRange`, skeleton until it resolves)
+   with an included-in-price line; a 1px vertical rule; a middle “your selection” column (date · guests, time / cuisine, “change
+   selection”); a primary CTA that advances or submits, with “you are planning without obligation” under the button. Below ~850px the CTA
+   sits to the right of stacked price + selection. Below ~600px the bar is compact: price to the right of the label, selection on one line
+   with the edit action, then a full-width CTA. Create omits `priceClassType` and `setting`.
 9. Cooks are redirected to `/profile`. Page is `noindex`.
 10. Visits emit `WEB_PAGE_VISITED` with `webPageKey: BOOKING_REQUEST_PLAN_B`. When the URL has `venueId`, the event stores
     `params.partnerVenueId` so Admin Traffic can split this page by venue. Company-only `?partnerId=` does not rank as a venue.
@@ -74,7 +77,8 @@ banner, and a shorter path designed for venue deep-links.
 - GraphQL: `BookingRequestPlanBPage.graphql` (`publicWebPage.findOne`, `publicPartnerVenue.findOne`,
   `publicPartnerVenue.findMany(partnerId)` when company-only, `publicPartner.findOne`, create mutation, location suggestions, expected
   menu-price range)
+- Stay lock: seed the evening address from `findOne` or from the only `findMany` stay; dropdown only when two or more stays have an address
 - Search: `partnerId` kept distinct from `venueId` (`parseBookingRequestPlanBSearch` strips `partnerId` before the plan-A alias helper)
 - Photo: `public/booking-request/booking-request-plan-b.png`
-- Sticky banner: `max-w-5xl` (same as `PartnerWelcomeView`)
+- Sticky banner: `max-w-[72.5rem]` (three columns on desktop, stacked below 600px)
 - Related: [booking-request-plan.md](./booking-request-plan.md), [booking-request-create.md](./booking-request-create.md)

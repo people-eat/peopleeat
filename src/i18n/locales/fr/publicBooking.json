@@ -139,19 +139,19 @@
         "cuisine": {
             "mediterranean": {
                 "label": "Méditerranéen",
-                "subtitle": "Soleil, herbes et arômes légers"
+                "subtitle": "Huile d’olive, citron et herbes fraîches."
             },
             "regional": {
                 "label": "Régional et de saison",
-                "subtitle": "Des ingrédients familiers, réinterprétés"
+                "subtitle": "Ce que la saison a de meilleur en ce moment."
             },
             "asian": {
                 "label": "Inspiration asiatique",
-                "subtitle": "Herbes fraîches et arômes surprenants"
+                "subtitle": "Citron vert frais, miso savoureux et sésame grillé."
             },
             "chef": {
                 "label": "Recommandation du chef",
-                "subtitle": "On trouve ensemble ta direction"
+                "subtitle": "Laisse ton chef te proposer quelque chose qui convient."
             }
         },
         "createMessage": "Orientation menu : {cuisine}.\n\n{notes}",
@@ -370,22 +370,25 @@
             "guestOf": "Pour les hôtes de {venue}",
             "alt": "Chef privé dresse un plat avec des noisettes",
             "evening": {
-                "kicker": "Votre séjour. Votre soirée.",
-                "title": "Un peu d’impatience. Beaucoup de goût."
+                "kicker": "Votre dîner",
+                "kickerWithHost": "Votre dîner chez {venue}",
+                "title": "Une soirée\nà votre table."
             },
             "taste": {
-                "kicker": "Comme vous l’aimez.",
-                "title": "Pour votre goût. Avec beaucoup de soin."
+                "kicker": "Vos envies de menu",
+                "title": "Juste comme\nvous l’aimez."
             },
             "contact": {
-                "kicker": "Tout commence par vos envies.",
-                "title": "Un menu qui vous ressemble."
+                "kicker": "Votre sélection jusqu’ici",
+                "title": "Presque l’heure\nde s’installer."
             }
         },
         "steps": {
             "evening": "Votre soirée",
-            "taste": "Goût",
-            "contact": "Contact"
+            "taste": "Menu",
+            "contact": "Contact",
+            "count": "Étape {current} sur {total}",
+            "aria": "Étapes de la planification de votre dîner"
         },
         "overlay": {
             "evening": "Votre soirée",
@@ -394,11 +397,12 @@
             "cuisine": "Cuisine"
         },
         "evening": {
-            "eyebrow": "Votre soirée. Selon vos envies.",
-            "title": "Qu’est-ce qui rend votre soirée spéciale ?",
-            "subtitle": "Simplement profiter ensemble ou fêter quelque chose : parlez-nous de vous.",
+            "title": "Votre soirée ensemble",
+            "subtitle": "Choisis un soir et le lieu. Dis-nous pour combien de personnes cuisiner.",
+            "subtitleStay": "Choisis un soir et votre hébergement. Dis-nous pour combien de personnes cuisiner.",
+            "occasionLabel": "Occasion (facultatif)",
             "occasions": {
-                "enjoy": "Juste profiter",
+                "enjoy": "Profiter simplement ensemble",
                 "family": "En famille",
                 "friends": "Entre amis",
                 "together": "Moment à deux",
@@ -406,32 +410,29 @@
                 "other": "Autre occasion"
             },
             "otherPlaceholder": "Quelle occasion ?",
-            "dinnerDate": "Votre soirée dîner",
+            "dinnerDate": "Date souhaitée",
             "adults": "Adultes",
             "adultsHint": "À partir de 11 ans",
             "children": "Enfants",
             "childrenHint": "Jusqu’à 10 ans · 50 % de réduction",
             "menuStart": "Début du menu",
-            "chefArrivalHint": "Votre chef arrive en général 1,5 heure avant le début du menu. Vous pouvez encore convenir de l’heure plus tard.",
+            "chefArrivalHint": "Vous pouvez convenir de l’heure plus tard avec votre chef. Pour la préparation, il arrive en général environ 90 minutes plus tôt.",
             "accommodation": "Votre hébergement",
             "where": "Où a lieu votre soirée ?",
             "stayPlaceholder": "Choisir l’hébergement",
             "stayHint": "Vous trouvez le nom dans la confirmation de réservation de {partner}."
         },
         "taste": {
-            "eyebrow": "Aussi personnel que votre soirée",
-            "title": "Qu’attendez-vous avec plaisir ?",
-            "subtitle": "Une première direction suffit. Votre chef compose le menu avec vous.",
-            "cuisineTitle": "Quelle cuisine aimez-vous ?",
-            "allergies": "Allergies ou intolérances",
+            "title": "De quoi avez-vous envie ?",
+            "subtitle": "Choisis une cuisine que votre groupe aime, ou demande à votre chef une idée de menu.",
+            "allergies": "Allergies et souhaits alimentaires",
             "allergiesOptional": "Facultatif",
             "allergiesPlaceholder": "Que doit prendre en compte votre chef pour le menu ?",
-            "allergiesHint": "Votre chef aligne allergies et souhaits alimentaires avec vous avant la réservation."
+            "allergiesHint": "Dis-nous à quoi votre chef doit faire attention. Ce qui est possible pour les allergies et les souhaits particuliers, tu le précises avec lui avant la réservation."
         },
         "contact": {
-            "eyebrow": "Votre proposition de menu personnelle",
-            "title": "Où envoyer votre impatience ?",
-            "subtitle": "Confirme d’abord ton adresse e-mail. Ensuite, il ne manque plus que tes coordonnées.",
+            "title": "Ta demande",
+            "subtitle": "Pour envoyer la demande pour votre groupe, tu indiques ton adresse e-mail. Tu reçois ensuite un e-mail pour confirmer ton compte et terminer la réservation.",
             "emailHint": "C’est ici que vous recevez votre proposition de menu personnelle.",
             "sendCode": "Envoyer le code",
             "send": "Envoyer la demande",
@@ -439,11 +440,11 @@
         },
         "nav": {
             "back": "Retour",
-            "questions": "Des questions ?"
+            "questions": "Encore des questions sur votre dîner ?"
         },
         "questions": {
-            "title": "Encore des questions ?",
-            "subtitle": "Tout sur votre dîner",
+            "title": "Encore des questions sur votre dîner ?",
+            "subtitle": "Ici vous voyez ce qui est inclus dans le prix et comment demander votre chef privé sans engagement.",
             "more": "Il reste une question ?",
             "whatsapp": "Écrivez-nous volontiers sur WhatsApp.",
             "faq": {
@@ -474,12 +475,15 @@
             }
         },
         "banner": {
-            "priceOrientation": "Repère de prix",
-            "forEvening": "{range} pour votre soirée",
-            "continueTaste": "Continuer vers le goût",
-            "continueEmail": "Continuer vers l’e-mail",
-            "nonBinding": "Demande sans engagement",
-            "edit": "Modifier les informations"
+            "priceOrientation": "Prix indicatif pour tous les invités",
+            "forEvening": "{range}",
+            "included": "Menu, ingrédients, service et trajet inclus",
+            "selection": "Votre sélection",
+            "continueTaste": "Continuer vers le menu",
+            "continueEmail": "Continuer vers le contact",
+            "nonBinding": "Vous planifiez sans engagement",
+            "edit": "Modifier la sélection",
+            "editShort": "Modifier"
         },
         "errors": {
             "occasionOther": "Décrivez l’occasion.",

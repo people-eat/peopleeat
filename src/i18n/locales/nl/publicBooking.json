@@ -139,19 +139,19 @@
         "cuisine": {
             "mediterranean": {
                 "label": "Mediterraans",
-                "subtitle": "Zon, kruiden en lichte smaken"
+                "subtitle": "Olijfolie, citroen en verse kruiden."
             },
             "regional": {
                 "label": "Regionaal en seizoensgebonden",
-                "subtitle": "Vertrouwde ingrediënten, nieuw geïnterpreteerd"
+                "subtitle": "Wat het seizoen nu op z’n best heeft."
             },
             "asian": {
                 "label": "Aziatisch geïnspireerd",
-                "subtitle": "Verse kruiden en spannende smaken"
+                "subtitle": "Verse limoen, hartige miso en geroosterde sesam."
             },
             "chef": {
                 "label": "Tip van de chef",
-                "subtitle": "We zoeken samen jouw richting"
+                "subtitle": "Laat jullie kok iets passends voorstellen."
             }
         },
         "createMessage": "Keukenrichting: {cuisine}.\n\n{notes}",
@@ -370,22 +370,25 @@
             "guestOf": "Voor gasten van {venue}",
             "alt": "Privéchef schikt een gerecht met hazelnoten",
             "evening": {
-                "kicker": "Jullie verblijf. Jullie avond.",
-                "title": "Een beetje voorpret. Heel veel smaak."
+                "kicker": "Jullie diner",
+                "kickerWithHost": "Jullie diner bij {venue}",
+                "title": "Een avond\naan jullie tafel."
             },
             "taste": {
-                "kicker": "Precies zoals jullie het lekker vinden.",
-                "title": "Voor jullie smaak. Met veel gevoel."
+                "kicker": "Jullie menuwensen",
+                "title": "Precies zoals\njullie het lekker vinden."
             },
             "contact": {
-                "kicker": "Alles begint bij jullie wensen.",
-                "title": "Een menu dat bij jullie past."
+                "kicker": "Jullie keuze tot nu toe",
+                "title": "Bijna tijd\nom plaats te nemen."
             }
         },
         "steps": {
             "evening": "Jullie avond",
-            "taste": "Smaak",
-            "contact": "Contact"
+            "taste": "Menu",
+            "contact": "Contact",
+            "count": "Stap {current} van {total}",
+            "aria": "Stappen van jullie dinerplanning"
         },
         "overlay": {
             "evening": "Jullie avond",
@@ -394,11 +397,12 @@
             "cuisine": "Keuken"
         },
         "evening": {
-            "eyebrow": "Jullie avond. Zoals jullie het willen.",
-            "title": "Wat maakt jullie avond bijzonder?",
-            "subtitle": "Gewoon samen genieten of iets vieren: vertel ons over jullie.",
+            "title": "Jullie avond samen",
+            "subtitle": "Kies een avond en de plek. Zeg ons voor hoeveel mensen we koken.",
+            "subtitleStay": "Kies een avond en jullie vakantieverblijf. Zeg ons voor hoeveel mensen we koken.",
+            "occasionLabel": "Gelegenheid (optioneel)",
             "occasions": {
-                "enjoy": "Gewoon genieten",
+                "enjoy": "Gewoon samen genieten",
                 "family": "Met het gezin",
                 "friends": "Met vrienden",
                 "together": "Tijd voor twee",
@@ -406,32 +410,29 @@
                 "other": "Andere gelegenheid"
             },
             "otherPlaceholder": "Welke gelegenheid?",
-            "dinnerDate": "Jullie dineravond",
+            "dinnerDate": "Gewenste datum",
             "adults": "Volwassenen",
             "adultsHint": "Vanaf 11 jaar",
             "children": "Kinderen",
             "childrenHint": "Tot 10 jaar · 50% korting",
             "menuStart": "Start van het menu",
-            "chefArrivalHint": "Jullie kok komt meestal 1,5 uur voor de start van het menu. Het tijdstip kunnen jullie later nog samen afstemmen.",
+            "chefArrivalHint": "Het tijdstip kunnen jullie later met jullie kok afstemmen. Voor de voorbereiding komt hij meestal ongeveer 90 minuten eerder.",
             "accommodation": "Jullie verblijf",
             "where": "Waar is jullie avond?",
             "stayPlaceholder": "Kies jullie verblijf",
             "stayHint": "De naam staat in de boekingsbevestiging van {partner}."
         },
         "taste": {
-            "eyebrow": "Net zo persoonlijk als jullie avond",
-            "title": "Waar kijken jullie naar uit?",
-            "subtitle": "Een eerste richting is genoeg. Jullie kok ontwikkelt het menu samen met jullie.",
-            "cuisineTitle": "Welke keuken vinden jullie lekker?",
-            "allergies": "Allergieën of intoleranties",
+            "title": "Waar hebben jullie zin in?",
+            "subtitle": "Kies een keuken die jullie groep lekker vindt, of vraag jullie kok om een menu-idee.",
+            "allergies": "Allergieën en eetwensen",
             "allergiesOptional": "Optioneel",
             "allergiesPlaceholder": "Waar moet jullie kok bij de menuplanning op letten?",
-            "allergiesHint": "Allergieën en eetwensen stemt jullie kok persoonlijk met jullie af voor de boeking."
+            "allergiesHint": "Zeg ons waar jullie kok rekening mee moet houden. Wat bij allergieën en bijzondere wensen mogelijk is, stem je voor de boeking met hem af."
         },
         "contact": {
-            "eyebrow": "Jullie persoonlijke menuvoorstel",
-            "title": "Waar mag jullie voorpret naartoe?",
-            "subtitle": "Bevestig eerst je e-mailadres. Daarna ontbreken alleen nog je contactgegevens.",
+            "title": "Jouw aanvraag",
+            "subtitle": "Om de aanvraag voor jullie groep te versturen, geef je je e-mailadres op. Daarna krijg je een e-mail om je account te bevestigen en de boeking af te ronden.",
             "emailHint": "Hier ontvangen jullie jullie persoonlijke menuvoorstel.",
             "sendCode": "Code versturen",
             "send": "Boekingsaanvraag versturen",
@@ -439,11 +440,11 @@
         },
         "nav": {
             "back": "Terug",
-            "questions": "Nog vragen?"
+            "questions": "Nog vragen over jullie diner?"
         },
         "questions": {
-            "title": "Nog vragen?",
-            "subtitle": "Alles over jullie diner",
+            "title": "Nog vragen over jullie diner?",
+            "subtitle": "Hier lezen jullie wat in de prijs zit en hoe jullie jullie privékok vrijblijvend aanvragen.",
             "more": "Nog iets open?",
             "whatsapp": "Stuur ons gerust een WhatsApp.",
             "faq": {
@@ -474,12 +475,15 @@
             }
         },
         "banner": {
-            "priceOrientation": "Prijsindicatie",
-            "forEvening": "{range} voor jullie avond",
-            "continueTaste": "Verder naar smaak",
-            "continueEmail": "Verder naar e-mail",
-            "nonBinding": "Vrijblijvende aanvraag",
-            "edit": "Gegevens aanpassen"
+            "priceOrientation": "Richtprijs voor alle gasten",
+            "forEvening": "{range}",
+            "included": "Menu, ingrediënten, service en reiskosten inbegrepen",
+            "selection": "Jullie selectie",
+            "continueTaste": "Verder naar het menu",
+            "continueEmail": "Verder naar contact",
+            "nonBinding": "Jullie plannen vrijblijvend",
+            "edit": "Selectie wijzigen",
+            "editShort": "Wijzig"
         },
         "errors": {
             "occasionOther": "Beschrijf de gelegenheid.",

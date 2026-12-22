@@ -139,19 +139,19 @@
         "cuisine": {
             "mediterranean": {
                 "label": "Mediterranean",
-                "subtitle": "Sun, herbs & light flavors"
+                "subtitle": "Olive oil, lemon, and fresh herbs."
             },
             "regional": {
                 "label": "Regional & seasonal",
-                "subtitle": "Familiar ingredients, newly interpreted"
+                "subtitle": "Whatever the season has at its best."
             },
             "asian": {
                 "label": "Asian inspired",
-                "subtitle": "Fresh herbs & exciting flavors"
+                "subtitle": "Fresh lime, savoury miso, and toasted sesame."
             },
             "chef": {
                 "label": "Chef's recommendation",
-                "subtitle": "We find your direction together"
+                "subtitle": "Let your chef suggest something that fits."
             }
         },
         "createMessage": "Cuisine direction: {cuisine}.\n\n{notes}",
@@ -370,22 +370,25 @@
             "guestOf": "For guests of {venue}",
             "alt": "Private chef plating a dish with hazelnuts",
             "evening": {
-                "kicker": "Your stay. Your evening.",
-                "title": "A little anticipation. A lot of flavour."
+                "kicker": "Your dinner",
+                "kickerWithHost": "Your dinner at {venue}",
+                "title": "An evening\nat your table."
             },
             "taste": {
-                "kicker": "Just the way you like it.",
-                "title": "For your taste. With a lot of feeling."
+                "kicker": "Your menu wishes",
+                "title": "Just the way\nyou like it."
             },
             "contact": {
-                "kicker": "Everything starts with your wishes.",
-                "title": "A menu that fits you."
+                "kicker": "Your selection so far",
+                "title": "Almost time\nto take a seat."
             }
         },
         "steps": {
             "evening": "Your evening",
-            "taste": "Taste",
-            "contact": "Contact"
+            "taste": "Menu",
+            "contact": "Contact",
+            "count": "Step {current} of {total}",
+            "aria": "Steps of your dinner planning"
         },
         "overlay": {
             "evening": "Your evening",
@@ -394,11 +397,12 @@
             "cuisine": "Cuisine"
         },
         "evening": {
-            "eyebrow": "Your evening. The way you want it.",
-            "title": "What makes your evening special?",
-            "subtitle": "Simply enjoy together or celebrate something: tell us about you.",
+            "title": "Your evening together",
+            "subtitle": "Pick an evening and the place. Tell us how many we should cook for.",
+            "subtitleStay": "Pick an evening and your holiday stay. Tell us how many we should cook for.",
+            "occasionLabel": "Occasion (optional)",
             "occasions": {
-                "enjoy": "Just enjoy",
+                "enjoy": "Just enjoy together",
                 "family": "With family",
                 "friends": "With friends",
                 "together": "Time for two",
@@ -406,32 +410,29 @@
                 "other": "Another occasion"
             },
             "otherPlaceholder": "Which occasion?",
-            "dinnerDate": "Your dinner evening",
+            "dinnerDate": "Preferred date",
             "adults": "Adults",
             "adultsHint": "From 11 years",
             "children": "Children",
             "childrenHint": "Up to 10 years · 50% off",
             "menuStart": "Menu start",
-            "chefArrivalHint": "Your chef usually arrives 1.5 hours before the menu starts. You can still agree on the time later.",
+            "chefArrivalHint": "You can agree the time with your chef later. For prep he usually arrives about 90 minutes earlier.",
             "accommodation": "Your stay",
             "where": "Where is your evening taking place?",
             "stayPlaceholder": "Choose your stay",
             "stayHint": "You can find the name in your booking confirmation from {partner}."
         },
         "taste": {
-            "eyebrow": "As personal as your evening",
-            "title": "What are you looking forward to?",
-            "subtitle": "A first direction is enough. Your chef develops the menu with you.",
-            "cuisineTitle": "Which cuisine do you like?",
-            "allergies": "Allergies or intolerances",
+            "title": "What are you in the mood for?",
+            "subtitle": "Pick a cuisine your group likes, or ask your chef for a menu idea.",
+            "allergies": "Allergies and dietary wishes",
             "allergiesOptional": "Optional",
             "allergiesPlaceholder": "What should your chef consider for the menu?",
-            "allergiesHint": "Your chef aligns allergies and dietary wishes with you in person before the booking."
+            "allergiesHint": "Tell us what your chef should watch out for. What is possible for allergies and special wishes, you clarify with him before booking."
         },
         "contact": {
-            "eyebrow": "Your personal menu proposal",
-            "title": "Where should your anticipation go?",
-            "subtitle": "First confirm your email address. After that, only your contact details are missing.",
+            "title": "Your request",
+            "subtitle": "To send the request for your group, enter your email address. You then get an email to confirm your account and complete the booking.",
             "emailHint": "This is where you receive your personal menu proposal.",
             "sendCode": "Send code",
             "send": "Send booking request",
@@ -439,11 +440,11 @@
         },
         "nav": {
             "back": "Back",
-            "questions": "Any questions?"
+            "questions": "Still questions about your dinner?"
         },
         "questions": {
-            "title": "Still have questions?",
-            "subtitle": "Everything about your dinner",
+            "title": "Still questions about your dinner?",
+            "subtitle": "Here you find what is included in the price and how to request your private chef without obligation.",
             "more": "Anything else open?",
             "whatsapp": "Feel free to message us on WhatsApp.",
             "faq": {
@@ -474,12 +475,15 @@
             }
         },
         "banner": {
-            "priceOrientation": "Price guide",
-            "forEvening": "{range} for your evening",
-            "continueTaste": "Continue to taste",
-            "continueEmail": "Continue to email",
-            "nonBinding": "Non-binding request",
-            "edit": "Edit details"
+            "priceOrientation": "Guide price for all guests",
+            "forEvening": "{range}",
+            "included": "Menu, ingredients, service and travel included",
+            "selection": "Your selection",
+            "continueTaste": "Continue to menu",
+            "continueEmail": "Continue to contact",
+            "nonBinding": "You are planning without obligation",
+            "edit": "Change selection",
+            "editShort": "Change"
         },
         "errors": {
             "occasionOther": "Please describe the occasion.",

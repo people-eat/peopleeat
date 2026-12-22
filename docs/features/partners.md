@@ -111,7 +111,7 @@ when that was first-touch of the **creating** session. A durable partner FK is d
 - Point venue CTAs at `/booking-request/plan?venueId=…` (and optional stay bounds / `firstName`) when the 2-step funnel is preferred over
   the multi-step form.
 - Drop the legacy `?partnerId=` alias on `/booking-request/plan` once campaign links are rewritten. Plan B already treats `partnerId` as the
-  company (venue dropdown), not a venue alias.
+  company (venue dropdown when there are several stays; a single stay is locked like a venue deep-link), not a venue alias.
 
 ## Ideas
 

@@ -1,6 +1,6 @@
 import { useForm, useSelector } from '@tanstack/react-form';
 import { useNavigate } from '@tanstack/react-router';
-import { ArrowLeftIcon, ArrowRightIcon, HelpCircleIcon, MinusIcon, PencilIcon, PlusIcon } from 'lucide-react';
+import { ArrowLeftIcon, ArrowRightIcon, HelpCircleIcon, MinusIcon, PlusIcon } from 'lucide-react';
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useMutation, useQuery } from 'urql';
@@ -188,7 +188,7 @@ function ParticipantCountField({
     return (
         <div className="flex items-center justify-between gap-4 py-4">
             <div className="grid gap-0.5">
-                <span className="text-sm font-medium">{label}</span>
+                <span className="text-base">{label}</span>
                 {subtitle ? <span className="text-sm text-muted-foreground">{subtitle}</span> : null}
             </div>
             <div className="flex items-center gap-2" onBlur={onBlur}>
@@ -205,7 +205,7 @@ function ParticipantCountField({
                 >
                     <MinusIcon className="size-4" />
                 </Button>
-                <span className="w-6 text-center text-sm font-medium tabular-nums">{value}</span>
+                <span className="w-8 text-center text-xl tabular-nums">{value}</span>
                 <Button
                     type="button"
                     variant="outline"
@@ -253,8 +253,10 @@ export function BookingRequestPlanBPage({
         () => (loaderData.publicPartnerVenue.findMany ?? []).filter((item) => item.locationAddress != null),
         [loaderData.publicPartnerVenue.findMany],
     );
-    const showStaySelect = venue == null && stayOptions.length > 0;
-    const constrainLocation = venue != null || showStaySelect;
+    const onlyStay = stayOptions.length === 1 ? (stayOptions[0] ?? null) : null;
+    const lockedStay = venue ?? onlyStay;
+    const showStaySelect = venue == null && stayOptions.length > 1;
+    const constrainLocation = venue != null || stayOptions.length > 0;
     const guestHost = venue ?? partner;
     const [startedSignedIn] = useState(() => sessionAuthPhase(loaderData.currentSession) === 'signedIn');
     const [step, setStep] = useState<BookingRequestPlanBStep>(() => search.step ?? 'evening');
@@ -265,9 +267,8 @@ export function BookingRequestPlanBPage({
     const createStarted = useRef(false);
     const submitIntentRef = useRef<'taste' | 'create' | 'contact-auth' | null>(null);
     const scrollToEveningErrorRef = useRef(false);
-    const didAutoSelectStay = useRef(false);
 
-    const venueAddress = useMemo(() => venueDefaultAddress(venue), [venue]);
+    const venueAddress = useMemo(() => venueDefaultAddress(lockedStay), [lockedStay]);
     const [seeded] = useState(() => bookingRequestPlanBValuesFromSearch(search, venueAddress));
     const form = useForm({
         defaultValues: seeded,
@@ -385,24 +386,10 @@ export function BookingRequestPlanBPage({
     }, [step, submissionAttempts]);
 
     useEffect(() => {
-        if (venue?.promo?.redeemCode && !values.redeemCode) {
-            form.setFieldValue('redeemCode', venue.promo.redeemCode);
+        if (lockedStay?.promo?.redeemCode && !values.redeemCode) {
+            form.setFieldValue('redeemCode', lockedStay.promo.redeemCode);
         }
-    }, [venue?.promo?.redeemCode, form, values.redeemCode]);
-
-    useEffect(() => {
-        if (didAutoSelectStay.current || venue || values.exactEventAddress) return;
-        if (stayOptions.length !== 1) return;
-        const onlyStay = stayOptions[0];
-        if (!onlyStay) return;
-        didAutoSelectStay.current = true;
-        const address = venueDefaultAddress(onlyStay);
-        form.setFieldValue('exactEventAddress', address);
-        form.setFieldValue('locationSearchText', address?.displayText ?? onlyStay.name);
-        if (onlyStay.promo?.redeemCode && !form.getFieldValue('redeemCode')) {
-            form.setFieldValue('redeemCode', onlyStay.promo.redeemCode);
-        }
-    }, [stayOptions, venue, values.exactEventAddress, form]);
+    }, [lockedStay?.promo?.redeemCode, form, values.redeemCode]);
 
     function applyStay(stay: PlanPartnerVenueOption) {
         const address = venueDefaultAddress(stay);
@@ -540,25 +527,27 @@ export function BookingRequestPlanBPage({
                     : tBooking('planB.contact.send')
                 : tBooking('planB.contact.sendCode');
 
+    const stepNumber = step === 'evening' ? 1 : step === 'taste' ? 2 : 3;
+    const eveningKicker = guestHost
+        ? tBooking('planB.hero.evening.kickerWithHost', { venue: guestHost.name })
+        : tBooking('planB.hero.evening.kicker');
+    const eveningSubtitle = constrainLocation ? tBooking('planB.evening.subtitleStay') : tBooking('planB.evening.subtitle');
     const stepCopy = {
         evening: {
-            kicker: tBooking('planB.hero.evening.kicker'),
+            kicker: eveningKicker,
             title: tBooking('planB.hero.evening.title'),
-            eyebrow: tBooking('planB.evening.eyebrow'),
             heading: tBooking('planB.evening.title'),
-            subtitle: tBooking('planB.evening.subtitle'),
+            subtitle: eveningSubtitle,
         },
         taste: {
             kicker: tBooking('planB.hero.taste.kicker'),
             title: tBooking('planB.hero.taste.title'),
-            eyebrow: tBooking('planB.taste.eyebrow'),
             heading: tBooking('planB.taste.title'),
             subtitle: tBooking('planB.taste.subtitle'),
         },
         contact: {
             kicker: tBooking('planB.hero.contact.kicker'),
             title: tBooking('planB.hero.contact.title'),
-            eyebrow: tBooking('planB.contact.eyebrow'),
             heading: tBooking('planB.contact.title'),
             subtitle: tBooking('planB.contact.subtitle'),
         },
@@ -608,7 +597,7 @@ export function BookingRequestPlanBPage({
                 return (
                     <>
                         <div className="flex items-center justify-between gap-4 py-4">
-                            <span className="text-sm font-medium">{tBooking('planB.evening.dinnerDate')}</span>
+                            <span className="text-base">{tBooking('planB.evening.dinnerDate')}</span>
                             <DatePicker
                                 value={field.state.value}
                                 onValueChange={(date) => {
@@ -642,7 +631,7 @@ export function BookingRequestPlanBPage({
                         </div>
                         <div className="grid gap-2 py-4">
                             <div className="flex items-center justify-between gap-4">
-                                <span className="text-sm font-medium">{tBooking('planB.evening.menuStart')}</span>
+                                <span className="text-base">{tBooking('planB.evening.menuStart')}</span>
                                 <Select
                                     value={menuTimeValue}
                                     onValueChange={(next) => {
@@ -684,13 +673,13 @@ export function BookingRequestPlanBPage({
         <main id="main-content" className="flex min-h-dvh flex-col bg-background @3xl:h-dvh @3xl:overflow-hidden">
             <Header user={session.user} bookingRequestCtaUrl="/booking-request/plan-b" />
 
-            <div className="flex min-h-0 flex-1 flex-col @3xl:w-full @3xl:flex-row @3xl:max-[76rem]:mx-auto @3xl:max-[76rem]:max-w-304 @3xl:max-[76rem]:justify-center">
-                <aside className="relative isolate hidden overflow-hidden bg-muted @3xl:block @3xl:h-full @3xl:max-[76rem]:w-[min(42%,34rem)] @3xl:max-[76rem]:shrink-0 min-[76rem]:min-w-0 min-[76rem]:flex-1">
+            <div className="flex min-h-0 flex-1 flex-col @3xl:flex-row">
+                <aside className="relative isolate hidden overflow-hidden bg-muted @3xl:block @3xl:h-full @3xl:w-[38%] @3xl:shrink-0">
                     <AppImage
                         priority
                         src={HERO_SRC}
                         alt={tBooking('planB.hero.alt')}
-                        className="absolute inset-0 size-full object-cover object-left"
+                        className="absolute inset-0 size-full object-cover object-[center_45%]"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/20" />
                     {guestHost ? (
@@ -704,7 +693,7 @@ export function BookingRequestPlanBPage({
                     <div className="absolute inset-x-0 bottom-0 grid gap-6 p-5 pb-6 text-white @md:p-8 @3xl:pb-40">
                         <div className="grid gap-2">
                             <p className="text-sm text-white/80">{stepCopy.kicker}</p>
-                            <h2 className="max-w-[12ch] font-serif text-3xl/tight font-light tracking-tight @md:text-4xl @3xl:text-5xl @3xl:leading-none">
+                            <h2 className="whitespace-pre-line font-serif text-3xl/tight font-light tracking-tight @md:text-4xl min-[90rem]:text-5xl min-[90rem]:leading-none">
                                 {stepCopy.title}
                             </h2>
                         </div>
@@ -733,41 +722,50 @@ export function BookingRequestPlanBPage({
 
                 <section
                     id="booking-request-plan-b-form"
-                    className="mx-auto flex w-full min-w-0 max-w-2xl flex-1 flex-col gap-8 px-4 pt-6 pb-40 @lg:px-10 @lg:pt-10 @3xl:mx-0 @3xl:max-w-2xl @3xl:overflow-y-auto min-[76rem]:flex-none"
+                    className="mx-auto flex w-full min-w-0 max-w-2xl flex-1 flex-col gap-8 px-4 pt-6 pb-52 min-[37.5rem]:pb-44 min-[53.125rem]:pb-40 @lg:px-10 @lg:pt-10 @3xl:mx-0 @3xl:max-w-2xl @3xl:overflow-y-auto"
                 >
-                    <Tabs value={step} onValueChange={onTabChange}>
-                        <TabsList variant="line">
-                            <TabsTrigger value="evening" className="flex-none px-3">
-                                {tBooking('planB.steps.evening')}
-                            </TabsTrigger>
-                            <TabsTrigger value="taste" className="flex-none px-3">
-                                {tBooking('planB.steps.taste')}
-                            </TabsTrigger>
-                            <TabsTrigger value="contact" className="flex-none px-3">
-                                {tBooking('planB.steps.contact')}
-                            </TabsTrigger>
-                        </TabsList>
-                    </Tabs>
+                    <div className="flex min-w-0 items-end justify-between gap-2">
+                        <Tabs value={step} onValueChange={onTabChange} className="min-w-0 flex-1" aria-label={tBooking('planB.steps.aria')}>
+                            <TabsList variant="line">
+                                <TabsTrigger value="evening" className="flex-none px-2 @sm:px-3">
+                                    {tBooking('planB.steps.evening')}
+                                </TabsTrigger>
+                                <TabsTrigger value="taste" className="flex-none px-2 @sm:px-3">
+                                    {tBooking('planB.steps.taste')}
+                                </TabsTrigger>
+                                <TabsTrigger value="contact" className="flex-none px-2 @sm:px-3">
+                                    {tBooking('planB.steps.contact')}
+                                </TabsTrigger>
+                            </TabsList>
+                        </Tabs>
+                        <p className="shrink-0 pb-[5px] text-xs whitespace-nowrap text-muted-foreground @sm:text-sm">
+                            {tBooking('planB.steps.count', { current: stepNumber, total: 3 })}
+                        </p>
+                    </div>
 
                     <div className="grid gap-3">
-                        <p className="text-sm text-muted-foreground">{stepCopy.eyebrow}</p>
-                        <h1 className="font-serif text-3xl tracking-tight @md:text-4xl">{stepCopy.heading}</h1>
+                        <h1 className="font-serif text-[2rem] leading-tight font-light tracking-tight min-[37.5rem]:text-[2.7rem] min-[37.5rem]:leading-none">
+                            {stepCopy.heading}
+                        </h1>
                         <p className="max-w-xl text-base/relaxed text-muted-foreground">{stepCopy.subtitle}</p>
                     </div>
 
                     <div className="grid gap-8" hidden={step !== 'evening'}>
                         <form.Field name="occasionKey">
                             {(field) => (
-                                <div className="flex flex-wrap gap-2">
-                                    {bookingRequestPlanBOccasionKeys.map((key) => (
-                                        <SelectableChip
-                                            key={key}
-                                            label={bookingRequestPlanBOccasionLabel(key, locale)}
-                                            selected={field.state.value === key}
-                                            disabled={busy}
-                                            onClick={() => field.handleChange(key)}
-                                        />
-                                    ))}
+                                <div className="grid gap-3">
+                                    <p className="text-sm">{tBooking('planB.evening.occasionLabel')}</p>
+                                    <div className="flex flex-wrap gap-2">
+                                        {bookingRequestPlanBOccasionKeys.map((key) => (
+                                            <SelectableChip
+                                                key={key}
+                                                label={bookingRequestPlanBOccasionLabel(key, locale)}
+                                                selected={field.state.value === key}
+                                                disabled={busy}
+                                                onClick={() => field.handleChange(key)}
+                                            />
+                                        ))}
+                                    </div>
                                 </div>
                             )}
                         </form.Field>
@@ -863,20 +861,20 @@ export function BookingRequestPlanBPage({
                                 const errorMessage = fieldErrorText(field.state.meta.errors);
                                 const showError = errorMessage != null && (field.state.meta.isBlurred || submissionAttempts > 0);
                                 const errorId = `${field.name}-error`;
-                                const venueLocked = venue != null && field.state.value != null;
+                                const stayLocked = lockedStay != null && field.state.value != null;
                                 const selectedStayId =
                                     stayOptions.find((item) => item.locationAddress?.displayText === field.state.value?.displayText)
                                         ?.partnerVenueId ?? '';
                                 return (
                                     <div className="grid gap-2">
-                                        <p className="text-sm font-medium">
+                                        <p className="text-base">
                                             {showStaySelect ? tBooking('planB.evening.accommodation') : tBooking('planB.evening.where')}
                                         </p>
-                                        {venueLocked ? (
+                                        {stayLocked && lockedStay ? (
                                             <p className="text-sm">
                                                 <span className="text-muted-foreground">{tBooking('planB.evening.accommodation')} </span>
                                                 <span className="font-medium">
-                                                    {venue?.name}
+                                                    {lockedStay.name}
                                                     {venueCity ? ` · ${venueCity}` : ''}
                                                 </span>
                                             </p>
@@ -972,7 +970,7 @@ export function BookingRequestPlanBPage({
                                         ) : (
                                             <FieldError id={errorId} message={errorMessage} show={showError} />
                                         )}
-                                        {venueLocked ? (
+                                        {stayLocked ? (
                                             <p className="sr-only">
                                                 {[
                                                     field.state.value?.addressLine1,
@@ -996,58 +994,59 @@ export function BookingRequestPlanBPage({
 
                     {step === 'taste' ? (
                         <div className="grid gap-8">
-                            <div className="grid gap-3">
-                                <h2 className="text-sm font-medium">{tBooking('planB.taste.cuisineTitle')}</h2>
-                                <div className="grid gap-3 @md:grid-cols-2">
-                                    {bookingRequestPlanCuisineKeys.map((key) => {
-                                        const selected = values.cuisine === key;
-                                        return (
-                                            <div
-                                                key={key}
+                            <div className="grid gap-3 @md:grid-cols-2">
+                                {bookingRequestPlanCuisineKeys.map((key) => {
+                                    const selected = values.cuisine === key;
+                                    return (
+                                        <div
+                                            key={key}
+                                            className={cn(
+                                                'flex h-full flex-col gap-3 rounded-xl border bg-card p-4 text-card-foreground transition-shadow',
+                                                selected ? 'border-primary bg-muted/40 shadow-sm' : 'border-border',
+                                            )}
+                                        >
+                                            <button
+                                                type="button"
+                                                onClick={() => form.setFieldValue('cuisine', key)}
+                                                aria-pressed={selected}
                                                 className={cn(
-                                                    'flex h-full flex-col gap-3 rounded-xl border bg-card p-4 text-card-foreground transition-shadow',
-                                                    selected ? 'border-primary bg-muted/40 shadow-sm' : 'border-border',
+                                                    'flex w-full items-start justify-between gap-3 text-left',
+                                                    selectionControlClassName,
                                                 )}
                                             >
-                                                <button
-                                                    type="button"
-                                                    onClick={() => form.setFieldValue('cuisine', key)}
-                                                    aria-pressed={selected}
-                                                    className={cn(
-                                                        'flex w-full items-start justify-between gap-3 text-left',
-                                                        selectionControlClassName,
-                                                    )}
-                                                >
-                                                    <span className="grid gap-0.5">
-                                                        <span className="font-medium">{bookingRequestPlanCuisineLabel(key, locale)}</span>
-                                                        <span className="text-sm text-muted-foreground">
-                                                            {bookingRequestPlanCuisineSubtitle(key, locale)}
-                                                        </span>
+                                                <span className="grid gap-1">
+                                                    <span className="text-lg leading-snug">
+                                                        {bookingRequestPlanCuisineLabel(key, locale)}
                                                     </span>
-                                                    <RadioMark selected={selected} />
-                                                </button>
-                                                <Button
-                                                    type="button"
-                                                    variant="link"
-                                                    className="mt-auto h-auto w-fit px-0 text-accent"
-                                                    onClick={() => {
-                                                        form.setFieldValue('cuisine', key);
-                                                        setMenuDialogOpen(true);
-                                                    }}
-                                                >
-                                                    {tBooking('plan.sampleMenu.link')}
-                                                </Button>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
+                                                    <span className="text-[0.9375rem] leading-snug text-muted-foreground">
+                                                        {bookingRequestPlanCuisineSubtitle(key, locale)}
+                                                    </span>
+                                                </span>
+                                                <RadioMark selected={selected} />
+                                            </button>
+                                            <Button
+                                                type="button"
+                                                variant="link"
+                                                className="mt-auto h-auto w-fit px-0 text-accent"
+                                                onClick={() => {
+                                                    form.setFieldValue('cuisine', key);
+                                                    setMenuDialogOpen(true);
+                                                }}
+                                            >
+                                                {tBooking('plan.sampleMenu.link')}
+                                            </Button>
+                                        </div>
+                                    );
+                                })}
                             </div>
                             <form.Field name="originalMessage">
                                 {(field) => (
                                     <label className="grid gap-1.5 text-sm">
                                         <span className="flex items-baseline justify-between gap-3">
-                                            <span className="font-medium">{tBooking('planB.taste.allergies')}</span>
-                                            <span className="text-muted-foreground">{tBooking('planB.taste.allergiesOptional')}</span>
+                                            <span className="text-base">{tBooking('planB.taste.allergies')}</span>
+                                            <span className="text-sm text-muted-foreground">
+                                                {tBooking('planB.taste.allergiesOptional')}
+                                            </span>
                                         </span>
                                         <Textarea
                                             rows={4}
@@ -1125,38 +1124,81 @@ export function BookingRequestPlanBPage({
                 </section>
             </div>
 
-            <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-3 @lg:px-6">
-                <div className="pointer-events-auto mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-2xl border border-border bg-secondary/95 p-4 shadow-lg backdrop-blur @md:flex-row @md:items-center @md:justify-between">
-                    <button
-                        type="button"
-                        className={cn('min-w-0 flex-1 rounded-lg text-left', selectionControlClassName, 'hover:bg-muted/60')}
-                        onClick={() => goToStep('evening')}
-                        aria-label={tBooking('planB.banner.edit')}
-                    >
-                        <p className="text-xs text-muted-foreground">{tBooking('planB.banner.priceOrientation')}</p>
-                        <div className="mt-0.5 flex h-8 min-w-40 items-center" aria-busy={displayExpectedPriceRangeLabel == null}>
+            <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] min-[53.125rem]:px-8">
+                <div
+                    className={cn(
+                        'pointer-events-auto mx-auto grid w-full max-w-[72.5rem] rounded-2xl border border-border bg-secondary/95 p-3 shadow-lg backdrop-blur',
+                        'grid-cols-1 gap-2',
+                        'min-[37.5rem]:grid-cols-[minmax(0,1fr)_minmax(13rem,16rem)] min-[37.5rem]:gap-x-6 min-[37.5rem]:gap-y-2 min-[37.5rem]:p-4',
+                        'min-[53.125rem]:grid-cols-[minmax(0,1.05fr)_1px_minmax(0,1fr)_17.5rem] min-[53.125rem]:items-stretch min-[53.125rem]:gap-x-6 min-[53.125rem]:p-5',
+                    )}
+                >
+                    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 min-[37.5rem]:block">
+                        <p className="text-[12px] leading-snug text-muted-foreground min-[37.5rem]:text-[13px]">
+                            {tBooking('planB.banner.priceOrientation')}
+                        </p>
+                        <div
+                            className="col-start-2 row-span-2 self-center min-[37.5rem]:col-auto min-[37.5rem]:row-auto min-[37.5rem]:mt-0.5 min-[37.5rem]:self-auto"
+                            aria-busy={displayExpectedPriceRangeLabel == null}
+                        >
                             {displayExpectedPriceRangeLabel ? (
-                                <p className="text-2xl font-medium tabular-nums">
+                                <p className="text-[1.5rem] leading-none tracking-tight whitespace-nowrap tabular-nums min-[37.5rem]:text-[1.625rem] min-[53.125rem]:text-[1.875rem] min-[53.125rem]:leading-tight">
                                     {tBooking('planB.banner.forEvening', { range: displayExpectedPriceRangeLabel })}
                                 </p>
                             ) : (
-                                <Skeleton className="h-7 w-52 motion-reduce:animate-none" aria-hidden />
+                                <Skeleton className="h-7 w-36 motion-reduce:animate-none min-[37.5rem]:w-44" aria-hidden />
                             )}
                         </div>
-                        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-                            <span>
-                                {[dateLabel, guestsLabel, menuStartLabel, step === 'taste' || step === 'contact' ? cuisineLabel : null]
-                                    .filter(Boolean)
-                                    .join(' · ')}
-                            </span>
-                            <PencilIcon className="size-3" aria-hidden />
+                        <p className="mt-0.5 text-[12px] leading-snug text-muted-foreground min-[37.5rem]:mt-1 min-[37.5rem]:text-[13px]">
+                            {tBooking('planB.banner.included')}
                         </p>
+                    </div>
+                    <div className="hidden w-px self-stretch bg-border min-[53.125rem]:block" aria-hidden />
+                    <button
+                        type="button"
+                        className={cn(
+                            'flex min-w-0 items-center justify-between gap-3 border-t border-border pt-2 text-left min-[37.5rem]:block min-[37.5rem]:border-t-0 min-[37.5rem]:pt-0',
+                            'min-[37.5rem]:max-[53.124rem]:col-start-1 min-[37.5rem]:max-[53.124rem]:row-start-2',
+                            'min-[53.125rem]:col-start-3 min-[53.125rem]:row-start-1 min-[53.125rem]:self-center',
+                            selectionControlClassName,
+                        )}
+                        onClick={() => goToStep('evening')}
+                    >
+                        <span className="min-w-0">
+                            <span className="hidden text-[13px] text-muted-foreground min-[53.125rem]:block">
+                                {tBooking('planB.banner.selection')}
+                            </span>
+                            <span className="block truncate text-sm min-[53.125rem]:mt-0.5">
+                                {[dateLabel, guestsLabel].filter(Boolean).join(' · ')}
+                            </span>
+                            <span className="mt-0.5 hidden text-[13px] text-muted-foreground min-[53.125rem]:block">
+                                {[menuStartLabel, step === 'taste' || step === 'contact' ? cuisineLabel : null].filter(Boolean).join(' · ')}
+                            </span>
+                        </span>
+                        <span className="shrink-0 text-[13px] text-accent min-[53.125rem]:mt-1 min-[53.125rem]:block">
+                            <span className="min-[53.125rem]:hidden">{tBooking('planB.banner.editShort')}</span>
+                            <span className="hidden min-[53.125rem]:inline">{tBooking('planB.banner.edit')}</span>
+                        </span>
                     </button>
-                    <div className="grid shrink-0 gap-1 @md:w-64">
-                        <Button type="button" size="lg" className="w-full" onClick={onBannerPrimary} disabled={busy || authBusy}>
+                    <div
+                        className={cn(
+                            'grid min-w-0',
+                            'min-[37.5rem]:col-start-2 min-[37.5rem]:row-start-1 min-[37.5rem]:max-[53.124rem]:row-span-2 min-[37.5rem]:self-center',
+                            'min-[53.125rem]:col-start-4 min-[53.125rem]:row-span-1',
+                        )}
+                    >
+                        <Button
+                            type="button"
+                            size="lg"
+                            className="h-auto min-h-11 w-full min-[53.125rem]:min-h-[52px]"
+                            onClick={onBannerPrimary}
+                            disabled={busy || authBusy}
+                        >
                             {bannerCtaLabel}
                         </Button>
-                        <p className="text-center text-xs text-muted-foreground">{tBooking('planB.banner.nonBinding')}</p>
+                        <p className="mt-1 text-center text-xs whitespace-nowrap text-muted-foreground">
+                            {tBooking('planB.banner.nonBinding')}
+                        </p>
                     </div>
                 </div>
             </div>
