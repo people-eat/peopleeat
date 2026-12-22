@@ -51,6 +51,14 @@ import { SITE_WHATSAPP_URL } from '../seo/seoConstants';
 import { cn } from '../utils/cn';
 import { DATE_FNS_LOCALE } from '../utils/dateFnsLocale';
 
+import {
+    bookingPlanBannerCtaColumnClassName,
+    bookingPlanBannerLayerClassName,
+    bookingPlanBannerPanelClassName,
+    bookingPlanBannerPriceLineClassName,
+    bookingPlanBannerPriceTextClassName,
+    bookingPlanBannerPrimaryButtonClassName,
+} from './bookingPlanBanner';
 import type { BookingRequestPlanBSearch, BookingRequestPlanBStep, BookingRequestPlanBValues } from './bookingRequestPlanBSearch';
 import {
     bookingRequestPlanBCreateInputFromValues,
@@ -1015,9 +1023,7 @@ export function BookingRequestPlanBPage({
                                                 )}
                                             >
                                                 <span className="grid gap-1">
-                                                    <span className="text-lg leading-snug">
-                                                        {bookingRequestPlanCuisineLabel(key, locale)}
-                                                    </span>
+                                                    <span className="text-lg/snug">{bookingRequestPlanCuisineLabel(key, locale)}</span>
                                                     <span className="text-[0.9375rem] leading-snug text-muted-foreground">
                                                         {bookingRequestPlanCuisineSubtitle(key, locale)}
                                                     </span>
@@ -1124,13 +1130,13 @@ export function BookingRequestPlanBPage({
                 </section>
             </div>
 
-            <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] min-[53.125rem]:px-8">
+            <div className={bookingPlanBannerLayerClassName}>
                 <div
                     className={cn(
-                        'pointer-events-auto mx-auto grid w-full max-w-[72.5rem] rounded-2xl border border-border bg-secondary/95 p-3 shadow-lg backdrop-blur',
-                        'grid-cols-1 gap-2',
-                        'min-[37.5rem]:grid-cols-[minmax(0,1fr)_minmax(13rem,16rem)] min-[37.5rem]:gap-x-6 min-[37.5rem]:gap-y-2 min-[37.5rem]:p-4',
-                        'min-[53.125rem]:grid-cols-[minmax(0,1.05fr)_1px_minmax(0,1fr)_17.5rem] min-[53.125rem]:items-stretch min-[53.125rem]:gap-x-6 min-[53.125rem]:p-5',
+                        bookingPlanBannerPanelClassName,
+                        'grid grid-cols-1 gap-2',
+                        'min-[37.5rem]:grid-cols-[minmax(0,1fr)_minmax(13rem,16rem)] min-[37.5rem]:gap-x-6 min-[37.5rem]:gap-y-2',
+                        'min-[53.125rem]:grid-cols-[minmax(0,1.05fr)_1px_minmax(0,1fr)_17.5rem] min-[53.125rem]:items-stretch min-[53.125rem]:gap-x-6',
                     )}
                 >
                     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 min-[37.5rem]:block">
@@ -1138,15 +1144,18 @@ export function BookingRequestPlanBPage({
                             {tBooking('planB.banner.priceOrientation')}
                         </p>
                         <div
-                            className="col-start-2 row-span-2 self-center min-[37.5rem]:col-auto min-[37.5rem]:row-auto min-[37.5rem]:mt-0.5 min-[37.5rem]:self-auto"
+                            className={cn(
+                                bookingPlanBannerPriceLineClassName,
+                                'col-start-2 row-span-2 self-center min-[37.5rem]:col-auto min-[37.5rem]:row-auto min-[37.5rem]:mt-0.5 min-[37.5rem]:self-auto',
+                            )}
                             aria-busy={displayExpectedPriceRangeLabel == null}
                         >
                             {displayExpectedPriceRangeLabel ? (
-                                <p className="text-[1.5rem] leading-none tracking-tight whitespace-nowrap tabular-nums min-[37.5rem]:text-[1.625rem] min-[53.125rem]:text-[1.875rem] min-[53.125rem]:leading-tight">
+                                <p className={bookingPlanBannerPriceTextClassName}>
                                     {tBooking('planB.banner.forEvening', { range: displayExpectedPriceRangeLabel })}
                                 </p>
                             ) : (
-                                <Skeleton className="h-7 w-36 motion-reduce:animate-none min-[37.5rem]:w-44" aria-hidden />
+                                <Skeleton className="h-full w-36 motion-reduce:animate-none min-[37.5rem]:w-44" aria-hidden />
                             )}
                         </div>
                         <p className="mt-0.5 text-[12px] leading-snug text-muted-foreground min-[37.5rem]:mt-1 min-[37.5rem]:text-[13px]">
@@ -1169,10 +1178,9 @@ export function BookingRequestPlanBPage({
                                 {tBooking('planB.banner.selection')}
                             </span>
                             <span className="block truncate text-sm min-[53.125rem]:mt-0.5">
-                                {[dateLabel, guestsLabel].filter(Boolean).join(' · ')}
-                            </span>
-                            <span className="mt-0.5 hidden text-[13px] text-muted-foreground min-[53.125rem]:block">
-                                {[menuStartLabel, step === 'taste' || step === 'contact' ? cuisineLabel : null].filter(Boolean).join(' · ')}
+                                {[dateLabel, guestsLabel, menuStartLabel, step === 'taste' || step === 'contact' ? cuisineLabel : null]
+                                    .filter(Boolean)
+                                    .join(' · ')}
                             </span>
                         </span>
                         <span className="shrink-0 text-[13px] text-accent min-[53.125rem]:mt-1 min-[53.125rem]:block">
@@ -1182,7 +1190,7 @@ export function BookingRequestPlanBPage({
                     </button>
                     <div
                         className={cn(
-                            'grid min-w-0',
+                            bookingPlanBannerCtaColumnClassName,
                             'min-[37.5rem]:col-start-2 min-[37.5rem]:row-start-1 min-[37.5rem]:max-[53.124rem]:row-span-2 min-[37.5rem]:self-center',
                             'min-[53.125rem]:col-start-4 min-[53.125rem]:row-span-1',
                         )}
@@ -1190,7 +1198,7 @@ export function BookingRequestPlanBPage({
                         <Button
                             type="button"
                             size="lg"
-                            className="h-auto min-h-11 w-full min-[53.125rem]:min-h-[52px]"
+                            className={bookingPlanBannerPrimaryButtonClassName}
                             onClick={onBannerPrimary}
                             disabled={busy || authBusy}
                         >

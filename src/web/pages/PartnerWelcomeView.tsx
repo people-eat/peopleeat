@@ -8,7 +8,16 @@ import type { PublicHeaderUser } from '../components/Header';
 import { Header } from '../components/Header';
 import type { GqlCPublicPartnerFieldsFragment } from '../graphql/generated';
 import { useT } from '../hooks/useT';
+import { cn } from '../utils/cn';
 
+import {
+    bookingPlanBannerCtaColumnClassName,
+    bookingPlanBannerLayerClassName,
+    bookingPlanBannerPanelClassName,
+    bookingPlanBannerPriceLineClassName,
+    bookingPlanBannerPriceTextClassName,
+    bookingPlanBannerPrimaryButtonClassName,
+} from './bookingPlanBanner';
 import type { BookingRequestPlanBSearch } from './bookingRequestPlanBSearch';
 import { bookingRequestPlanBHrefFromSearch } from './partnerPageSearch';
 
@@ -89,20 +98,33 @@ export function PartnerWelcomeView({
                 </section>
             </main>
 
-            <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-3 @lg:px-6">
-                <div className="pointer-events-auto mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-2xl border border-border bg-secondary/95 p-4 shadow-lg backdrop-blur @md:flex-row @md:items-center @md:justify-between">
+            <div className={bookingPlanBannerLayerClassName}>
+                <div
+                    className={cn(
+                        bookingPlanBannerPanelClassName,
+                        'flex flex-col gap-3 min-[37.5rem]:flex-row min-[37.5rem]:items-center min-[37.5rem]:justify-between min-[53.125rem]:gap-6',
+                    )}
+                >
                     <div className="min-w-0 flex-1">
-                        <p className="text-xs text-muted-foreground">{t('partnersWelcome.banner.priceOrientation')}</p>
-                        <p className="mt-0.5 text-2xl font-medium tabular-nums">{t('partnersWelcome.banner.price')}</p>
-                        <p className="mt-1 text-xs text-muted-foreground">{t('partnersWelcome.banner.included')}</p>
+                        <p className="text-[12px] leading-snug text-muted-foreground min-[37.5rem]:text-[13px]">
+                            {t('partnersWelcome.banner.priceOrientation')}
+                        </p>
+                        <div className={cn(bookingPlanBannerPriceLineClassName, 'mt-0.5')}>
+                            <p className={bookingPlanBannerPriceTextClassName}>{t('partnersWelcome.banner.price')}</p>
+                        </div>
+                        <p className="mt-0.5 text-[12px] leading-snug text-muted-foreground min-[37.5rem]:mt-1 min-[37.5rem]:text-[13px]">
+                            {t('partnersWelcome.banner.included')}
+                        </p>
                     </div>
-                    <div className="grid shrink-0 gap-1 @md:w-64">
-                        <Button asChild size="lg" className="w-full">
+                    <div className={bookingPlanBannerCtaColumnClassName}>
+                        <Button asChild size="lg" className={bookingPlanBannerPrimaryButtonClassName}>
                             <Link to="/{-$locale}/booking-request/plan-b" search={planBSearch}>
                                 {t('partnersWelcome.banner.cta')}
                             </Link>
                         </Button>
-                        <p className="text-center text-xs text-muted-foreground">{t('partnersWelcome.banner.nonBinding')}</p>
+                        <p className="mt-1 text-center text-xs whitespace-nowrap text-muted-foreground">
+                            {t('partnersWelcome.banner.nonBinding')}
+                        </p>
                     </div>
                 </div>
             </div>

@@ -28,10 +28,10 @@ banner, and a shorter path designed for venue deep-links.
    banner CTA validates evening fields (inline) before advancing from evening. Create / final submit validates the same fields and, if they
    are incomplete, returns to that tab and scrolls to the first error.
 8. **Sticky banner** — three columns on desktop: estimated total (`Query.bookingRequestExpectedMenuPriceRange`, skeleton until it resolves)
-   with an included-in-price line; a 1px vertical rule; a middle “your selection” column (date · guests, time / cuisine, “change
-   selection”); a primary CTA that advances or submits, with “you are planning without obligation” under the button. Below ~850px the CTA
-   sits to the right of stacked price + selection. Below ~600px the bar is compact: price to the right of the label, selection on one line
-   with the edit action, then a full-width CTA. Create omits `priceClassType` and `setting`.
+   with an included-in-price line; a 1px vertical rule; a middle “your selection” column (date · guests · time, and cuisine from taste
+   onward, plus “change selection”); a primary CTA that advances or submits, with “you are planning without obligation” under the button.
+   Below ~850px the CTA sits to the right of stacked price + selection. Below ~600px the bar is compact: price to the right of the label,
+   selection on one line with the edit action, then a full-width CTA. Create omits `priceClassType` and `setting`.
 9. Cooks are redirected to `/profile`. Page is `noindex`.
 10. Visits emit `WEB_PAGE_VISITED` with `webPageKey: BOOKING_REQUEST_PLAN_B`. When the URL has `venueId`, the event stores
     `params.partnerVenueId` so Admin Traffic can split this page by venue. Company-only `?partnerId=` does not rank as a venue.
@@ -80,5 +80,6 @@ banner, and a shorter path designed for venue deep-links.
 - Stay lock: seed the evening address from `findOne` or from the only `findMany` stay; dropdown only when two or more stays have an address
 - Search: `partnerId` kept distinct from `venueId` (`parseBookingRequestPlanBSearch` strips `partnerId` before the plan-A alias helper)
 - Photo: `public/booking-request/booking-request-plan-b.png`
-- Sticky banner: `max-w-[72.5rem]` (three columns on desktop, stacked below 600px)
+- Sticky banner: shared chrome with partner welcome (`bookingPlanBanner.ts`, `max-w-[72.5rem]`, desktop min-height 6.75rem); three columns
+  on desktop, stacked below 600px
 - Related: [booking-request-plan.md](./booking-request-plan.md), [booking-request-create.md](./booking-request-create.md)
